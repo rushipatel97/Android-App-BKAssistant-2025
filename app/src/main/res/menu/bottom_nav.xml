@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/tutorialFragment"
+        android:icon="@drawable/ic_tutorial"
+        android:title="@string/tutorial" />
+
+    <item
+        android:id="@+id/documentFragment"
+        android:icon="@drawable/document"
+        android:title="@string/documents" />
+
+    <item
+        android:id="@+id/profileFragment"
+        android:icon="@drawable/profile"
+        android:title="@string/questionaire" />
+
+    <item
+        android:id="@+id/chatFragment"
+        android:icon="@drawable/chat"
+        android:title="@string/chat" />
+
+</menu>

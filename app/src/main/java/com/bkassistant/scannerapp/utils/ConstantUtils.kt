@@ -1,0 +1,59 @@
+package com.bkassistant.scannerapp.utils
+
+import android.Manifest
+import android.content.Context
+import android.view.Window
+import androidx.appcompat.app.AlertDialog
+import com.bkassistant.scannerapp.R
+import java.util.regex.Pattern
+
+
+/**
+ * Created by Maroof Ahmed Siddique
+ * maroofahmedsiddique@gmail.com
+ */
+
+class ConstantUtils {
+
+    companion object {
+        fun isEmailValid(email: String): Boolean {
+            val expression = "^[\\w.-]+@([\\w\\-]+\\.)+[A-Z]{2,4}$"
+            val pattern = Pattern.compile(expression, Pattern.CASE_INSENSITIVE)
+            val matcher = pattern.matcher(email)
+            return matcher.matches()
+        }
+
+        val SPLASH_DELAY = 3000L
+        val ACCESS_TOKEN = "ACCESS_TOKEN"
+        val NAME = "NAME"
+        val EMAIL = "EMAIL"
+        val LOGGED_IN = "LOGGED_IN"
+        val TUTORIAL = "TUTORIAL"
+        val Drivers_License = "Drivers_License"
+        val Co_Debtor_Drivers_License = "Co_Debtor_Drivers_License"
+        val Miscellaneous_Doucments = "Miscellaneous_Doucments"
+        val Vehicle_Information = "Vehicle_Information"
+        val Configuration_Object = "Configuration_Object"
+
+        var PERMISSIONS = arrayOf(
+            Manifest.permission.CAMERA,
+            Manifest.permission.WRITE_EXTERNAL_STORAGE,
+            Manifest.permission.READ_EXTERNAL_STORAGE
+        )
+
+        fun showLoadingDialog(context: Context): AlertDialog {
+            val builder: AlertDialog.Builder = AlertDialog.Builder(context)
+            builder.setCancelable(false) // if you want user to wait for some process to finish,
+
+            builder.setView(R.layout.progress_dialog)
+            val dialog = builder.create()
+            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            dialog.window?.setBackgroundDrawableResource(R.color.transparent);
+
+            dialog.show()
+            return dialog
+        }
+
+
+    }
+}

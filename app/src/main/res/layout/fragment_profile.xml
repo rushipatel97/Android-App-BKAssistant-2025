@@ -1,0 +1,1039 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:clickable="true"
+    android:focusable="true"
+    tools:context=".profile.ProfileFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <RelativeLayout
+            android:id="@+id/header_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/main_color"
+            android:gravity="center_vertical"
+            android:padding="@dimen/margin_15"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:text="@string/questionaire"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_size_18"
+                android:textStyle="bold" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/logout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:text="@string/logout"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_size_16"
+                android:textStyle="bold" />
+
+        </RelativeLayout>
+
+        <ScrollView
+            android:id="@+id/main_scrollview"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:fillViewport="true"
+            android:fitsSystemWindows="true"
+            android:isScrollContainer="true"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/header_layout">
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/main_linear"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/margin_10"
+                    android:orientation="horizontal">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/prefix_name_spinner"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical"
+                        android:drawableStart="@drawable/ic_round_keyboard_arrow_down_24"
+                        android:drawablePadding="@dimen/margin_10"
+                        android:gravity="center_vertical"
+                        android:paddingStart="@dimen/margin_10"
+                        android:paddingTop="@dimen/margin_15"
+                        android:paddingEnd="@dimen/margin_10"
+                        android:paddingBottom="@dimen/margin_15"
+                        android:text="@string/none"
+                        android:textSize="@dimen/text_size_15"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/first_name_layout"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/margin_10"
+                        android:layout_weight="1"
+                        android:hint="@string/first_name"
+                        android:textColorHint="@color/edittext_hint_color"
+                        app:boxStrokeColor="@color/edittext_border_color"
+                        app:hintTextColor="@color/main_text_color">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/first_name"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="center_vertical"
+                            android:imeOptions="actionNext"
+                            android:inputType="textCapWords"
+                            android:singleLine="true"
+                            android:text=""
+                            android:textColor="@color/edittext_font_color"
+                            android:textSize="@dimen/text_size_15"
+                            android:textStyle="bold"
+                            tools:ignore="TouchTargetSizeCheck" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </androidx.appcompat.widget.LinearLayoutCompat>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginEnd="@dimen/margin_10"
+                    android:hint="@string/middle_name"
+                    android:textColorHint="@color/edittext_hint_color"
+                    app:boxStrokeColor="@color/edittext_border_color"
+                    app:hintTextColor="@color/main_text_color">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/middle_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center_vertical"
+                        android:drawablePadding="@dimen/margin_10"
+                        android:gravity="start|center_vertical"
+                        android:imeOptions="actionNext"
+                        android:inputType="textCapWords"
+                        android:singleLine="true"
+                        android:text=""
+                        android:textColor="@color/edittext_font_color"
+                        android:textSize="@dimen/text_size_15"
+                        android:textStyle="bold"
+                        tools:ignore="TouchTargetSizeCheck" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginTop="@dimen/margin_10"
+                    android:layout_marginEnd="@dimen/margin_10"
+                    android:hint="@string/last_name"
+                    android:textColorHint="@color/edittext_hint_color"
+                    app:boxStrokeColor="@color/edittext_border_color"
+                    app:hintTextColor="@color/main_text_color">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/last_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center_vertical"
+                        android:drawablePadding="@dimen/margin_10"
+                        android:gravity="start|center_vertical"
+                        android:imeOptions="actionNext"
+                        android:inputType="textCapWords"
+                        android:singleLine="true"
+                        android:text=""
+                        android:textColor="@color/edittext_font_color"
+                        android:textSize="@dimen/text_size_15"
+                        android:textStyle="bold"
+                        tools:ignore="TouchTargetSizeCheck" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginTop="@dimen/margin_20"
+                    android:layout_marginEnd="@dimen/margin_10"
+                    android:text="@string/radio_btn_desc"
+                    android:textColor="@color/main_text_color"
+                    android:textStyle="bold" />
+
+                <RadioGroup
+                    android:id="@+id/past_eight_year"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginTop="@dimen/margin_5"
+                    android:layout_marginBottom="@dimen/margin_5"
+                    android:orientation="horizontal">
+
+                    <androidx.appcompat.widget.AppCompatRadioButton
+                        android:id="@+id/no"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/main_text_color"
+                        android:checked="true"
+                        android:padding="@dimen/margin_5"
+                        android:text="@string/no" />
+
+                    <androidx.appcompat.widget.AppCompatRadioButton
+                        android:id="@+id/yes"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/main_text_color"
+                        android:padding="@dimen/margin_5"
+                        android:text="@string/yes" />
+                </RadioGroup>
+
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    android:id="@+id/add_more_main_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/add_more_layout_1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="visible">
+
+                        <androidx.appcompat.widget.LinearLayoutCompat
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="@dimen/margin_10"
+                            android:orientation="horizontal">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/prefix_name_spinner_1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:drawableStart="@drawable/ic_round_keyboard_arrow_down_24"
+                                android:drawablePadding="@dimen/margin_10"
+                                android:gravity="center_vertical"
+                                android:paddingStart="@dimen/margin_10"
+                                android:paddingTop="@dimen/margin_15"
+                                android:paddingEnd="@dimen/margin_10"
+                                android:paddingBottom="@dimen/margin_15"
+                                android:text="@string/none"
+                                android:textSize="@dimen/text_size_15"
+                                android:textStyle="bold" />
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/first_name_layout_1"
+                                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/margin_10"
+                                android:layout_weight="1"
+                                android:hint="@string/first_name"
+                                android:textColorHint="@color/edittext_hint_color"
+                                app:boxStrokeColor="@color/edittext_border_color"
+                                app:hintTextColor="@color/main_text_color">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/first_name_1"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center_vertical"
+                                    android:imeOptions="actionNext"
+                                    android:inputType="textCapWords"
+                                    android:singleLine="true"
+                                    android:text=""
+                                    android:textColor="@color/edittext_font_color"
+                                    android:textSize="@dimen/text_size_15"
+                                    android:textStyle="bold"
+                                    tools:ignore="TouchTargetSizeCheck" />
+                            </com.google.android.material.textfield.TextInputLayout>
+                        </androidx.appcompat.widget.LinearLayoutCompat>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/margin_10"
+                            android:layout_marginEnd="@dimen/margin_10"
+                            android:hint="@string/middle_name"
+                            android:textColorHint="@color/edittext_hint_color"
+                            app:boxStrokeColor="@color/edittext_border_color"
+                            app:hintTextColor="@color/main_text_color">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/middle_name_1"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center_vertical"
+                                android:drawablePadding="@dimen/margin_10"
+                                android:gravity="start|center_vertical"
+                                android:imeOptions="actionNext"
+                                android:inputType="textCapWords"
+                                android:singleLine="true"
+                                android:text=""
+                                android:textColor="@color/edittext_font_color"
+                                android:textSize="@dimen/text_size_15"
+                                android:textStyle="bold"
+                                tools:ignore="TouchTargetSizeCheck" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/margin_10"
+                            android:layout_marginTop="@dimen/margin_10"
+                            android:layout_marginEnd="@dimen/margin_10"
+                            android:hint="@string/last_name"
+                            android:textColorHint="@color/edittext_hint_color"
+                            app:boxStrokeColor="@color/edittext_border_color"
+                            app:hintTextColor="@color/main_text_color">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/last_name_1"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center_vertical"
+                                android:drawablePadding="@dimen/margin_10"
+                                android:gravity="start|center_vertical"
+                                android:imeOptions="actionNext"
+                                android:inputType="textCapWords"
+                                android:singleLine="true"
+                                android:text=""
+                                android:textColor="@color/edittext_font_color"
+                                android:textSize="@dimen/text_size_15"
+                                android:textStyle="bold"
+                                tools:ignore="TouchTargetSizeCheck" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/add_more_layout_2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <androidx.appcompat.widget.LinearLayoutCompat
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="@dimen/margin_10"
+                            android:orientation="horizontal">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/prefix_name_spinner_2"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:drawableStart="@drawable/ic_round_keyboard_arrow_down_24"
+                                android:drawablePadding="@dimen/margin_10"
+                                android:gravity="center_vertical"
+                                android:paddingStart="@dimen/margin_10"
+                                android:paddingTop="@dimen/margin_15"
+                                android:paddingEnd="@dimen/margin_10"
+                                android:paddingBottom="@dimen/margin_15"
+                                android:text="@string/none"
+                                android:textSize="@dimen/text_size_15"
+                                android:textStyle="bold" />
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/first_name_layout_2"
+                                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/margin_10"
+                                android:layout_weight="1"
+                                android:hint="@string/first_name"
+                                android:textColorHint="@color/edittext_hint_color"
+                                app:boxStrokeColor="@color/edittext_border_color"
+                                app:hintTextColor="@color/main_text_color">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/first_name_2"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center_vertical"
+                                    android:imeOptions="actionNext"
+                                    android:inputType="textCapWords"
+                                    android:singleLine="true"
+                                    android:text=""
+                                    android:textColor="@color/edittext_font_color"
+                                    android:textSize="@dimen/text_size_15"
+                                    android:textStyle="bold"
+                                    tools:ignore="TouchTargetSizeCheck" />
+                            </com.google.android.material.textfield.TextInputLayout>
+                        </androidx.appcompat.widget.LinearLayoutCompat>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/margin_10"
+                            android:layout_marginEnd="@dimen/margin_10"
+                            android:hint="@string/middle_name"
+                            android:textColorHint="@color/edittext_hint_color"
+                            app:boxStrokeColor="@color/edittext_border_color"
+                            app:hintTextColor="@color/main_text_color">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/middle_name_2"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center_vertical"
+                                android:drawablePadding="@dimen/margin_10"
+                                android:gravity="start|center_vertical"
+                                android:imeOptions="actionNext"
+                                android:inputType="textCapWords"
+                                android:singleLine="true"
+                                android:text=""
+                                android:textColor="@color/edittext_font_color"
+                                android:textSize="@dimen/text_size_15"
+                                android:textStyle="bold"
+                                tools:ignore="TouchTargetSizeCheck" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/margin_10"
+                            android:layout_marginTop="@dimen/margin_10"
+                            android:layout_marginEnd="@dimen/margin_10"
+                            android:hint="@string/last_name"
+                            android:textColorHint="@color/edittext_hint_color"
+                            app:boxStrokeColor="@color/edittext_border_color"
+                            app:hintTextColor="@color/main_text_color">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/last_name_2"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center_vertical"
+                                android:drawablePadding="@dimen/margin_10"
+                                android:gravity="start|center_vertical"
+                                android:imeOptions="actionNext"
+                                android:inputType="textCapWords"
+                                android:singleLine="true"
+                                android:text=""
+                                android:textColor="@color/edittext_font_color"
+                                android:textSize="@dimen/text_size_15"
+                                android:textStyle="bold"
+                                tools:ignore="TouchTargetSizeCheck" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/add_more_layout_3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <androidx.appcompat.widget.LinearLayoutCompat
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="@dimen/margin_10"
+                            android:orientation="horizontal">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/prefix_name_spinner_3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_vertical"
+                                android:drawableStart="@drawable/ic_round_keyboard_arrow_down_24"
+                                android:drawablePadding="@dimen/margin_10"
+                                android:gravity="center_vertical"
+                                android:paddingStart="@dimen/margin_10"
+                                android:paddingTop="@dimen/margin_15"
+                                android:paddingEnd="@dimen/margin_10"
+                                android:paddingBottom="@dimen/margin_15"
+                                android:text="@string/none"
+                                android:textSize="@dimen/text_size_15"
+                                android:textStyle="bold" />
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/first_name_layout_3"
+                                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/margin_10"
+                                android:layout_weight="1"
+                                android:hint="@string/first_name"
+                                android:textColorHint="@color/edittext_hint_color"
+                                app:boxStrokeColor="@color/edittext_border_color"
+                                app:hintTextColor="@color/main_text_color">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/first_name_3"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:layout_gravity="center_vertical"
+                                    android:imeOptions="actionNext"
+                                    android:inputType="textCapWords"
+                                    android:singleLine="true"
+                                    android:text=""
+                                    android:textColor="@color/edittext_font_color"
+                                    android:textSize="@dimen/text_size_15"
+                                    android:textStyle="bold"
+                                    tools:ignore="TouchTargetSizeCheck" />
+                            </com.google.android.material.textfield.TextInputLayout>
+                        </androidx.appcompat.widget.LinearLayoutCompat>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/margin_10"
+                            android:layout_marginEnd="@dimen/margin_10"
+                            android:hint="@string/middle_name"
+                            android:textColorHint="@color/edittext_hint_color"
+                            app:boxStrokeColor="@color/edittext_border_color"
+                            app:hintTextColor="@color/main_text_color">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/middle_name_3"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center_vertical"
+                                android:drawablePadding="@dimen/margin_10"
+                                android:gravity="start|center_vertical"
+                                android:imeOptions="actionNext"
+                                android:inputType="textCapWords"
+                                android:singleLine="true"
+                                android:text=""
+                                android:textColor="@color/edittext_font_color"
+                                android:textSize="@dimen/text_size_15"
+                                android:textStyle="bold"
+                                tools:ignore="TouchTargetSizeCheck" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/margin_10"
+                            android:layout_marginTop="@dimen/margin_10"
+                            android:layout_marginEnd="@dimen/margin_10"
+                            android:hint="@string/last_name"
+                            android:textColorHint="@color/edittext_hint_color"
+                            app:boxStrokeColor="@color/edittext_border_color"
+                            app:hintTextColor="@color/main_text_color">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/last_name_3"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_gravity="center_vertical"
+                                android:drawablePadding="@dimen/margin_10"
+                                android:gravity="start|center_vertical"
+                                android:imeOptions="actionNext"
+                                android:inputType="textCapWords"
+                                android:singleLine="true"
+                                android:text=""
+                                android:textColor="@color/edittext_font_color"
+                                android:textSize="@dimen/text_size_15"
+                                android:textStyle="bold"
+                                tools:ignore="TouchTargetSizeCheck" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical"
+                        android:gravity="center_vertical">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/AddMore"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentStart="true"
+                            android:layout_centerVertical="true"
+                            android:layout_margin="@dimen/margin_10"
+                            android:paddingStart="@dimen/margin_10"
+                            android:paddingEnd="@dimen/margin_20"
+                            android:text="@string/add_more"
+                            android:textColor="@color/main_color"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:id="@+id/delete"
+                            android:layout_width="@dimen/margin_24"
+                            android:layout_height="@dimen/margin_24"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:layout_gravity="end"
+                            android:layout_margin="@dimen/margin_10"
+                            app:srcCompat="@drawable/ic_round_delete" />
+
+                    </RelativeLayout>
+
+                </androidx.appcompat.widget.LinearLayoutCompat>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginTop="@dimen/margin_5"
+                    android:layout_marginEnd="@dimen/margin_10"
+                    android:hint="@string/telephone_home"
+                    android:textColorHint="@color/edittext_hint_color"
+                    app:boxStrokeColor="@color/edittext_border_color"
+                    app:hintTextColor="@color/main_text_color">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/telephone_home"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center_vertical"
+                        android:drawablePadding="@dimen/margin_10"
+                        android:gravity="start|center_vertical"
+                        android:imeOptions="actionNext"
+                        android:singleLine="true"
+                        android:text=""
+                        android:textColor="@color/edittext_font_color"
+                        android:textSize="@dimen/text_size_15"
+                        android:textStyle="bold"
+                        tools:ignore="TouchTargetSizeCheck" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginTop="@dimen/margin_10"
+                    android:layout_marginEnd="@dimen/margin_10"
+                    android:hint="@string/telephone_cell"
+                    android:textColorHint="@color/edittext_hint_color"
+                    app:boxStrokeColor="@color/edittext_border_color"
+                    app:hintTextColor="@color/main_text_color">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/telephone_cell"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center_vertical"
+                        android:drawablePadding="@dimen/margin_10"
+                        android:gravity="start|center_vertical"
+                        android:imeOptions="actionNext"
+                        android:singleLine="true"
+                        android:text=""
+                        android:textColor="@color/edittext_font_color"
+                        android:textSize="@dimen/text_size_15"
+                        android:textStyle="bold"
+                        tools:ignore="TouchTargetSizeCheck" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginTop="@dimen/margin_10"
+                    android:layout_marginEnd="@dimen/margin_10"
+                    android:hint="@string/driver_license"
+                    android:textColorHint="@color/edittext_hint_color"
+                    app:boxStrokeColor="@color/edittext_border_color"
+                    app:hintTextColor="@color/main_text_color">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/driver_license"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center_vertical"
+                        android:drawablePadding="@dimen/margin_10"
+
+                        android:gravity="start|center_vertical"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:singleLine="true"
+                        android:text=""
+                        android:textColor="@color/edittext_font_color"
+                        android:textSize="@dimen/text_size_15"
+                        android:textStyle="bold"
+                        tools:ignore="TouchTargetSizeCheck" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginTop="@dimen/margin_10"
+                    android:layout_marginEnd="@dimen/margin_10"
+                    android:hint="@string/dob"
+                    android:textColorHint="@color/edittext_hint_color"
+                    app:boxStrokeColor="@color/edittext_border_color"
+                    app:hintTextColor="@color/main_text_color">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/dob"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center_vertical"
+                        android:drawablePadding="@dimen/margin_10"
+                        android:focusable="false"
+                        android:gravity="start|center_vertical"
+                        android:imeOptions="actionNext"
+                        android:inputType="none"
+                        android:singleLine="true"
+                        android:text=""
+                        android:textColor="@color/edittext_font_color"
+                        android:textSize="@dimen/text_size_15"
+                        android:textStyle="bold"
+                        tools:ignore="TouchTargetSizeCheck" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginTop="@dimen/margin_10"
+                    android:layout_marginEnd="@dimen/margin_10"
+                    android:hint="@string/email"
+                    android:textColorHint="@color/edittext_hint_color"
+                    app:boxStrokeColor="@color/edittext_border_color"
+                    app:hintTextColor="@color/main_text_color">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/email"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center_vertical"
+                        android:drawablePadding="@dimen/margin_10"
+                        android:gravity="start|center_vertical"
+                        android:imeOptions="actionNext"
+                        android:inputType="textEmailAddress"
+                        android:singleLine="true"
+                        android:text=""
+                        android:textColor="@color/edittext_font_color"
+                        android:textSize="@dimen/text_size_15"
+                        android:textStyle="bold"
+                        tools:ignore="TouchTargetSizeCheck" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/SSN_layout"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginTop="@dimen/margin_10"
+                    android:layout_marginEnd="@dimen/margin_10"
+                    android:hint="@string/social_security_number"
+                    android:textColorHint="@color/edittext_hint_color"
+                    app:boxStrokeColor="@color/edittext_border_color"
+                    app:hintTextColor="@color/main_text_color">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/social_security_number"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center_vertical"
+                        android:drawablePadding="@dimen/margin_10"
+                        android:gravity="start|center_vertical"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:singleLine="true"
+                        android:text=""
+                        android:textColor="@color/edittext_font_color"
+                        android:textSize="@dimen/text_size_15"
+                        android:textStyle="bold"
+                        tools:ignore="TouchTargetSizeCheck" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/ITIN_layout"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginTop="@dimen/margin_10"
+                    android:layout_marginEnd="@dimen/margin_10"
+                    android:hint="@string/ITIN"
+                    android:textColorHint="@color/edittext_hint_color"
+                    android:visibility="gone"
+                    app:boxStrokeColor="@color/edittext_border_color"
+                    app:hintTextColor="@color/main_text_color">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/itin_no"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center_vertical"
+                        android:drawablePadding="@dimen/margin_10"
+
+                        android:gravity="start|center_vertical"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:singleLine="true"
+                        android:text=""
+                        android:textColor="@color/edittext_font_color"
+                        android:textSize="@dimen/text_size_15"
+                        android:textStyle="bold"
+                        tools:ignore="TouchTargetSizeCheck" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <androidx.appcompat.widget.AppCompatCheckBox
+                    android:id="@+id/dont_have_ssn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginTop="@dimen/margin_5"
+                    android:layout_marginEnd="@dimen/margin_10"
+                    android:buttonTint="@color/main_text_color"
+                    android:layoutDirection="rtl"
+                    android:text="@string/dont_have_SSN"
+                    android:textColor="@color/main_text_color" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginTop="@dimen/margin_5"
+                    android:layout_marginEnd="@dimen/margin_10"
+                    android:hint="@string/address"
+                    android:textColorHint="@color/edittext_hint_color"
+                    app:boxStrokeColor="@color/edittext_border_color"
+                    app:hintTextColor="@color/main_text_color">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/address"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center_vertical"
+                        android:drawablePadding="@dimen/margin_10"
+                        android:gravity="start|center_vertical"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:singleLine="true"
+                        android:text=""
+                        android:textColor="@color/edittext_font_color"
+                        android:textSize="@dimen/text_size_15"
+                        android:textStyle="bold"
+                        tools:ignore="TouchTargetSizeCheck" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginTop="@dimen/margin_10"
+                    android:layout_marginEnd="@dimen/margin_10"
+                    android:hint="@string/city"
+                    android:textColorHint="@color/edittext_hint_color"
+                    app:boxStrokeColor="@color/edittext_border_color"
+                    app:hintTextColor="@color/main_text_color">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/city"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center_vertical"
+                        android:drawablePadding="@dimen/margin_10"
+                        android:gravity="start|center_vertical"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:singleLine="true"
+                        android:text=""
+                        android:textColor="@color/edittext_font_color"
+                        android:textSize="@dimen/text_size_15"
+                        android:textStyle="bold"
+                        tools:ignore="TouchTargetSizeCheck" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginTop="@dimen/margin_10"
+                    android:layout_marginEnd="@dimen/margin_10"
+                    android:hint="@string/country"
+                    android:textColorHint="@color/edittext_hint_color"
+                    app:boxStrokeColor="@color/edittext_border_color"
+                    app:hintTextColor="@color/main_text_color">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/country"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center_vertical"
+                        android:drawablePadding="@dimen/margin_10"
+                        android:gravity="start|center_vertical"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:singleLine="true"
+                        android:text=""
+                        android:textColor="@color/edittext_font_color"
+                        android:textSize="@dimen/text_size_15"
+                        android:textStyle="bold"
+                        tools:ignore="TouchTargetSizeCheck" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginTop="@dimen/margin_10"
+                    android:layout_marginEnd="@dimen/margin_10"
+                    android:hint="@string/state"
+                    android:textColorHint="@color/edittext_hint_color"
+                    app:boxStrokeColor="@color/edittext_border_color"
+                    app:hintTextColor="@color/main_text_color">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/select_state"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center_vertical"
+                        android:drawablePadding="@dimen/margin_10"
+                        android:focusable="false"
+                        android:gravity="start|center_vertical"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:singleLine="true"
+                        android:text=""
+                        android:textColor="@color/edittext_font_color"
+                        android:textSize="@dimen/text_size_15"
+                        android:textStyle="bold"
+                        tools:ignore="TouchTargetSizeCheck" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginTop="@dimen/margin_10"
+                    android:layout_marginEnd="@dimen/margin_10"
+                    android:hint="@string/zip"
+                    android:textColorHint="@color/edittext_hint_color"
+                    app:boxStrokeColor="@color/edittext_border_color"
+                    app:hintTextColor="@color/main_text_color">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/zip"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center_vertical"
+                        android:drawablePadding="@dimen/margin_10"
+                        android:gravity="start|center_vertical"
+                        android:imeOptions="actionDone"
+                        android:singleLine="true"
+                        android:text=""
+                        android:textColor="@color/edittext_font_color"
+                        android:textSize="@dimen/text_size_15"
+                        android:textStyle="bold"
+                        tools:ignore="TouchTargetSizeCheck" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginTop="@dimen/margin_20"
+                    android:layout_marginEnd="@dimen/margin_10"
+                    android:text="@string/have_you_lived_address"
+                    android:textColor="@color/main_text_color"
+                    android:textStyle="bold" />
+
+                <RadioGroup
+                    android:id="@+id/address_radio_group"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginTop="@dimen/margin_5"
+                    android:layout_marginBottom="@dimen/margin_10"
+                    android:orientation="horizontal">
+
+                    <androidx.appcompat.widget.AppCompatRadioButton
+                        android:id="@+id/no_add"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="@dimen/margin_5"
+                        android:text="@string/no" />
+
+                    <androidx.appcompat.widget.AppCompatRadioButton
+                        android:id="@+id/yes_add"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:padding="@dimen/margin_5"
+                        android:text="@string/yes" />
+                </RadioGroup>
+
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginTop="@dimen/margin_10"
+                    android:text="@string/marital_status"
+                    android:textColor="@color/main_text_color"
+                    android:textStyle="bold" />
+
+                <RadioGroup
+                    android:id="@+id/marital_status_radio_group"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginTop="@dimen/margin_5"
+                    android:layout_marginBottom="@dimen/margin_10"
+                    android:orientation="vertical" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_continue"
+                    android:layout_width="@dimen/margin_200"
+                    android:layout_height="@dimen/margin_60"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/margin_20"
+                    android:layout_marginBottom="@dimen/margin_20"
+                    android:text="@string/submit"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:textStyle="bold"
+                    app:cornerRadius="8dp" />
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+        </ScrollView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</FrameLayout>
