@@ -38,8 +38,8 @@ public final class CodeScannerView extends ViewGroup {
     private static final int DEFAULT_AUTO_FOCUS_BUTTON_COLOR = Color.WHITE;
     private static final int DEFAULT_FLASH_BUTTON_COLOR = Color.WHITE;
     private static final float DEFAULT_FRAME_THICKNESS_DP = 2f;
-    private static final float DEFAULT_FRAME_ASPECT_RATIO_WIDTH = 1f;
-    private static final float DEFAULT_FRAME_ASPECT_RATIO_HEIGHT = 1f;
+    private static final float DEFAULT_FRAME_ASPECT_RATIO_WIDTH = 0.4f;
+    private static final float DEFAULT_FRAME_ASPECT_RATIO_HEIGHT = 2f;
     private static final float DEFAULT_FRAME_CORNER_SIZE_DP = 50f;
     private static final float DEFAULT_FRAME_CORNERS_RADIUS_DP = 0f;
     private static final float DEFAULT_FRAME_SIZE = 0.75f;

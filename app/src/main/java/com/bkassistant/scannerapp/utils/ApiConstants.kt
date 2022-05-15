@@ -6,7 +6,7 @@ package com.bkassistant.scannerapp.utils
  * maroofahmedsiddique@gmail.com
  */
 
-const val BASE_URL = "http://bkassistant.net/api/"
+const val BASE_URL = "https://www.bkquestionnaire.com/api/"
 const val LOGIN = BASE_URL + "login"
 const val DOCUMENTS_LIST = BASE_URL + "documents"
 const val SUB_DOCUMENTS_LIST = BASE_URL + "sub-documents"
