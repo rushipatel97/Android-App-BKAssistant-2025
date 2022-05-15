@@ -1,0 +1,31 @@
+package com.bkassistant.scannerapp.model.login
+
+import com.google.gson.annotations.Expose
+import com.google.gson.annotations.SerializedName
+
+
+/**
+ * Created by Maroof Ahmed Siddique
+ * maroofahmedsiddique@gmail.com
+ */
+class LoginResponseData {
+    @SerializedName("name")
+    @Expose
+    var name: String = ""
+
+    @SerializedName("email")
+    @Expose
+    var email: String = ""
+
+    @SerializedName("created_at")
+    @Expose
+    var createdAt: String = ""
+
+    @SerializedName("updated_at")
+    @Expose
+    var updatedAt: String = ""
+
+    @SerializedName("token")
+    @Expose
+    var token: String = ""
+}
