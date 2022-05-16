@@ -121,6 +121,10 @@ class YouTubePlayerView @JvmOverloads constructor(
             })
     }
 
+    fun destroy() {
+        youTubePlayerAndroidxFragment.onDestroy()
+    }
+
     interface OnInitializedListener {
         fun onInitializationSuccess(
             provider: YouTubePlayer.Provider,

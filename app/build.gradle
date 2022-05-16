@@ -15,15 +15,15 @@ android {
         applicationId "com.bkassistant.scannerapp"
         minSdk 21
         targetSdk 31
-        versionCode 2
-        versionName "2.0"
+        versionCode 6
+        versionName "2.4"
         multiDexEnabled = true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

@@ -105,7 +105,6 @@ class TutorialFragment : BaseFragment(), YouTubePlayerView.OnInitializedListener
 
     override fun onStop() {
         super.onStop()
-
     }
 
     override fun onResume() {
@@ -114,6 +113,8 @@ class TutorialFragment : BaseFragment(), YouTubePlayerView.OnInitializedListener
 
     override fun onDestroy() {
         super.onDestroy()
-        fragmentTutorialBinding.youTubePlayerView.youTubePlayer?.release()
+        if (fragmentTutorialBinding.youTubePlayerView.youTubePlayer?.isPlaying == true) {
+            fragmentTutorialBinding.youTubePlayerView.destroy()
+        }
     }
 }

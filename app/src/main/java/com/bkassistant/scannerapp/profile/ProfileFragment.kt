@@ -616,7 +616,7 @@ class ProfileFragment : BaseFragment() {
         var count = 1
         activitySetupProfileBinding.maritalStatusRadioGroup.orientation = LinearLayout.VERTICAL;
         for (configurationMarital in configurationMaritalStatusList) {
-            val rdbtn = RadioButton(requireActivity())
+            val rdbtn = RadioButton(requireContext())
             rdbtn.id = count
             count++
             val buttonLayoutParams: LinearLayout.LayoutParams =
