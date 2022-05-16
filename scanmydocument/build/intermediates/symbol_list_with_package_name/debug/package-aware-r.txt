@@ -60,6 +60,7 @@ id scanCanvasView
 id scanSurfaceView
 id topBar
 id viewFinder
+id viewFinder_container
 id zdcContent
 id zdcProgressView
 layout fragment_camera_screen

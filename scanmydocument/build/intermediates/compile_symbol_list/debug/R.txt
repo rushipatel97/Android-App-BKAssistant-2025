@@ -59,6 +59,7 @@ int id scanCanvasView 0x0
 int id scanSurfaceView 0x0
 int id topBar 0x0
 int id viewFinder 0x0
+int id viewFinder_container 0x0
 int id zdcContent 0x0
 int id zdcProgressView 0x0
 int layout fragment_camera_screen 0x0
