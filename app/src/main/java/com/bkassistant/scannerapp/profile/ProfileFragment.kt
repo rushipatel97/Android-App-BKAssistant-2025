@@ -15,6 +15,7 @@ import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
 import com.androidnetworking.error.ANError
 import com.androidnetworking.interfaces.ParsedRequestListener
+import com.androidnetworking.interfaces.StringRequestListener
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.base.BaseFragment
 import com.bkassistant.scannerapp.databinding.FragmentProfileBinding
@@ -27,9 +28,9 @@ import com.bkassistant.scannerapp.profile.adapter.MyStateListAdapter
 import com.bkassistant.scannerapp.splash.SplashActivity
 import com.bkassistant.scannerapp.utils.*
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Configuration_Object
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.DEVICE_TOKEN
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.util.*
-
 
 /**
  * Created by Maroof Ahmed Siddique
@@ -135,14 +136,13 @@ class ProfileFragment : BaseFragment() {
     private fun addDateOfBirth() {
 
         prevdate.set(Calendar.YEAR, prevdate.get(Calendar.YEAR) - 18)
-
         activitySetupProfileBinding.dob.setOnClickListener {
             hideKeyboard()
             showDatePickerDialog()
         }
     }
 
-    val dateSetListener =
+    private val dateSetListener =
         DatePickerDialog.OnDateSetListener { view, year, month, dayOfMonth ->
             prevdate.set(Calendar.YEAR, year)
             prevdate.set(Calendar.MONTH, month)
@@ -343,12 +343,12 @@ class ProfileFragment : BaseFragment() {
                     scrollToView(
                         activitySetupProfileBinding.mainScrollview,
                         activitySetupProfileBinding.middleName2
+
                     )
                     showToast(resources.getString(R.string.please_enter_last_name))
                     return false
                 }
             }
-
 
             if (activitySetupProfileBinding.addMoreLayout3.isVisible) {
 
@@ -401,7 +401,6 @@ class ProfileFragment : BaseFragment() {
             isAddMoreSecond = false
             isAddMoreThird = false
         }
-
         telephoneHome = activitySetupProfileBinding.telephoneHome.text.toString().trim()
         if (TextUtils.isEmpty(telephoneHome)) {
             shakeView(activitySetupProfileBinding.telephoneHome)
@@ -557,15 +556,61 @@ class ProfileFragment : BaseFragment() {
                 dialog.cancel()
             }
             .setPositiveButton(resources.getString(R.string.okay)) { dialog, which ->
-                // Respond to positive button press
+                logoutAPI()
                 dialog.cancel()
-                SharedData.clearSharedPreference()
-                val mainIntent = Intent(requireActivity(), SplashActivity::class.java)
-                startActivity(mainIntent)
-                requireActivity().finishAffinity()
+                // Respond to positive button press
+
             }
             .show()
     }
+
+    private fun logoutAPI() {
+
+        showLoading()
+        AndroidNetworking.get(LOGOUT)
+            .setTag("LOGOUT")
+            .setPriority(Priority.HIGH)
+            .addHeaders(
+                "Authorization",
+                "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+            )
+            .build()
+            .getAsString(object : StringRequestListener {
+                override fun onResponse(response: String?) {
+                    println("ResponseeeeS${response}")
+                    hideLoading()
+                    var deviceToken = SharedData.getString(DEVICE_TOKEN);
+                    SharedData.clearSharedPreference()
+                    SharedData.saveString(DEVICE_TOKEN, deviceToken)
+                    val mainIntent = Intent(requireActivity(), SplashActivity::class.java)
+                    startActivity(mainIntent)
+                    requireActivity().finishAffinity()
+                }
+
+                override fun onError(anError: ANError?) {
+                    println("ResponseeeeE${anError?.message}")
+
+                }
+            });
+//            .getAsObject(
+//                LogoutResponse::class.java,
+//                object : ParsedRequestListener<LogoutResponse?> {
+//                    override fun onResponse(response: LogoutResponse?) {
+//                        hideLoading()
+//                        SharedData.clearSharedPreference()
+//                        val mainIntent = Intent(requireActivity(), SplashActivity::class.java)
+//                        startActivity(mainIntent)
+//                        requireActivity().finishAffinity()
+//
+//                    }
+//
+//                    override fun onError(anError: ANError) {
+//                        hideLoading()
+//                        anError.message?.let { showToast(it) }
+//                    }
+//                })
+    }
+
 
     private fun addMaritalStatus() {
         var count = 1

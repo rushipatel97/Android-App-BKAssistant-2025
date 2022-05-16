@@ -100,4 +100,10 @@
     <string name="please_enter_zipcode">Please select zipcode</string>
     <string name="please_enter_marital_status">Please select marital status</string>
     <string name="coming_soon">Coming soon</string>
+    <string name="time_1_20">01:20 PM</string>
+    <string name="channel_id">bk_assist_channel_id</string>
+    <string name="new_channel_name">assist_channel</string>
+    <string name="new_channel_description">assist_description</string>
+    <string name="title">title</string>
+    <string name="image_url">image</string>
 </resources>

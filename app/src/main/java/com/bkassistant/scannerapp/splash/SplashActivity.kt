@@ -9,6 +9,7 @@ import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.databinding.ActivitySplashBinding
 import com.bkassistant.scannerapp.home.HomeActivity
 import com.bkassistant.scannerapp.login.LoginActivity
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.DEVICE_TOKEN
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.LOGGED_IN
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.SPLASH_DELAY
 import com.bkassistant.scannerapp.utils.SharedData
@@ -24,6 +25,7 @@ class SplashActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        println("DeviceToken->${SharedData.getString(DEVICE_TOKEN)}")
         activitySplashBinding = ActivitySplashBinding.inflate(layoutInflater)
         setContentView(activitySplashBinding.root)
 

@@ -29,7 +29,7 @@ object SharedData {
     }
 
     fun getString(key: String?): String? {
-        return preferences.getString(key, null)
+        return preferences.getString(key, "")
     }
 
     // For Boolean

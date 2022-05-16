@@ -14,6 +14,22 @@
       },
       "oauth_client": [
         {
+          "client_id": "305713688279-ed4kqpch45o2q2ss7t4qaanfh0momk8h.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.bkassistant.scannerapp",
+            "certificate_hash": "dd92dd0a02e4af4f64ddfa986bc65f4c6b4adbe5"
+          }
+        },
+        {
+          "client_id": "305713688279-ppvpe8p2ulq4epvmfpqh0dgmpoka0v7s.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.bkassistant.scannerapp",
+            "certificate_hash": "91996a289fcf7f476ff273775910b50e7ec15326"
+          }
+        },
+        {
           "client_id": "305713688279-0td2r08purun2urjp3sb3us0d4a7m5tu.apps.googleusercontent.com",
           "client_type": 3
         }

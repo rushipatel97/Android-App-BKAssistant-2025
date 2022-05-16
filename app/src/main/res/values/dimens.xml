@@ -152,4 +152,5 @@
     <dimen name="margin_200">200dp</dimen>
     <dimen name="margin_140">140dp</dimen>
     <dimen name="margin_250">250dp</dimen>
+    <dimen name="icon_size_user">44dp</dimen>
 </resources>

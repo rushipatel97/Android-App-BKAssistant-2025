@@ -25,6 +25,8 @@ class ConstantUtils {
 
         val SPLASH_DELAY = 3000L
         val ACCESS_TOKEN = "ACCESS_TOKEN"
+        val SOCKET_TOKEN = "SOCKET_TOKEN"
+        val DEVICE_TOKEN = "DEVICE_TOKEN"
         val NAME = "NAME"
         val EMAIL = "EMAIL"
         val LOGGED_IN = "LOGGED_IN"
@@ -53,7 +55,5 @@ class ConstantUtils {
             dialog.show()
             return dialog
         }
-
-
     }
 }

@@ -1,29 +1,53 @@
 package com.bkassistant.scannerapp.home
 
+import android.content.Intent
 import android.os.Bundle
+import android.util.Log
+import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.navigation.NavController
+import androidx.navigation.NavDestination
 import androidx.navigation.NavGraph
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.base.BaseActivity
+import com.bkassistant.scannerapp.base.Scope
+import com.bkassistant.scannerapp.chat.ChatListModel
 import com.bkassistant.scannerapp.databinding.ActivityHomeBinding
+import com.bkassistant.scannerapp.providers.socketio.SocketIO
+import com.bkassistant.scannerapp.toJsonObject
+import com.bkassistant.scannerapp.toObject
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.SOCKET_TOKEN
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.TUTORIAL
 import com.bkassistant.scannerapp.utils.SharedData
+import com.github.nkzawa.emitter.Emitter
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import net.yslibrary.android.keyboardvisibilityevent.KeyboardVisibilityEvent
 import net.yslibrary.android.keyboardvisibilityevent.Unregistrar
+import org.json.JSONObject
+import org.koin.android.ext.android.inject
+
 
 /**
  * Created by Maroof Ahmed Siddique
  * maroofahmedsiddique@gmail.com
  */
-class HomeActivity : BaseActivity() {
+class HomeActivity : BaseActivity(), NavController.OnDestinationChangedListener {
+
+    companion object {
+        var currentDestination: Int = 0
+        var isPause: Boolean = false
+    }
 
     lateinit var activityHomeBinding: ActivityHomeBinding
     private lateinit var navController: NavController
     private lateinit var navGraph: NavGraph
     private lateinit var unregistrar: Unregistrar
+    var unreadMsgListener: Job? = null
+    private val socketIO: SocketIO by inject()
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,6 +59,103 @@ class HomeActivity : BaseActivity() {
         }
 
         setFragmentController()
+        setupSocketListeners()
+        unreadMsgListener()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        isPause = false
+        setupSocket()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        isPause = true
+    }
+
+    private fun setupSocket() {
+        if (!socketIO.isConnected()) {
+            socketIO.connect()
+            setupSocketListeners()
+
+        }
+    }
+
+
+    private fun setupSocketListeners() {
+        try {
+            socketIO.listenOn(
+                com.github.nkzawa.socketio.client.Socket.EVENT_CONNECT, Emitter.Listener
+                { args ->
+                    Log.e("Chat->EVENTCONNECTED", socketIO.isConnected().toString())
+
+                    if (socketIO.isConnected()) {
+                        var obj = toJsonObject(
+                            "socket_token" to SharedData.getString(SOCKET_TOKEN),
+                        )
+                        Log.e("Chat->SocketLogin", obj.toString())
+
+                        socketIO.emitMessage(
+                            "socketLogin",
+                            obj
+                        ) { _, value ->
+                            Log.e("socketLogin", "$value")
+                        }
+
+
+                    }
+                })
+
+            socketIO.listenOn(
+                com.github.nkzawa.socketio.client.Socket.EVENT_DISCONNECT
+            ) { args ->
+                try {
+                    Log.e("Chat->EVENT_DISCONNECT", args[0].toString())
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+
+            }
+
+            socketIO.listenOn(
+                "socketLoginResult"
+            ) { args ->
+                try {
+                    val obj = JSONObject(args[0].toString())
+                    Log.e("Chat->socketLoginResult", obj.toString())
+                    redirectByNotification(intent)
+
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+
+            }
+
+
+            socketIO.listenOn(
+                "receiveUnreadCount"
+            ) { args ->
+                Scope.Main {
+                    Scope.Main {
+                        try {
+                            val obj = JSONObject(args[0].toString())
+                            val count = obj.getString("count")
+                            activityHomeBinding.ivDot.isVisible = count.toInt() > 0
+
+                        } catch (e: java.lang.Exception) {
+                            e.printStackTrace()
+                        }
+                    }
+
+                }
+            }
+
+
+        } catch (e: Exception) {
+            e.printStackTrace()
+//            socketIO.connect()
+        }
     }
 
     private fun setFragmentController() {
@@ -71,11 +192,63 @@ class HomeActivity : BaseActivity() {
 
         navGraph.setStartDestination(destination)
         navController.graph = navGraph
+        navController.addOnDestinationChangedListener(this)
 
         activityHomeBinding.bottomNavigationView.setupWithNavController(navController)
+
     }
 
     override fun onBackPressed() {
         finish()
     }
+
+    override fun onDestinationChanged(
+        controller: NavController,
+        destination: NavDestination,
+        arguments: Bundle?
+    ) {
+        currentDestination = destination.id
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        Log.e("OnNewIntent", "OnNewIntent")
+        intent?.let { redirectByNotification(it) }
+    }
+
+
+    private fun redirectByNotification(intent: Intent) {
+
+        if (intent.hasExtra(getString(R.string.title))) {
+            navController.navigate(
+                R.id.chatFragment
+            )
+        }
+
+
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        unreadMsgListener?.cancel()
+        unreadMsgListener = null
+    }
+
+    fun unreadMsgListener() {
+        unreadMsgListener = Scope.Main {
+            while (true) {
+                var obj = toJsonObject(
+                    "user_id" to 610
+                )
+                socketIO.emitMessage(
+                    "getUnreadCount",
+                    obj
+                ) { _, value ->
+                }
+
+                delay(1000)
+            }
+        }
+    }
+
 }

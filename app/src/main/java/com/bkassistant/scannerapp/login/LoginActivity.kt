@@ -13,9 +13,11 @@ import com.bkassistant.scannerapp.databinding.ActivityLoginBinding
 import com.bkassistant.scannerapp.home.HomeActivity
 import com.bkassistant.scannerapp.model.login.LoginResponse
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.ACCESS_TOKEN
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.DEVICE_TOKEN
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.EMAIL
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.LOGGED_IN
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.NAME
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.SOCKET_TOKEN
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.isEmailValid
 import com.bkassistant.scannerapp.utils.LOGIN
 import com.bkassistant.scannerapp.utils.SharedData
@@ -77,6 +79,8 @@ class LoginActivity : BaseActivity() {
         AndroidNetworking.post(LOGIN)
             .addUrlEncodeFormBodyParameter("email", email)
             .addUrlEncodeFormBodyParameter("password", password)
+            .addUrlEncodeFormBodyParameter("device_type", "Android")
+            .addUrlEncodeFormBodyParameter("device_token", SharedData.getString(DEVICE_TOKEN))
             .setTag("LOGIN")
             .setPriority(Priority.HIGH)
             .build()
@@ -98,8 +102,10 @@ class LoginActivity : BaseActivity() {
     private fun responseLogin(response: LoginResponse?) {
         response?.let {
             if (response.status) {
+                println("LoginResponse${response.data.toString()}")
                 response.data?.let {
                     SharedData.saveString(ACCESS_TOKEN, response.data!!.token)
+                    SharedData.saveString(SOCKET_TOKEN, response.data!!.socket_token)
                     SharedData.saveString(NAME, response.data!!.name)
                     SharedData.saveString(EMAIL, response.data!!.email)
                     SharedData.saveBool(LOGGED_IN, true)
@@ -108,6 +114,7 @@ class LoginActivity : BaseActivity() {
                     finishAffinity()
                 }
             } else {
+                println("LoginResponse${response.data.toString()}")
                 showToast(response.message)
             }
         }

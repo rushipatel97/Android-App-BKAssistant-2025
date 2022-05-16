@@ -6,8 +6,14 @@ package com.bkassistant.scannerapp.utils
  * maroofahmedsiddique@gmail.com
  */
 
-const val BASE_URL = "http://bkassistant.net/api/"
+//const val BASE_URL = "http://bkassistant.net/api/"
+const val BASE_URL = "http://192.168.3.123/bkassistant_prod/api/"
+//const val BASE_URL = "http://192.168.3.123/bkassistant_web/api/"
+const val BASE_URL_IMG = "http://192.168.3.123/bkassistant_prod/storage/chats_file/"
+//const val BASE_URL_IMG = "http://192.168.3.123/bkassistant_web/storage/chats_file/"
 const val LOGIN = BASE_URL + "login"
+const val LOGOUT = BASE_URL + "logout"
+const val UPLOAD_FILE = BASE_URL + "attachment_upload"
 const val DOCUMENTS_LIST = BASE_URL + "documents"
 const val SUB_DOCUMENTS_LIST = BASE_URL + "sub-documents"
 const val UPDATE_DOCUMENT = BASE_URL + "update-document"
