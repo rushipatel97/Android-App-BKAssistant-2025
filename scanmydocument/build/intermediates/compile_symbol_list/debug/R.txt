@@ -1,3 +1,4 @@
+int color purple_500 0x0
 int color zdc_gray 0x0
 int color zdc_red 0x0
 int color zdc_transparent_black 0x0

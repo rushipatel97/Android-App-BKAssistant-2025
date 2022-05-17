@@ -1,5 +1,6 @@
 R_DEF: Internal format may change without notice
 local
+color purple_500
 color zdc_gray
 color zdc_red
 color zdc_transparent_black

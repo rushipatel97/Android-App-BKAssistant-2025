@@ -19,7 +19,7 @@
     <string name="upload_photo">Please upload photo</string>
     <string name="submit">Submit</string>
     <string name="retake">Retake</string>
-    <string name="click_front_side_photo">Click to scan the front side of drivers license/Gov. ID</string>
+    <string name="click_front_side_photo">Click to Scan Front Side of Drivers Lic./Gov. ID</string>
     <string name="click_document_photo">Click to scan document</string>
     <string name="scan_back_side_photo">Scan barcode on back of drivers license/Gov. ID</string>
     <string name="scan_vehicle_information">Scan vehicle information\nBarcode or QR-code</string>
@@ -82,7 +82,7 @@
     <string name="iii">III</string>
     <string name="questionaire">Questionnaire</string>
     <string name="tutorial">Tutorial</string>
-    <string name="tutorial_text">Welcome to the bkquestionnaire.com\n\nPlease watch video tutorial before using the app.</string>
+    <string name="tutorial_text">Welcome to the bkquestionnaire.com APP\n\nPlease watch video tutorial before using the app.</string>
     <string name="please_select_suffix">Please select suffix</string>
     <string name="please_enter_first_name">Please enter first name</string>
     <string name="please_enter_middle_name">Please enter middle name</string>
