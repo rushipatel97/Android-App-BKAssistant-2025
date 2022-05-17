@@ -85,13 +85,14 @@ class FcmService : FirebaseMessagingService() {
             .setAutoCancel(true)
             .setDefaults(Notification.DEFAULT_ALL)
 
-        if (HomeActivity.isPause) {
+        if(HomeActivity.isPause){
             notificationManager.notify(notificationId, mBuilder.build())
-        } else {
+        }else{
             if (HomeActivity.currentDestination != R.id.chatFragment) {
                 notificationManager.notify(notificationId, mBuilder.build())
             }
         }
+
 
 
     }

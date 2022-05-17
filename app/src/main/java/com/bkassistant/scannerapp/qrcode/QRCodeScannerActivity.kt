@@ -2,14 +2,12 @@ package com.bkassistant.scannerapp.qrcode
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.databinding.ActivityCodeScannerBinding
 import com.bkassistant.scannerapp.maroofscanner.CodeScanner
 import kotlinx.android.synthetic.main.activity_code_scanner.view.*
 import java.util.*
-import kotlin.math.log
 
 
 /**
@@ -41,6 +39,7 @@ class QRCodeScannerActivity : BaseActivity() {
 
         mCodeScanner!!.setDecodeCallback { result ->
             runOnUiThread {
+
                 if (isANSI) {
                     if (result.text.contains("ANSI", true)) {
                         val returnIntent = Intent()
@@ -73,14 +72,12 @@ class QRCodeScannerActivity : BaseActivity() {
                 showToast(resources.getString(R.string.scanner_error, error))
             }
         }
-
     }
 
     override fun onResume() {
         super.onResume()
         mCodeScanner!!.startPreview()
     }
-
 
     override fun onPause() {
         mCodeScanner!!.releaseResources()
