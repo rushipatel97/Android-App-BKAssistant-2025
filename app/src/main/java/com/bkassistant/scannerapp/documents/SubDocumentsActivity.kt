@@ -138,6 +138,7 @@ class SubDocumentsActivity : BaseActivity(), DocumentsListItemListener {
                     this.packageName,
                     null
                 )
+
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 intent.data = uri
                 startActivity(intent)

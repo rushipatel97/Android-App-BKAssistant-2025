@@ -31,10 +31,10 @@ data class ChatListModel(
 
 ) : JSONConvertable
 
-enum class ChatType{
-     TYPE_SENDER,
-     TYPE_RECEIVER ,
-     TYPE_SENDER_FILE,
-     TYPE_RECEIVER_FILE
+enum class ChatType {
+    TYPE_SENDER,
+    TYPE_RECEIVER,
+    TYPE_SENDER_FILE,
+    TYPE_RECEIVER_FILE
 }
 

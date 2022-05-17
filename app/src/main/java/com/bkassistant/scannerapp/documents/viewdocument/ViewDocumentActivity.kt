@@ -2,6 +2,7 @@ package com.bkassistant.scannerapp.documents.viewdocument
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
 import com.androidnetworking.error.ANError

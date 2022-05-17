@@ -244,7 +244,7 @@ class ChatFragment : BaseFragment() {
                         Log.e("Chat->receiveMessages", chatData.type.toString())
 
                         chatList.add(0, chatData)
-                        if(chatData.type==1){
+                        if (chatData.type == 1) {
                             fragmentChatBinding.etSend.text.clear()
 
                         }

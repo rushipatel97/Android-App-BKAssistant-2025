@@ -5,6 +5,7 @@ import android.app.Dialog
 import android.content.Intent
 import android.os.Bundle
 import android.text.TextUtils
+import android.util.Log
 import android.view.*
 import android.widget.LinearLayout
 import android.widget.ListView
@@ -616,7 +617,7 @@ class ProfileFragment : BaseFragment() {
         var count = 1
         activitySetupProfileBinding.maritalStatusRadioGroup.orientation = LinearLayout.VERTICAL;
         for (configurationMarital in configurationMaritalStatusList) {
-            val rdbtn = RadioButton(requireContext())
+            val rdbtn = RadioButton(requireActivity())
             rdbtn.id = count
             count++
             val buttonLayoutParams: LinearLayout.LayoutParams =

@@ -13,6 +13,7 @@ import com.bkassistant.scannerapp.databinding.LayoutSenderMessageChatBinding
 import com.bkassistant.scannerapp.load
 import com.bkassistant.scannerapp.utils.BASE_URL
 import com.bkassistant.scannerapp.utils.BASE_URL_IMG
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.ATTORNEY_NAME
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.NAME
 import com.bkassistant.scannerapp.utils.SharedData
 import java.text.SimpleDateFormat
@@ -168,7 +169,7 @@ class ChatAdapter(
 
         fun bind1(chatList: ChatListModel) {
             binding.tvReceiverMessage.text = chatList.message
-            binding.tvSenderName.text = "Attorney"
+            binding.tvSenderName.text = SharedData.getString(ATTORNEY_NAME)
 
             binding.tvTime.text = chatList.sentAt?.let {
                 getServerFormattedDateHangoutTime(
@@ -221,7 +222,7 @@ class ChatAdapter(
         fun bind1(chatList: ChatListModel) {
             Log.e("ImageUrl", "Url : ${BASE_URL + chatList.message}")
             binding.ivImage.load(BASE_URL_IMG + chatList.message)
-            binding.tvSenderName.text = "Attorney"
+            binding.tvSenderName.text = SharedData.getString(ATTORNEY_NAME)
             binding.tvTime.text = chatList.sentAt?.let {
                 getServerFormattedDateHangoutTime(
                     it

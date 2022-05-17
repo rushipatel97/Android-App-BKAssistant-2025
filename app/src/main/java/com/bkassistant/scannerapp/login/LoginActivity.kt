@@ -13,6 +13,7 @@ import com.bkassistant.scannerapp.databinding.ActivityLoginBinding
 import com.bkassistant.scannerapp.home.HomeActivity
 import com.bkassistant.scannerapp.model.login.LoginResponse
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.ACCESS_TOKEN
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.ATTORNEY_NAME
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.DEVICE_TOKEN
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.EMAIL
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.LOGGED_IN
@@ -94,6 +95,7 @@ class LoginActivity : BaseActivity() {
 
                     override fun onError(anError: ANError) {
                         hideLoading()
+                        println("LoginResponse${anError.message}")
                         anError.message?.let { showToast(it) }
                     }
                 })
@@ -107,6 +109,7 @@ class LoginActivity : BaseActivity() {
                     SharedData.saveString(ACCESS_TOKEN, response.data!!.token)
                     SharedData.saveString(SOCKET_TOKEN, response.data!!.socket_token)
                     SharedData.saveString(NAME, response.data!!.name)
+                    SharedData.saveString(ATTORNEY_NAME, response.data!!.attorney_name)
                     SharedData.saveString(EMAIL, response.data!!.email)
                     SharedData.saveBool(LOGGED_IN, true)
                     val intent = Intent(this, HomeActivity::class.java)

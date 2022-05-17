@@ -15,12 +15,8 @@ class SocketIOImpl : SocketIO {
 
         try {
             socket = IO.socket(
-                URI("http://192.168.3.123:7001"), IO.Options().apply {
-
-
+                URI("https://www.bkquestionnaire.com:3000"), IO.Options().apply {
                 }
-
-
             )
 
 

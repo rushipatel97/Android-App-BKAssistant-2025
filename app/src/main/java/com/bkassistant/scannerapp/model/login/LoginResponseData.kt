@@ -11,6 +11,10 @@ data class LoginResponseData(
     @Expose
     var name: String = "",
 
+    @SerializedName("attorney_username")
+    @Expose
+    var attorney_name: String = "",
+
     @SerializedName("email")
     @Expose
     var email: String = "",

@@ -15,15 +15,15 @@ android {
         applicationId "com.bkassistant.scannerapp"
         minSdk 21
         targetSdk 31
-        versionCode 6
-        versionName "2.4"
+        versionCode 5
+        versionName "2.3"
         multiDexEnabled = true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
-            minifyEnabled true
+            minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
@@ -98,8 +98,6 @@ dependencies {
     implementation 'id.zelory:compressor:3.0.1'
     //Run-time Permissions
     implementation 'com.github.quickpermissions:quickpermissions-kotlin:0.4.0'
-
-
 
 
 }

@@ -73,8 +73,8 @@
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
-                    android:minHeight="@dimen/margin_50"
-                    android:layout_height="wrap_content">
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/margin_50">
 
                     <EditText
                         android:id="@+id/et_send"
@@ -84,9 +84,9 @@
                         android:background="@color/white"
                         android:fontFamily="@font/poppins_medium"
                         android:hint="Enter Message"
-                        android:textColor="@color/black"
-                        android:maxLines="4"
                         android:maxLength="500"
+                        android:maxLines="4"
+                        android:textColor="@color/black"
                         android:textColorHint="#B5B8D8"
                         android:textSize="@dimen/text_size_16"
                         app:layout_constraintBottom_toBottomOf="parent"
