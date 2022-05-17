@@ -1,4 +1,5 @@
 com.zynksoftware.documentscanner
+color purple_500
 color zdc_gray
 color zdc_red
 color zdc_transparent_black
@@ -60,6 +61,7 @@ id scanCanvasView
 id scanSurfaceView
 id topBar
 id viewFinder
+id viewFinder_container
 id zdcContent
 id zdcProgressView
 layout fragment_camera_screen
