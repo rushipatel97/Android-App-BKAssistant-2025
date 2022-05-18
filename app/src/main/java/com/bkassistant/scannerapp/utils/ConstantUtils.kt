@@ -30,6 +30,7 @@ class ConstantUtils {
         val NAME = "NAME"
         val ATTORNEY_NAME = "ATTORNEY_NAME"
         val EMAIL = "EMAIL"
+        val PASSWORD = "PASSWORD"
         val LOGGED_IN = "LOGGED_IN"
         val TUTORIAL = "TUTORIAL"
         val Drivers_License = "Drivers_License"

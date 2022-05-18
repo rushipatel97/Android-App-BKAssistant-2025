@@ -70,10 +70,17 @@ class FcmService : FirebaseMessagingService() {
 
         val notificationId = System.currentTimeMillis().toInt()
 
-        val pIntent: PendingIntent = PendingIntent.getActivity(
-            this, notificationId, notifyIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT
-        )
+        val pIntent: PendingIntent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            PendingIntent.getActivity(
+                this, notificationId, notifyIntent,
+                PendingIntent.FLAG_IMMUTABLE
+            )
+        } else {
+            PendingIntent.getActivity(
+                this, notificationId, notifyIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT
+            )
+        }
         val channel_id = getString(R.string.channel_id)
 
         val mBuilder = NotificationCompat.Builder(this, channel_id)

@@ -31,4 +31,8 @@ class ConfigurationMainResponse {
     @SerializedName("status")
     @Expose
     var status: Boolean? = null
+
+    @SerializedName("attorney_logo")
+    @Expose
+    var attorneyLogo: String? = null
 }

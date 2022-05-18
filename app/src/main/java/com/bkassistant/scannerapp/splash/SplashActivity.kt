@@ -7,10 +7,11 @@ import android.os.Handler
 import android.os.Looper
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.databinding.ActivitySplashBinding
-import com.bkassistant.scannerapp.home.HomeActivity
 import com.bkassistant.scannerapp.login.LoginActivity
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.DEVICE_TOKEN
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.EMAIL
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.LOGGED_IN
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.PASSWORD
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.SPLASH_DELAY
 import com.bkassistant.scannerapp.utils.SharedData
 
@@ -34,14 +35,13 @@ class SplashActivity : BaseActivity() {
 
     private fun loadApp() {
         Handler(Looper.getMainLooper()).postDelayed({
-            val accessToken = SharedData.getBool(LOGGED_IN)
-            val intent: Intent = if (accessToken) {
-                Intent(this, HomeActivity::class.java)
+            val isLoggedIn = SharedData.getBool(LOGGED_IN)
+            if (isLoggedIn) {
+                loginAPI(SharedData.getString(EMAIL), SharedData.getString(PASSWORD), false)
             } else {
-                Intent(this, LoginActivity::class.java)
+                startActivity(Intent(this, LoginActivity::class.java))
+                finishAffinity()
             }
-            startActivity(intent)
-            finishAffinity()
         }, SPLASH_DELAY)
     }
 }

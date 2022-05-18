@@ -47,6 +47,7 @@
     <string name="upload">Upload</string>
     <string name="scanner_error">Scanner error: %s</string>
     <string name="debtor_basic_information">Debtor\'s Basic Information</string>
+    <string name="powered_by_bk_assistant">powered By BK Assistant, Inc.</string>
 
     <string name="first_name">First Name</string>
     <string name="last_name">Last Name</string>
@@ -107,4 +108,9 @@
     <string name="new_channel_description">assist_description</string>
     <string name="title">title</string>
     <string name="image_url">image</string>
+
+    <string name="status_not_uploaded">Not uploaded</string>
+    <string name="status_uploaded">Uploaded</string>
+    <string name="status_accepted">Accepted</string>
+    <string name="status_declined">Declined</string>
 </resources>
