@@ -10,6 +10,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
@@ -26,16 +27,19 @@ import com.bkassistant.scannerapp.documents.adddocument.AddVehicleInfoScanActivi
 import com.bkassistant.scannerapp.documents.getdocument.GetDLDocumentsActivity
 import com.bkassistant.scannerapp.documents.getdocument.GetDocumentsActivity
 import com.bkassistant.scannerapp.documents.getdocument.GetVehicleInfoDocumentsActivity
+import com.bkassistant.scannerapp.model.configuration.ConfigurationMainResponse
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
 import com.bkassistant.scannerapp.model.documentslist.DocumentsMainResponse
 import com.bkassistant.scannerapp.utils.ConstantUtils
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Co_Debtor_Drivers_License
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Configuration_Object
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Drivers_License
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Miscellaneous_Doucments
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Vehicle_Information
 import com.bkassistant.scannerapp.utils.DOCUMENTS_LIST
 import com.bkassistant.scannerapp.utils.SharedData
 import com.bkassistant.scannerapp.utils.setDivider
+import com.bumptech.glide.Glide
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 /**
@@ -58,6 +62,12 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        Glide.with(this)
+            .load(SharedData.getObject<ConfigurationMainResponse>(Configuration_Object)?.attorneyLogo)
+            .fallback(ContextCompat.getDrawable(requireContext(), R.drawable.splash_logo))
+            .into(fragmentDocumentBinding.logo)
+
         if (isNetworkConnected(requireActivity())) {
             getDocumentsListWS()
         } else {

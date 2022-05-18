@@ -6,6 +6,7 @@ import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.databinding.ActivityCodeScannerBinding
 import com.bkassistant.scannerapp.maroofscanner.CodeScanner
+import kotlinx.android.synthetic.main.activity_code_scanner.view.*
 import java.util.*
 
 
@@ -28,6 +29,10 @@ class QRCodeScannerActivity : BaseActivity() {
         val intent = intent
         if (intent.hasExtra("ANSI")) {
             isANSI = intent.getBooleanExtra("ANSI", false)
+        }
+
+        activityCodeScannerBinding.root.tv_cancel_button.setOnClickListener {
+            onBackPressed()
         }
 
         mCodeScanner = CodeScanner(this, activityCodeScannerBinding.scanner)

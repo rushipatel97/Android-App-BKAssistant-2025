@@ -24,4 +24,16 @@ class DocumentListDatum : Serializable {
     @SerializedName("category")
     @Expose
     var category: Int? = null
+
+    @SerializedName("document_enable_reupload")
+    @Expose
+    var documentEnableReupload: String? = ""
+
+    @SerializedName("document_status")
+    @Expose
+    var documentStatus: String? = ""
+
+    @SerializedName("document_decline_reason")
+    @Expose
+    var documentDeclineReason: String? = ""
 }

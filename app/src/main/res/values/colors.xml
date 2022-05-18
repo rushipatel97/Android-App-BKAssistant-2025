@@ -17,4 +17,6 @@
     <color name="edittext_font_color">#5B5B5B</color>
     <color name="edittext_border_color">#1935CF</color>
     <color name="edittext_hint_color">#A7A7A7</color>
+    <color name="tv_sender_message_color">#6B70B4</color>
+    <color name="receiver_layout_bg">#33A7A7A7</color>
 </resources>

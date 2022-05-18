@@ -71,12 +71,16 @@
 
         <androidx.appcompat.widget.LinearLayoutCompat
             android:id="@+id/add_image"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
             android:gravity="center"
             android:orientation="vertical"
             android:visibility="gone">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:src="@drawable/img_where_is_vin" />
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:layout_width="wrap_content"
@@ -87,9 +91,9 @@
             <androidx.appcompat.widget.AppCompatTextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
                 android:layout_marginTop="@dimen/margin_5"
                 android:gravity="center_horizontal"
-                android:layout_gravity="center_horizontal"
                 android:text="@string/scan_vehicle_information"
                 android:textColor="@color/gray"
                 android:textSize="@dimen/text_size_16"

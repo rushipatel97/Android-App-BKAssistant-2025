@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
 import com.androidnetworking.error.ANError
@@ -14,7 +15,9 @@ import com.bkassistant.scannerapp.databinding.FragmentTutorialBinding
 import com.bkassistant.scannerapp.model.configuration.ConfigurationMainResponse
 import com.bkassistant.scannerapp.utils.CONFIGURATION
 import com.bkassistant.scannerapp.utils.ConstantUtils
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Configuration_Object
 import com.bkassistant.scannerapp.utils.SharedData
+import com.bumptech.glide.Glide
 import com.google.android.youtube.player.YouTubeInitializationResult
 import com.google.android.youtube.player.YouTubePlayer
 import kr.co.prnd.YouTubePlayerView
@@ -97,10 +100,24 @@ class TutorialFragment : BaseFragment(), YouTubePlayerView.OnInitializedListener
                         this
                     )
                 }
+
+                SharedData.saveObject(Configuration_Object, response)
+
+                Glide.with(this).load(response.attorneyLogo)
+                    .fallback(ContextCompat.getDrawable(requireContext(), R.drawable.splash_logo))
+                    .into(fragmentTutorialBinding.logo)
             } else {
                 response.message?.let { it1 -> showToast(it1) }
             }
         }
+    }
+
+    override fun onStop() {
+        super.onStop()
+    }
+
+    override fun onResume() {
+        super.onResume()
     }
 
     override fun onDestroy() {

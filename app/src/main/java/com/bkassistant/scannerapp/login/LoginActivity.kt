@@ -1,25 +1,11 @@
 package com.bkassistant.scannerapp.login
 
-import android.content.Intent
 import android.os.Bundle
 import android.text.TextUtils
-import com.androidnetworking.AndroidNetworking
-import com.androidnetworking.common.Priority
-import com.androidnetworking.error.ANError
-import com.androidnetworking.interfaces.ParsedRequestListener
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.databinding.ActivityLoginBinding
-import com.bkassistant.scannerapp.home.HomeActivity
-import com.bkassistant.scannerapp.model.login.LoginResponse
-import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.ACCESS_TOKEN
-import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.EMAIL
-import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.LOGGED_IN
-import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.NAME
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.isEmailValid
-import com.bkassistant.scannerapp.utils.LOGIN
-import com.bkassistant.scannerapp.utils.SharedData
-
 
 /**
  * Created by Maroof Ahmed Siddique
@@ -41,7 +27,7 @@ class LoginActivity : BaseActivity() {
             if (validation()) {
                 hideKeyboard()
                 if (isNetworkConnected(this)) {
-                    loginAPI()
+                    loginAPI(email, password)
                 } else {
                     showToast(resources.getString(R.string.internet_not_available))
                 }
@@ -69,47 +55,5 @@ class LoginActivity : BaseActivity() {
             return false
         }
         return true
-    }
-
-    private fun loginAPI() {
-
-        showLoading()
-        AndroidNetworking.post(LOGIN)
-            .addUrlEncodeFormBodyParameter("email", email)
-            .addUrlEncodeFormBodyParameter("password", password)
-            .setTag("LOGIN")
-            .setPriority(Priority.HIGH)
-            .build()
-            .getAsObject(
-                LoginResponse::class.java,
-                object : ParsedRequestListener<LoginResponse?> {
-                    override fun onResponse(response: LoginResponse?) {
-                        hideLoading()
-                        responseLogin(response)
-                    }
-
-                    override fun onError(anError: ANError) {
-                        hideLoading()
-                        anError.message?.let { showToast(it) }
-                    }
-                })
-    }
-
-    private fun responseLogin(response: LoginResponse?) {
-        response?.let {
-            if (response.status) {
-                response.data?.let {
-                    SharedData.saveString(ACCESS_TOKEN, response.data!!.token)
-                    SharedData.saveString(NAME, response.data!!.name)
-                    SharedData.saveString(EMAIL, response.data!!.email)
-                    SharedData.saveBool(LOGGED_IN, true)
-                    val intent = Intent(this, HomeActivity::class.java)
-                    startActivity(intent)
-                    finishAffinity()
-                }
-            } else {
-                showToast(response.message)
-            }
-        }
     }
 }

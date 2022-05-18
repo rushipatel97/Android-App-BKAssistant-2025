@@ -3,6 +3,7 @@ package com.bkassistant.scannerapp.base
 import android.Manifest
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.database.Cursor
 import android.net.Uri
@@ -15,8 +16,16 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.multidex.BuildConfig
+import com.androidnetworking.AndroidNetworking
+import com.androidnetworking.common.Priority
+import com.androidnetworking.error.ANError
+import com.androidnetworking.interfaces.ParsedRequestListener
+import com.bkassistant.scannerapp.home.HomeActivity
+import com.bkassistant.scannerapp.model.login.LoginResponse
 import com.bkassistant.scannerapp.utils.ConstantUtils
+import com.bkassistant.scannerapp.utils.LOGIN
 import com.bkassistant.scannerapp.utils.NetworkAvailability
+import com.bkassistant.scannerapp.utils.SharedData
 
 /**
  * Created by Maroof Ahmed Siddique
@@ -131,5 +140,56 @@ abstract class BaseActivity : AppCompatActivity() {
             e.printStackTrace()
         }
         return result
+    }
+
+    fun loginAPI(email: String?, password: String?, showLoading: Boolean = true) {
+        if (showLoading) {
+            showLoading()
+        }
+        AndroidNetworking.post(LOGIN)
+            .addUrlEncodeFormBodyParameter("email", email)
+            .addUrlEncodeFormBodyParameter("password", password)
+            .addUrlEncodeFormBodyParameter("device_type", "Android")
+            .addUrlEncodeFormBodyParameter("device_token", SharedData.getString(ConstantUtils.DEVICE_TOKEN))
+            .setTag("LOGIN")
+            .setPriority(Priority.HIGH)
+            .build()
+            .getAsObject(
+                LoginResponse::class.java,
+                object : ParsedRequestListener<LoginResponse?> {
+                    override fun onResponse(response: LoginResponse?) {
+                        hideLoading()
+                        responseLogin(response, email, password)
+                    }
+
+                    override fun onError(anError: ANError) {
+                        hideLoading()
+                        println("LoginResponse${anError.message}")
+                        anError.message?.let { showToast(it) }
+                    }
+                })
+    }
+
+    private fun responseLogin(response: LoginResponse?, email: String?, password: String?) {
+        response?.let {
+            if (response.status) {
+                println("LoginResponse${response.data.toString()}")
+                response.data?.let {
+                    SharedData.saveString(ConstantUtils.ACCESS_TOKEN, response.data!!.token)
+                    SharedData.saveString(ConstantUtils.SOCKET_TOKEN, response.data!!.socket_token)
+                    SharedData.saveString(ConstantUtils.NAME, response.data!!.name)
+                    SharedData.saveString(ConstantUtils.ATTORNEY_NAME, response.data!!.attorney_name)
+                    SharedData.saveString(ConstantUtils.EMAIL, email)
+                    SharedData.saveString(ConstantUtils.PASSWORD, password)
+                    SharedData.saveBool(ConstantUtils.LOGGED_IN, true)
+                    val intent = Intent(this, HomeActivity::class.java)
+                    startActivity(intent)
+                    finishAffinity()
+                }
+            } else {
+                println("LoginResponse${response.data.toString()}")
+                showToast(response.message)
+            }
+        }
     }
 }
