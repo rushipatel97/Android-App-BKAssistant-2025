@@ -109,6 +109,7 @@
     <string name="title">title</string>
     <string name="image_url">image</string>
 
+    <string name="document_name_fromat">%1$s - %2$s</string>
     <string name="status_not_uploaded">Not uploaded</string>
     <string name="status_uploaded">Uploaded</string>
     <string name="status_accepted">Accepted</string>

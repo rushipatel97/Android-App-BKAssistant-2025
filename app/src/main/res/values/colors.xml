@@ -12,6 +12,8 @@
     <color name="teal">#018786</color>
     <color name="gray">#AFADAE</color>
     <color name="red">#A30315</color>
+    <color name="yellow">#FFEB3B</color>
+    <color name="green">#4CAF50</color>
 
     <color name="main_text_color">#1935CF</color>
     <color name="edittext_font_color">#5B5B5B</color>

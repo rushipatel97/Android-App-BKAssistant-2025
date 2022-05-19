@@ -9,46 +9,45 @@
 8        android:targetSdkVersion="31" />
 8-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml
 9
-10    <!-- <uses-feature android:name="android.hardware.camera2" /> -->
-11    <uses-permission android:name="android.permission.CAMERA" />
-11-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:6:5-64
-11-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:6:22-62
-12    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-12-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:7:5-79
-12-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:7:22-77
-13    <uses-permission
-13-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:8:5-94
-14        android:name="android.permission.READ_PHONE_STATE"
-14-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:8:22-72
-15        tools:node="remove" />
-15-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:8:73-92
-16
-17    <application
-17-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:10:5-26:19
-18        android:hardwareAccelerated="true"
-18-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:13:9-43
-19        android:largeHeap="true"
-19-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:12:9-33
-20        android:requestLegacyExternalStorage="true"
-20-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:11:9-52
-21        tools:ignore="UnusedAttribute" >
-21-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:14:9-39
-22        <activity
-22-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:16:9-19:56
-23            android:name="com.zynksoftware.documentscanner.ui.scan.InternalScanActivity"
-23-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:17:13-57
-24            android:screenOrientation="portrait"
-24-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:18:13-49
-25            android:theme="@style/TransparentCompat" />
-25-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:19:13-53
-26        <activity
-26-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:21:9-24:56
-27            android:name="com.zynksoftware.documentscanner.ScanActivity"
-27-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:22:13-41
-28            android:screenOrientation="portrait"
-28-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:23:13-49
-29            android:theme="@style/TransparentCompat" />
-29-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:24:13-53
-30    </application>
-31
-32</manifest>
+10    <uses-permission android:name="android.permission.CAMERA" />
+10-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:5:5-65
+10-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:5:22-62
+11    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+11-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:6:5-80
+11-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:6:22-77
+12    <uses-permission
+12-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:7:5-9:31
+13        android:name="android.permission.READ_PHONE_STATE"
+13-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:8:9-59
+14        tools:node="remove" />
+14-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:9:9-28
+15
+16    <application
+16-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:11:5-27:19
+17        android:hardwareAccelerated="true"
+17-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:12:9-43
+18        android:largeHeap="true"
+18-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:13:9-33
+19        android:requestLegacyExternalStorage="true"
+19-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:14:9-52
+20        tools:ignore="UnusedAttribute" >
+20-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:15:9-39
+21        <activity
+21-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:17:9-20:56
+22            android:name="com.zynksoftware.documentscanner.ui.scan.InternalScanActivity"
+22-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:18:13-57
+23            android:screenOrientation="portrait"
+23-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:19:13-49
+24            android:theme="@style/TransparentCompat" />
+24-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:20:13-53
+25        <activity
+25-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:22:9-25:56
+26            android:name="com.zynksoftware.documentscanner.ScanActivity"
+26-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:23:13-41
+27            android:screenOrientation="portrait"
+27-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:24:13-49
+28            android:theme="@style/TransparentCompat" />
+28-->/home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:25:13-53
+29    </application>
+30
+31</manifest>

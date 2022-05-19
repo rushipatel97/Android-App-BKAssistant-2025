@@ -63,7 +63,9 @@ class TutorialFragment : BaseFragment(), YouTubePlayerView.OnInitializedListener
         provider: YouTubePlayer.Provider,
         result: YouTubeInitializationResult
     ) {
-        showToast("Error in loading the video")
+        if (isAdded) {
+            showToast("Error in loading the video")
+        }
     }
 
     private fun getProfileSetupWS() {

@@ -1,8 +1,8 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:1:1-28:12
-INJECTED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:1:1-28:12
-INJECTED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:1:1-28:12
+ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:1:1-29:12
+INJECTED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:1:1-29:12
+INJECTED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:1:1-29:12
 	package
 		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:3:5-47
 		INJECTED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml
@@ -12,45 +12,45 @@ INJECTED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/A
 	xmlns:android
 		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:1:11-69
 uses-permission#android.permission.CAMERA
-ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:6:5-64
+ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:5:5-65
 	android:name
-		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:6:22-62
+		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:5:22-62
 uses-permission#android.permission.READ_EXTERNAL_STORAGE
-ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:7:5-79
+ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:6:5-80
 	android:name
-		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:7:22-77
+		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:6:22-77
 uses-permission#android.permission.READ_PHONE_STATE
-ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:8:5-94
+ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:7:5-9:31
 	tools:node
-		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:8:73-92
+		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:9:9-28
 	android:name
-		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:8:22-72
+		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:8:9-59
 application
-ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:10:5-26:19
+ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:11:5-27:19
 	android:requestLegacyExternalStorage
-		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:11:9-52
+		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:14:9-52
 	android:hardwareAccelerated
-		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:13:9-43
+		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:12:9-43
 	tools:ignore
-		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:14:9-39
+		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:15:9-39
 	android:largeHeap
-		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:12:9-33
+		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:13:9-33
 activity#com.zynksoftware.documentscanner.ui.scan.InternalScanActivity
-ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:16:9-19:56
+ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:17:9-20:56
 	android:screenOrientation
-		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:18:13-49
+		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:19:13-49
 	android:theme
-		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:19:13-53
+		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:20:13-53
 	android:name
-		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:17:13-57
+		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:18:13-57
 activity#com.zynksoftware.documentscanner.ScanActivity
-ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:21:9-24:56
+ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:22:9-25:56
 	android:screenOrientation
-		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:23:13-49
+		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:24:13-49
 	android:theme
-		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:24:13-53
+		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:25:13-53
 	android:name
-		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:22:13-41
+		ADDED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml:23:13-41
 uses-sdk
 INJECTED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from /home/savke/Projects/Android/Android-App/scanmydocument/src/main/AndroidManifest.xml

@@ -1,11 +1,22 @@
 package com.bkassistant.scannerapp.model.documentslist
 
+import androidx.annotation.ColorRes
 import androidx.annotation.StringRes
 import com.bkassistant.scannerapp.R
 
-enum class DocumentStatus(value: String, @StringRes textResId: Int) {
-    NOT_UPLOADED("", R.string.status_not_uploaded),
-    UPLOADED("0", R.string.status_uploaded),
-    ACCEPTED("1", R.string.status_accepted),
-    DECLINED("2", R.string.status_declined)
+enum class DocumentStatus(
+    val value: String,
+    @StringRes val textResId: Int,
+    @ColorRes val colorResId: Int
+) {
+    NOT_UPLOADED("", R.string.status_not_uploaded, R.color.gray),
+    UPLOADED("0", R.string.status_uploaded, R.color.yellow),
+    ACCEPTED("1", R.string.status_accepted, R.color.green),
+    DECLINED("2", R.string.status_declined, R.color.red);
+
+    companion object {
+        fun valueOf(value: String?): DocumentStatus {
+            return values().find { it.value == value } ?: NOT_UPLOADED
+        }
+    }
 }
