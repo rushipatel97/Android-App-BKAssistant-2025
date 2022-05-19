@@ -1,12 +1,14 @@
 package com.bkassistant.scannerapp.documents.adapter
 
 import android.content.Context
+import android.content.res.ColorStateList
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.callback.DocumentsListItemListener
 import com.bkassistant.scannerapp.databinding.ItemDocumentsListBinding
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
+import com.bkassistant.scannerapp.model.documentslist.DocumentStatus
 
 /**
  * Created by Maroof Ahmed Siddique
@@ -21,21 +23,38 @@ class DocumentsListViewHolder(private val itemBinding: ItemDocumentsListBinding)
         context: Context
     ) {
 
-        if (documentsListItem.isUploaded == true) {
-            itemBinding.documentName.setTextColor(
+        val documentStatus = DocumentStatus.valueOf(documentsListItem.documentStatus)
+        itemBinding.documentName.setTextColor(
+            ContextCompat.getColor(
+                context,
+                documentStatus.colorResId
+            )
+        )
+        itemBinding.logo.setBackgroundResource(R.drawable.ic_folder)
+        itemBinding.logo.backgroundTintList =
+            ColorStateList.valueOf(
                 ContextCompat.getColor(
                     context,
-                    R.color.main_color
+                    documentStatus.colorResId
                 )
             )
-            itemBinding.logo.setBackgroundResource(R.drawable.ic_folder)
-            itemBinding.arrow.setBackgroundResource(R.drawable.ic_arrow)
+        itemBinding.arrow.setBackgroundResource(R.drawable.ic_arrow)
+        itemBinding.arrow.backgroundTintList =
+            ColorStateList.valueOf(
+                ContextCompat.getColor(
+                    context,
+                    documentStatus.colorResId
+                )
+            )
+        itemBinding.documentName.text = if (documentStatus == DocumentStatus.DECLINED) {
+            context.getString(
+                R.string.document_name_fromat,
+                documentsListItem.title,
+                documentsListItem.documentDeclineReason
+            )
         } else {
-            itemBinding.documentName.setTextColor(ContextCompat.getColor(context, R.color.gray))
-            itemBinding.logo.setBackgroundResource(R.drawable.ic_folder_grey)
-            itemBinding.arrow.setBackgroundResource(R.drawable.ic_arrow_gray)
+            documentsListItem.title
         }
-        itemBinding.documentName.text = documentsListItem.title
         itemBinding.itemClick.setOnClickListener {
             documentsListItemListener.onItemSelected(
                 documentsListItem
