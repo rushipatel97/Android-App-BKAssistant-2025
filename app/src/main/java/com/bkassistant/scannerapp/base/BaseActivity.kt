@@ -181,6 +181,7 @@ abstract class BaseActivity : AppCompatActivity() {
                     SharedData.saveString(ConstantUtils.ATTORNEY_NAME, response.data!!.attorney_name)
                     SharedData.saveString(ConstantUtils.EMAIL, email)
                     SharedData.saveString(ConstantUtils.PASSWORD, password)
+                    SharedData.saveString(ConstantUtils.WEBVIEW_LINK, response.data!!.link)
                     SharedData.saveBool(ConstantUtils.LOGGED_IN, true)
                     val intent = Intent(this, HomeActivity::class.java)
                     startActivity(intent)

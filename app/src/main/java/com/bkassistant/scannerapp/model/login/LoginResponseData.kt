@@ -33,5 +33,9 @@ data class LoginResponseData(
 
     @SerializedName("socket_token")
     @Expose
-    var socket_token: String = ""
+    var socket_token: String = "",
+
+    @SerializedName("link")
+    @Expose
+    var link: String = ""
 )

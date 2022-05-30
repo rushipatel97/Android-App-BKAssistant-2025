@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.webkit.CookieManager
 import android.webkit.WebViewClient
+import androidx.core.view.isVisible
 import com.bkassistant.scannerapp.base.BaseFragment
 import com.bkassistant.scannerapp.databinding.FragmentQuestionnaireBinding
 import com.bkassistant.scannerapp.utils.ConstantUtils
@@ -21,7 +22,7 @@ class QuestionnaireFragment : BaseFragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         return vb.root
     }
 
@@ -30,36 +31,16 @@ class QuestionnaireFragment : BaseFragment() {
 
         vb.webView.apply {
             webViewClient = WebViewClient()
-//            webViewClient = object : WebViewClient() {
-//                override fun onPageFinished(view: WebView?, url: String?) {
-//                    super.onPageFinished(view, url)
-//                    loadUrl(
-//                        "javascript:{" +
-//                                "document.getElementById('email').value = '${
-//                                    SharedData.getString(
-//                                        ConstantUtils.EMAIL
-//                                    )
-//                                }';" +
-//                                "document.getElementById('password').value = '${
-//                                    SharedData.getString(
-//                                        ConstantUtils.PASSWORD
-//                                    )
-//                                }';" +
-//                                "document.querySelector('li [type=\"submit\"]').submit();" +
-////                                "document.getElementById('btn btn-primary shadow-2 mb-4').submit();" +
-//                                "};"
-//                    )
-//                }
-//            }
             settings.javaScriptEnabled = true
 
-            val baseUrl = "https://www.bkquestionnaire.com/client/dashboard"
-//            val cookieString =
-//                "XSRF-TOKEN=${SharedData.getString(ConstantUtils.ACCESS_TOKEN)}; path =/"
-//
-//            CookieManager.getInstance().setCookie(baseUrl, cookieString)
-//
-            loadUrl(baseUrl)
+            val baseUrl = SharedData.getString(ConstantUtils.WEBVIEW_LINK) ?: ""
+
+            if (baseUrl != "") {
+                loadUrl(baseUrl)
+            } else {
+                vb.tvWebviewFailText.isVisible = true
+                vb.webView.isVisible = false
+            }
         }
     }
 }
