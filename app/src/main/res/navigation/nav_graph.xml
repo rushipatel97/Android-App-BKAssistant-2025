@@ -17,7 +17,7 @@
 
     <fragment
         android:id="@+id/profileFragment"
-        android:name="com.bkassistant.scannerapp.profile.ProfileFragment"
+        android:name="com.bkassistant.scannerapp.QuestionnaireFragment"
         android:label="fragment_profile"
         tools:layout="@layout/fragment_profile" />
 
