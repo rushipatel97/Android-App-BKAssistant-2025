@@ -114,8 +114,13 @@ class TutorialFragment : BaseFragment(), YouTubePlayerView.OnInitializedListener
         }
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
+    override fun onStop() {
         fragmentTutorialBinding.youTubePlayerView.destroy()
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        fragmentTutorialBinding.youTubePlayerView.destroy()
+        super.onDestroy()
     }
 }
