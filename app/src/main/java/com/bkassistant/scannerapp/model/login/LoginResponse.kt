@@ -20,4 +20,5 @@ data class LoginResponse(
 
     @SerializedName("status")
     @Expose
-    var status: Boolean = false, )
+    var status: Boolean = false
+)

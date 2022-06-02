@@ -47,6 +47,8 @@ internal class PolygonView @JvmOverloads constructor(
     private var pointer3: ImageView
     private var pointer4: ImageView
     private var midPointer13: ImageView
+    private var midPointer12: ImageView
+    private var midPointer34: ImageView
     private var midPointer24: ImageView
     private var pointPadding = resources.getDimension(R.dimen.zdc_point_padding).toInt()
     private var polygonView: PolygonView = this
@@ -64,12 +66,21 @@ internal class PolygonView @JvmOverloads constructor(
         pointer4 = getImageView(width, height)
         midPointer13 = getImageView(0, height / 2)
         midPointer13.setOnTouchListener(MidPointTouchListenerImpl(pointer1, pointer3))
+
+        midPointer12 = getImageView(0, width / 2)
+        midPointer12.setOnTouchListener(MidPointTouchListenerImpl(pointer1, pointer2))
+
+        midPointer34 = getImageView(0, height / 2)
+        midPointer34.setOnTouchListener(MidPointTouchListenerImpl(pointer3, pointer4))
+
         midPointer24 = getImageView(0, height / 2)
         midPointer24.setOnTouchListener(MidPointTouchListenerImpl(pointer2, pointer4))
 
         addView(pointer1)
         addView(pointer2)
         addView(midPointer13)
+        addView(midPointer12)
+        addView(midPointer34)
         addView(midPointer24)
         addView(pointer3)
         addView(pointer4)
@@ -183,6 +194,10 @@ internal class PolygonView @JvmOverloads constructor(
         midPointer13.y = pointer3.y - (pointer3.y - pointer1.y) / 2
         midPointer24.x = pointer4.x - (pointer4.x - pointer2.x) / 2
         midPointer24.y = pointer4.y - (pointer4.y - pointer2.y) / 2
+        midPointer34.x = pointer4.x - (pointer4.x - pointer3.x) / 2
+        midPointer34.y = pointer4.y - (pointer4.y - pointer3.y) / 2
+        midPointer12.x = pointer2.x - (pointer2.x - pointer1.x) / 2
+        midPointer12.y = pointer2.y - (pointer2.y - pointer1.y) / 2
     }
 
     private fun getImageView(x: Int, y: Int): ImageView {

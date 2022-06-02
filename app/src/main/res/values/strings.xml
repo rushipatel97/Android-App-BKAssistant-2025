@@ -48,6 +48,7 @@
     <string name="scanner_error">Scanner error: %s</string>
     <string name="debtor_basic_information">Debtor\'s Basic Information</string>
     <string name="powered_by_bk_assistant">powered By BK Assistant, Inc.</string>
+    <string name="failed_to_load_questionnaire">Failed to load questionnaire</string>
 
     <string name="first_name">First Name</string>
     <string name="last_name">Last Name</string>

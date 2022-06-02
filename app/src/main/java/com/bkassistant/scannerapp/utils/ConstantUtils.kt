@@ -33,6 +33,7 @@ class ConstantUtils {
         val PASSWORD = "PASSWORD"
         val LOGGED_IN = "LOGGED_IN"
         val TUTORIAL = "TUTORIAL"
+        val WEBVIEW_LINK = "WEBVIEW_LINK"
         val Drivers_License = "Drivers_License"
         val Co_Debtor_Drivers_License = "Co_Debtor_Drivers_License"
         val Miscellaneous_Doucments = "Miscellaneous_Doucments"
