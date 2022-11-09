@@ -8,6 +8,7 @@ import android.hardware.Camera.CameraInfo;
 import android.hardware.Camera.Parameters;
 import android.os.Handler;
 import android.os.Process;
+import android.util.Log;
 import android.view.SurfaceHolder;
 
 import androidx.annotation.MainThread;
@@ -16,6 +17,7 @@ import androidx.annotation.Nullable;
 
 import com.google.zxing.BarcodeFormat;
 
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -493,6 +495,7 @@ public final class CodeScanner {
                         mTouchFocusing = true;
                     }
                 } catch (final Exception ignored) {
+                    Log.e("Exception",ignored.getMessage());
                 }
             }
         }
@@ -554,7 +557,8 @@ public final class CodeScanner {
                     }
                 }
             }
-        } catch (final Exception ignored) {
+        } catch (final IOException ignored) {
+            Log.e("Excpetion",ignored.getMessage());
         }
     }
 
@@ -578,8 +582,10 @@ public final class CodeScanner {
                 camera.setPreviewCallback(null);
                 camera.stopPreview();
             }
-        } catch (final Exception ignored) {
+        } catch (Exception e) {
+            e.printStackTrace();
         }
+
         mStoppingPreview = false;
         mPreviewActive = false;
         mSafeAutoFocusing = false;
@@ -621,7 +627,8 @@ public final class CodeScanner {
                 }
                 camera.setParameters(parameters);
             }
-        } catch (final Exception ignored) {
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
@@ -654,7 +661,8 @@ public final class CodeScanner {
                     }
                 }
             }
-        } catch (final Exception ignored) {
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
