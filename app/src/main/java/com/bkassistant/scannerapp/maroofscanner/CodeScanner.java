@@ -165,7 +165,7 @@ public final class CodeScanner {
      *                 or {@link #CAMERA_BACK} or {@link #CAMERA_FRONT}
      */
     @MainThread
-    public void setCamera(final int cameraId) {
+    public void setCamera(final int cameraId) throws Exception {
         synchronized (mInitializeLock) {
             if (mCameraId != cameraId) {
                 mCameraId = cameraId;
@@ -349,7 +349,11 @@ public final class CodeScanner {
             final DecoderWrapper decoderWrapper = mDecoderWrapper;
             if (mInitialized && mPreviewActive && changed && decoderWrapper != null &&
                     decoderWrapper.isAutoFocusSupported()) {
-                setAutoFocusEnabledInternal(autoFocusEnabled);
+                try {
+                    setAutoFocusEnabledInternal(autoFocusEnabled);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
             }
         }
     }
@@ -370,7 +374,7 @@ public final class CodeScanner {
      * @see AutoFocusMode
      */
     @MainThread
-    public void setAutoFocusMode(@NonNull final AutoFocusMode autoFocusMode) {
+    public void setAutoFocusMode(@NonNull final AutoFocusMode autoFocusMode) throws Exception {
         synchronized (mInitializeLock) {
             mAutoFocusMode = Objects.requireNonNull(autoFocusMode);
             if (mInitialized && mAutoFocusEnabled) {
@@ -399,7 +403,7 @@ public final class CodeScanner {
      * Enable or disable flash light if it's supported, {@code false} by default
      */
     @MainThread
-    public void setFlashEnabled(final boolean flashEnabled) {
+    public void setFlashEnabled(final boolean flashEnabled) throws Exception {
         synchronized (mInitializeLock) {
             final boolean changed = mFlashEnabled != flashEnabled;
             mFlashEnabled = flashEnabled;
@@ -442,7 +446,7 @@ public final class CodeScanner {
      * Stop camera preview
      */
     @MainThread
-    public void stopPreview() {
+    public void stopPreview() throws Exception {
         if (mInitialized && mPreviewActive) {
             mSurfaceHolder.removeCallback(mSurfaceCallback);
             stopPreviewInternal(false);
@@ -453,7 +457,7 @@ public final class CodeScanner {
      * Release resources, and stop preview if needed; call this method in onPause()
      */
     @MainThread
-    public void releaseResources() {
+    public void releaseResources() throws Exception {
         if (mInitialized) {
             if (mPreviewActive) {
                 stopPreview();
@@ -463,10 +467,9 @@ public final class CodeScanner {
     }
 
     @SuppressWarnings("SuspiciousNameCombination")
-    void performTouchFocus(final Rect viewFocusArea) {
+    void performTouchFocus(final Rect viewFocusArea) throws Exception {
         synchronized (mInitializeLock) {
             if (mInitialized && mPreviewActive && !mTouchFocusing) {
-                try {
                     setAutoFocusEnabled(false);
                     final DecoderWrapper decoderWrapper = mDecoderWrapper;
                     if (mPreviewActive && decoderWrapper != null &&
@@ -494,9 +497,6 @@ public final class CodeScanner {
                         camera.autoFocus(mTouchFocusCallback);
                         mTouchFocusing = true;
                     }
-                } catch (final Exception ignored) {
-                    Log.e("Exception",ignored.getMessage());
-                }
             }
         }
     }
@@ -559,6 +559,8 @@ public final class CodeScanner {
             }
         } catch (final IOException ignored) {
             Log.e("Excpetion",ignored.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
@@ -568,8 +570,7 @@ public final class CodeScanner {
         }
     }
 
-    private void stopPreviewInternal(final boolean internal) {
-        try {
+    private void stopPreviewInternal(final boolean internal) throws  Exception{
             final DecoderWrapper decoderWrapper = mDecoderWrapper;
             if (decoderWrapper != null) {
                 final Camera camera = decoderWrapper.getCamera();
@@ -582,9 +583,7 @@ public final class CodeScanner {
                 camera.setPreviewCallback(null);
                 camera.stopPreview();
             }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+
 
         mStoppingPreview = false;
         mPreviewActive = false;
@@ -592,7 +591,7 @@ public final class CodeScanner {
         mSafeAutoFocusAttemptsCount = 0;
     }
 
-    private void stopPreviewInternalSafe() {
+    private void stopPreviewInternalSafe() throws Exception {
         if (mInitialized && mPreviewActive) {
             stopPreviewInternal(true);
         }
@@ -611,8 +610,7 @@ public final class CodeScanner {
         }
     }
 
-    private void setFlashEnabledInternal(final boolean flashEnabled) {
-        try {
+    private void setFlashEnabledInternal(final boolean flashEnabled)  throws  Exception {
             final DecoderWrapper decoderWrapper = mDecoderWrapper;
             if (decoderWrapper != null) {
                 final Camera camera = decoderWrapper.getCamera();
@@ -627,13 +625,10 @@ public final class CodeScanner {
                 }
                 camera.setParameters(parameters);
             }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+
     }
 
-    private void setAutoFocusEnabledInternal(final boolean autoFocusEnabled) {
-        try {
+    private void setAutoFocusEnabledInternal(final boolean autoFocusEnabled)  throws  Exception{
             final DecoderWrapper decoderWrapper = mDecoderWrapper;
             if (decoderWrapper != null) {
                 final Camera camera = decoderWrapper.getCamera();
@@ -661,12 +656,10 @@ public final class CodeScanner {
                     }
                 }
             }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+
     }
 
-    private void safeAutoFocusCamera() {
+    private void safeAutoFocusCamera()  throws  Exception{
         if (!mInitialized || !mPreviewActive) {
             return;
         }
@@ -678,15 +671,13 @@ public final class CodeScanner {
         if (mSafeAutoFocusing && mSafeAutoFocusAttemptsCount < SAFE_AUTO_FOCUS_ATTEMPTS_THRESHOLD) {
             mSafeAutoFocusAttemptsCount++;
         } else {
-            try {
+
                 final Camera camera = decoderWrapper.getCamera();
                 camera.cancelAutoFocus();
                 camera.autoFocus(mSafeAutoFocusCallback);
                 mSafeAutoFocusAttemptsCount = 0;
                 mSafeAutoFocusing = true;
-            } catch (final Exception e) {
-                mSafeAutoFocusing = false;
-            }
+
         }
         scheduleSafeAutoFocusTask();
     }
@@ -706,7 +697,11 @@ public final class CodeScanner {
                 if (width != mViewWidth || height != mViewHeight) {
                     final boolean previewActive = mPreviewActive;
                     if (mInitialized) {
-                        releaseResources();
+                        try {
+                            releaseResources();
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
                     }
                     if (previewActive || mInitializationRequested) {
                         initialize(width, height);
@@ -755,13 +750,21 @@ public final class CodeScanner {
                 mPreviewActive = false;
                 return;
             }
-            stopPreviewInternalSafe();
+            try {
+                stopPreviewInternalSafe();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
             startPreviewInternalSafe();
         }
 
         @Override
         public void surfaceDestroyed(final SurfaceHolder holder) {
-            stopPreviewInternalSafe();
+            try {
+                stopPreviewInternalSafe();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
     }
 
@@ -914,7 +917,11 @@ public final class CodeScanner {
         public void run() {
             mSafeAutoFocusTaskScheduled = false;
             if (mAutoFocusMode == AutoFocusMode.SAFE) {
-                safeAutoFocusCamera();
+                try {
+                    safeAutoFocusCamera();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
             }
         }
     }
@@ -922,7 +929,11 @@ public final class CodeScanner {
     private final class StopPreviewTask implements Runnable {
         @Override
         public void run() {
-            stopPreview();
+            try {
+                stopPreview();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
     }
 
