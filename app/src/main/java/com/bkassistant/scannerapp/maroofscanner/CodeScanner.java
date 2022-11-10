@@ -16,6 +16,7 @@ import androidx.annotation.Nullable;
 
 import com.google.zxing.BarcodeFormat;
 
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -423,7 +424,7 @@ public final class CodeScanner {
      * Requires {@link Manifest.permission#CAMERA} permission
      */
     @MainThread
-    public void startPreview() {
+    public void startPreview() throws IOException {
         synchronized (mInitializeLock) {
             if (!mInitialized && !mInitialization) {
                 initialize();
@@ -524,8 +525,7 @@ public final class CodeScanner {
         }
     }
 
-    private void startPreviewInternal(final boolean internal) {
-        try {
+    private void startPreviewInternal(final boolean internal) throws IOException {
             final DecoderWrapper decoderWrapper = mDecoderWrapper;
             if (decoderWrapper != null) {
                 final Camera camera = decoderWrapper.getCamera();
@@ -551,11 +551,10 @@ public final class CodeScanner {
                     }
                 }
             }
-        } catch (final Exception ignored) {
-        }
+
     }
 
-    private void startPreviewInternalSafe() {
+    private void startPreviewInternalSafe() throws IOException {
         if (mInitialized && !mPreviewActive) {
             startPreviewInternal(true);
         }
@@ -734,7 +733,11 @@ public final class CodeScanner {
     private final class SurfaceCallback implements SurfaceHolder.Callback {
         @Override
         public void surfaceCreated(final SurfaceHolder holder) {
-            startPreviewInternalSafe();
+            try {
+                startPreviewInternalSafe();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
 
         @Override
@@ -745,7 +748,11 @@ public final class CodeScanner {
                 return;
             }
             stopPreviewInternalSafe();
-            startPreviewInternalSafe();
+            try {
+                startPreviewInternalSafe();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
 
         @Override
@@ -930,7 +937,11 @@ public final class CodeScanner {
             mScannerView.setPreviewSize(mPreviewSize);
             mScannerView.setAutoFocusEnabled(isAutoFocusEnabled());
             mScannerView.setFlashEnabled(isFlashEnabled());
-            startPreview();
+            try {
+                startPreview();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
     }
 }
