@@ -852,18 +852,22 @@ public final class CodeScanner {
             Utils.configureVideoStabilization(parameters);
             camera.setParameters(parameters);
             camera.setDisplayOrientation(orientation);
-            synchronized (mInitializeLock) {
-                final Decoder decoder =
-                        new Decoder(mDecoderStateListener, mExceptionHandler, mFormats,
-                                mDecodeCallback);
-                mDecoderWrapper =
-                        new DecoderWrapper(camera, cameraInfo, decoder, imageSize, previewSize,
-                                viewSize, orientation, autoFocusSupported, flashSupported);
-                decoder.start();
-                mInitialization = false;
-                mInitialized = true;
-            }
+            initializeDecoder(camera, cameraInfo, orientation, imageSize, previewSize, autoFocusSupported, viewSize, flashSupported);
             mMainThreadHandler.post(new FinishInitializationTask(previewSize));
+        }
+    }
+
+    private void initializeDecoder(Camera camera, CameraInfo cameraInfo, int orientation, Point imageSize, Point previewSize, boolean autoFocusSupported, Point viewSize, boolean flashSupported) {
+        synchronized (mInitializeLock) {
+            final Decoder decoder =
+                    new Decoder(mDecoderStateListener, mExceptionHandler, mFormats,
+                            mDecodeCallback);
+            mDecoderWrapper =
+                    new DecoderWrapper(camera, cameraInfo, decoder, imageSize, previewSize,
+                            viewSize, orientation, autoFocusSupported, flashSupported);
+            decoder.start();
+            mInitialization = false;
+            mInitialized = true;
         }
     }
 
