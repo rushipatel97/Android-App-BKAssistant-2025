@@ -464,35 +464,32 @@ public final class CodeScanner {
     void performTouchFocus(final Rect viewFocusArea) {
         synchronized (mInitializeLock) {
             if (mInitialized && mPreviewActive && !mTouchFocusing) {
-                try {
-                    setAutoFocusEnabled(false);
-                    final DecoderWrapper decoderWrapper = mDecoderWrapper;
-                    if (mPreviewActive && decoderWrapper != null &&
-                            decoderWrapper.isAutoFocusSupported()) {
-                        final Point imageSize = decoderWrapper.getImageSize();
-                        int imageWidth = imageSize.getX();
-                        int imageHeight = imageSize.getY();
-                        final int orientation = decoderWrapper.getDisplayOrientation();
-                        if (orientation == 90 || orientation == 270) {
-                            final int width = imageWidth;
-                            imageWidth = imageHeight;
-                            imageHeight = width;
-                        }
-                        final Rect imageArea =
-                                Utils.getImageFrameRect(imageWidth, imageHeight, viewFocusArea,
-                                        decoderWrapper.getPreviewSize(),
-                                        decoderWrapper.getViewSize());
-                        final Camera camera = decoderWrapper.getCamera();
-                        camera.cancelAutoFocus();
-                        final Parameters parameters = camera.getParameters();
-                        Utils.configureFocusArea(parameters, imageArea, imageWidth, imageHeight,
-                                orientation);
-                        Utils.configureFocusModeForTouch(parameters);
-                        camera.setParameters(parameters);
-                        camera.autoFocus(mTouchFocusCallback);
-                        mTouchFocusing = true;
+                setAutoFocusEnabled(false);
+                final DecoderWrapper decoderWrapper = mDecoderWrapper;
+                if (mPreviewActive && decoderWrapper != null &&
+                        decoderWrapper.isAutoFocusSupported()) {
+                    final Point imageSize = decoderWrapper.getImageSize();
+                    int imageWidth = imageSize.getX();
+                    int imageHeight = imageSize.getY();
+                    final int orientation = decoderWrapper.getDisplayOrientation();
+                    if (orientation == 90 || orientation == 270) {
+                        final int width = imageWidth;
+                        imageWidth = imageHeight;
+                        imageHeight = width;
                     }
-                } catch (final Exception ignored) {
+                    final Rect imageArea =
+                            Utils.getImageFrameRect(imageWidth, imageHeight, viewFocusArea,
+                                    decoderWrapper.getPreviewSize(),
+                                    decoderWrapper.getViewSize());
+                    final Camera camera = decoderWrapper.getCamera();
+                    camera.cancelAutoFocus();
+                    final Parameters parameters = camera.getParameters();
+                    Utils.configureFocusArea(parameters, imageArea, imageWidth, imageHeight,
+                            orientation);
+                    Utils.configureFocusModeForTouch(parameters);
+                    camera.setParameters(parameters);
+                    camera.autoFocus(mTouchFocusCallback);
+                    mTouchFocusing = true;
                 }
             }
         }
