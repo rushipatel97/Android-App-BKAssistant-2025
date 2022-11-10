@@ -660,15 +660,11 @@ public final class CodeScanner {
         if (mSafeAutoFocusing && mSafeAutoFocusAttemptsCount < SAFE_AUTO_FOCUS_ATTEMPTS_THRESHOLD) {
             mSafeAutoFocusAttemptsCount++;
         } else {
-            try {
                 final Camera camera = decoderWrapper.getCamera();
                 camera.cancelAutoFocus();
                 camera.autoFocus(mSafeAutoFocusCallback);
                 mSafeAutoFocusAttemptsCount = 0;
                 mSafeAutoFocusing = true;
-            } catch (final Exception e) {
-                mSafeAutoFocusing = false;
-            }
         }
         scheduleSafeAutoFocusTask();
     }
