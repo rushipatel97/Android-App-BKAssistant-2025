@@ -59,6 +59,14 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
             finishAffinity()
         }
 
+        documentsListItem?.let {
+            if(it.type == "Current_Auto_Loan_Statement_1") {
+                activityGetDocumentsBinding.addDocument.text = "Add Additional Auto Loans"
+            } else if(it.type == "Current_Mortgage_Statement_1_1") {
+                activityGetDocumentsBinding.addDocument.text = "Add Additional Mortgage Loans"
+            }
+        }
+
         activityGetDocumentsBinding.addDocument.setOnClickListener {
             val intentAdd = Intent(this, AddDocumentPhotoActivity::class.java)
             intentAdd.putExtra("documentsListItem", documentsListItem)
