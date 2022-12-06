@@ -41,12 +41,12 @@ class QRCodeScannerActivity : BaseActivity() {
             runOnUiThread {
 
                 if (isANSI) {
-                    if (result.text.contains("ANSI", true)) {
+//                    if (result.text.contains("ANSI", true)) {
                         val returnIntent = Intent()
                         returnIntent.putExtra("qrcodescanner_result", result.text)
                         setResult(RESULT_OK, returnIntent)
                         finish()
-                    }
+//                    }
                 } else {
                     if (result.text.length > 12) {
                         if (result.text.contains(",")) {

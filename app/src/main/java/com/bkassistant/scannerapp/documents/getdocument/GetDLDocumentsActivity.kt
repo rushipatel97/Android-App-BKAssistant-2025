@@ -3,6 +3,7 @@ package com.bkassistant.scannerapp.documents.getdocument
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
 import com.androidnetworking.error.ANError
@@ -38,7 +39,7 @@ class GetDLDocumentsActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         activityGetDocumentBinding = ActivityGetDlDocumentBinding.inflate(layoutInflater)
         setContentView(activityGetDocumentBinding.root)
-
+        activityGetDocumentBinding.addDocument.text = "Add Additional Documents"
         val intent = intent
         if (intent.hasExtra("documentsListItem")) {
             documentsListItem =
@@ -136,6 +137,8 @@ class GetDLDocumentsActivity : BaseActivity() {
         activityGetDocumentBinding.tvAddress.text = getDLDocument.address
         activityGetDocumentBinding.tvCity.text = getDLDocument.city
         activityGetDocumentBinding.tvState.text = getDLDocument.state
+        activityGetDocumentBinding.tvZip.text = getDLDocument.zip
+        Log.e("ziper", getDLDocument.zip.toString())
         activityGetDocumentBinding.tvExpiryDate.text = getDLDocument.licenseExpiryDate
     }
 

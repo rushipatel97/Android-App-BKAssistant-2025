@@ -1,5 +1,6 @@
 <resources>
-    <string name="app_name">BK-Assistant</string>
+    <string name="app_name_before">BK-Assistant</string>
+    <string name="app_name">BK Questionnaire</string>
     <string name="email">Email</string>
     <string name="password">Password</string>
     <string name="login">Login</string>
@@ -8,6 +9,8 @@
     <string name="enter_password">Please enter password</string>
     <string name="missing_permission">Missing Permission</string>
     <string name="cancel">Cancel</string>
+    <string name="update_now">Update now</string>
+    <string name="later">later</string>
     <string name="okay">Okay</string>
     <string name="some_req_permissions">Some permissions are mandatory required for this application.</string>
     <string name="open_settings">You need to give some mandatory permissions to continue. Do you want to go to app settings?</string>
@@ -21,6 +24,8 @@
     <string name="retake">Retake</string>
     <string name="click_front_side_photo">Click to Scan Front Side of Drivers Lic./Gov. ID</string>
     <string name="click_document_photo">Click to scan document</string>
+    <string name="please_upload_this_image_first">Please upload this image first</string>
+    <string name="please_upload_this_document_shown_above_first">Please upload the document shown above first in  order for the system to read your taxes</string>
     <string name="scan_back_side_photo">Scan barcode on back of drivers license/Gov. ID</string>
     <string name="scan_vehicle_information">Scan vehicle information\nBarcode or QR-code</string>
     <string name="scan_again">Scan Again</string>
@@ -42,12 +47,16 @@
     <string name="delete_document">Delete document</string>
     <string name="delete_document_text">Are you sure want to delete this document?</string>
     <string name="add_document">Add document</string>
+    <string name="add_additional_loans">Add Additional Loans</string>
+    <string name="add_additional_document">Add Additional Document</string>
     <string name="logout">Logout</string>
+    <string name="update">App Update Available</string>
+    <string name="update_message">Update latest version</string>
     <string name="logout_text">Are you sure you want to logout?</string>
     <string name="upload">Upload</string>
     <string name="scanner_error">Scanner error: %s</string>
     <string name="debtor_basic_information">Debtor\'s Basic Information</string>
-    <string name="powered_by_bk_assistant">powered By BK Assistant, Inc.</string>
+    <string name="powered_by_bk_assistant">powered by BK Assistant, Inc.</string>
     <string name="failed_to_load_questionnaire">Failed to load questionnaire</string>
 
     <string name="first_name">First Name</string>
@@ -82,9 +91,28 @@
     <string name="jr">Jr.</string>
     <string name="ii">II</string>
     <string name="iii">III</string>
+    <string name="ssn_no">SSN:</string>
+    <string name="loan_company_name">Loan Company:</string>
+    <string name="are_you_sure">Are you sure Information you entering is correct</string>
+    <string name="loan_statement_date">Statement Date:</string>
+    <string name="loan_acc_no">Account No:</string>
+    <string name="loan_monthly_payment">Monthly Payment:</string>
+    <string name="loan_past_due_amount">Past Due Amount:</string>
+    <string name="loan_vin_number">VIN Number:</string>
+    <string name="loan_amount">Loan Amount:</string>
+    <string name="dollar">$</string>
+    <string name="percentage">%</string>
+    <string name="interest_rate">Interest Rate:</string>
+    <string name="loan_address">Address:</string>
+    <string name="loan_state">State:</string>
+    <string name="loan_city">City:</string>
+    <string name="loan_zip">Zip:</string>
+    <string name="select_company">Select Company:</string>
+    <string name="select_identification_type">Select Identification Type:</string>
+    <string name="identification_type">Identification Type:</string>
     <string name="questionaire">Questionnaire</string>
     <string name="tutorial">Tutorial</string>
-    <string name="tutorial_text">Welcome to the bkquestionnaire.com APP\n\nPlease watch video tutorial before using the app.</string>
+    <string name="tutorial_text">Please watch video tutorial before using the app.</string>
     <string name="please_select_suffix">Please select suffix</string>
     <string name="please_enter_first_name">Please enter first name</string>
     <string name="please_enter_middle_name">Please enter middle name</string>
@@ -109,10 +137,34 @@
     <string name="new_channel_description">assist_description</string>
     <string name="title">title</string>
     <string name="image_url">image</string>
-
     <string name="document_name_fromat">%1$s - %2$s</string>
     <string name="status_not_uploaded">Not uploaded</string>
     <string name="status_uploaded">Uploaded</string>
     <string name="status_accepted">Accepted</string>
     <string name="status_declined">Declined</string>
+    <string name="watch_video">Click for Step by Step Tutorial</string>
+    <string name="ira_distributions">IRA\nDistributions:</string>
+    <string name="step_by_step">Step-by-step Document Tutorial  </string>
+    <string name="vin_number">VIN Number:</string>
+    <string-array name="select_company_array">
+        <item>a</item>
+        <item>b</item>
+        <item>c</item>
+        <item>d</item>
+    </string-array>
+    <string-array name="identification_type">
+        <item>Identifcation Type</item>
+        <item>SSN</item>
+        <item>ITIN</item>
+    </string-array>
+
+    <string-array name="vin_spinner">
+        <item>Select Type</item>
+        <item>Vehicle 1</item>
+        <item>Vehicle 2</item>
+        <item>Vehicle 3</item>
+        <item>Vehicle 4</item>
+        <item>Recreational 1</item>
+        <item>Recreational 2</item>
+    </string-array>
 </resources>

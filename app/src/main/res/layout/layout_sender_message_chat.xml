@@ -34,7 +34,7 @@
             android:layout_marginEnd="@dimen/margin_10"
             android:layout_marginBottom="@dimen/margin_4"
             android:ellipsize="end"
-            android:fontFamily="@font/poppins_medium"
+
             android:gravity="end"
             android:includeFontPadding="false"
             android:maxLength="30"
@@ -53,7 +53,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/margin_12"
             android:layout_marginEnd="@dimen/margin_12"
-            android:fontFamily="@font/poppins_light"
+
             android:gravity="end"
             android:text="fdsfjerir"
             android:textColor="@color/black"
@@ -84,7 +84,7 @@
                     android:id="@+id/tvMessage"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_medium"
+
                     android:padding="@dimen/margin_8"
                     android:text="kgjkf"
                     android:autoLink="all"

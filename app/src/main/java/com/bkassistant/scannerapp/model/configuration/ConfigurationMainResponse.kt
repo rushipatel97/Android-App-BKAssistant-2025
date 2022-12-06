@@ -28,6 +28,34 @@ class ConfigurationMainResponse {
     @Expose
     var videoId: String? = null
 
+    @SerializedName("Vehical_info_video_id")
+    @Expose
+    var Vehical_info_video_id: String? = null
+
+    @SerializedName("Derivers_Iic_video_id")
+    @Expose
+    var Derivers_Iic_video_id: String? = null
+
+    @SerializedName("app_tutorial_video_id")
+    @Expose
+    var app_tutorial_video_id: String? = null
+
+    @SerializedName("video_id_sp")
+    @Expose
+    var video_id_sp: String? = null
+
+    @SerializedName("Vehical_info_video_id_sp")
+    @Expose
+    var Vehical_info_video_id_sp: String? = null
+
+    @SerializedName("Derivers_Iic_video_id_sp")
+    @Expose
+    var Derivers_Iic_video_id_sp: String? = null
+
+    @SerializedName("app_tutorial_video_id_sp")
+    @Expose
+    var app_tutorial_video_id_sp: String? = null
+
     @SerializedName("status")
     @Expose
     var status: Boolean? = null

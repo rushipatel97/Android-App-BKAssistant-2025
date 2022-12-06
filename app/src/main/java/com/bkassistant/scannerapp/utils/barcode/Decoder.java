@@ -1,5 +1,7 @@
 package com.bkassistant.scannerapp.utils.barcode;
 
+import android.util.Log;
+
 import java.util.HashMap;
 
 /**
@@ -100,48 +102,54 @@ public class Decoder {
     }
 
     protected HashMap<String, String> decodeHeaders(String data) {
+        Log.d("dataFromHash", data);
         HashMap hm = new HashMap();
+        if(!(data.length() < 32)) {
+//        hm.put("File","2345");
+            // declare
+            char complianceIndicator, dataElementSeparator, recordSeparator, segmentTerminator;
+            String fileType, entries, subfileType;
+            int versionNumber, issuerIdentificationNumber, jurisdictionVerstion, offset, length;
+            // extract headers
+            complianceIndicator = data.charAt(0);
+            dataElementSeparator = data.charAt(1);
+            recordSeparator = data.charAt(2);
+            segmentTerminator = data.charAt(3);
+            fileType = data.substring(4, 9);
+            hm.put("FileType", fileType);
+            issuerIdentificationNumber = Integer.parseInt(data.substring(9, 15));
+            hm.put("IdentificationNumber", issuerIdentificationNumber);
+            versionNumber = Integer.parseInt(data.substring(15, 17));
+            hm.put("VersionNumber", versionNumber);
 
-        // declare
-        char complianceIndicator, dataElementSeparator, recordSeparator, segmentTerminator;
-        String fileType, entries, subfileType;
-        int versionNumber, issuerIdentificationNumber, jurisdictionVerstion, offset, length;
+            if (versionNumber <= 1) {
+                entries = data.substring(17, 19);
+                subfileType = data.substring(19, 21);
+                offset = Integer.parseInt(data.substring(21, 25));
+                length = Integer.parseInt(data.substring(25, 29));
+            } else {
+                jurisdictionVerstion = Integer.parseInt(data.substring(17, 19));
+                hm.put("JurisdictionVerstion", jurisdictionVerstion);
+                entries = data.substring(19, 21);
+                subfileType = data.substring(21, 23);
+                hm.put("SubfileType", subfileType);
+                offset = Integer.parseInt(data.substring(23, 27));
+                length = Integer.parseInt(data.substring(27, 31));
+            }
 
-        // extract headers
-        complianceIndicator = data.charAt(0);
-        dataElementSeparator = data.charAt(1);
-        recordSeparator = data.charAt(2);
-        segmentTerminator = data.charAt(3);
-        fileType = data.substring(4, 9);
-        hm.put("FileType", fileType);
-        issuerIdentificationNumber = Integer.parseInt(data.substring(9, 15));
-        hm.put("IdentificationNumber", issuerIdentificationNumber);
-        versionNumber = Integer.parseInt(data.substring(15, 17));
-        hm.put("VersionNumber", versionNumber);
+            if (fileType.equals("ANSI ")) {
+                offset += 2;
+            }
 
-        if (versionNumber <= 1) {
-            entries = data.substring(17, 19);
-            subfileType = data.substring(19, 21);
-            offset = Integer.parseInt(data.substring(21, 25));
-            length = Integer.parseInt(data.substring(25, 29));
-        } else {
-            jurisdictionVerstion = Integer.parseInt(data.substring(17, 19));
-            hm.put("JurisdictionVerstion", jurisdictionVerstion);
-            entries = data.substring(19, 21);
-            subfileType = data.substring(21, 23);
-            hm.put("SubfileType", subfileType);
-            offset = Integer.parseInt(data.substring(23, 27));
-            length = Integer.parseInt(data.substring(27, 31));
+            hm.put("SubfileOffset", offset);
+            hm.put("SubfileLength", length);
+
+            return hm;
+        } else{
+            hm.put("SubfileOffset", "0");
+            hm.put("SubfileLength", "4");
+            return hm;
         }
-
-        if (fileType.equals("ANSI ")) {
-            offset += 2;
-        }
-
-        hm.put("SubfileOffset", offset);
-        hm.put("SubfileLength", length);
-
-        return hm;
     }
 
     protected HashMap<String, String> decodeSubFile(String data) {

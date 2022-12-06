@@ -15,4 +15,20 @@ class DocumentsList {
     @SerializedName("list")
     @Expose
     var list: List<DocumentListDatum>? = null
+
+    @SerializedName("auto_loan_companies")
+    @Expose
+    var auto_loan_companies: List<AutoLoanCompanyListData>? = null
+
+    @SerializedName("mortgage_loan_companies")
+    @Expose
+    var mortgage_loan_companies: List<MortgageLoanCompanyListData>? = null
+
+    @SerializedName("document_video")
+    @Expose
+    val document_video: TutorialVideoModel? = null
+
+    @SerializedName("auto_loan_types")
+    @Expose
+     val autoLoanTypes: AutoLoanTypes? = null
 }

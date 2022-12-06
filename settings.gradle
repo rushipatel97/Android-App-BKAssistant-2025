@@ -14,8 +14,10 @@ dependencyResolutionManagement {
         jcenter()
     }
 }
-rootProject.name = "ScannerApp"
+
+rootProject.name = "BkAssistance"
 include ':app'
-include ':scanmydocument'
+//include ':scanmydocument'
 include ':keyboardvisibilityevent'
 include ':youtube-player-view'
+include ':opencv'

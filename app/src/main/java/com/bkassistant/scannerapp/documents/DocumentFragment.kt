@@ -1,18 +1,23 @@
 package com.bkassistant.scannerapp.documents
 
 import android.Manifest
+import android.app.Dialog
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.util.Log
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
+import android.view.*
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.addisonelliott.segmentedbutton.SegmentedButtonGroup
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
 import com.androidnetworking.error.ANError
@@ -21,16 +26,16 @@ import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.base.BaseFragment
 import com.bkassistant.scannerapp.callback.DocumentsListItemListener
 import com.bkassistant.scannerapp.databinding.FragmentDocumentBinding
+import com.bkassistant.scannerapp.documents.adapter.AutoLoanCompanyAdapter
 import com.bkassistant.scannerapp.documents.adapter.DocumentsListAdapter
+import com.bkassistant.scannerapp.documents.adddocumen.AddDocumentPhotoActivity
 import com.bkassistant.scannerapp.documents.adddocument.AddDLPhotoActivity
-import com.bkassistant.scannerapp.documents.adddocument.AddDocumentPhotoActivity
 import com.bkassistant.scannerapp.documents.adddocument.AddVehicleInfoScanActivity
 import com.bkassistant.scannerapp.documents.getdocument.GetDLDocumentsActivity
 import com.bkassistant.scannerapp.documents.getdocument.GetDocumentsActivity
 import com.bkassistant.scannerapp.documents.getdocument.GetVehicleInfoDocumentsActivity
 import com.bkassistant.scannerapp.model.configuration.ConfigurationMainResponse
-import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
-import com.bkassistant.scannerapp.model.documentslist.DocumentsMainResponse
+import com.bkassistant.scannerapp.model.documentslist.*
 import com.bkassistant.scannerapp.utils.ConstantUtils
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Co_Debtor_Drivers_License
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Configuration_Object
@@ -42,7 +47,9 @@ import com.bkassistant.scannerapp.utils.SharedData
 import com.bkassistant.scannerapp.utils.setDivider
 import com.bumptech.glide.Glide
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.gson.Gson
+import com.google.android.youtube.player.internal.d
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 
 /**
  * Created by Maroof Ahmed Siddique
@@ -53,6 +60,13 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
     lateinit var fragmentDocumentBinding: FragmentDocumentBinding
     var documentsListItem: DocumentListDatum? = null
     private lateinit var documentsListAdapter: DocumentsListAdapter
+    private lateinit var autoLoanCompanyAdapter: AutoLoanCompanyAdapter
+    private var db: FirebaseFirestore? = null
+    var autoLoanCompanyList: List<AutoLoanCompanyListData> = arrayListOf()
+    var mortgageLoanCompanyList: List<MortgageLoanCompanyListData> = arrayListOf()
+    private var mFirebaseRemoteConfig: FirebaseRemoteConfig? = null
+    var documentVideo: TutorialVideoModel? = null
+    var autoLonType: AutoLoanTypes? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -69,12 +83,31 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
             .load(SharedData.getObject<ConfigurationMainResponse>(Configuration_Object)?.attorneyLogo)
             .fallback(ContextCompat.getDrawable(requireContext(), R.drawable.splash_logo))
             .into(fragmentDocumentBinding.logo)
-
         if (isNetworkConnected(requireActivity())) {
             getDocumentsListWS()
         } else {
             showToast(resources.getString(R.string.internet_not_available))
         }
+
+        fragmentDocumentBinding.llStepBystepVideo.setOnClickListener {
+            dialog()
+        }
+
+/*        db = FirebaseFirestore.getInstance()
+        db!!.collection("VersionCheck").get().addOnSuccessListener {
+                queryDocumentSnapshots -> val list = queryDocumentSnapshots.documents[0].get("Version")
+            Log.e("List",list.toString())
+
+            if (list.toString().toInt() > getCurrentVersionCode()){
+                val message = queryDocumentSnapshots.documents[0].get("Message")
+
+                updatePopup(message as String?)
+            }
+
+        }.addOnFailureListener {
+
+        }*/
+
     }
 
     private fun captureImage() {
@@ -85,7 +118,49 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
         }
     }
 
+
+    fun updatePopup(message: String?) {
+
+        val dialog: Dialog?
+        dialog = Dialog(requireContext())
+        dialog.setContentView(R.layout.update_dialog)
+        dialog.show()
+        dialog.setCancelable(false)
+        val text_message = dialog.findViewById<TextView>(R.id.text_message)
+        text_message.setText(message)
+
+        val txt_later = dialog.findViewById<TextView>(R.id.txt_later)
+        txt_later.setOnClickListener {
+            dialog.cancel()
+        }
+
+        val txt_update = dialog.findViewById<TextView>(R.id.txt_update)
+        txt_update.setOnClickListener {
+            val appStoreIntent =
+                Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse("https://play.google.com/store/apps/details?id=com.bkassistant.scannerapp")
+                )
+            startActivity(appStoreIntent)
+        }
+
+    }
+
+    private fun getCurrentVersionCode(): Int {
+        val versionCode = 1
+        try {
+            val pInfo = requireContext().packageManager.getPackageInfo(
+                requireContext().packageName, 0
+            )
+            val versionCode = pInfo.versionCode;
+        } catch (e: PackageManager.NameNotFoundException) {
+            e.printStackTrace()
+        }
+        return versionCode
+    }
+
     private fun openNextActivity() {
+
         if (documentsListItem?.isUploaded == false) {
             when {
                 documentsListItem!!.type.equals(Drivers_License, true) -> {
@@ -106,6 +181,8 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
                 documentsListItem!!.type.equals(Vehicle_Information, true) -> {
                     val intent = Intent(requireActivity(), AddVehicleInfoScanActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
+                    intent.putExtra("autoLoanType", autoLonType)
+
                     startActivity(intent)
                 }
                 else -> {
@@ -236,7 +313,6 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
                     override fun onResponse(response: DocumentsMainResponse?) {
                         hideLoading()
                         successDocumentsListAPI(response)
-                        Log.e("Response",""+(Gson().toJson(response)))
                     }
 
                     override fun onError(anError: ANError) {
@@ -249,6 +325,8 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
     private fun successDocumentsListAPI(response: DocumentsMainResponse?) {
         response?.let {
             if (response.status) {
+                documentVideo = response.data?.documents?.document_video
+                autoLonType = response.data?.documents?.autoLoanTypes
                 response.data?.let {
                     documentsListAdapter = response.data!!.documents?.list?.let { it1 ->
                         DocumentsListAdapter(
@@ -261,6 +339,12 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
 
                     fragmentDocumentBinding.rvDocumentsList.adapter = documentsListAdapter
                 }
+                response.data?.let {
+                    autoLoanCompanyList = response.data!!.documents?.auto_loan_companies!!
+                    autoLoanCompanyAdapter = response.data!!.documents?.auto_loan_companies.let {
+                        AutoLoanCompanyAdapter(requireActivity(), autoLoanCompanyList)
+                    }
+                }
             } else {
                 showToast(response.message)
             }
@@ -270,6 +354,90 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
     override fun onItemSelected(documentsListItem: DocumentListDatum) {
         this.documentsListItem = documentsListItem
         captureImage()
+    }
+
+    fun dialog() {
+        val dialog = activity?.let { Dialog(it) }
+        dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog?.setCancelable(false)
+        dialog?.setContentView(R.layout.youtube_dilog)
+//        dialog.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+//        val dialogBtn_remove = dialog.findViewById<TextView>(R.id.txtClose)
+//        dialogBtn_remove.setOnClickListener {
+//            dialog.dismiss()
+//            activity!!.finish()
+//        }
+        dialog?.show()
+        dialog?.getWindow()?.setGravity(Gravity.TOP);
+        val webView = dialog?.findViewById<WebView>(R.id.webview_tutorial)
+        val img_cancel = dialog?.findViewById<ImageView>(R.id.img_cancel)
+        img_cancel?.setOnClickListener {
+            dialog?.cancel()
+        }
+        val webSettings = webView?.settings
+        webSettings?.javaScriptEnabled = true
+        webView?.settings?.layoutAlgorithm = WebSettings.LayoutAlgorithm.SINGLE_COLUMN
+        webView?.settings?.loadWithOverviewMode = true
+        webView?.settings?.useWideViewPort = true
+
+        if (documentVideo?.en != null) {
+            webView?.loadUrl(documentVideo?.en!!)
+        }
+        val segment = dialog?.findViewById<SegmentedButtonGroup>(R.id.segment_group_medicine)
+
+        segment?.setOnPositionChangedListener {
+            val webSettings = webView?.settings
+            webSettings?.javaScriptEnabled = true
+            webView?.settings?.layoutAlgorithm = WebSettings.LayoutAlgorithm.SINGLE_COLUMN
+            webView?.settings?.loadWithOverviewMode = true
+            webView?.settings?.useWideViewPort = true
+
+            when (it) {
+
+                0 -> {
+
+//                    val myYouTubeVideoUrl =
+//                        "https://www.youtube.com/embed/" + SharedData.getObject<ConfigurationMainResponse>(
+//                            ConstantUtils.Configuration_Object
+//                        )?.Derivers_Iic_video_id
+//
+//                    val dataUrl = "<html>" +
+//                            "<body>" +
+//                            "<iframe width=\"100%\" height=\"100%\" src=\"" + myYouTubeVideoUrl + "\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>" +
+//                            "</body>" +
+//                            "</html>"
+//                    webView?.loadData(dataUrl, "text/html", "utf-8")
+//                    val videoLinkEng = documentsListItem?.tutorialVideo?.en
+//                    if (videoLinkEng != null) {
+//                        webView?.loadUrl(videoLinkEng)
+//                    }
+                    webView?.loadUrl(documentVideo?.en!!)
+
+
+                }
+                1 -> {
+//                    val myYouTubeVideoUrl =
+//                        "https://www.youtube.com/embed/" + SharedData.getObject<ConfigurationMainResponse>(
+//                            ConstantUtils.Configuration_Object
+//                        )?.Derivers_Iic_video_id_sp
+//
+//                    val dataUrl = "<html>" +
+//                            "<body>" +
+//                            "<iframe width=\"100%\" height=\"100%\" src=\"" + myYouTubeVideoUrl + "\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>" +
+//                            "</body>" +
+//                            "</html>"
+//                    webView?.loadData(dataUrl, "text/html", "utf-8"
+//                    val videoLinkSP = documentsListItem?.tutorialVideo?.sp
+//                    if (videoLinkSP != null) {
+                    webView?.loadUrl(documentVideo?.sp!!)
+//                    }
+                }
+                else -> {}
+            }
+        }
+
+        dialog?.setCancelable(true)
+
     }
 
 

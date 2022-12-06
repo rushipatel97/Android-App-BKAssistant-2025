@@ -37,12 +37,14 @@ class ScannerApplication : Application() {
         MultiDex.install(this)
         SharedData.with(this)
         val configuration = DocumentScanner.Configuration()
-        configuration.imageQuality = FILE_QUALITY
-        configuration.imageType = FILE_TYPE
-        DocumentScanner.init(this, configuration)
+        configuration.imageQuality = 100
+        configuration.imageSize = 1000000 // 1 MB
+        configuration.imageType = Bitmap.CompressFormat.JPEG
+        DocumentScanner.init(this, configuration) // or simply DocumentScanner.init(this)
 
         setUpModule()
         AndroidNetworking.initialize(applicationContext)
+//        AndroidNetworking.enableLogging(HttpLoggingInterceptor.Level.BODY);
     }
 
     private fun setUpModule() {

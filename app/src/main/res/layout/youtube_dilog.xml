@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="500dp"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="@dimen/margin_10">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        tools:ignore="WebViewLayout">
+
+        <WebView
+            android:id="@+id/webview_tutorial"
+            android:layout_width="match_parent"
+            android:layout_height="250dp" />
+    </RelativeLayout>
+
+    <ImageView
+        android:id="@+id/img_cancel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:padding="@dimen/margin_10"
+        android:src="@drawable/ic_baseline_black_cancel_24" />
+
+
+    <LinearLayout
+        android:id="@+id/segment"
+        android:layout_width="@dimen/margin_200"
+        android:layout_height="@dimen/margin_50"
+        android:layout_gravity="end"
+        android:layout_marginLeft="@dimen/margin_10"
+        android:layout_marginTop="@dimen/margin_50"
+        android:layout_marginRight="@dimen/margin_20"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
+            android:id="@+id/segment_group_medicine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_margin="7dp"
+            android:background="@color/gray"
+            app:position="0"
+            app:radius="@dimen/margin_10"
+            app:ripple="true"
+            app:rippleColor="@color/gray"
+            app:selectedBackground="@drawable/btn_bg_orange"
+            app:selectionAnimationDuration="500">
+
+            <com.addisonelliott.segmentedbutton.SegmentedButton
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/margin_10"
+                app:selectedTextColor="@color/gray"
+                app:text="English"
+                app:textColor="@color/white" />
+
+            <com.addisonelliott.segmentedbutton.SegmentedButton
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:padding="@dimen/margin_10"
+                app:selectedTextColor="@color/gray"
+                app:text="Spanish"
+                app:textColor="@color/white" />
+
+        </com.addisonelliott.segmentedbutton.SegmentedButtonGroup>
+
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

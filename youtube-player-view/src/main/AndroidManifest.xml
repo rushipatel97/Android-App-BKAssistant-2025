@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="kr.co.prnd.youtubeplayerandroidxfragment">
 
@@ -8,5 +9,11 @@
             <action android:name="com.google.android.youtube.api.service.START" />
         </intent>
     </queries>
+
+    <application>
+        <activity
+            android:name=".YouTubePlayerAndroidxActivity"
+            android:exported="false" />
+    </application>
 
 </manifest>

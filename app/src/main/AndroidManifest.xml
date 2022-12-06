@@ -9,7 +9,8 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.CAMERA"
+        android:required="true" />
     <uses-permission android:name="android.permission.VIBRATE" />
 
     <queries>
@@ -31,6 +32,9 @@
         android:usesCleartextTraffic="true"
         tools:replace="android:allowBackup">
         <activity
+            android:name=".YoutubePlayerActivity"
+            android:exported="false" />
+        <activity
             android:name=".splash.SplashActivity"
             android:exported="true"
             android:theme="@style/AppTheme.NoActionBar">
@@ -41,13 +45,20 @@
             </intent-filter>
         </activity>
 
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="ocr" />
+
         <activity
             android:name=".base.BaseActivity"
             android:screenOrientation="portrait" />
-        <activity
-            android:name=".scan.ScanActivity"
+<!--        <activity-->
+<!--            android:name=".scan.ScanActivity"-->
+<!--            android:screenOrientation="portrait"-->
+<!--            android:theme="@style/TransparentCompat" />-->
+        <activity android:name=".AppScanActivity"
             android:screenOrientation="portrait"
-            android:theme="@style/TransparentCompat" />
+            android:theme="@style/Theme.AppCompat.NoActionBar" />
         <activity
             android:name=".login.LoginActivity"
             android:screenOrientation="portrait"
@@ -71,7 +82,7 @@
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".documents.adddocument.AddDocumentPhotoActivity"
+            android:name=".documents.adddocumen.AddDocumentPhotoActivity"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
@@ -101,8 +112,7 @@
 
         <service
             android:name=".base.FcmService"
-            android:exported="false"
-          >
+            android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
@@ -117,7 +127,10 @@
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
             android:value="@string/app_name" />
-
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="ocr" />
+        <!-- To use multiple models: android:value="ocr,model2,model3" -->
     </application>
 
 </manifest>

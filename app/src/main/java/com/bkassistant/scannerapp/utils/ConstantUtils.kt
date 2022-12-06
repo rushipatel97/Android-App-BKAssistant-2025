@@ -23,7 +23,7 @@ class ConstantUtils {
             return matcher.matches()
         }
 
-        val SPLASH_DELAY = 3000L
+        val     SPLASH_DELAY = 3000L
         val ACCESS_TOKEN = "ACCESS_TOKEN"
         val SOCKET_TOKEN = "SOCKET_TOKEN"
         val DEVICE_TOKEN = "DEVICE_TOKEN"
@@ -39,6 +39,20 @@ class ConstantUtils {
         val Miscellaneous_Doucments = "Miscellaneous_Doucments"
         val Vehicle_Information = "Vehicle_Information"
         val Configuration_Object = "Configuration_Object"
+        val Last_Year_Tax_Returns = "Last_Year_Tax_Returns"
+        val Prior_Year_Tax_Returns = "Prior_Year_Tax_Returns"
+        val Social_Security_Card = "Social_Security_Card"
+        val Co_Debtor_Social_Security_Card = "Co_Debtor_Social_Security_Card"
+        val Current_Auto_Loan_Statement = "Current_Auto_Loan_Statement"
+        val Current_Auto_Loan_Statement_1 = "Current_Auto_Loan_Statement_1"
+        val Current_Auto_Loan_Statement_2 = "Current_Auto_Loan_Statement_2"
+        val Current_Auto_Loan_Statement_3 = "Current_Auto_Loan_Statement_3"
+        val Current_Auto_Loan_Statement_4 = "Current_Auto_Loan_Statement_4"
+        val Current_Auto_Loan_Statement_5 = "Current_Auto_Loan_Statement_5"
+        val Current_Auto_Loan_Statement_6 = "Current_Auto_Loan_Statement_6"
+        val Current_Mortgage_Statement_1_1 = "Current_Mortgage_Statement_1_1"
+
+
 
         var PERMISSIONS = arrayOf(
             Manifest.permission.CAMERA,

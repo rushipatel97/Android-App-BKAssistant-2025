@@ -35,7 +35,7 @@
             android:layout_marginTop="@dimen/margin_12"
             android:layout_marginBottom="@dimen/margin_4"
             android:ellipsize="end"
-            android:fontFamily="@font/poppins_medium"
+
             android:includeFontPadding="false"
             android:maxLength="30"
             android:text="popi"
@@ -51,7 +51,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/margin_10"
             android:ellipsize="end"
-            android:fontFamily="@font/poppins_light"
+
             android:maxLength="30"
             android:text="ajfadsg"
             android:textColor="@color/edittext_font_color"
@@ -81,7 +81,7 @@
                     android:layout_width="@dimen/margin_200"
                     android:layout_height="@dimen/margin_200"
                     android:layout_margin="@dimen/margin_6"
-                    android:fontFamily="@font/poppins_medium"
+
                     android:scaleType="centerCrop"
                     android:textColor="@color/white"
                     android:visibility="visible"

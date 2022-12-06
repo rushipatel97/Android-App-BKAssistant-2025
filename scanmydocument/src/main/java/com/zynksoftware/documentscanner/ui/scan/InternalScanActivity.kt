@@ -171,7 +171,7 @@ abstract class InternalScanActivity : AppCompatActivity() {
         }
     }
 
-    internal fun addFragmentContentLayoutInternal() {
+    internal fun  addFragmentContentLayoutInternal() {
         val frameLayout = FrameLayout(this)
         frameLayout.id = R.id.zdcContent
         addContentView(

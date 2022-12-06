@@ -149,6 +149,7 @@
     <dimen name="margin_99">99dp</dimen>
     <dimen name="margin_100">100dp</dimen>
     <dimen name="margin_150">150dp</dimen>
+    <dimen name="margin_190">190dp</dimen>
     <dimen name="margin_200">200dp</dimen>
     <dimen name="margin_140">140dp</dimen>
     <dimen name="margin_250">250dp</dimen>

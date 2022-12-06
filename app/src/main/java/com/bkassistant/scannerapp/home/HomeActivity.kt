@@ -1,9 +1,13 @@
 package com.bkassistant.scannerapp.home
 
+import android.app.Dialog
+import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
-import androidx.core.os.bundleOf
+import android.widget.TextView
 import androidx.core.view.isVisible
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
@@ -13,21 +17,25 @@ import androidx.navigation.ui.setupWithNavController
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.base.Scope
-import com.bkassistant.scannerapp.chat.ChatListModel
 import com.bkassistant.scannerapp.databinding.ActivityHomeBinding
 import com.bkassistant.scannerapp.providers.socketio.SocketIO
 import com.bkassistant.scannerapp.toJsonObject
-import com.bkassistant.scannerapp.toObject
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.SOCKET_TOKEN
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.TUTORIAL
 import com.bkassistant.scannerapp.utils.SharedData
 import com.github.nkzawa.emitter.Emitter
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory
+import com.google.android.play.core.install.model.UpdateAvailability
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig
+import com.tencent.paddleocrncnn.PaddleOCRNcnn
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import net.yslibrary.android.keyboardvisibilityevent.KeyboardVisibilityEvent
 import net.yslibrary.android.keyboardvisibilityevent.Unregistrar
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
+import java.io.File
 
 
 /**
@@ -48,12 +56,16 @@ class HomeActivity : BaseActivity(), NavController.OnDestinationChangedListener 
     var unreadMsgListener: Job? = null
     private val socketIO: SocketIO by inject()
 
+    private var db: FirebaseFirestore? = null
+
+    private var mFirebaseRemoteConfig: FirebaseRemoteConfig? = null
+    lateinit var sharedPreferences: SharedPreferences
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         activityHomeBinding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(activityHomeBinding.root)
-
+        sharedPreferences = getSharedPreferences("ScanApp", Context.MODE_PRIVATE)
         unregistrar = KeyboardVisibilityEvent.registerEventListener(this) { isOpen ->
             activityHomeBinding.bottomNavigationView.isVisible = !isOpen
         }
@@ -61,7 +73,84 @@ class HomeActivity : BaseActivity(), NavController.OnDestinationChangedListener 
         setFragmentController()
         setupSocketListeners()
         unreadMsgListener()
+
+        val ret_init: Boolean = PaddleOCRNcnn().Init(assets)
+        if (!ret_init) {
+            Log.e("HomeActivity", "paddleocrncnn Init failed")
+        }
+
+        PaddleOCRNcnn().copyFiles(this);
+        var PATH:String = getFilesDir()
+            .getAbsolutePath() + File.separator.toString() + "OCR" + File.separator
+        //}
+        //}
+//        Log.e("LCDOCR", "JNI : Data Path is $PATH")
+//        val loaded: Boolean = PaddleOCRNcnn().load(
+//            PATH + "mortagedetection.cfg", PATH + "mortagedetection.weights",
+//            PATH + "carddetection.cfg", PATH + "carddetection.weights",
+//            PATH + "taxdetection.cfg", PATH + "taxdetection.weights")
+//        if (!loaded) {
+//            Log.e("HomeActivity", "Darknet Init failed")
+//        }
+
+        val appUpdateManager = AppUpdateManagerFactory.create(this)
+
+// Returns an intent object that you use to check for an update.
+        val appUpdateInfoTask = appUpdateManager.appUpdateInfo
+
+// Checks that the platform will allow the specified type of update.
+        appUpdateInfoTask.addOnSuccessListener { appUpdateInfo ->
+            if (appUpdateInfo.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE ) {
+                // Request the update.
+//                val message = queryDocumentSnapshots.documents[0].get("Message")
+                //updatePopup("Please update Android app") <-- pedro change
+            }
+        }
+
+
+
+//        if (getPopup(sharedPreferences)) {
+//            db = FirebaseFirestore.getInstance()
+//            db!!.collection("VersionCheck").get().addOnSuccessListener { queryDocumentSnapshots ->
+//                val list = queryDocumentSnapshots.documents[0].get("Version")
+//
+//                Log.e("cxx", list.toString())
+//
+//                val pInfo = this.packageManager.getPackageInfo(
+//                    this.packageName, 0
+//                )
+//                val versionCode = pInfo.versionCode
+//
+//                if (list.toString().toInt() < versionCode.toInt()) {
+//                    val message = queryDocumentSnapshots.documents[0].get("Message")
+//                    updatePopup(message as String?)
+//                }
+//                Log.e("cxxx", versionCode.toString())
+//            }.addOnFailureListener {
+//
+//            }
+//            setPopup(sharedPreferences,false)
+//        }
     }
+
+
+//    fun getPopup(): Boolean {
+//        return sharedPreferences.getBoolean("poupup", true)
+//    }
+//
+//    fun setPopup(position: Boolean) {
+//        sharedPreferences.edit()?.putBoolean("poupup", position)?.apply()
+//    }
+
+//    private fun getCurrentVersionCode() {
+//
+//            val pInfo = this.packageManager.getPackageInfo(
+//                this.packageName, 0
+//            )
+//            versionCode = pInfo.versionCode.toString()
+//
+//
+//    }
 
     override fun onResume() {
         super.onResume()
@@ -156,6 +245,34 @@ class HomeActivity : BaseActivity(), NavController.OnDestinationChangedListener 
             e.printStackTrace()
 //            socketIO.connect()
         }
+    }
+
+
+    fun updatePopup(message: String?) {
+
+        val dialog: Dialog?
+        dialog = Dialog(this)
+        dialog.setContentView(R.layout.update_dialog)
+        dialog.show()
+        dialog.setCancelable(false)
+        val text_message = dialog.findViewById<TextView>(R.id.text_message)
+        text_message.setText(message)
+
+        val txt_later = dialog.findViewById<TextView>(R.id.txt_later)
+        txt_later.setOnClickListener {
+            dialog.cancel()
+        }
+
+        val txt_update = dialog.findViewById<TextView>(R.id.txt_update)
+        txt_update.setOnClickListener {
+            val appStoreIntent =
+                Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse("https://play.google.com/store/apps/details?id=com.bkassistant.scannerapp")
+                )
+            startActivity(appStoreIntent)
+        }
+
     }
 
     private fun setFragmentController() {

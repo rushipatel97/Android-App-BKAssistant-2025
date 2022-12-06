@@ -122,7 +122,7 @@ class YouTubePlayerView @JvmOverloads constructor(
     }
 
     fun destroy() {
-        fragmentManager.beginTransaction().remove(youTubePlayerAndroidxFragment).commitAllowingStateLoss()
+        youTubePlayerAndroidxFragment.onDestroy()
     }
 
     interface OnInitializedListener {

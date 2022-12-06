@@ -1,5 +1,7 @@
 package com.bkassistant.scannerapp.utils.barcode;
 
+import android.util.Log;
+
 import com.google.gson.Gson;
 
 import java.text.SimpleDateFormat;
@@ -176,12 +178,22 @@ public class DriverLicense {
      */
     public String getZipCode() {
         String zipCode = dataHash.get("ZipCode");
+        String firstFiveZip = "";
         if (zipCode != null && !zipCode.isEmpty()) {
-            zipCode = zipCode.trim();
+//            zipCode = zipCode.trim();
+
+            if(zipCode.length()>5){
+                firstFiveZip = zipCode.substring(0,5);
+            }
+            else{
+                firstFiveZip =zipCode;
+            }
+
+            Log.e("ziptext", zipCode);
         } else {
             zipCode = "";
         }
-        return zipCode;
+        return firstFiveZip;
     }
 
     /**
@@ -333,12 +345,11 @@ public class DriverLicense {
         jsonHash.put("address", getAddress());
         jsonHash.put("city", getCity());
         jsonHash.put("state", getState());
-        jsonHash.put("zipcode", getZipCode());
+        jsonHash.put("zip", getZipCode());
         jsonHash.put("driver_license_number", getDriverLicenseNumber());
         jsonHash.put("eye_color", getEyeColor());
         jsonHash.put("height", getHeight());
         jsonHash.put("sex", getSex());
-
         jsonHash.put("dob", formatDate(getDOB()));
         jsonHash.put("license_issued_date", formatDate(getLicenseIssuedDate()));
         jsonHash.put("license_expiration_date",

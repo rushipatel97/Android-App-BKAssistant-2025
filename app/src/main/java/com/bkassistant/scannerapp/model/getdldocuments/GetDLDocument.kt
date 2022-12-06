@@ -45,6 +45,10 @@ class GetDLDocument {
     @Expose
     var state: String? = null
 
+    @SerializedName("zip")
+    @Expose
+    var zip: String? = null
+
     @SerializedName("address")
     @Expose
     var address: String? = null

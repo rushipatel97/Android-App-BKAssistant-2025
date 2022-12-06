@@ -2,6 +2,9 @@ package com.bkassistant.scannerapp.documents.getdocument
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
+import android.webkit.WebSettings
+import android.webkit.WebView
 import androidx.recyclerview.widget.GridLayoutManager
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
@@ -12,7 +15,7 @@ import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.callback.FetchDocumentsItemListener
 import com.bkassistant.scannerapp.databinding.ActivityGetDocumentsBinding
 import com.bkassistant.scannerapp.documents.adapter.FetchDocumentsAdapter
-import com.bkassistant.scannerapp.documents.adddocument.AddDocumentPhotoActivity
+import com.bkassistant.scannerapp.documents.adddocumen.AddDocumentPhotoActivity
 import com.bkassistant.scannerapp.documents.viewdocument.ViewDocumentActivity
 import com.bkassistant.scannerapp.home.HomeActivity
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
@@ -22,6 +25,7 @@ import com.bkassistant.scannerapp.utils.ConstantUtils
 import com.bkassistant.scannerapp.utils.GET_DOCUMENT
 import com.bkassistant.scannerapp.utils.GridSpacingItemDecoration
 import com.bkassistant.scannerapp.utils.SharedData
+import com.google.android.material.bottomsheet.BottomSheetDialog
 
 
 /**
@@ -51,20 +55,35 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
             documentsListItem.let {
                 activityGetDocumentsBinding.titleName.text = documentsListItem!!.title
             }
+            if (documentsListItem!!.title?.contains("Loan") == true || documentsListItem!!.title?.contains(
+                    "Mortgage"
+                ) == true
+            ) {
+                activityGetDocumentsBinding.addDocument.text = "Add Additiona Loan Documents"
+            } else if (documentsListItem!!.title?.contains("Tax Return") == true) {
+                activityGetDocumentsBinding.addDocument.text = "Add Additional Tax Pages"
+            } else if (documentsListItem!!.title?.contains("W2") == true) {
+                activityGetDocumentsBinding.addDocument.text = "Add Additional W2 Statments "
+            } else if (documentsListItem!!.title?.contains("Insurance") == true) {
+                activityGetDocumentsBinding.addDocument.text = "Add Additional Insurance Documents"
+            } else if (documentsListItem!!.title?.contains("Other Misc") == true) {
+                activityGetDocumentsBinding.addDocument.text = "Add Additional Documents"
+            } else if (documentsListItem!!.title?.contains("Pay Stubs") == true) {
+                activityGetDocumentsBinding.addDocument.text = "Add Additional Pay Stubs"
+            } else if (documentsListItem!!.title?.contains("Vehicle Registration") == true) {
+                activityGetDocumentsBinding.addDocument.text = "Add Additional Vehicles"
+            } else if (documentsListItem!!.title?.contains("W-2") == true) {
+                activityGetDocumentsBinding.addDocument.text = "Add Additional W-2 Documents"
+            } else {
+                activityGetDocumentsBinding.addDocument.text = "Add Additional Document"
+            }
+
         }
 
         activityGetDocumentsBinding.back.setOnClickListener {
             val mainIntent = Intent(this, HomeActivity::class.java)
             startActivity(mainIntent)
             finishAffinity()
-        }
-
-        documentsListItem?.let {
-            if(it.type == "Current_Auto_Loan_Statement_1") {
-                activityGetDocumentsBinding.addDocument.text = "Add Additional Auto Loans"
-            } else if(it.type == "Current_Mortgage_Statement_1_1") {
-                activityGetDocumentsBinding.addDocument.text = "Add Additional Mortgage Loans"
-            }
         }
 
         activityGetDocumentsBinding.addDocument.setOnClickListener {
@@ -78,7 +97,10 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
         } else {
             showToast(resources.getString(R.string.internet_not_available))
         }
+
+
     }
+
 
     override fun onBackPressed() {
         val mainIntent = Intent(this, HomeActivity::class.java)
@@ -119,6 +141,7 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
             if (response.status) {
 
                 if (response.data?.documents != null && response.data!!.documents!!.isNotEmpty()) {
+                    Log.e("response list how many images back", "${response.data!!.documents}")
                     imageAdded(response.data?.documents!!)
                 }
             } else {

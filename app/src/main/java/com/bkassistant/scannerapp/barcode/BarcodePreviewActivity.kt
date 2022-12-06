@@ -7,10 +7,16 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
 import android.view.View
+import android.webkit.WebSettings
+import android.webkit.WebView
+import android.widget.ImageView
+import android.widget.Toast
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
+import com.addisonelliott.segmentedbutton.SegmentedButtonGroup
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
 import com.androidnetworking.error.ANError
@@ -19,6 +25,7 @@ import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.databinding.ActivityPreviewBarcodeBinding
 import com.bkassistant.scannerapp.home.HomeActivity
+import com.bkassistant.scannerapp.model.configuration.ConfigurationMainResponse
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
 import com.bkassistant.scannerapp.model.updatedocument.UpdateDocumentResponse
 import com.bkassistant.scannerapp.qrcode.QRCodeScannerActivity
@@ -26,6 +33,7 @@ import com.bkassistant.scannerapp.utils.ConstantUtils
 import com.bkassistant.scannerapp.utils.SharedData
 import com.bkassistant.scannerapp.utils.UPDATE_DOCUMENT
 import com.bkassistant.scannerapp.utils.barcode.DriverLicense
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.io.File
 import java.text.SimpleDateFormat
@@ -77,7 +85,85 @@ class BarcodePreviewActivity : BaseActivity() {
                 showToast(resources.getString(R.string.internet_not_available))
             }
         }
+
+        activityPreviewBarcodeBinding.videoImg.setOnClickListener{
+            bottomsheetDilog()
+        }
     }
+
+
+    fun bottomsheetDilog() {
+        val dialog = BottomSheetDialog(this)
+        dialog.setContentView(R.layout.youtube_dilog)
+        dialog.show()
+        val webView = dialog.findViewById<WebView>(R.id.webview_tutorial)
+        val webSettings = webView?.settings
+        val img_cancel = dialog.findViewById<ImageView>(R.id.img_cancel)
+        img_cancel?.setOnClickListener {
+            dialog.cancel()
+        }
+        webSettings?.javaScriptEnabled = true
+        webView?.settings?.layoutAlgorithm = WebSettings.LayoutAlgorithm.SINGLE_COLUMN
+        webView?.settings?.loadWithOverviewMode = true
+        webView?.settings?.useWideViewPort = true
+        val myYouTubeVideoUrl = "https://www.youtube.com/embed/"+SharedData.getObject<ConfigurationMainResponse>(
+            ConstantUtils.Configuration_Object
+        )?.Derivers_Iic_video_id
+
+        val dataUrl = "<html>" +
+                "<body>" +
+                "<iframe width=\"100%\" height=\"100%\" src=\""+myYouTubeVideoUrl+"\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>"+
+                "</body>" +
+                "</html>"
+        webView?.loadData(dataUrl, "text/html", "utf-8")
+
+        val segment = dialog.findViewById<SegmentedButtonGroup>(R.id.segment_group_medicine)
+
+        segment?.setOnPositionChangedListener {
+
+            val webView = dialog.findViewById<WebView>(R.id.webview_tutorial)
+            val webSettings = webView?.settings
+            webSettings?.javaScriptEnabled = true
+            webView?.settings?.layoutAlgorithm = WebSettings.LayoutAlgorithm.SINGLE_COLUMN
+            webView?.settings?.loadWithOverviewMode = true
+            webView?.settings?.useWideViewPort = true
+
+            when (it) {
+
+                0 -> {
+
+                    val myYouTubeVideoUrl = "https://www.youtube.com/embed/"+SharedData.getObject<ConfigurationMainResponse>(
+                        ConstantUtils.Configuration_Object
+                    )?.Derivers_Iic_video_id
+
+                    val dataUrl = "<html>" +
+                            "<body>" +
+                            "<iframe width=\"100%\" height=\"100%\" src=\""+myYouTubeVideoUrl+"\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>"+
+                            "</body>" +
+                            "</html>"
+                    webView?.loadData(dataUrl, "text/html", "utf-8")
+
+                }
+                1 -> {
+                    val myYouTubeVideoUrl = "https://www.youtube.com/embed/"+SharedData.getObject<ConfigurationMainResponse>(
+                        ConstantUtils.Configuration_Object
+                    )?.Derivers_Iic_video_id_sp
+
+                    val dataUrl = "<html>" +
+                            "<body>" +
+                            "<iframe width=\"100%\" height=\"100%\" src=\""+myYouTubeVideoUrl+"\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>"+
+                            "</body>" +
+                            "</html>"
+                    webView?.loadData(dataUrl, "text/html", "utf-8")
+                }
+                else -> {}
+            }
+        }
+
+
+        dialog.setCancelable(true)
+    }
+
 
     override fun onBackPressed() {
         finish()
@@ -103,11 +189,21 @@ class BarcodePreviewActivity : BaseActivity() {
                 val intent = result.data
                 val extras = intent?.extras
                 textData = extras?.getString("qrcodescanner_result", "") ?: ""
+                Log.e("test","test"+extras)
 
                 textData.let {
                     val license = DriverLicense(textData)
-                    imageAdded(license)
+                    try{
+                        imageAdded(license)
+                    }catch (e:Exception){
+                        Toast.makeText(this,e.localizedMessage.toString(),Toast.LENGTH_SHORT).show()
+                    }
+
+
                 }
+            }
+            else{
+                Toast.makeText(this,"null data",Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -191,27 +287,38 @@ class BarcodePreviewActivity : BaseActivity() {
         activityPreviewBarcodeBinding.dataAdded.visibility = View.VISIBLE
         activityPreviewBarcodeBinding.bottomDetails.visibility = View.VISIBLE
         activityPreviewBarcodeBinding.addImage.visibility = View.GONE
+//        activityPreviewBarcodeBinding.profileImage.visibility = View.VISIBLE
+//        activityPreviewBarcodeBinding.profileImage.setImageURI(outputFileUri)
 
         outputFileUri?.let {
             activityPreviewBarcodeBinding.profileImage.setImageURI(outputFileUri)
             activityPreviewBarcodeBinding.profileImage.visibility = View.VISIBLE
         }
+        if(license.lastName.isEmpty() || formatDate(license.dob)!!.isEmpty() || license.driverLicenseNumber.isEmpty() ||
+                license.address.isEmpty()|| license.city.isEmpty()||license.state.isEmpty()||license.zipCode.isEmpty()|| formatDate(license.licenseIssuedDate)!!.isEmpty() ||
+                formatDate(license.licenseExpirationDate)!!.isEmpty()) {
+            Toast.makeText(this,"Please scan the QR code properly", Toast.LENGTH_SHORT).show()
+        }  else {
+            activityPreviewBarcodeBinding.driverName.text =
+                license.firstName + " " + license.middleName + " " + license.lastName
+            activityPreviewBarcodeBinding.tvDateOfBirth.text = formatDate(license.dob)
+            //activityPreviewBarcodeBinding.tvHeight.text = license.height.toString()
+            activityPreviewBarcodeBinding.tvLicenseNumber.text = license.driverLicenseNumber
+            // activityPreviewBarcodeBinding.tvEyeColor.text = license.eyeColor
+            activityPreviewBarcodeBinding.tvAddress.text = license.address
+            activityPreviewBarcodeBinding.tvCity.text = license.city
+            activityPreviewBarcodeBinding.tvState.text = license.state
+            activityPreviewBarcodeBinding.tvZip.text = license.zipCode
+            activityPreviewBarcodeBinding.tvDateOfIssue.text = formatDate(license.licenseIssuedDate)
+            activityPreviewBarcodeBinding.tvExpiryDate.text =
+                formatDate(license.licenseExpirationDate)
 
-        activityPreviewBarcodeBinding.driverName.text =
-            license.firstName + " " + license.middleName + " " + license.lastName
-        activityPreviewBarcodeBinding.tvDateOfBirth.text = formatDate(license.dob)
-        //activityPreviewBarcodeBinding.tvHeight.text = license.height.toString()
-        activityPreviewBarcodeBinding.tvLicenseNumber.text = license.driverLicenseNumber
-        // activityPreviewBarcodeBinding.tvEyeColor.text = license.eyeColor
-        activityPreviewBarcodeBinding.tvAddress.text = license.address
-        activityPreviewBarcodeBinding.tvCity.text = license.city
-        activityPreviewBarcodeBinding.tvState.text = license.state
-        activityPreviewBarcodeBinding.tvDateOfIssue.text = formatDate(license.licenseIssuedDate)
-        activityPreviewBarcodeBinding.tvExpiryDate.text =
-            formatDate(license.licenseExpirationDate)
+        }
+            activityPreviewBarcodeBinding.dataAdded.visibility = View.VISIBLE
+            activityPreviewBarcodeBinding.bottomDetails.visibility = View.VISIBLE
+            activityPreviewBarcodeBinding.addImage.visibility = View.GONE
     }
 
-    @SuppressLint("SimpleDateFormat")
     fun formatDate(date: Calendar): String? {
         var result = ""
         val sdf = SimpleDateFormat("MM/dd/yyyy")
@@ -241,6 +348,7 @@ class BarcodePreviewActivity : BaseActivity() {
             .addMultipartParameter(
                 "license_expiry_date",
                 driverLicense?.let { formatDate(it.licenseExpirationDate) })
+            .addMultipartParameter("zip", driverLicense?.zipCode ?: "")
             .addMultipartParameter("city", driverLicense?.city ?: "")
             .addMultipartParameter("state", driverLicense?.state ?: "")
             .addMultipartParameter("address", driverLicense?.address ?: "")
@@ -258,6 +366,7 @@ class BarcodePreviewActivity : BaseActivity() {
                     override fun onResponse(response: UpdateDocumentResponse?) {
                         hideLoading()
                         successAPI(response)
+                        Log.e("Textz", "onResponse: " + response.toString())
                     }
 
                     override fun onError(anError: ANError) {

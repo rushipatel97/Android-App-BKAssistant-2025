@@ -48,7 +48,7 @@ class ViewDocumentActivity : BaseActivity() {
             getDocument =
                 intent.getSerializableExtra("getDocument") as GetDocument?
 
-            documentSize = intent.getIntExtra("documentSize", 0)
+            documentSize = intent.getIntExtra("", 0)
 
             documentsListItem.let {
                 activityViewDocumentBinding.titleName.text = documentsListItem!!.title

@@ -19,4 +19,5 @@ class DocumentsMainResponse {
     @SerializedName("status")
     @Expose
     var status: Boolean = false
+
 }

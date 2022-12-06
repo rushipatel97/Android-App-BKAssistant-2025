@@ -9,6 +9,11 @@ import java.io.Serializable
  * maroofahmedsiddique@gmail.com
  */
 class DocumentListDatum : Serializable {
+
+    @SerializedName("tutorial_video")
+    @Expose
+    val tutorialVideo: TutorialVideoModel? = null
+
     @SerializedName("type")
     @Expose
     var type: String? = null
@@ -36,4 +41,13 @@ class DocumentListDatum : Serializable {
     @SerializedName("document_decline_reason")
     @Expose
     var documentDeclineReason: String? = ""
+
+    @SerializedName("sample_img")
+    @Expose
+    var sampleImg: String? = null
+
+    @SerializedName("ocr_needed")
+    @Expose
+    var ocrNeeded: Boolean? = null
+
 }

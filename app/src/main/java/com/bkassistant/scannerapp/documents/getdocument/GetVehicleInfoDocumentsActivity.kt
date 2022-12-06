@@ -39,7 +39,7 @@ class GetVehicleInfoDocumentsActivity : BaseActivity(), FetchDocumentsItemListen
 
         activityGetDocumentsBinding = ActivityGetDocumentsBinding.inflate(layoutInflater)
         setContentView(activityGetDocumentsBinding.root)
-
+        activityGetDocumentsBinding.addDocument.text = "Add Additional Vehicles"
         val intent = intent
         if (intent.hasExtra("documentsListItem")) {
             documentsListItem =

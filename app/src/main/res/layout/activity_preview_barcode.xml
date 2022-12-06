@@ -80,7 +80,7 @@
                     android:id="@+id/driver_name"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/teal"
+
                     android:textSize="@dimen/text_size_24"
                     android:textStyle="bold" />
 
@@ -196,6 +196,7 @@
 
                 </androidx.appcompat.widget.LinearLayoutCompat>
 
+
                 <androidx.appcompat.widget.LinearLayoutCompat
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -245,6 +246,28 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/margin_20"
                     android:orientation="horizontal"
+                    android:weightSum="1">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="@dimen/margin_140"
+                        android:layout_height="wrap_content"
+                        android:text="@string/zip"
+                        android:textSize="@dimen/text_size_16" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tv_zip"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="@dimen/text_size_16"
+                        android:textStyle="bold" />
+
+                </androidx.appcompat.widget.LinearLayoutCompat>
+
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_20"
+                    android:orientation="horizontal"
                     android:visibility="gone"
                     android:weightSum="1">
 
@@ -274,14 +297,16 @@
                         android:layout_width="@dimen/margin_140"
                         android:layout_height="wrap_content"
                         android:text="@string/expiry_date"
-                        android:textSize="@dimen/text_size_16" />
+                        android:textSize="@dimen/text_size_16"
+                        android:visibility="gone"/>
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/tv_expiry_date"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        android:visibility="gone"/>
 
                 </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -306,22 +331,100 @@
                 android:visibility="visible">
 
                 <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/card_img"
                     android:layout_width="match_parent"
                     android:layout_height="200dp"
                     android:layout_marginTop="36dp"
                     android:src="@drawable/img_drivers_license"
                     app:layout_constraintTop_toTopOf="parent" />
 
+                <LinearLayout
+                    app:layout_constraintTop_toBottomOf="@+id/card_img"
+                    android:id="@+id/video_img"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <ImageView
+                      android:layout_gravity="center"
+                        android:layout_width="@dimen/margin_50"
+                        android:layout_height="@dimen/margin_50"
+                        android:layout_marginTop="@dimen/margin_50"
+                        android:src="@drawable/play_image"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/card_img" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="@dimen/margin_10"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/bradley_hand"
+                            android:gravity="center"
+                            android:text="Click"
+                            android:textColor="@color/black"
+                            android:textSize="@dimen/text_size_18"
+                            android:textStyle="bold"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/bradley_hand"
+                            android:gravity="center"
+                            android:text=" for"
+                            android:textColor="@color/main_color"
+                            android:textSize="@dimen/text_size_18"
+                            android:textStyle="bold"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/bradley_hand"
+                            android:gravity="center"
+                            android:text=" Document"
+                            android:textColor="@color/black"
+                            android:textSize="@dimen/text_size_18"
+                            android:textStyle="bold"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/bradley_hand"
+                            android:gravity="center"
+                            android:text=" Tutorial"
+                            android:textColor="@color/main_color"
+                            android:textSize="@dimen/text_size_18"
+                            android:textStyle="bold"/>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+
+
+               <!-- <kr.co.prnd.YouTubePlayerView
+                    android:id="@+id/you_tube_player_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/tutorial_text" />
+-->
+
                 <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_marginTop="@dimen/margin_50"
                     android:id="@+id/iv_add_icon"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:background="@drawable/ic_add_circle"
                     android:backgroundTint="@color/black"
-                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toBottomOf="@+id/video_img" />
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:layout_width="wrap_content"
@@ -354,14 +457,14 @@
             android:layout_height="match_parent"
             android:layout_alignParentBottom="true"
             android:layout_weight="1"
-            android:background="@color/teal"
+            android:background="@color/gray_scan_again"
             android:gravity="center"
             android:text="@string/scan_again"
             android:textAllCaps="false"
             android:textColor="@color/white"
             android:textSize="@dimen/text_size_16"
             android:textStyle="bold"
-            app:backgroundTint="@color/teal" />
+            app:backgroundTint="@color/gray_scan_again" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/submit_details"

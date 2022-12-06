@@ -82,7 +82,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginHorizontal="@dimen/margin_10"
                         android:background="@color/white"
-                        android:fontFamily="@font/poppins_medium"
+
                         android:hint="Enter Message"
                         android:maxLength="500"
                         android:maxLines="4"
@@ -145,7 +145,7 @@
             android:id="@+id/tvNoData"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_light"
+
             android:text="No data found"
             android:textColor="@color/cardview_dark_background"
             android:visibility="gone"
