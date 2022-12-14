@@ -47,7 +47,6 @@ import com.bkassistant.scannerapp.utils.SharedData
 import com.bkassistant.scannerapp.utils.setDivider
 import com.bumptech.glide.Glide
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.youtube.player.internal.d
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 
@@ -160,25 +159,30 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
     }
 
     private fun openNextActivity() {
+        println("===== openNextActivity ::type ::  "+documentsListItem!!.type)
 
         if (documentsListItem?.isUploaded == false) {
             when {
                 documentsListItem!!.type.equals(Drivers_License, true) -> {
+                    println("===== openNextActivity :: Drivers_License")
                     val intent = Intent(requireActivity(), AddDLPhotoActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
                     startActivity(intent)
                 }
                 documentsListItem!!.type.equals(Co_Debtor_Drivers_License, true) -> {
+                    println("===== openNextActivity :: Co_Debtor_Drivers_License")
                     val intent = Intent(requireActivity(), AddDLPhotoActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
                     startActivity(intent)
                 }
                 documentsListItem!!.type.equals(Miscellaneous_Doucments, true) -> {
+                    println("===== openNextActivity :: Miscellaneous_Doucments")
                     val intent = Intent(requireActivity(), SubDocumentsActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
                     startActivity(intent)
                 }
                 documentsListItem!!.type.equals(Vehicle_Information, true) -> {
+                    println("===== openNextActivity :: Vehicle_Information")
                     val intent = Intent(requireActivity(), AddVehicleInfoScanActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
                     intent.putExtra("autoLoanType", autoLonType)
@@ -186,6 +190,7 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
                     startActivity(intent)
                 }
                 else -> {
+                    println("===== openNextActivity :: else ")
                     val intent = Intent(requireActivity(), AddDocumentPhotoActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
                     startActivity(intent)
@@ -205,16 +210,18 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
                 }
                 documentsListItem!!.type.equals(Miscellaneous_Doucments, true) -> {
                     val intent = Intent(requireActivity(), SubDocumentsActivity::class.java)
-                    intent.putExtra("documentsListItem", documentsListItem)
+                    intent.putExtra("documentsListItem",  documentsListItem)
                     startActivity(intent)
                 }
                 documentsListItem!!.type.equals(Vehicle_Information, true) -> {
+                    println("===== openNextActivity ::else ::  Vehicle_Information")
                     val intent =
                         Intent(requireActivity(), GetVehicleInfoDocumentsActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
                     startActivity(intent)
                 }
                 else -> {
+                    println("===== openNextActivity :: last else :: ")
                     val intent = Intent(requireActivity(), GetDocumentsActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
                     startActivity(intent)
@@ -361,13 +368,6 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
         dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog?.setCancelable(false)
         dialog?.setContentView(R.layout.youtube_dilog)
-//        dialog.window!!.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-//        val dialogBtn_remove = dialog.findViewById<TextView>(R.id.txtClose)
-//        dialogBtn_remove.setOnClickListener {
-//            dialog.dismiss()
-//            activity!!.finish()
-//        }
-        dialog?.show()
         dialog?.getWindow()?.setGravity(Gravity.TOP);
         val webView = dialog?.findViewById<WebView>(R.id.webview_tutorial)
         val img_cancel = dialog?.findViewById<ImageView>(R.id.img_cancel)
@@ -393,52 +393,16 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
             webView?.settings?.useWideViewPort = true
 
             when (it) {
-
                 0 -> {
-
-//                    val myYouTubeVideoUrl =
-//                        "https://www.youtube.com/embed/" + SharedData.getObject<ConfigurationMainResponse>(
-//                            ConstantUtils.Configuration_Object
-//                        )?.Derivers_Iic_video_id
-//
-//                    val dataUrl = "<html>" +
-//                            "<body>" +
-//                            "<iframe width=\"100%\" height=\"100%\" src=\"" + myYouTubeVideoUrl + "\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>" +
-//                            "</body>" +
-//                            "</html>"
-//                    webView?.loadData(dataUrl, "text/html", "utf-8")
-//                    val videoLinkEng = documentsListItem?.tutorialVideo?.en
-//                    if (videoLinkEng != null) {
-//                        webView?.loadUrl(videoLinkEng)
-//                    }
                     webView?.loadUrl(documentVideo?.en!!)
-
-
                 }
                 1 -> {
-//                    val myYouTubeVideoUrl =
-//                        "https://www.youtube.com/embed/" + SharedData.getObject<ConfigurationMainResponse>(
-//                            ConstantUtils.Configuration_Object
-//                        )?.Derivers_Iic_video_id_sp
-//
-//                    val dataUrl = "<html>" +
-//                            "<body>" +
-//                            "<iframe width=\"100%\" height=\"100%\" src=\"" + myYouTubeVideoUrl + "\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>" +
-//                            "</body>" +
-//                            "</html>"
-//                    webView?.loadData(dataUrl, "text/html", "utf-8"
-//                    val videoLinkSP = documentsListItem?.tutorialVideo?.sp
-//                    if (videoLinkSP != null) {
                     webView?.loadUrl(documentVideo?.sp!!)
-//                    }
                 }
-                else -> {}
             }
         }
-
         dialog?.setCancelable(true)
+        dialog?.show()
 
     }
-
-
 }

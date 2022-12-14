@@ -146,6 +146,10 @@
     <string name="ira_distributions">IRA\nDistributions:</string>
     <string name="step_by_step">Step-by-step Document Tutorial  </string>
     <string name="vin_number">VIN Number:</string>
+    <string name="see_tutorial">For <font color="#012BB3">tutorial</font> on <font color="#012BB3">how</font> to <font color="#012BB3">use</font> this <font color="#012BB3">scanner</font> see <font color="#012BB3">document</font> screen <font color="#012BB3">overview</font> video</string>
+    <string name="click_for_step_by_step_tutorial">Click for step by step tutorial</string>
+
+
     <string-array name="select_company_array">
         <item>a</item>
         <item>b</item>

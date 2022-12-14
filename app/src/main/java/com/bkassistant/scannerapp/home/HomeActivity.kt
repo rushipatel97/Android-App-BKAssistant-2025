@@ -76,7 +76,7 @@ class HomeActivity : BaseActivity(), NavController.OnDestinationChangedListener 
 
         val ret_init: Boolean = PaddleOCRNcnn().Init(assets)
         if (!ret_init) {
-            Log.e("HomeActivity", "paddleocrncnn Init failed")
+            Log.d("HomeActivity", "paddleocrncnn Init failed")
         }
 
         PaddleOCRNcnn().copyFiles(this);
@@ -245,34 +245,6 @@ class HomeActivity : BaseActivity(), NavController.OnDestinationChangedListener 
             e.printStackTrace()
 //            socketIO.connect()
         }
-    }
-
-
-    fun updatePopup(message: String?) {
-
-        val dialog: Dialog?
-        dialog = Dialog(this)
-        dialog.setContentView(R.layout.update_dialog)
-        dialog.show()
-        dialog.setCancelable(false)
-        val text_message = dialog.findViewById<TextView>(R.id.text_message)
-        text_message.setText(message)
-
-        val txt_later = dialog.findViewById<TextView>(R.id.txt_later)
-        txt_later.setOnClickListener {
-            dialog.cancel()
-        }
-
-        val txt_update = dialog.findViewById<TextView>(R.id.txt_update)
-        txt_update.setOnClickListener {
-            val appStoreIntent =
-                Intent(
-                    Intent.ACTION_VIEW,
-                    Uri.parse("https://play.google.com/store/apps/details?id=com.bkassistant.scannerapp")
-                )
-            startActivity(appStoreIntent)
-        }
-
     }
 
     private fun setFragmentController() {

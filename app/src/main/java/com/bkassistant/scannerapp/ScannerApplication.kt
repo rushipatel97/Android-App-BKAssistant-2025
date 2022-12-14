@@ -37,7 +37,7 @@ class ScannerApplication : Application() {
         MultiDex.install(this)
         SharedData.with(this)
         val configuration = DocumentScanner.Configuration()
-        configuration.imageQuality = 100
+        configuration.imageQuality = 20
         configuration.imageSize = 1000000 // 1 MB
         configuration.imageType = Bitmap.CompressFormat.JPEG
         DocumentScanner.init(this, configuration) // or simply DocumentScanner.init(this)

@@ -3,7 +3,6 @@ package com.bkassistant.scannerapp.documents.getdocument
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
 import com.androidnetworking.error.ANError
@@ -78,9 +77,7 @@ class GetDLDocumentsActivity : BaseActivity() {
     }
 
     private fun getDocumentDetailsWS() {
-
         showLoading()
-
         AndroidNetworking.upload(GET_DOCUMENT)
             .addMultipartParameter("document_type", documentsListItem?.type ?: "")
             .addHeaders(
@@ -118,12 +115,9 @@ class GetDLDocumentsActivity : BaseActivity() {
         }
     }
 
-
     @SuppressLint("SetTextI18n")
     private fun imageAdded(getDLDocument: GetDLDocument) {
-
         documentID = getDLDocument.id?.toString()!!
-
         Glide.with(this).load(getDLDocument.frontImage)
             .thumbnail(Glide.with(this).load(R.drawable.image_loader))
             .into(activityGetDocumentBinding.profileImage)
@@ -138,7 +132,6 @@ class GetDLDocumentsActivity : BaseActivity() {
         activityGetDocumentBinding.tvCity.text = getDLDocument.city
         activityGetDocumentBinding.tvState.text = getDLDocument.state
         activityGetDocumentBinding.tvZip.text = getDLDocument.zip
-        Log.e("ziper", getDLDocument.zip.toString())
         activityGetDocumentBinding.tvExpiryDate.text = getDLDocument.licenseExpiryDate
     }
 
@@ -164,9 +157,7 @@ class GetDLDocumentsActivity : BaseActivity() {
     }
 
     private fun deleteDocumentWS() {
-
         showLoading()
-
         AndroidNetworking.upload(DELETE_DOCUMENT)
             .addMultipartParameter("document_type", documentsListItem?.type ?: "")
             .addMultipartParameter("id", documentID)
@@ -203,5 +194,4 @@ class GetDLDocumentsActivity : BaseActivity() {
             }
         }
     }
-
 }

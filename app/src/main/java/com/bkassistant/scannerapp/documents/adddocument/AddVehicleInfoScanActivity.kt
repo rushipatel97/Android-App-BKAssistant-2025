@@ -49,13 +49,11 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
     var autoLoanTypes: AutoLoanTypes? = null
     var vinNumberText: String? = null
     var vehicleType: String? = null
-    private val LOG_TAG = "Text API"
     var spinnerPosition: Int? = null
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         activityVehicleInfoScanBinding = ActivityVehicleInfoScanBinding.inflate(layoutInflater)
         setContentView(activityVehicleInfoScanBinding.root)
 
@@ -148,7 +146,6 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
             // There are no request codes
             val data = result.data
             vinNumberText = data?.getStringExtra("qrcodescanner_result")
-
             activityVehicleInfoScanBinding.profileImage.text = "VIN Number\n\n$vinNumberText"
             imageAdded()
         }
@@ -243,10 +240,7 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
     }
 
     private fun uploadDetailsWS() {
-
         showLoading()
-        Log.e("vinNmber", vinNumberText.toString())
-        Log.e("vinNmber", documentsListItem?.type ?: "")
         AndroidNetworking.upload(UPDATE_DOCUMENT)
             .addMultipartParameter("vinNumber", vinNumberText)
             .addMultipartParameter("document_type", documentsListItem?.type ?: "")
@@ -301,16 +295,6 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
         webView?.settings?.layoutAlgorithm = WebSettings.LayoutAlgorithm.SINGLE_COLUMN
         webView?.settings?.loadWithOverviewMode = true
         webView?.settings?.useWideViewPort = true
-//        val myYouTubeVideoUrl = "https://www.youtube.com/embed/"+SharedData.getObject<ConfigurationMainResponse>(
-//            ConstantUtils.Configuration_Object
-//        )?.Vehical_info_video_id
-//
-//        val dataUrl = "<html>" +
-//                "<body>" +
-//                "<iframe width=\"100%\" height=\"100%\" src=\""+myYouTubeVideoUrl+"\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>"+
-//                "</body>" +
-//                "</html>"
-//        webView?.loadData(dataUrl, "text/html", "utf-8")
         if (documentsListItem?.tutorialVideo?.en != null) {
             webView?.loadUrl(documentsListItem?.tutorialVideo?.en!!)
         }
@@ -327,51 +311,23 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
             webView?.settings?.useWideViewPort = true
 
             when (it) {
-
                 0 -> {
-//
-//                    val myYouTubeVideoUrl = "https://www.youtube.com/embed/"+SharedData.getObject<ConfigurationMainResponse>(
-//                        ConstantUtils.Configuration_Object
-//                    )?.Vehical_info_video_id
-//
-//                    val dataUrl = "<html>" +
-//                            "<body>" +
-//                            "<iframe width=\"100%\" height=\"100%\" src=\""+myYouTubeVideoUrl+"\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>"+
-//                            "</body>" +
-//                            "</html>"
-//                    webView?.loadData(dataUrl, "text/html", "utf-8")
-
                     if (documentsListItem?.tutorialVideo?.en != null) {
                         webView?.loadUrl(documentsListItem?.tutorialVideo?.en!!)
                     }
-
                 }
                 1 -> {
-//                    val myYouTubeVideoUrl = "https://www.youtube.com/embed/"+SharedData.getObject<ConfigurationMainResponse>(
-//                        ConstantUtils.Configuration_Object
-//                    )?.Vehical_info_video_id_sp
-//
-//                    val dataUrl = "<html>" +
-//                            "<body>" +
-//                            "<iframe width=\"100%\" height=\"100%\" src=\""+myYouTubeVideoUrl+"\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>"+
-//                            "</body>" +
-//                            "</html>"
-//                    webView?.loadData(dataUrl, "text/html", "utf-8")
-
                     if (documentsListItem?.tutorialVideo?.sp != null) {
                         webView?.loadUrl(documentsListItem?.tutorialVideo?.sp!!)
                     }
                 }
-                else -> {}
             }
         }
         dialog.setCancelable(true)
-
     }
 
     override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
         spinnerPosition = position
-        Log.e("position", position.toString())
         if (position == 1) {
             vehicleType = autoLoanTypes?.currentAutoLoanStatement1?.replace(" ","_")
         } else if (position == 2) {
@@ -384,10 +340,7 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
             vehicleType = autoLoanTypes?.otherLoanStatement1?.replace(" ","_")
         } else if (position == 6) {
             vehicleType = autoLoanTypes?.otherLoanStatement2?.replace(" ","_")
-        } else {
-
         }
-        Log.e("vehicleType", vehicleType.toString())
     }
 
     override fun onNothingSelected(parent: AdapterView<*>?) {

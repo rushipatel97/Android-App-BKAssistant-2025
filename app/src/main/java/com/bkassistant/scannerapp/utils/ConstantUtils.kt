@@ -51,7 +51,14 @@ class ConstantUtils {
         val Current_Auto_Loan_Statement_5 = "Current_Auto_Loan_Statement_5"
         val Current_Auto_Loan_Statement_6 = "Current_Auto_Loan_Statement_6"
         val Current_Mortgage_Statement_1_1 = "Current_Mortgage_Statement_1_1"
-
+        val Debtor_Pay_Stubs = "Debtor_Pay_Stubs"
+        val Co_Debtor_Pay_Stubs = "Co_Debtor_Pay_Stubs"
+        val Vehicle_Registration = "Vehicle_Registration"
+        val W2_Last_Year = "W2_Last_Year"
+        val W2_Year_Before = "W2_Year_Before"
+        val Insurance_Documents = "Insurance_Documents"
+        val Other_Misc_Documents = "Other_Misc_Documents"
+        val BK_Questionnaire_edited = "BK Questionnaire edited"
 
 
         var PERMISSIONS = arrayOf(

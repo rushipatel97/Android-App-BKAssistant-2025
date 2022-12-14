@@ -75,9 +75,7 @@ class GetVehicleInfoDocumentsActivity : BaseActivity(), FetchDocumentsItemListen
     }
 
     private fun getDocumentDetailsWS() {
-
         showLoading()
-
         AndroidNetworking.upload(GET_DOCUMENT)
             .addMultipartParameter("document_type", documentsListItem?.type ?: "")
             .addHeaders(
@@ -116,7 +114,6 @@ class GetVehicleInfoDocumentsActivity : BaseActivity(), FetchDocumentsItemListen
     }
 
     private fun imageAdded(getDocument: List<GetDocument>) {
-
         documentSize = getDocument.size
         vehicleInformationDocumentsAdapter = VehicleInformationDocumentsAdapter(
             getDocument, this, this
@@ -154,9 +151,7 @@ class GetVehicleInfoDocumentsActivity : BaseActivity(), FetchDocumentsItemListen
     }
 
     private fun deleteDocumentWS() {
-
         showLoading()
-
         AndroidNetworking.upload(DELETE_DOCUMENT)
             .addMultipartParameter("document_type", documentsListItem?.type ?: "")
             .addMultipartParameter("id", documentID)

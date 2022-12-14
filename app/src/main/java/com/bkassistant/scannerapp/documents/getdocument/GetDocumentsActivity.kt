@@ -3,8 +3,6 @@ package com.bkassistant.scannerapp.documents.getdocument
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
-import android.webkit.WebSettings
-import android.webkit.WebView
 import androidx.recyclerview.widget.GridLayoutManager
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
@@ -25,7 +23,6 @@ import com.bkassistant.scannerapp.utils.ConstantUtils
 import com.bkassistant.scannerapp.utils.GET_DOCUMENT
 import com.bkassistant.scannerapp.utils.GridSpacingItemDecoration
 import com.bkassistant.scannerapp.utils.SharedData
-import com.google.android.material.bottomsheet.BottomSheetDialog
 
 
 /**
@@ -44,7 +41,6 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         activityGetDocumentsBinding = ActivityGetDocumentsBinding.inflate(layoutInflater)
         setContentView(activityGetDocumentsBinding.root)
 
@@ -52,6 +48,7 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
         if (intent.hasExtra("documentsListItem")) {
             documentsListItem =
                 intent.getSerializableExtra("documentsListItem") as DocumentListDatum?
+
             documentsListItem.let {
                 activityGetDocumentsBinding.titleName.text = documentsListItem!!.title
             }
@@ -59,7 +56,7 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
                     "Mortgage"
                 ) == true
             ) {
-                activityGetDocumentsBinding.addDocument.text = "Add Additiona Loan Documents"
+                activityGetDocumentsBinding.addDocument.text = "Add Additional Loan Documents"
             } else if (documentsListItem!!.title?.contains("Tax Return") == true) {
                 activityGetDocumentsBinding.addDocument.text = "Add Additional Tax Pages"
             } else if (documentsListItem!!.title?.contains("W2") == true) {
@@ -89,6 +86,7 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
         activityGetDocumentsBinding.addDocument.setOnClickListener {
             val intentAdd = Intent(this, AddDocumentPhotoActivity::class.java)
             intentAdd.putExtra("documentsListItem", documentsListItem)
+            intentAdd.putExtra("isFromGetDocument", true)
             startActivity(intentAdd)
         }
 
@@ -97,10 +95,7 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
         } else {
             showToast(resources.getString(R.string.internet_not_available))
         }
-
-
     }
-
 
     override fun onBackPressed() {
         val mainIntent = Intent(this, HomeActivity::class.java)
@@ -109,9 +104,7 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
     }
 
     private fun getDocumentDetailsWS() {
-
         showLoading()
-
         AndroidNetworking.upload(GET_DOCUMENT)
             .addMultipartParameter("document_type", documentsListItem?.type ?: "")
             .addHeaders(
@@ -151,7 +144,6 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
     }
 
     private fun imageAdded(getDocument: List<GetDocument>) {
-
         documentSize = getDocument.size
         fetchDocumentsAdapter = FetchDocumentsAdapter(
             getDocument, this, this
@@ -175,5 +167,4 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
         intentAdd.putExtra("documentSize", documentSize)
         startActivity(intentAdd)
     }
-
 }

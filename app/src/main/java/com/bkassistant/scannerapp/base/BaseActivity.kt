@@ -334,7 +334,9 @@ abstract class BaseActivity : AppCompatActivity() {
                     override fun onResponse(response: UpdateOCRResponse?) {
                         hideLoading()
                         responseOCRforautoloan(response)
-                        println("autoText" + response?.message.toString())
+                        println("=====autoText ::: " + response?.message.toString())
+                        println("=====autoText ::: " + response?.message.toString())
+                        println("=====autoText ::: " + response?.message.toString())
 
                     }
 
@@ -343,7 +345,7 @@ abstract class BaseActivity : AppCompatActivity() {
                         anError!!.message?.let { showToast(it) }
                     }
                 })
-        println("jsonobj" + jsonObject.toString())
+        println("=====jsonobj" + jsonObject.toString())
     }
 
 

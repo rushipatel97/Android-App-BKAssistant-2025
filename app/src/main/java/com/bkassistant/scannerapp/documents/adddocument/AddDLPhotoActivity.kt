@@ -26,21 +26,17 @@ import com.bkassistant.scannerapp.databinding.ActivityClickDlPhotoBinding
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.PERMISSIONS
 import com.bumptech.glide.Glide
+import com.google.android.gms.vision.Frame
+import com.google.android.gms.vision.text.TextRecognizer
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
-import com.tencent.paddleocrncnn.PaddleOCRNcnn
-import com.tencent.paddleocrncnn.Result
-import kotlinx.android.synthetic.main.fragment_questionnaire.*
 import org.opencv.android.Utils
 import org.opencv.core.Mat
-import org.opencv.core.Rect
 import org.opencv.imgproc.Imgproc
 import java.io.ByteArrayOutputStream
 import java.io.FileNotFoundException
-import java.util.*
 
 
 /**
@@ -54,19 +50,18 @@ class AddDLPhotoActivity : BaseActivity() {
     var outputFileUri: Uri? = null
 
     var documentsListItem: DocumentListDatum? = null
-    private val LOG_TAG = "Text API"
     val dialog: BottomSheetDialog? = null
-    val ocr_required = documentsListItem?.ocrNeeded
+
     var input_image = Mat()
 
-    var firstname : String? = ""
-    var lastname : String? = ""
-    var address : String? = ""
-    var city : String? = ""
-    var state : String? = ""
-    var zip : String? = ""
-    var license : String? = ""
-    var dob : String? = ""
+    var firstname: String? = ""
+    var lastname: String? = ""
+    var address: String? = ""
+    var city: String? = ""
+    var state: String? = ""
+    var zip: String? = ""
+    var license: String? = ""
+    var dob: String? = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -106,9 +101,16 @@ class AddDLPhotoActivity : BaseActivity() {
 
         recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
 
+        Log.d("=====","documentsListItem?.sampleImg :: "+documentsListItem?.sampleImg.toString())
+
 //      sample image
-        Glide.with(this).load(documentsListItem?.sampleImg)
+        //Harshid
+        /*Glide.with(this).load(documentsListItem?.sampleImg)
+            .into(activityClickPhotoBinding.sampleDlImg)*/
+
+        Glide.with(this).load(R.drawable.front_of_dl)
             .into(activityClickPhotoBinding.sampleDlImg)
+
 
         activityClickPhotoBinding.videoImg.setOnClickListener {
 
@@ -135,16 +137,6 @@ class AddDLPhotoActivity : BaseActivity() {
         webView?.settings?.layoutAlgorithm = WebSettings.LayoutAlgorithm.SINGLE_COLUMN
         webView?.settings?.loadWithOverviewMode = true
         webView?.settings?.useWideViewPort = true
-//        val myYouTubeVideoUrl = "https://www.youtube.com/embed/"+SharedData.getObject<ConfigurationMainResponse>(
-//            ConstantUtils.Configuration_Object
-//        )?.app_tutorial_video_id
-//
-//        val dataUrl = "<html>" +
-//                "<body>" +
-//                "<iframe width=\"100%\" height=\"100%\" src=\""+myYouTubeVideoUrl+"\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>"+
-//                "</body>" +
-//                "</html>"
-//        webView?.loadData(dataUrl, "text/html", "utf-8")
         if (documentsListItem?.tutorialVideo?.en != null) {
             webView?.loadUrl(documentsListItem?.tutorialVideo?.en!!)
         }
@@ -160,54 +152,22 @@ class AddDLPhotoActivity : BaseActivity() {
             webView?.settings?.useWideViewPort = true
 
             when (it) {
-
                 0 -> {
-
-//                    val myYouTubeVideoUrl = "https://www.youtube.com/embed/"+SharedData.getObject<ConfigurationMainResponse>(
-//                        ConstantUtils.Configuration_Object
-//                    )?.app_tutorial_video_id
-//
-//                    val dataUrl = "<html>" +
-//                            "<body>" +
-//                            "<iframe width=\"100%\" height=\"100%\" src=\""+myYouTubeVideoUrl+"\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>"+
-//                            "</body>" +
-//                            "</html>"
-//                    webView?.loadData(dataUrl, "text/html", "utf-8")
                     if (documentsListItem?.tutorialVideo?.en != null) {
                         webView?.loadUrl(documentsListItem?.tutorialVideo?.en!!)
                     }
-
                 }
                 1 -> {
-//                    val myYouTubeVideoUrl = "https://www.youtube.com/embed/"+SharedData.getObject<ConfigurationMainResponse>(
-//                        ConstantUtils.Configuration_Object
-//                    )?.app_tutorial_video_id_sp
-//
-//                    val dataUrl = "<html>" +
-//                            "<body>" +
-//                            "<iframe width=\"100%\" height=\"100%\" src=\""+myYouTubeVideoUrl+"\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>"+
-//                            "</body>" +
-//                            "</html>"
-//                    webView?.loadData(dataUrl, "text/html", "utf-8")
                     if (documentsListItem?.tutorialVideo?.sp != null) {
                         webView?.loadUrl(documentsListItem?.tutorialVideo?.sp!!)
                     }
                 }
-                else -> {}
             }
         }
-
-
         dialog.setCancelable(true)
     }
 
-
-    override fun onBackPressed() {
-        finish()
-    }
-
     private fun validations(): Boolean {
-
         if (outputFileUri == null) {
             showToast(resources.getString(R.string.upload_photo))
             return false
@@ -237,117 +197,52 @@ class AddDLPhotoActivity : BaseActivity() {
                     val bitmap = it?.let { decodeBitmapUri(this, it) }
                     val bmOptions = BitmapFactory.Options()
                     val byteArrayOutputStream = ByteArrayOutputStream()
-                    bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream)
+                    bitmap?.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream)
                     Log.e("TAG", "INPUT IMAGE: $input_image")
                     Utils.bitmapToMat(bitmap, input_image)
-                    if (input_image.channels() == 4)
-                    {
+                    if (input_image.channels() == 4) {
                         Imgproc.cvtColor(input_image, input_image, Imgproc.COLOR_RGBA2BGR)
                     }
-                    val field_results: Array<Result> = PaddleOCRNcnn().FieldDetection(input_image.nativeObj, 416, 416, 1)
-                    for (r in field_results) {
-                        var left = r.left
-                        var top = r.top
-                        var right = r.right
-                        var bottom = r.bot
-                        var field_image = Mat(input_image, Rect(left, top, right - left, bottom - top))
-                        val conf = Bitmap.Config.ARGB_8888 // see other conf types
-                        val field_bitmap = Bitmap.createBitmap(field_image.cols(), field_image.rows(), conf) // this creates a MUTABLE bitmap
-                        Utils.matToBitmap(field_image, field_bitmap)
-                        val objects: Array<PaddleOCRNcnn.Obj> = PaddleOCRNcnn().Detect(field_bitmap, false)
-                        var result = ""
-                        for (o in objects)
-                        {
-                            result += o.label + " "
-                        }
-                        if (r.label.equals("firstname"))
-                            firstname = result.replace("FN", "").replace("LN", "").replace("EN", "")
-                        else if (r.label.equals("lastname"))
-                            lastname = result.replace("FN", "").replace("LN", "").replace("EN", "")
-                        else if (r.label.equals("dateofbirth"))
-                            dob = result.replace("DOB", "").replace("DOR", "")
-                        else if (r.label.equals("address"))
-                            address = result
-                        else if (r.label.equals("city"))
-                            city = result
-                        else if (r.label.equals("state"))
-                            state = result
-                        else if (r.label.equals("zip"))
-                            zip = result
-                        else if (r.label.equals("license"))
-                            license = result.replace("DL", "").replace("DU", "")
-                    }
-                    readTextAPI(documentsListItem?.type, firstname + " " + lastname + " " + address + " " +
-                            city + " " + state + " " + zip + " " + dob + " " + license)
-//                    if (ocr_required == true) {
-//                        try {
-//                            val bitmap: Bitmap? = it?.let { decodeBitmapUri(this, it) }
-//                            //                        readTextFromImage(bitmap!!)
-//
-//                            val options = FirebaseVisionCloudDocumentRecognizerOptions.Builder()
-//                                .setLanguageHints(Arrays.asList("en", "hi"))
-//                                .build()
-//                            val image = FirebaseVisionImage.fromBitmap(bitmap!!)
-//
-//                            val detector: FirebaseVisionDocumentTextRecognizer =
-//                                FirebaseVision.getInstance()
-//                                    .getCloudDocumentTextRecognizer(options)
-//                            val result = detector.processImage(image)
-//                                .addOnSuccessListener { firebaseVisionDocumentText ->
-//                                    println("Result is ${firebaseVisionDocumentText.text}")
-//
-//                                    val resultText = firebaseVisionDocumentText.text
-//                                    val sample = resultText
-//                                    val chars = sample.toCharArray()
-//                                    val sb = StringBuilder()
-//                                    for (c in chars) {
-//                                        if (Character.isDigit(c)) {
-//                                            sb.append(c)
-//                                        }
-//                                    }
-//                                    println("Number is ${sb}")
-//                                    /*for (block in firebaseVisionDocumentText.blocks) {
-//                                                        val blockText = block.text
-//                                                        val blockConfidence = block.confidence
-//                                                        val blockRecognizedLanguages = block.recognizedLanguages
-//                                                        println("blocktext $blockText")
-//                                                        for (paragraph in block.paragraphs) {
-//                                                            val paragraphText: String = paragraph.getText()
-//                                                            val paragraphConfidence: Float = paragraph.getConfidence()!!
-//                                                            val paragraphRecognizedLanguages: List<RecognizedLanguage> =
-//                                                                paragraph.getRecognizedLanguages()
-//                                                            println("paragraphText $paragraphText")
-//                                                            for (word in paragraph.getWords()) {
-//                                                                val wordText = word.text
-//                                                                val wordConfidence = word.confidence
-//                                                                val wordRecognizedLanguages = word.recognizedLanguages
-//                                                                println("wordText $wordText")
-//                                                                for (symbol in word.symbols) {
-//                                                                    val symbolText = symbol.text
-//                                                                    val symbolConfidence = symbol.confidence
-//                                                                    val symbolRecognizedLanguages =
-//                                                                        symbol.recognizedLanguages
-//                    //                                                println("symbolText $symbolText")
-//                                                                }
-//                                                            }
-//                                                        }
-//                                                    }*/
-//                                    readTextAPI(documentsListItem?.type, sb.toString())
-//                                    // Task completed successfully
-//                                    // ...
-//                                }
-//                                .addOnFailureListener { e ->
-//                                    // Task failed with an exception
-//                                    // ...
-//                                }
-//
-//                        } catch (e: Exception) {
-//                            Toast.makeText(this, "Failed to load Image", Toast.LENGTH_SHORT)
-//                                .show()
-//                            Log.e(LOG_TAG, e.toString())
-//                        }
-//                    }
+                    //Harshid
 
+                    val textRecognizer = TextRecognizer.Builder(
+                        applicationContext
+                    ).build()
+                    val newBitmap = bitmap
+                    newBitmap?.compress(
+                        Bitmap.CompressFormat.JPEG,
+                        50,
+                        ByteArrayOutputStream()
+                    )
+
+                    val textBlocks = textRecognizer.detect(Frame.Builder().setBitmap(newBitmap).build())
+                    for (i in 0 until textBlocks.size()) {
+                        val textBlock = textBlocks[textBlocks.keyAt(i)]
+                        if (textBlock.value.equals("firstname"))
+                            firstname = textBlock.value.replace("FN", "").replace("LN", "")
+                                .replace("EN", "")
+                        else if (textBlock.value.equals("lastname"))
+                            lastname = textBlock.value.replace("FN", "").replace("LN", "")
+                                .replace("EN", "")
+                        else if (textBlock.value.equals("dateofbirth"))
+                            dob = textBlock.value.replace("DOB", "").replace("DOR", "")
+                        else if (textBlock.value.equals("address"))
+                            address = textBlock.value
+                        else if (textBlock.value.equals("city"))
+                            city = textBlock.value
+                        else if (textBlock.value.equals("state"))
+                            state = textBlock.value
+                        else if (textBlock.value.equals("zip"))
+                            zip = textBlock.value
+                        else if (textBlock.value.equals("license"))
+                            license = textBlock.value.replace("DL", "").replace("DU", "")
+                    }
+                    // End of Harshid
+
+                    readTextAPI(
+                        documentsListItem?.type, firstname + " " + lastname + " " + address + " " +
+                                city + " " + state + " " + zip + " " + dob + " " + license
+                    )
                     activityClickPhotoBinding.profileImage.setImageURI(outputFileUri)
                     imageAdded()
                 }
@@ -443,49 +338,6 @@ class AddDLPhotoActivity : BaseActivity() {
         activityClickPhotoBinding.sampleDlImg.visibility = View.VISIBLE
     }
 
-//    private fun viewadded() {
-//        activityClickPhotoBinding.profileImage.visibility = View.GONE
-//        activityClickPhotoBinding.bottomDetails.visibility = View.GONE
-//        activityClickPhotoBinding.addImage.visibility = View.VISIBLE
-//        activityClickPhotoBinding.sampleDlImg.visibility = View.VISIBLE
-//    }
-
-    private fun readTextFromImage(bitmap: Bitmap) {
-        if (bitmap != null) {
-
-
-            val image = InputImage.fromBitmap(bitmap, 0)
-            val result = recognizer?.process(image)
-                ?.addOnSuccessListener { visionText ->
-                    val resultText = visionText.text
-                    for (block in visionText.textBlocks) {
-                        val blockText = block.text
-                        val blockCornerPoints = block.cornerPoints
-                        val blockFrame = block.boundingBox
-                        for (line in block.lines) {
-                            val lineText = line.text
-                            val lineCornerPoints = line.cornerPoints
-                            val lineFrame = line.boundingBox
-                            for (element in line.elements) {
-                                val elementText = element.text
-                                val elementCornerPoints = element.cornerPoints
-                                val elementFrame = element.boundingBox
-                            }
-                        }
-                    }
-
-//                    readTextAPI(resultText)
-                    Log.e("resulttextmessage", "readTextFromImage: " + resultText)
-                }?.addOnFailureListener { e ->
-                    e.printStackTrace()
-                }
-        } else {
-
-        }
-
-    }
-
-
     @Throws(FileNotFoundException::class)
     private fun decodeBitmapUri(ctx: Context, uri: Uri): Bitmap {
         val targetW = 600
@@ -503,24 +355,4 @@ class AddDLPhotoActivity : BaseActivity() {
                 .openInputStream(uri), null, bmOptions
         )!!
     }
-
-/*
-
-    override fun onInitializationSuccess(
-        provider: YouTubePlayer.Provider,
-        player: YouTubePlayer,
-        wasRestored: Boolean,
-    ) {
-
-    }
-
-    override fun onInitializationFailure(
-        provider: YouTubePlayer.Provider,
-        result: YouTubeInitializationResult,
-    ) {
-            showToast("Error in loading the video")
-
-    }
-*/
-
 }

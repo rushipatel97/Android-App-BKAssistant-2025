@@ -27,15 +27,20 @@ class AppScanActivity: ScanActivity() {
     override fun onSuccess(scannerResults: ScannerResults) {
         val fileList = ArrayList<File>()
         fileList.clear()
-        scannerResults.croppedImageFile?.let { fileList.add(it) }
-        Log.e("file list pedro = ","$fileList")
-        if (fileList.size > 0) {
-            val savedUri = Uri.fromFile(fileList[0])
-            val returnIntent = Intent()
-            returnIntent.putExtra("filepath", savedUri.toString())
-            setResult(RESULT_OK, returnIntent)
-            finish()
+        try {
+            scannerResults.croppedImageFile?.let { fileList.add(it) }
+            Log.e("====file list pedro = ","$fileList")
+            if (fileList.size > 0) {
+                val savedUri = Uri.fromFile(fileList[0])
+                val returnIntent = Intent()
+                returnIntent.putExtra("filepath", savedUri.toString())
+                setResult(RESULT_OK, returnIntent)
+                finish()
+            }
+        }catch (e:Exception){
+            e.printStackTrace()
         }
+
     }
 
     override fun onClose() {

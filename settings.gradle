@@ -1,8 +1,10 @@
-pluginManagement {
+/*pluginManagement {
     repositories {
         gradlePluginPortal()
         google()
         mavenCentral()
+        maven { url "https://jitpack.io" }
+       
     }
 }
 dependencyResolutionManagement {
@@ -12,8 +14,9 @@ dependencyResolutionManagement {
         mavenCentral()
         maven { url "https://jitpack.io" }
         jcenter()
+
     }
-}
+}*/
 
 rootProject.name = "BkAssistance"
 include ':app'
@@ -21,3 +24,4 @@ include ':app'
 include ':keyboardvisibilityevent'
 include ':youtube-player-view'
 include ':opencv'
+include ':DocumentScanner'

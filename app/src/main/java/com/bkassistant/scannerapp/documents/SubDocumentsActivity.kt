@@ -78,10 +78,12 @@ class SubDocumentsActivity : BaseActivity(), DocumentsListItemListener {
 
     private fun openNextActivity() {
         if (documentsListItem?.isUploaded == false) {
+            println("===== openNextActivity :: isUploaded :: false")
             val intent = Intent(this, AddDocumentPhotoActivity::class.java)
             intent.putExtra("documentsListItem", documentsListItem)
             startActivity(intent)
         } else {
+            println("===== openNextActivity :: isUploaded :: true")
             val intent = Intent(this, GetDocumentsActivity::class.java)
             intent.putExtra("documentsListItem", documentsListItem)
             startActivity(intent)

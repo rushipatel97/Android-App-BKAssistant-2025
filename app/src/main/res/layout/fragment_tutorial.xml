@@ -51,70 +51,72 @@
             android:id="@+id/textView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/margin_40"
             android:fontFamily="@font/bradley_hand"
             android:gravity="center"
             android:text="Welcome to the"
             android:textColor="@color/black"
             android:textSize="@dimen/text_size_18"
             android:textStyle="bold"
-            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintBottom_toTopOf="@+id/tutorial_text"
             app:layout_constraintEnd_toStartOf="@+id/textView2"
             app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintStart_toStartOf="parent" />
 
         <TextView
             android:id="@+id/textView2"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/margin_40"
             android:fontFamily="@font/bradley_hand"
             android:gravity="center"
             android:text=" bkquestionnaire.com"
             android:textColor="@color/main_color"
             android:textSize="@dimen/text_size_18"
             android:textStyle="bold"
+            app:layout_constraintBottom_toTopOf="@+id/tutorial_text"
             app:layout_constraintEnd_toStartOf="@+id/textView3"
             app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toEndOf="@+id/textView"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintStart_toEndOf="@+id/textView" />
 
 
         <TextView
             android:id="@+id/textView3"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/margin_40"
             android:fontFamily="@font/bradley_hand"
             android:text=" APP"
             android:textColor="@color/black"
             android:textSize="@dimen/text_size_18"
             android:textStyle="bold"
+            app:layout_constraintBottom_toTopOf="@+id/tutorial_text"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toEndOf="@+id/textView2"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintStart_toEndOf="@+id/textView2" />
 
         <TextView
             android:id="@+id/tutorial_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_36"
+            android:layout_marginBottom="@dimen/margin_40"
             android:gravity="center"
             android:text="@string/tutorial_text"
-            android:textColor="@color/black"
+            android:textColor="@color/dark_grey_text_color"
             android:textSize="@dimen/text_size_14"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintBottom_toTopOf="@+id/segment" />
 
         <LinearLayout
             android:id="@+id/segment"
             android:layout_width="@dimen/margin_200"
             android:layout_height="@dimen/margin_50"
             android:layout_gravity="end"
-            android:layout_marginTop="@dimen/margin_50"
             android:layout_marginRight="@dimen/margin_20"
+            android:layout_marginBottom="@dimen/margin_40"
             android:orientation="horizontal"
             app:layout_constraintBottom_toTopOf="@+id/tutorial_webview"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/tutorial_text">
+            app:layout_constraintEnd_toEndOf="parent">
 
             <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
                 android:id="@+id/segment_group_medicine"
@@ -162,13 +164,13 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-<!--                <kr.co.prnd.YouTubePlayerView-->
-<!--                    android:id="@+id/you_tube_player_view"-->
-<!--                    android:layout_width="match_parent"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:visibility="gone"-->
-<!--                    app:layout_constraintBottom_toBottomOf="parent"-->
-<!--                    app:layout_constraintTop_toTopOf="parent" />-->
+        <!--                <kr.co.prnd.YouTubePlayerView-->
+        <!--                    android:id="@+id/you_tube_player_view"-->
+        <!--                    android:layout_width="match_parent"-->
+        <!--                    android:layout_height="wrap_content"-->
+        <!--                    android:visibility="gone"-->
+        <!--                    app:layout_constraintBottom_toBottomOf="parent"-->
+        <!--                    app:layout_constraintTop_toTopOf="parent" />-->
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

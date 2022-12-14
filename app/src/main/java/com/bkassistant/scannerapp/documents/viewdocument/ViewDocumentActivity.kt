@@ -97,9 +97,7 @@ class ViewDocumentActivity : BaseActivity() {
     }
 
     private fun deleteDocumentWS() {
-
         showLoading()
-
         AndroidNetworking.upload(DELETE_DOCUMENT)
             .addMultipartParameter("document_type", documentsListItem?.type ?: "")
             .addMultipartParameter("id", documentID)
