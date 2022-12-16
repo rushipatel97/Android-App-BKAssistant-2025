@@ -215,13 +215,14 @@ abstract class BaseActivity : AppCompatActivity() {
         social_security_number: String?,
         has_security_number: String?
     ) {
-        println("document_type = [${document_type}], social_security_number = [${social_security_number}], has_security_number = [${has_security_number}]")
+        println("====document_type = [${document_type}], social_security_number = [${social_security_number}], has_security_number = [${has_security_number}]")
         var jsonObject = JSONObject()
         jsonObject.put("document_type", document_type)
         jsonObject.put("social_security_number", social_security_number)
         jsonObject.put("has_security_number", has_security_number)
 
         if (social_security_number!!.length == 9) {
+            Log.e("===readTextAPIforSSN", " iff ")
             AndroidNetworking.post(UPLOAD_OCR)
                 .addJSONObjectBody(jsonObject)
                 .addUrlEncodeFormBodyParameter("social_security_number", social_security_number)
@@ -235,7 +236,7 @@ abstract class BaseActivity : AppCompatActivity() {
                 .build()
                 .getAsJSONObject(object : JSONObjectRequestListener {
                     override fun onResponse(response: JSONObject?) {
-                        Log.e("Text", "onResponse: " + response.toString())
+                        Log.e("===Text", "onResponse: " + response.toString())
                     }
 
                     override fun onError(anError: ANError?) {
@@ -243,9 +244,10 @@ abstract class BaseActivity : AppCompatActivity() {
                         anError!!.message?.let { showToast(it) }
                     }
                 })
-            Log.e("SSNNNN", "onResponse: " + social_security_number.toString())
+            Log.e("===SSNNNN", "onResponse: " + social_security_number.toString())
         }
         if (social_security_number.length < 9) {
+            Log.e("===readTextAPIforSSN", "second iff ")
             AndroidNetworking.post(UPLOAD_OCR)
                 .addJSONObjectBody(jsonObject)
                 .addUrlEncodeFormBodyParameter("social_security_number", social_security_number)
@@ -263,12 +265,12 @@ abstract class BaseActivity : AppCompatActivity() {
                         override fun onResponse(response: UpdateOCRResponse?) {
                             hideLoading()
                             responseOCR(response, social_security_number)
-                            println("LqoginResponse${response.toString()}")
+                            println("====LqoginResponse${response.toString()}")
                         }
 
                         override fun onError(anError: ANError) {
                             hideLoading()
-                            println("LowginResponsee${anError.message}")
+                            println("===LowginResponsee${anError.message}")
                             anError.message?.let { showToast(it) }
                         }
                     })

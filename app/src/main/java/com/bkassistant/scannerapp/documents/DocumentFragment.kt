@@ -159,30 +159,25 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
     }
 
     private fun openNextActivity() {
-        println("===== openNextActivity ::type ::  "+documentsListItem!!.type)
 
         if (documentsListItem?.isUploaded == false) {
             when {
                 documentsListItem!!.type.equals(Drivers_License, true) -> {
-                    println("===== openNextActivity :: Drivers_License")
                     val intent = Intent(requireActivity(), AddDLPhotoActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
                     startActivity(intent)
                 }
                 documentsListItem!!.type.equals(Co_Debtor_Drivers_License, true) -> {
-                    println("===== openNextActivity :: Co_Debtor_Drivers_License")
                     val intent = Intent(requireActivity(), AddDLPhotoActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
                     startActivity(intent)
                 }
                 documentsListItem!!.type.equals(Miscellaneous_Doucments, true) -> {
-                    println("===== openNextActivity :: Miscellaneous_Doucments")
                     val intent = Intent(requireActivity(), SubDocumentsActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
                     startActivity(intent)
                 }
                 documentsListItem!!.type.equals(Vehicle_Information, true) -> {
-                    println("===== openNextActivity :: Vehicle_Information")
                     val intent = Intent(requireActivity(), AddVehicleInfoScanActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
                     intent.putExtra("autoLoanType", autoLonType)
@@ -190,7 +185,6 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
                     startActivity(intent)
                 }
                 else -> {
-                    println("===== openNextActivity :: else ")
                     val intent = Intent(requireActivity(), AddDocumentPhotoActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
                     startActivity(intent)
@@ -210,7 +204,7 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
                 }
                 documentsListItem!!.type.equals(Miscellaneous_Doucments, true) -> {
                     val intent = Intent(requireActivity(), SubDocumentsActivity::class.java)
-                    intent.putExtra("documentsListItem",  documentsListItem)
+                    intent.putExtra("documentsListItem", documentsListItem)
                     startActivity(intent)
                 }
                 documentsListItem!!.type.equals(Vehicle_Information, true) -> {
@@ -221,11 +215,13 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
                     startActivity(intent)
                 }
                 else -> {
-                    println("===== openNextActivity :: last else :: ")
+
                     val intent = Intent(requireActivity(), GetDocumentsActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
+                    intent.putExtra("autoLoan_documents_temp_list", autoLoan_documents_temp_list)
                     startActivity(intent)
                 }
+
             }
         }
     }
@@ -329,11 +325,15 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
                 })
     }
 
+    var autoLoan_documents_temp_list: ArrayList<DocumentListDatum>? = ArrayList()
+
     private fun successDocumentsListAPI(response: DocumentsMainResponse?) {
         response?.let {
             if (response.status) {
                 documentVideo = response.data?.documents?.document_video
                 autoLonType = response.data?.documents?.autoLoanTypes
+                autoLoan_documents_temp_list!!.addAll(response.data!!.documents!!.list!!)
+
                 response.data?.let {
                     documentsListAdapter = response.data!!.documents?.list?.let { it1 ->
                         DocumentsListAdapter(

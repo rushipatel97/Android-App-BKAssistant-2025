@@ -41,6 +41,7 @@ public class DriverLicense {
      */
     public String getFirstName() {
         String firstName = dataHash.get("FirstName");
+        String name1 = dataHash.get("Name");
         if (firstName != null && !firstName.isEmpty()) {
             firstName = firstName.trim();
         } else {
@@ -77,17 +78,20 @@ public class DriverLicense {
      */
     public String getLastName() {
         String lastName = dataHash.get("LastName");
+
         if (lastName != null && !lastName.isEmpty()) {
             lastName = lastName.trim();
         } else {
             String name = dataHash.get("Name");
             if (name != null && !name.isEmpty()) {
-                String[] nameTokens = name.split(" ");
+                /*String[] nameTokens = name.split(" ");
                 if (nameTokens.length == 1) {
                     lastName = "";
                 } else {
+                    Log.d("====","DriverLicence :getLastName :: nameTokens :: "+nameTokens[nameTokens.length - 1]);
                     lastName = nameTokens[nameTokens.length - 1].trim();
-                }
+                }*/
+                lastName=name;
             } else {
                 lastName = "";
             }
@@ -269,7 +273,7 @@ public class DriverLicense {
      * @return DOB
      */
     public Calendar getDOB() {
-        Calendar calendar = null;
+        Calendar calendar =  Calendar.getInstance();
         String dob = dataHash.get("DOB");
         if (dob != null && !dob.isEmpty()) {
             calendar = parseDate(dob);
@@ -285,7 +289,7 @@ public class DriverLicense {
      * @return LicenseIssuedDate
      */
     public Calendar getLicenseIssuedDate() {
-        Calendar calendar = null;
+        Calendar calendar = Calendar.getInstance();
         String licenseIssuedDate = dataHash.get("LicenseIssuedDate");
         if (licenseIssuedDate != null && !licenseIssuedDate.isEmpty()) {
             calendar = parseDate(licenseIssuedDate);
@@ -301,7 +305,7 @@ public class DriverLicense {
      * @return LicenseExpirationDate
      */
     public Calendar getLicenseExpirationDate() {
-        Calendar calendar = null;
+        Calendar calendar = Calendar.getInstance();
         String licenseExpirationDate = dataHash.get("LicenseExpirationDate");
         if (licenseExpirationDate != null && !licenseExpirationDate.isEmpty()) {
             calendar = parseDate(licenseExpirationDate);

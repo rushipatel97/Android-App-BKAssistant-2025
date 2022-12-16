@@ -189,17 +189,15 @@ class BarcodePreviewActivity : BaseActivity() {
                 val intent = result.data
                 val extras = intent?.extras
                 textData = extras?.getString("qrcodescanner_result", "") ?: ""
-                Log.e("test","test"+extras)
 
                 textData.let {
-                    val license = DriverLicense(textData)
                     try{
+                        val license = DriverLicense(textData)
                         imageAdded(license)
                     }catch (e:Exception){
-                        Toast.makeText(this,e.localizedMessage.toString(),Toast.LENGTH_SHORT).show()
+                        e.printStackTrace()
+                        //Toast.makeText(this,e.localizedMessage, Toast.LENGTH_SHORT).show()
                     }
-
-
                 }
             }
             else{
@@ -294,7 +292,9 @@ class BarcodePreviewActivity : BaseActivity() {
             activityPreviewBarcodeBinding.profileImage.setImageURI(outputFileUri)
             activityPreviewBarcodeBinding.profileImage.visibility = View.VISIBLE
         }
-        if(license.lastName.isEmpty() || formatDate(license.dob)!!.isEmpty() || license.driverLicenseNumber.isEmpty() ||
+
+
+        if(license.driverLicenseNumber.isEmpty() ||
                 license.address.isEmpty()|| license.city.isEmpty()||license.state.isEmpty()||license.zipCode.isEmpty()|| formatDate(license.licenseIssuedDate)!!.isEmpty() ||
                 formatDate(license.licenseExpirationDate)!!.isEmpty()) {
             Toast.makeText(this,"Please scan the QR code properly", Toast.LENGTH_SHORT).show()

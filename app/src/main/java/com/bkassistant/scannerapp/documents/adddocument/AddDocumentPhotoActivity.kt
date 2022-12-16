@@ -109,6 +109,19 @@ class AddDocumentPhotoActivity : BaseActivity() {
             documentsListItem.let {
                 activityClickDocumentPhotoBinding.titleName.text = documentsListItem!!.title
             }
+
+            if (documentsListItem!!.type!!.contains("Auto_Loan")||documentsListItem!!.type!!.contains("Other_Loan")
+                || documentsListItem!!.type!!.contains("Mortgage_Statement")){
+
+                if (!documentsListItem!!.title.equals(documentsListItem!!.type.toString().replace("_"," "))){
+                    if(documentsListItem!!.type!!.contains("Mortgage_Statement")){
+                        val temp = documentsListItem!!.type.toString().replace("_"," ")
+                        activityClickDocumentPhotoBinding.titleName.text = temp.substring(0,temp.length-1) +"of "+temp.substring(temp.length-1)
+                    }else{
+                        activityClickDocumentPhotoBinding.titleName.text = documentsListItem!!.type.toString().replace("_"," ")
+                    }
+                }
+            }
         }
         isFromGetDocument = false
         if (intent.hasExtra("isFromGetDocument")) {
@@ -123,6 +136,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
             viewadded()
         }
 
+        Log.d("====","AddDocumentPhotoActivity :: type : "+documentsListItem!!.type)
         when {
             documentsListItem!!.type.equals(Last_Year_Tax_Returns, true) -> {
                 activityClickDocumentPhotoBinding.pleaseUpload.setText(R.string.please_upload_this_document_shown_above_first)
@@ -156,8 +170,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
             documentsListItem!!.type?.contains("Auto_Loan") == true || documentsListItem!!.type?.contains(
                 "Other_Loan"
             ) == true -> {
-                activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility =
-                    View.VISIBLE
+                activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility = View.VISIBLE
                 showSelectCompanyDropdown()
                 activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.VISIBLE
                 activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.GONE
@@ -425,8 +438,18 @@ class AddDocumentPhotoActivity : BaseActivity() {
         activityClickDocumentPhotoBinding.videoImg.setOnClickListener {
             bottomsheetDilog()
         }
-        Glide.with(this).load(documentsListItem?.sampleImg)
-            .into(activityClickDocumentPhotoBinding.sampleDlImg)
+        Prior_Year_Tax_Returns
+        if(documentsListItem!!.type.equals(Social_Security_Card)||documentsListItem!!.type.equals(Co_Debtor_Social_Security_Card)){
+            Glide.with(this).load(R.drawable.img_thumb_social_security_card_image).into(activityClickDocumentPhotoBinding.sampleDlImg)
+        }else if(documentsListItem!!.type.equals(W2_Last_Year)||documentsListItem!!.type.equals(
+                W2_Year_Before)){
+            Glide.with(this).load(R.drawable.img_thumb_w_2).into(activityClickDocumentPhotoBinding.sampleDlImg)
+        }else if(documentsListItem!!.type.equals(Prior_Year_Tax_Returns) ||documentsListItem!!.type.equals(Last_Year_Tax_Returns)){
+            Glide.with(this).load(R.drawable.img_prior_year_tax_returns).into(activityClickDocumentPhotoBinding.sampleDlImg)
+        }else{
+            Glide.with(this).load(documentsListItem?.sampleImg)
+                .into(activityClickDocumentPhotoBinding.sampleDlImg)
+        }
     }
 
     private fun submitDocumentPopup(string: String, editedSSN: String) {
@@ -1033,24 +1056,24 @@ class AddDocumentPhotoActivity : BaseActivity() {
             }
             documentsListItem!!.type.equals(Prior_Year_Tax_Returns, true) -> {
                 activityClickDocumentPhotoBinding.apply {
-                    lastPriorTaxYearLayout.visibility = View.VISIBLE
-                    lastPriorTaxWagesSalaryLayout.visibility = View.VISIBLE
-                    lastPriorTaxExcemptInterestLayout.visibility = View.VISIBLE
-                    lastPriorTaxQualifiedDividendsLayout.visibility = View.VISIBLE
-                    lastPriorTaxIraDistributionsLayout.visibility = View.VISIBLE
-                    lastPriorTaxPensionsAndAnnuitiesLayout.visibility = View.VISIBLE
-                    lastPriorTaxSocialSecurityBenefitsLayout.visibility = View.VISIBLE
+                    lastPriorTaxYearLayout.visibility = View.GONE
+                    lastPriorTaxWagesSalaryLayout.visibility = View.GONE
+                    lastPriorTaxExcemptInterestLayout.visibility = View.GONE
+                    lastPriorTaxQualifiedDividendsLayout.visibility = View.GONE
+                    lastPriorTaxIraDistributionsLayout.visibility = View.GONE
+                    lastPriorTaxPensionsAndAnnuitiesLayout.visibility = View.GONE
+                    lastPriorTaxSocialSecurityBenefitsLayout.visibility = View.GONE
                 }
             }
             documentsListItem!!.type!!.equals(Last_Year_Tax_Returns, true) -> {
                 activityClickDocumentPhotoBinding.apply {
-                    lastPriorTaxYearLayout.visibility = View.VISIBLE
-                    lastPriorTaxWagesSalaryLayout.visibility = View.VISIBLE
-                    lastPriorTaxExcemptInterestLayout.visibility = View.VISIBLE
-                    lastPriorTaxQualifiedDividendsLayout.visibility = View.VISIBLE
-                    lastPriorTaxIraDistributionsLayout.visibility = View.VISIBLE
-                    lastPriorTaxPensionsAndAnnuitiesLayout.visibility = View.VISIBLE
-                    lastPriorTaxSocialSecurityBenefitsLayout.visibility = View.VISIBLE
+                    lastPriorTaxYearLayout.visibility = View.GONE
+                    lastPriorTaxWagesSalaryLayout.visibility = View.GONE
+                    lastPriorTaxExcemptInterestLayout.visibility = View.GONE
+                    lastPriorTaxQualifiedDividendsLayout.visibility = View.GONE
+                    lastPriorTaxIraDistributionsLayout.visibility = View.GONE
+                    lastPriorTaxPensionsAndAnnuitiesLayout.visibility = View.GONE
+                    lastPriorTaxSocialSecurityBenefitsLayout.visibility = View.GONE
                 }
             }
             documentsListItem!!.type!!.equals(Vehicle_Registration, true) -> {
@@ -1221,6 +1244,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
         showLoading()
         val fileRealPath = outputFileUri?.let { getRealPathFromURI(it) } ?: ""
         if (editedSSN.length == 9) {
+            Log.e("===uploadDetailsWS", "editedSSN.length ")
             AndroidNetworking.upload(UPDATE_DOCUMENT)
                 .addMultipartFile("image", File(fileRealPath))
                 .addMultipartParameter("document_type", documentsListItem?.type ?: "")
@@ -1251,6 +1275,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 "Other_Loan"
             )
         ) {
+            Log.e("===uploadDetailsWS", "Loan ")
             AndroidNetworking.upload(UPDATE_DOCUMENT)
                 .addMultipartFile("image", File(fileRealPath))
                 .addMultipartParameter("document_type", documentsListItem?.type ?: "")
@@ -1276,6 +1301,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                         }
                     })
         } else {
+            Log.e("===uploadDetailsWS", "Loan ELSE")
 
             AndroidNetworking.upload(UPDATE_DOCUMENT)
                 .addMultipartFile("image", File(fileRealPath))

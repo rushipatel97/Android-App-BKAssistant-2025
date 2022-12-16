@@ -38,6 +38,7 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
     var spanCount = 2
     var spacing = 5
     var includeEdge = false
+    var autoLoan_documents_temp_list: ArrayList<DocumentListDatum>? = ArrayList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -77,6 +78,13 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
 
         }
 
+        if (intent.hasExtra("autoLoan_documents_temp_list")) {
+            autoLoan_documents_temp_list =
+                intent.getSerializableExtra("autoLoan_documents_temp_list") as ArrayList<DocumentListDatum>
+
+        }
+
+        println("===== GetDocumentActivity :documentsListItem : type:: " + documentsListItem?.type)
         activityGetDocumentsBinding.back.setOnClickListener {
             val mainIntent = Intent(this, HomeActivity::class.java)
             startActivity(mainIntent)
@@ -84,6 +92,129 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
         }
 
         activityGetDocumentsBinding.addDocument.setOnClickListener {
+
+            var final_type = documentsListItem!!.type
+            val temp_list: ArrayList<String> = ArrayList()
+            val mortgage_temp_list: ArrayList<String> = ArrayList()
+            var final_type_mortgage = documentsListItem!!.type
+
+            if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains(
+                    "Other_Loan"
+                ) || documentsListItem!!.type!!.contains(
+                    "Mortgage_Statement"
+                )
+            ) {
+                for (documentListDatum in autoLoan_documents_temp_list!!) {
+                    if (documentListDatum.type!!.contains("Auto_Loan") || documentListDatum.type!!.contains(
+                            "Other_Loan"
+                        )
+                    ) {
+                        Log.d(
+                            "=====",
+                            "autoLoan_documents_temp_list ::: " + documentListDatum.type!!
+                        )
+                        if (!temp_list.contains(documentListDatum.type!!)) {
+                            temp_list.add(documentListDatum.type!!)
+                        }
+                    }
+
+                    if (documentListDatum.type!!.contains("Mortgage_Statement")) {
+                        Log.d(
+                            "=====",
+                            "autoLoan_documents_temp_list ::: " + documentListDatum.type!!
+                        )
+                        if (!mortgage_temp_list.contains(documentListDatum.type!!)) {
+                            mortgage_temp_list.add(documentListDatum.type!!)
+                        }
+                    }
+                }
+                Log.d("=====", "temp_list ::: " + temp_list)
+
+
+                val list_auto_laon_all_data: ArrayList<String> = ArrayList()
+                list_auto_laon_all_data.add("Current_Auto_Loan_Statement_1")
+                list_auto_laon_all_data.add("Current_Auto_Loan_Statement_2")
+                list_auto_laon_all_data.add("Current_Auto_Loan_Statement_3")
+                list_auto_laon_all_data.add("Current_Auto_Loan_Statement_4")
+                list_auto_laon_all_data.add("Other_Loan_Statement_1")
+                list_auto_laon_all_data.add("Other_Loan_Statement_2")
+
+                for (i in 0 until list_auto_laon_all_data.size) {
+                    if (i >= mortgage_temp_list.size) {
+                        Log.d("=====", "i : " + i)
+                        Log.d("=====", "Final Type Passed : " + list_auto_laon_all_data.get(i))
+                        final_type = list_auto_laon_all_data.get(i)
+                        break
+                    }
+                    if (!temp_list.contains(list_auto_laon_all_data.get(i))) {
+                        //temp_list_all_data.removeAt(i)
+                        Log.d(
+                            "=====",
+                            "Final Type Passed 2 :  " + list_auto_laon_all_data.get(i)
+                        )
+                        final_type = list_auto_laon_all_data.get(i)
+                        break
+                    }
+                }
+
+
+                val list_mortagage_laon_all_data: ArrayList<String> = ArrayList()
+                list_mortagage_laon_all_data.add("Current_Mortgage_Statement_1_1")
+                list_mortagage_laon_all_data.add("Current_Mortgage_Statement_2_1")
+                list_mortagage_laon_all_data.add("Current_Mortgage_Statement_3_1")
+
+                list_mortagage_laon_all_data.add("Current_Mortgage_Statement_1_2")
+                list_mortagage_laon_all_data.add("Current_Mortgage_Statement_2_2")
+                list_mortagage_laon_all_data.add("Current_Mortgage_Statement_3_2")
+
+                list_mortagage_laon_all_data.add("Current_Mortgage_Statement_1_3")
+                list_mortagage_laon_all_data.add("Current_Mortgage_Statement_2_3")
+                list_mortagage_laon_all_data.add("Current_Mortgage_Statement_3_3")
+
+                list_mortagage_laon_all_data.add("Current_Mortgage_Statement_1_4")
+                list_mortagage_laon_all_data.add("Current_Mortgage_Statement_2_4")
+                list_mortagage_laon_all_data.add("Current_Mortgage_Statement_3_4")
+
+                list_mortagage_laon_all_data.add("Current_Mortgage_Statement_1_5")
+                list_mortagage_laon_all_data.add("Current_Mortgage_Statement_2_5")
+                list_mortagage_laon_all_data.add("Current_Mortgage_Statement_3_5")
+
+
+                for (i in 0 until list_mortagage_laon_all_data.size) {
+                    if (i >= mortgage_temp_list.size) {
+                        Log.d("=====", "mortgage : i : " + i)
+                        Log.d("=====", "mortgage : Final Type Passed : " + list_mortagage_laon_all_data.get(i))
+                        final_type_mortgage = list_mortagage_laon_all_data.get(i)
+                        break
+                    }
+                    if (!mortgage_temp_list.contains(list_mortagage_laon_all_data.get(i))) {
+                        //temp_list_all_data.removeAt(i)
+                        Log.d(
+                            "=====",
+                            "mortgage : Final Type Passed 2 :  " + list_mortagage_laon_all_data.get(i)
+                        )
+                        final_type_mortgage = list_mortagage_laon_all_data.get(i)
+                        break
+                    }
+                }
+
+                if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains(
+                        "Other_Loan"
+                    )
+                ) {
+                    documentsListItem!!.type = final_type
+
+                }else if(documentsListItem!!.type!!.contains("Mortgage_Statement")){
+                    documentsListItem!!.type = final_type_mortgage
+
+                }
+            }
+            Log.d(
+                "=====",
+                "GoToNext :  " + documentsListItem!!.type
+            )
+
+
             val intentAdd = Intent(this, AddDocumentPhotoActivity::class.java)
             intentAdd.putExtra("documentsListItem", documentsListItem)
             intentAdd.putExtra("isFromGetDocument", true)
@@ -104,6 +235,7 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
     }
 
     private fun getDocumentDetailsWS() {
+        println("===== getDocumentDetailsWS : "+documentsListItem?.type)
         showLoading()
         AndroidNetworking.upload(GET_DOCUMENT)
             .addMultipartParameter("document_type", documentsListItem?.type ?: "")
@@ -118,6 +250,7 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
                 GetDocumentResponse::class.java,
                 object : ParsedRequestListener<GetDocumentResponse?> {
                     override fun onResponse(response: GetDocumentResponse?) {
+                        println("===== getDocumentDetailsWS : "+response!!.status)
                         hideLoading()
                         successAPI(response)
                     }
@@ -134,7 +267,8 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
             if (response.status) {
 
                 if (response.data?.documents != null && response.data!!.documents!!.isNotEmpty()) {
-                    Log.e("response list how many images back", "${response.data!!.documents}")
+                    println("===== getDocumentDetailsWS : "+response.data!!.documents!!.get(0).id)
+                    Log.d("====response list how many images back", "${response.data!!.documents}")
                     imageAdded(response.data?.documents!!)
                 }
             } else {

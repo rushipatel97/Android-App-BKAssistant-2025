@@ -20,6 +20,7 @@ public class Decoder {
 
         fields.put("DAA", "Name");
         fields.put("DLDAA", "Name");
+
         fields.put("DAB", "LastName");
         fields.put("DCS", "LastName");
         fields.put("DAC", "FirstName");
@@ -41,7 +42,10 @@ public class Decoder {
 
         fields.put("DBB", "DOB");
         fields.put("DAQ", "DriverLicenseNumber");
+        fields.put("AQ3", "DriverLicenseNumber");
+
         fields.put("DBD", "LicenseIssuedDate");
+        fields.put("DBB", "LicenseIssuedDate");
         fields.put("DBA", "LicenseExpirationDate");
     }
 
@@ -102,7 +106,6 @@ public class Decoder {
     }
 
     protected HashMap<String, String> decodeHeaders(String data) {
-        Log.d("dataFromHash", data);
         HashMap hm = new HashMap();
         if(!(data.length() < 32)) {
 //        hm.put("File","2345");
@@ -110,39 +113,44 @@ public class Decoder {
             char complianceIndicator, dataElementSeparator, recordSeparator, segmentTerminator;
             String fileType, entries, subfileType;
             int versionNumber, issuerIdentificationNumber, jurisdictionVerstion, offset, length;
-            // extract headers
-            complianceIndicator = data.charAt(0);
-            dataElementSeparator = data.charAt(1);
-            recordSeparator = data.charAt(2);
-            segmentTerminator = data.charAt(3);
-            fileType = data.substring(4, 9);
-            hm.put("FileType", fileType);
-            issuerIdentificationNumber = Integer.parseInt(data.substring(9, 15));
-            hm.put("IdentificationNumber", issuerIdentificationNumber);
-            versionNumber = Integer.parseInt(data.substring(15, 17));
-            hm.put("VersionNumber", versionNumber);
+            try {
+                // extract headers
+                complianceIndicator = data.charAt(0);
+                dataElementSeparator = data.charAt(1);
+                recordSeparator = data.charAt(2);
+                segmentTerminator = data.charAt(3);
+                fileType = data.substring(4, 9);
+                hm.put("FileType", fileType);
+                issuerIdentificationNumber = Integer.parseInt(data.substring(9, 15));
+                hm.put("IdentificationNumber", issuerIdentificationNumber);
+                versionNumber = Integer.parseInt(data.substring(15, 17));
+                hm.put("VersionNumber", versionNumber);
 
-            if (versionNumber <= 1) {
-                entries = data.substring(17, 19);
-                subfileType = data.substring(19, 21);
-                offset = Integer.parseInt(data.substring(21, 25));
-                length = Integer.parseInt(data.substring(25, 29));
-            } else {
-                jurisdictionVerstion = Integer.parseInt(data.substring(17, 19));
-                hm.put("JurisdictionVerstion", jurisdictionVerstion);
-                entries = data.substring(19, 21);
-                subfileType = data.substring(21, 23);
-                hm.put("SubfileType", subfileType);
-                offset = Integer.parseInt(data.substring(23, 27));
-                length = Integer.parseInt(data.substring(27, 31));
+                if (versionNumber <= 1) {
+                    entries = data.substring(17, 19);
+                    subfileType = data.substring(19, 21);
+                    offset = Integer.parseInt(data.substring(21, 25));
+                    length = Integer.parseInt(data.substring(25, 29));
+                } else {
+                    jurisdictionVerstion = Integer.parseInt(data.substring(17, 19));
+                    hm.put("JurisdictionVerstion", jurisdictionVerstion);
+                    entries = data.substring(19, 21);
+                    subfileType = data.substring(21, 23);
+                    hm.put("SubfileType", subfileType);
+                    offset = Integer.parseInt(data.substring(23, 27));
+                    length = Integer.parseInt(data.substring(27, 31));
+                }
+
+                if (fileType.equals("ANSI ")) {
+                    offset += 2;
+                }
+
+                hm.put("SubfileOffset", offset);
+                hm.put("SubfileLength", length);
+
+            }catch (Exception e){
+                e.printStackTrace();
             }
-
-            if (fileType.equals("ANSI ")) {
-                offset += 2;
-            }
-
-            hm.put("SubfileOffset", offset);
-            hm.put("SubfileLength", length);
 
             return hm;
         } else{
@@ -153,24 +161,30 @@ public class Decoder {
     }
 
     protected HashMap<String, String> decodeSubFile(String data) {
-        int offset = getSubfileOffset();
-        int length = getSubfileLength();
-
-        // subfile
-        String subfile = data.substring(offset, offset + length);
-
-        // store in name value pair
-        String[] lines = subfile.split("\n");
         HashMap<String, String> hm = new HashMap<String, String>();
-        for (String l : lines) {
-            if (l.length() > 3) {
-                String key = l.substring(0, 3);
-                String value = l.substring(3);
-                if (fields.get(key) != null) {
-                    hm.put(fields.get(key), value);
+        try {
+            int offset = getSubfileOffset();
+            int length = getSubfileLength();
+
+            // subfile
+            //String subfile = data.substring(offset, offset + length);
+            String subfile = data.substring(offset, length);
+
+            // store in name value pair
+            String[] lines = subfile.split("\n");
+            for (String l : lines) {
+                if (l.length() > 3) {
+                    String key = l.substring(0, 3);
+                    String value = l.substring(3);
+                    if (fields.get(key) != null) {
+                        hm.put(fields.get(key), value);
+                    }
                 }
             }
+        }catch (Exception e){
+            e.printStackTrace();
         }
+
         return hm;
     }
 }
