@@ -74,10 +74,10 @@ class HomeActivity : BaseActivity(), NavController.OnDestinationChangedListener 
         setupSocketListeners()
         unreadMsgListener()
 
-        val ret_init: Boolean = PaddleOCRNcnn().Init(assets)
+        /*val ret_init: Boolean = PaddleOCRNcnn().Init(assets)
         if (!ret_init) {
             Log.d("HomeActivity", "paddleocrncnn Init failed")
-        }
+        }*/
 
         PaddleOCRNcnn().copyFiles(this);
         var PATH:String = getFilesDir()

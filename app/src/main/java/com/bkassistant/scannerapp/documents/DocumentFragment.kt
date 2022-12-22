@@ -107,6 +107,8 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
 
         }*/
 
+        Log.d("====","ACCESS_TOKEN ::: "+SharedData.getString(ConstantUtils.ACCESS_TOKEN))
+
     }
 
     private fun captureImage() {

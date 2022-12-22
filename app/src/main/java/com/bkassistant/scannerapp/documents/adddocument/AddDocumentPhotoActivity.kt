@@ -61,9 +61,6 @@ import com.google.android.gms.vision.text.TextRecognizer
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.android.synthetic.main.activity_click_document_photo.*
-import org.opencv.android.Utils
-import org.opencv.core.Mat
-import org.opencv.imgproc.Imgproc
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileNotFoundException
@@ -91,7 +88,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
     var isFromGetDocument: Boolean? = false
 
     var state: String? = null
-    var input_image = Mat()
+    //var input_image = Mat()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -110,15 +107,25 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 activityClickDocumentPhotoBinding.titleName.text = documentsListItem!!.title
             }
 
-            if (documentsListItem!!.type!!.contains("Auto_Loan")||documentsListItem!!.type!!.contains("Other_Loan")
-                || documentsListItem!!.type!!.contains("Mortgage_Statement")){
+            if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains(
+                    "Other_Loan"
+                )
+                || documentsListItem!!.type!!.contains("Mortgage_Statement")
+            ) {
 
-                if (!documentsListItem!!.title.equals(documentsListItem!!.type.toString().replace("_"," "))){
-                    if(documentsListItem!!.type!!.contains("Mortgage_Statement")){
-                        val temp = documentsListItem!!.type.toString().replace("_"," ")
-                        activityClickDocumentPhotoBinding.titleName.text = temp.substring(0,temp.length-1) +"of "+temp.substring(temp.length-1)
-                    }else{
-                        activityClickDocumentPhotoBinding.titleName.text = documentsListItem!!.type.toString().replace("_"," ")
+                if (!documentsListItem!!.title.equals(
+                        documentsListItem!!.type.toString().replace("_", " ")
+                    )
+                ) {
+                    if (documentsListItem!!.type!!.contains("Mortgage_Statement")) {
+                        val temp = documentsListItem!!.type.toString().replace("_", " ")
+                        activityClickDocumentPhotoBinding.titleName.text = temp.substring(
+                            0,
+                            temp.length - 1
+                        ) + "of " + temp.substring(temp.length - 1)
+                    } else {
+                        activityClickDocumentPhotoBinding.titleName.text =
+                            documentsListItem!!.type.toString().replace("_", " ")
                     }
                 }
             }
@@ -136,7 +143,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
             viewadded()
         }
 
-        Log.d("====","AddDocumentPhotoActivity :: type : "+documentsListItem!!.type)
+        Log.d("====", "AddDocumentPhotoActivity :: type : " + documentsListItem!!.type)
         when {
             documentsListItem!!.type.equals(Last_Year_Tax_Returns, true) -> {
                 activityClickDocumentPhotoBinding.pleaseUpload.setText(R.string.please_upload_this_document_shown_above_first)
@@ -170,7 +177,8 @@ class AddDocumentPhotoActivity : BaseActivity() {
             documentsListItem!!.type?.contains("Auto_Loan") == true || documentsListItem!!.type?.contains(
                 "Other_Loan"
             ) == true -> {
-                activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility = View.VISIBLE
+                activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility =
+                    View.VISIBLE
                 showSelectCompanyDropdown()
                 activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.VISIBLE
                 activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.GONE
@@ -439,14 +447,25 @@ class AddDocumentPhotoActivity : BaseActivity() {
             bottomsheetDilog()
         }
         Prior_Year_Tax_Returns
-        if(documentsListItem!!.type.equals(Social_Security_Card)||documentsListItem!!.type.equals(Co_Debtor_Social_Security_Card)){
-            Glide.with(this).load(R.drawable.img_thumb_social_security_card_image).into(activityClickDocumentPhotoBinding.sampleDlImg)
-        }else if(documentsListItem!!.type.equals(W2_Last_Year)||documentsListItem!!.type.equals(
-                W2_Year_Before)){
-            Glide.with(this).load(R.drawable.img_thumb_w_2).into(activityClickDocumentPhotoBinding.sampleDlImg)
-        }else if(documentsListItem!!.type.equals(Prior_Year_Tax_Returns) ||documentsListItem!!.type.equals(Last_Year_Tax_Returns)){
-            Glide.with(this).load(R.drawable.img_prior_year_tax_returns).into(activityClickDocumentPhotoBinding.sampleDlImg)
-        }else{
+        if (documentsListItem!!.type.equals(Social_Security_Card) || documentsListItem!!.type.equals(
+                Co_Debtor_Social_Security_Card
+            )
+        ) {
+            Glide.with(this).load(R.drawable.img_thumb_social_security_card_image)
+                .into(activityClickDocumentPhotoBinding.sampleDlImg)
+        } else if (documentsListItem!!.type.equals(W2_Last_Year) || documentsListItem!!.type.equals(
+                W2_Year_Before
+            )
+        ) {
+            Glide.with(this).load(R.drawable.img_thumb_w_2)
+                .into(activityClickDocumentPhotoBinding.sampleDlImg)
+        } else if (documentsListItem!!.type.equals(Prior_Year_Tax_Returns) || documentsListItem!!.type.equals(
+                Last_Year_Tax_Returns
+            )
+        ) {
+            Glide.with(this).load(R.drawable.img_prior_year_tax_returns)
+                .into(activityClickDocumentPhotoBinding.sampleDlImg)
+        } else {
             Glide.with(this).load(documentsListItem?.sampleImg)
                 .into(activityClickDocumentPhotoBinding.sampleDlImg)
         }
@@ -670,10 +689,10 @@ class AddDocumentPhotoActivity : BaseActivity() {
                         val byteArrayOutputStream = ByteArrayOutputStream()
                         bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream)
 
-                        Utils.bitmapToMat(bitmap, input_image);
+                        /*Utils.bitmapToMat(bitmap, input_image);
                         if (input_image.channels() == 4) {
                             Imgproc.cvtColor(input_image, input_image, Imgproc.COLOR_RGBA2BGR)
-                        }
+                        }*/
 
                         // Harshid
                         var ssnumber = BkUtils.getTextInfoFromBitmap(applicationContext, bitmap)
@@ -689,10 +708,10 @@ class AddDocumentPhotoActivity : BaseActivity() {
                         val byteArrayOutputStream = ByteArrayOutputStream()
                         bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream)
 
-                        Utils.bitmapToMat(bitmap, input_image);
+                        /*Utils.bitmapToMat(bitmap, input_image);
                         if (input_image.channels() == 4) {
                             Imgproc.cvtColor(input_image, input_image, Imgproc.COLOR_RGBA2BGR)
-                        }
+                        }*/
 
                         //Harshid
                         var ssnumber = BkUtils.getTextInfoFromBitmap(applicationContext, bitmap)
@@ -729,10 +748,10 @@ class AddDocumentPhotoActivity : BaseActivity() {
                             val byteArrayOutputStream = ByteArrayOutputStream()
                             bitmap.compress(Bitmap.CompressFormat.JPEG, 70, byteArrayOutputStream)
 
-                            Utils.bitmapToMat(bitmap, input_image);
+                            /*Utils.bitmapToMat(bitmap, input_image);
                             if (input_image.channels() == 4) {
                                 Imgproc.cvtColor(input_image, input_image, Imgproc.COLOR_RGBA2BGR)
-                            }
+                            }*/
 
                             //Harshid
                             val textRecognizer = TextRecognizer.Builder(
@@ -810,10 +829,10 @@ class AddDocumentPhotoActivity : BaseActivity() {
                         val byteArrayOutputStream = ByteArrayOutputStream()
                         bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream)
 
-                        Utils.bitmapToMat(bitmap, input_image);
+                        /*Utils.bitmapToMat(bitmap, input_image);
                         if (input_image.channels() == 4) {
                             Imgproc.cvtColor(input_image, input_image, Imgproc.COLOR_RGBA2BGR)
-                        }
+                        }*/
 
                         //Harshid
                         val textRecognizer = TextRecognizer.Builder(
@@ -871,10 +890,10 @@ class AddDocumentPhotoActivity : BaseActivity() {
                         val byteArrayOutputStream = ByteArrayOutputStream()
                         bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream)
 
-                        Utils.bitmapToMat(bitmap, input_image);
+                        /*Utils.bitmapToMat(bitmap, input_image);
                         if (input_image.channels() == 4) {
                             Imgproc.cvtColor(input_image, input_image, Imgproc.COLOR_RGBA2BGR)
-                        }
+                        }*/
                     }
                     if (documentsListItem?.type == Vehicle_Registration
                         || documentsListItem!!.type == W2_Last_Year
@@ -886,10 +905,10 @@ class AddDocumentPhotoActivity : BaseActivity() {
                         val bitmap = it.let { decodeBitmapUri(this, it) }
                         val byteArrayOutputStream = ByteArrayOutputStream()
                         bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream)
-                        Utils.bitmapToMat(bitmap, input_image);
+                        /*Utils.bitmapToMat(bitmap, input_image);
                         if (input_image.channels() == 4) {
                             Imgproc.cvtColor(input_image, input_image, Imgproc.COLOR_RGBA2BGR)
-                        }
+                        }*/
                     }
                     activityClickDocumentPhotoBinding.profileImage.setImageURI(outputFileUri)
                     imageAdded()

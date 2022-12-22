@@ -84,7 +84,7 @@ class PaddleOCRNcnn {
 
     companion object {
         init {
-            System.loadLibrary("paddleocrncnn")
+            //System.loadLibrary("paddleocrncnn")
             System.loadLibrary("opencv_java4")
         }
     }

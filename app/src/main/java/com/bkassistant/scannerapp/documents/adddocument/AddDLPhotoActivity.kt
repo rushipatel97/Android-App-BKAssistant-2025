@@ -32,9 +32,6 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
-import org.opencv.android.Utils
-import org.opencv.core.Mat
-import org.opencv.imgproc.Imgproc
 import java.io.ByteArrayOutputStream
 import java.io.FileNotFoundException
 
@@ -52,7 +49,7 @@ class AddDLPhotoActivity : BaseActivity() {
     var documentsListItem: DocumentListDatum? = null
     val dialog: BottomSheetDialog? = null
 
-    var input_image = Mat()
+    //var input_image = Mat()
 
     var firstname: String? = ""
     var lastname: String? = ""
@@ -198,11 +195,11 @@ class AddDLPhotoActivity : BaseActivity() {
                     val bmOptions = BitmapFactory.Options()
                     val byteArrayOutputStream = ByteArrayOutputStream()
                     bitmap?.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream)
-                    Log.e("TAG", "INPUT IMAGE: $input_image")
+                    /*Log.e("TAG", "INPUT IMAGE: $input_image")
                     Utils.bitmapToMat(bitmap, input_image)
                     if (input_image.channels() == 4) {
                         Imgproc.cvtColor(input_image, input_image, Imgproc.COLOR_RGBA2BGR)
-                    }
+                    }*/
                     //Harshid
 
                     val textRecognizer = TextRecognizer.Builder(
