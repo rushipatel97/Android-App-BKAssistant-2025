@@ -98,8 +98,6 @@ class AddDLPhotoActivity : BaseActivity() {
 
         recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
 
-        Log.d("=====","documentsListItem?.sampleImg :: "+documentsListItem?.sampleImg.toString())
-
 //      sample image
         //Harshid
         /*Glide.with(this).load(documentsListItem?.sampleImg)

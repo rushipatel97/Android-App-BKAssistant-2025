@@ -59,6 +59,7 @@ class ConstantUtils {
         val Insurance_Documents = "Insurance_Documents"
         val Other_Misc_Documents = "Other_Misc_Documents"
         val BK_Questionnaire_edited = "BK Questionnaire edited"
+        val Just_Added_this_Document_Scanner = "Just Added this Document Scanner"
 
 
         var PERMISSIONS = arrayOf(

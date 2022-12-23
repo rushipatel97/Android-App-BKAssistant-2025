@@ -210,7 +210,6 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
                     startActivity(intent)
                 }
                 documentsListItem!!.type.equals(Vehicle_Information, true) -> {
-                    println("===== openNextActivity ::else ::  Vehicle_Information")
                     val intent =
                         Intent(requireActivity(), GetVehicleInfoDocumentsActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)

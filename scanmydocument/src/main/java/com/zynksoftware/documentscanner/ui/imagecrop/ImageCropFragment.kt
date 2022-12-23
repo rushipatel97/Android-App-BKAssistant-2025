@@ -27,6 +27,7 @@ import android.graphics.drawable.BitmapDrawable
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.DisplayMetrics
 import android.util.Log
 import android.view.Gravity
 import android.view.LayoutInflater
@@ -95,8 +96,18 @@ internal class ImageCropFragment : BaseFragment() {
 
     private fun initializeCropping() {
         if(selectedImage != null && selectedImage!!.width > 0 && selectedImage!!.height > 0) {
-            val scaledBitmap: Bitmap = selectedImage!!.scaledBitmap(holderImageCrop.width, holderImageCrop.height)
-            imagePreview.setImageBitmap(scaledBitmap)
+            //val scaledBitmap: Bitmap = selectedImage!!.scaledBitmap(holderImageCrop.width, holderImageCrop.height)
+
+            val displayMetrics = DisplayMetrics()
+            requireActivity().windowManager.defaultDisplay.getMetrics(displayMetrics)
+
+            var width = displayMetrics.widthPixels
+            var height = displayMetrics.heightPixels
+            //val tempImage= selectedImage!!.scaledBitmap(720,1080)
+            val tempImage= selectedImage!!.scaledBitmap(width,height)
+            selectedImage=tempImage
+
+            imagePreview.setImageBitmap(tempImage)
             val tempBitmap = (imagePreview.drawable as BitmapDrawable).bitmap
             val pointFs = getEdgePoints(tempBitmap)
             Log.d(TAG, "ZDCgetEdgePoints ends ${System.currentTimeMillis()}")

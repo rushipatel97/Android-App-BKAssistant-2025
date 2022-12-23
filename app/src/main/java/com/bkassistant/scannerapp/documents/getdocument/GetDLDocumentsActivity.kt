@@ -3,6 +3,8 @@ package com.bkassistant.scannerapp.documents.getdocument
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
+import android.view.View
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
 import com.androidnetworking.error.ANError
@@ -51,7 +53,8 @@ class GetDLDocumentsActivity : BaseActivity() {
         activityGetDocumentBinding.back.setOnClickListener {
             finish()
         }
-
+        Log.d("=====","GetDLDocumentsActivity : type :: "+documentsListItem?.type)
+        activityGetDocumentBinding.addDocument.visibility = View.GONE
         activityGetDocumentBinding.addDocument.setOnClickListener {
             val intentAdd = Intent(this, AddDLPhotoActivity::class.java)
             intentAdd.putExtra("documentsListItem", documentsListItem)

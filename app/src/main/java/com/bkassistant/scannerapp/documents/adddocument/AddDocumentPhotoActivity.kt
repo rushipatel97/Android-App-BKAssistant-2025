@@ -45,8 +45,11 @@ import com.bkassistant.scannerapp.model.updatedocument.UpdateDocumentResponse
 import com.bkassistant.scannerapp.profile.adapter.MyStateListAdapter
 import com.bkassistant.scannerapp.utils.*
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.BK_Questionnaire_edited
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Co_Debtor_Pay_Stubs
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Co_Debtor_Social_Security_Card
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Debtor_Pay_Stubs
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Insurance_Documents
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Just_Added_this_Document_Scanner
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Last_Year_Tax_Returns
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Other_Misc_Documents
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.PERMISSIONS
@@ -233,6 +236,25 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.GONE
                 activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility = View.GONE
                 activityClickDocumentPhotoBinding.selectSecurityNumberLayout.visibility = View.GONE
+                activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.GONE
+                activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.VISIBLE
+
+                activityClickDocumentPhotoBinding.ivPlayIcon.visibility = View.GONE
+
+
+                //to open direct camera if from documents
+                if (isFromGetDocument!!) {
+                    captureImage()
+                }
+            }
+            documentsListItem!!.type?.equals(Vehicle_Registration) == true -> {
+                activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.GONE
+                activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.VISIBLE
+                activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility = View.GONE
+                activityClickDocumentPhotoBinding.selectSecurityNumberLayout.visibility = View.GONE
+
+                activityClickDocumentPhotoBinding.ivPlayIcon.visibility = View.GONE
+
 
                 //to open direct camera if from documents
                 if (isFromGetDocument!!) {
@@ -268,6 +290,15 @@ class AddDocumentPhotoActivity : BaseActivity() {
                     captureImage()
                 }
             }
+            documentsListItem!!.type?.equals(Just_Added_this_Document_Scanner) == true -> {
+
+                activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.GONE
+                activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.VISIBLE
+                activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility = View.GONE
+                activityClickDocumentPhotoBinding.selectSecurityNumberLayout.visibility = View.GONE
+            }
+
+
             //end of harshid
 
         }
@@ -446,7 +477,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
         activityClickDocumentPhotoBinding.videoImg.setOnClickListener {
             bottomsheetDilog()
         }
-        Prior_Year_Tax_Returns
+
         if (documentsListItem!!.type.equals(Social_Security_Card) || documentsListItem!!.type.equals(
                 Co_Debtor_Social_Security_Card
             )
@@ -465,9 +496,21 @@ class AddDocumentPhotoActivity : BaseActivity() {
         ) {
             Glide.with(this).load(R.drawable.img_prior_year_tax_returns)
                 .into(activityClickDocumentPhotoBinding.sampleDlImg)
-        } else {
-            Glide.with(this).load(documentsListItem?.sampleImg)
+        } else if (documentsListItem!!.type.equals(Debtor_Pay_Stubs) || documentsListItem!!.type.equals(
+                Co_Debtor_Pay_Stubs
+            )
+        ) {
+            Glide.with(this).load(R.drawable.img_thumb_pay_stub)
                 .into(activityClickDocumentPhotoBinding.sampleDlImg)
+        } else {
+            if(documentsListItem!!.sampleImg!!.length>0){
+                activityClickDocumentPhotoBinding.sampleDlImg.visibility=View.VISIBLE
+                Glide.with(this).load(documentsListItem?.sampleImg)
+                    .into(activityClickDocumentPhotoBinding.sampleDlImg)
+            }else{
+                activityClickDocumentPhotoBinding.sampleDlImg.visibility=View.GONE
+            }
+
         }
     }
 
@@ -622,6 +665,8 @@ class AddDocumentPhotoActivity : BaseActivity() {
     }
 
     fun bottomsheetDilog() {
+
+        Log.d("====","bottomsheetDilog :: "+documentsListItem?.tutorialVideo?.en!! + " :: tutorialVideo : sp ::  "+documentsListItem?.tutorialVideo?.sp!!)
         val dialog = BottomSheetDialog(this)
         dialog.setContentView(R.layout.youtube_dilog)
         dialog.show()
@@ -1263,7 +1308,6 @@ class AddDocumentPhotoActivity : BaseActivity() {
         showLoading()
         val fileRealPath = outputFileUri?.let { getRealPathFromURI(it) } ?: ""
         if (editedSSN.length == 9) {
-            Log.e("===uploadDetailsWS", "editedSSN.length ")
             AndroidNetworking.upload(UPDATE_DOCUMENT)
                 .addMultipartFile("image", File(fileRealPath))
                 .addMultipartParameter("document_type", documentsListItem?.type ?: "")
@@ -1294,7 +1338,6 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 "Other_Loan"
             )
         ) {
-            Log.e("===uploadDetailsWS", "Loan ")
             AndroidNetworking.upload(UPDATE_DOCUMENT)
                 .addMultipartFile("image", File(fileRealPath))
                 .addMultipartParameter("document_type", documentsListItem?.type ?: "")
@@ -1320,8 +1363,6 @@ class AddDocumentPhotoActivity : BaseActivity() {
                         }
                     })
         } else {
-            Log.e("===uploadDetailsWS", "Loan ELSE")
-
             AndroidNetworking.upload(UPDATE_DOCUMENT)
                 .addMultipartFile("image", File(fileRealPath))
                 .addMultipartParameter("document_type", documentsListItem?.type ?: "")
@@ -1370,8 +1411,6 @@ class AddDocumentPhotoActivity : BaseActivity() {
                     hideLoading()
                     finishAffinity()
                 }
-
-
             } else {
                 response.message?.let { it1 -> showToast(it1) }
             }

@@ -28,11 +28,8 @@ class BkUtils {
             var ssnumber = ""
             for (i in 0 until textBlocks.size()) {
                 val textBlock = textBlocks[textBlocks.keyAt(i)]
-                println("====BkUtils :: textRecognizer :: " + textBlock.toString())
-                println("====BkUtils :: textRecognizer :value: " + textBlock.value)
                 ssnumber += textBlock.value // return string
             }
-            println("====BkUtils :: textRecognizer :: value: ssnumber :: " + ssnumber)
             return ssnumber
         }
     }

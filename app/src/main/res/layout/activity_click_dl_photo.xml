@@ -115,47 +115,18 @@
                         android:text="@string/click_for_step_by_step_tutorial"
                         android:textColor="@color/gray"
                         android:textSize="@dimen/text_size_18"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        android:visibility="gone"/>
 
-                    <!--<TextView
+                    <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/bradley_hand"
                         android:gravity="center"
-                        android:text="Click"
+                        android:text="@string/click_for_document_tutorial"
                         android:textColor="@color/black"
                         android:textSize="@dimen/text_size_18"
                         android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/bradley_hand"
-                        android:gravity="center"
-                        android:text=" for"
-                        android:textColor="@color/main_color"
-                        android:textSize="@dimen/text_size_18"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/bradley_hand"
-                        android:gravity="center"
-                        android:text=" Document"
-                        android:textColor="@color/black"
-                        android:textSize="@dimen/text_size_18"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/bradley_hand"
-                        android:gravity="center"
-                        android:text=" Tutorial"
-                        android:textColor="@color/main_color"
-                        android:textSize="@dimen/text_size_18"
-                        android:textStyle="bold" />-->
 
                 </LinearLayout>
 

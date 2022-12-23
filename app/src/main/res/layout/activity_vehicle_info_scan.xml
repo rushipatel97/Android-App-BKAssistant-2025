@@ -204,7 +204,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/bradley_hand"
                             android:gravity="center"
-                            android:text="@string/click_for_step_by_step_tutorial"
+                            android:text="@string/click_for_document_tutorial"
                             android:textColor="@color/black"
                             android:textSize="@dimen/text_size_18"
                             android:textStyle="bold" />

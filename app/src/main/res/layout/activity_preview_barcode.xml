@@ -339,16 +339,17 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <LinearLayout
-                    app:layout_constraintTop_toBottomOf="@+id/card_img"
                     android:id="@+id/video_img"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    app:layout_constraintTop_toBottomOf="@+id/card_img">
 
                     <ImageView
-                      android:layout_gravity="center"
                         android:layout_width="@dimen/margin_50"
                         android:layout_height="@dimen/margin_50"
+                        android:layout_gravity="center"
                         android:layout_marginTop="@dimen/margin_50"
                         android:src="@drawable/play_image"
                         app:layout_constraintEnd_toEndOf="parent"
@@ -357,9 +358,9 @@
 
                     <LinearLayout
                         android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
                         android:layout_gravity="center"
                         android:layout_marginTop="@dimen/margin_10"
-                        android:layout_height="wrap_content"
                         android:orientation="horizontal">
 
                         <TextView
@@ -369,7 +370,7 @@
                             android:text="@string/click_for_step_by_step_tutorial"
                             android:textColor="@color/gray"
                             android:textSize="@dimen/text_size_18"
-                            android:textStyle="bold"/>
+                            android:textStyle="bold" />
 
                         <!--<TextView
                             android:layout_width="wrap_content"
@@ -415,8 +416,7 @@
                 </LinearLayout>
 
 
-
-               <!-- <kr.co.prnd.YouTubePlayerView
+                <!-- <kr.co.prnd.YouTubePlayerView
                     android:id="@+id/you_tube_player_view"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -425,10 +425,10 @@
 -->
 
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:layout_marginTop="@dimen/margin_50"
                     android:id="@+id/iv_add_icon"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_70"
                     android:background="@drawable/ic_add_circle"
                     android:backgroundTint="@color/black"
                     app:layout_constraintEnd_toEndOf="parent"
