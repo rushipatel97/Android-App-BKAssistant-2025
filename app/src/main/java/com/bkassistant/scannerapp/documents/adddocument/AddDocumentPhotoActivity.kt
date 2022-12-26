@@ -157,6 +157,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 activityClickDocumentPhotoBinding.segmentGroupSecurityNumber.visibility = View.GONE
                 activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility = View.GONE
 
+                activityClickDocumentPhotoBinding.ivPlayIcon.visibility = View.GONE
                 //harshid, to open direct camera if from documents
                 if (isFromGetDocument!!) {
                     captureImage()
@@ -171,6 +172,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 activityClickDocumentPhotoBinding.segmentGroupSecurityNumber.visibility = View.GONE
                 activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility = View.GONE
 
+                activityClickDocumentPhotoBinding.ivPlayIcon.visibility = View.GONE
                 //harshid, to open direct camera if from documents
                 if (isFromGetDocument!!) {
                     captureImage()
@@ -272,6 +274,8 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility = View.GONE
                 activityClickDocumentPhotoBinding.selectSecurityNumberLayout.visibility = View.GONE
 
+                activityClickDocumentPhotoBinding.ivPlayIcon.visibility = View.GONE
+
                 //to open direct camera if from documents
                 if (isFromGetDocument!!) {
                     captureImage()
@@ -284,6 +288,9 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.VISIBLE
                 activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility = View.GONE
                 activityClickDocumentPhotoBinding.selectSecurityNumberLayout.visibility = View.GONE
+                activityClickDocumentPhotoBinding.ivPlayIcon.visibility = View.GONE
+
+                activityClickDocumentPhotoBinding.ivPlayIcon.visibility = View.GONE
 
                 //to open direct camera if from documents
                 if (isFromGetDocument!!) {
@@ -296,9 +303,8 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.VISIBLE
                 activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility = View.GONE
                 activityClickDocumentPhotoBinding.selectSecurityNumberLayout.visibility = View.GONE
+                activityClickDocumentPhotoBinding.ivPlayIcon.visibility = View.GONE
             }
-
-
             //end of harshid
 
         }
