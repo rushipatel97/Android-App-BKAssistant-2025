@@ -110,10 +110,10 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
                             "Other_Loan"
                         )
                     ) {
-                        Log.d(
+                        /*Log.d(
                             "=====",
                             "autoLoan_documents_temp_list ::: " + documentListDatum.type!! + " ::: isUploaded ::: " + documentListDatum.isUploaded!!
-                        )
+                        )*/
                         if (!temp_list.contains(documentListDatum.type!!) && documentListDatum.isUploaded!!) {
                             temp_list.add(documentListDatum.type!!)
                         }
@@ -129,7 +129,7 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
                         }
                     }
                 }
-                Log.d("=====", "temp_list ::: " + temp_list)
+                //Log.d("=====", "temp_list ::: " + temp_list)
 
 
                 val list_auto_laon_all_data: ArrayList<String> = ArrayList()
@@ -142,17 +142,17 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
 
                 for (i in 0 until list_auto_laon_all_data.size) {
                     if (i >= temp_list.size) {
-                        Log.d("=====", "i : " + i)
-                        Log.d("=====", "Final Type Passed : " + list_auto_laon_all_data.get(i))
+                        //Log.d("=====", "i : " + i)
+                        //Log.d("=====", "Final Type Passed : " + list_auto_laon_all_data.get(i))
                         final_type = list_auto_laon_all_data.get(i)
                         break
                     }
                     if (!temp_list.contains(list_auto_laon_all_data.get(i))) {
                         //temp_list_all_data.removeAt(i)
-                        Log.d(
+                        /*Log.d(
                             "=====",
                             "Final Type Passed 2 :  " + list_auto_laon_all_data.get(i)
-                        )
+                        )*/
                         final_type = list_auto_laon_all_data.get(i)
                         break
                     }
@@ -216,10 +216,10 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
 
                 }
             }
-            Log.d(
+            /*Log.d(
                 "=====",
                 "GoToNext :  " + documentsListItem!!.type
-            )
+            )*/
 
 
             val intentAdd = Intent(this, AddDocumentPhotoActivity::class.java)

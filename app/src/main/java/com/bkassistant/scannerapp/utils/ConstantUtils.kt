@@ -23,7 +23,7 @@ class ConstantUtils {
             return matcher.matches()
         }
 
-        val     SPLASH_DELAY = 3000L
+        val SPLASH_DELAY = 3000L
         val ACCESS_TOKEN = "ACCESS_TOKEN"
         val SOCKET_TOKEN = "SOCKET_TOKEN"
         val DEVICE_TOKEN = "DEVICE_TOKEN"

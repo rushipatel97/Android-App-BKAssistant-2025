@@ -5,7 +5,7 @@ import com.google.gson.annotations.SerializedName
 import java.io.Serializable
 
 class AutoLoanTypes : Serializable {
-    @SerializedName("Current_Auto_Loan_Statement_1")
+    /*@SerializedName("Current_Auto_Loan_Statement_1")
     @Expose
     val currentAutoLoanStatement1: String? = null
 
@@ -27,6 +27,13 @@ class AutoLoanTypes : Serializable {
 
     @SerializedName("Other_Loan_Statement_2")
     @Expose
-    val otherLoanStatement2: String? = null
+    val otherLoanStatement2: String? = null*/
 
+    @SerializedName("key")
+    @Expose
+    val key: String? = null
+
+    @SerializedName("value")
+    @Expose
+    val value: String? = null
 }

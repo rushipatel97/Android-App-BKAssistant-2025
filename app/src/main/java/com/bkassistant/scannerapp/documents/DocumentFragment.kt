@@ -65,7 +65,8 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
     var mortgageLoanCompanyList: List<MortgageLoanCompanyListData> = arrayListOf()
     private var mFirebaseRemoteConfig: FirebaseRemoteConfig? = null
     var documentVideo: TutorialVideoModel? = null
-    var autoLonType: AutoLoanTypes? = null
+    var autoLonType: java.util.ArrayList<AutoLoanTypes>? = null
+//    var autoLonType: AutoLoanTypes? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,

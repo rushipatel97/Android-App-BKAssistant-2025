@@ -30,5 +30,6 @@ class DocumentsList {
 
     @SerializedName("auto_loan_types")
     @Expose
-     val autoLoanTypes: AutoLoanTypes? = null
+//     val autoLoanTypes: AutoLoanTypes? = null
+    val autoLoanTypes: java.util.ArrayList<AutoLoanTypes>? = null
 }

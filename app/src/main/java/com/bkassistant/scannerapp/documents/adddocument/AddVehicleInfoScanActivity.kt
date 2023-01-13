@@ -46,7 +46,7 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
 
     lateinit var activityVehicleInfoScanBinding: ActivityVehicleInfoScanBinding
     var documentsListItem: DocumentListDatum? = null
-    var autoLoanTypes: AutoLoanTypes? = null
+    var autoLoanTypes: List<AutoLoanTypes>? = null
     var vinNumberText: String? = null
     var vehicleType: String? = null
     var spinnerPosition: Int? = null
@@ -66,8 +66,10 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
             }
         }
         if (intent.hasExtra("autoLoanType")) {
+            /*autoLoanTypes =
+                intent.getSerializableExtra("autoLoanType") as AutoLoanTypes?*/
             autoLoanTypes =
-                intent.getSerializableExtra("autoLoanType") as AutoLoanTypes?
+                intent.getSerializableExtra("autoLoanType") as List<AutoLoanTypes>?
         }
 
         activityVehicleInfoScanBinding.editVinNumber.setFilters(arrayOf<InputFilter>(AllCaps()))
@@ -328,7 +330,7 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
 
     override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
         spinnerPosition = position
-        if (position == 1) {
+        /*if (position == 1) {
             vehicleType = autoLoanTypes?.currentAutoLoanStatement1?.replace(" ","_")
         } else if (position == 2) {
             vehicleType = autoLoanTypes?.currentAutoLoanStatement2?.replace(" ","_")
@@ -340,6 +342,20 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
             vehicleType = autoLoanTypes?.otherLoanStatement1?.replace(" ","_")
         } else if (position == 6) {
             vehicleType = autoLoanTypes?.otherLoanStatement2?.replace(" ","_")
+        }*/
+
+        if (position == 1) {
+            vehicleType = autoLoanTypes?.get(0)?.key?.replace(" ","_")
+        } else if (position == 2) {
+            vehicleType = autoLoanTypes?.get(1)?.key?.replace(" ","_")
+        } else if (position == 3) {
+            vehicleType = autoLoanTypes?.get(2)?.key?.replace(" ","_")
+        } else if (position == 4) {
+            vehicleType = autoLoanTypes?.get(3)?.key?.replace(" ","_")
+        } else if (position == 5) {
+            vehicleType = autoLoanTypes?.get(4)?.key?.replace(" ","_")
+        } else if (position == 6) {
+            vehicleType = autoLoanTypes?.get(5)?.key?.replace(" ","_")
         }
     }
 

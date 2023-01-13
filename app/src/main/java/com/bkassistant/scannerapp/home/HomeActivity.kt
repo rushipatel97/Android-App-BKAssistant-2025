@@ -307,14 +307,11 @@ class HomeActivity : BaseActivity(), NavController.OnDestinationChangedListener 
 
 
     private fun redirectByNotification(intent: Intent) {
-
         if (intent.hasExtra(getString(R.string.title))) {
             navController.navigate(
                 R.id.chatFragment
             )
         }
-
-
     }
 
     override fun onDestroy() {
