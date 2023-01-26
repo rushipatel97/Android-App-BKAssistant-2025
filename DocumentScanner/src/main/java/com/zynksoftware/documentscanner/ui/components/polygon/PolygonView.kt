@@ -23,15 +23,18 @@ package com.zynksoftware.documentscanner.ui.components.polygon
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.PointF
 import android.util.AttributeSet
+import android.view.MotionEvent
+import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import com.zynksoftware.documentscanner.R
-import java.util.*
+import kotlin.math.abs
 
 internal class PolygonView @JvmOverloads constructor(
     context: Context,
@@ -44,7 +47,12 @@ internal class PolygonView @JvmOverloads constructor(
     private var pointer2: ImageView
     private var pointer3: ImageView
     private var pointer4: ImageView
+    private var midPointer13: ImageView
+    private var midPointer12: ImageView
+    private var midPointer34: ImageView
+    private var midPointer24: ImageView
     private var pointPadding = resources.getDimension(R.dimen.zdc_point_padding).toInt()
+    private var polygonView: PolygonView = this
 
     companion object {
         private val TAG = PolygonView::class.simpleName
@@ -57,13 +65,28 @@ internal class PolygonView @JvmOverloads constructor(
         pointer2 = getImageView(width, 0)
         pointer3 = getImageView(0, height)
         pointer4 = getImageView(width, height)
+        midPointer13 = getImageView(0, height / 2)
+        midPointer13.setOnTouchListener(MidPointTouchListenerImpl(pointer1, pointer3))
+
+        midPointer12 = getImageView(0, width / 2)
+        midPointer12.setOnTouchListener(MidPointTouchListenerImpl(pointer1, pointer2))
+
+        midPointer34 = getImageView(0, height / 2)
+        midPointer34.setOnTouchListener(MidPointTouchListenerImpl(pointer3, pointer4))
+
+        midPointer24 = getImageView(0, height / 2)
+        midPointer24.setOnTouchListener(MidPointTouchListenerImpl(pointer2, pointer4))
 
         addView(pointer1)
         addView(pointer2)
+        addView(midPointer13)
+        addView(midPointer12)
+        addView(midPointer34)
+        addView(midPointer24)
         addView(pointer3)
         addView(pointer4)
 
-        paint.color = ContextCompat.getColor(context, android.R.color.white)
+        paint.color = Color.WHITE
         paint.strokeWidth = context.resources.getDimension(R.dimen.zdc_polygon_line_stroke_width)
         paint.isAntiAlias = true
     }
@@ -103,7 +126,7 @@ internal class PolygonView @JvmOverloads constructor(
         val outlinePoints: MutableMap<Int, PointF> = HashMap()
         outlinePoints[0] = PointF(screenXCenter - offsetWidth, screenYCenter - offsetHeight)
         outlinePoints[1] = PointF(screenXCenter + offsetWidth, screenYCenter - offsetHeight)
-        outlinePoints[2] = PointF(screenXCenter - offsetWidth , screenYCenter + offsetHeight)
+        outlinePoints[2] = PointF(screenXCenter - offsetWidth, screenYCenter + offsetHeight)
         outlinePoints[3] = PointF(screenXCenter + offsetWidth, screenYCenter + offsetHeight)
         return outlinePoints
     }
@@ -168,16 +191,82 @@ internal class PolygonView @JvmOverloads constructor(
             pointer4.x + pointer4.width / 2, pointer4.y + pointer4.height / 2,
             paint
         )
+        midPointer13.x = pointer3.x - (pointer3.x - pointer1.x) / 2
+        midPointer13.y = pointer3.y - (pointer3.y - pointer1.y) / 2
+        midPointer24.x = pointer4.x - (pointer4.x - pointer2.x) / 2
+        midPointer24.y = pointer4.y - (pointer4.y - pointer2.y) / 2
+        midPointer34.x = pointer4.x - (pointer4.x - pointer3.x) / 2
+        midPointer34.y = pointer4.y - (pointer4.y - pointer3.y) / 2
+        midPointer12.x = pointer2.x - (pointer2.x - pointer1.x) / 2
+        midPointer12.y = pointer2.y - (pointer2.y - pointer1.y) / 2
     }
 
     private fun getImageView(x: Int, y: Int): ImageView {
         val imageView = PolygonPointImageView(context, this)
-        val layoutParams = LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        val layoutParams =
+            LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         imageView.layoutParams = layoutParams
         imageView.setImageResource(R.drawable.crop_corner_circle)
         imageView.setPadding(pointPadding, pointPadding, pointPadding, pointPadding)
         imageView.x = x.toFloat()
         imageView.y = y.toFloat()
         return imageView
+    }
+
+    private inner class MidPointTouchListenerImpl(
+        private val mainPointer1: ImageView,
+        private val mainPointer2: ImageView
+    ) : OnTouchListener {
+
+        var downPT = PointF() // Record Mouse Position When Pressed Down
+        var startPT = PointF() // Record Start Position of 'img'
+
+        override fun onTouch(v: View, event: MotionEvent): Boolean {
+            when (event.action) {
+                MotionEvent.ACTION_MOVE -> {
+                    val mv = PointF(event.x - downPT.x, event.y - downPT.y)
+
+                    if (abs(mainPointer1.x - mainPointer2.x) > abs(mainPointer1.y - mainPointer2.y)) {
+                        if (mainPointer2.y + mv.y + v.height.toFloat() < polygonView.height && mainPointer2.y + mv.y > 0) {
+                            v.x = (startPT.y + mv.y).toInt().toFloat()
+                            startPT = PointF(v.x, v.y)
+                            mainPointer2.y = (mainPointer2.y + mv.y).toInt().toFloat()
+                        }
+                        if (mainPointer1.y + mv.y + v.height.toFloat() < polygonView.height && mainPointer1.y + mv.y > 0) {
+                            v.x = (startPT.y + mv.y).toInt().toFloat()
+                            startPT = PointF(v.x, v.y)
+                            mainPointer1.y = (mainPointer1.y + mv.y).toInt().toFloat()
+                        }
+                    } else {
+                        if (mainPointer2.x + mv.x + v.width.toFloat() < polygonView.width && mainPointer2.x + mv.x > 0) {
+                            v.x = (startPT.x + mv.x).toInt().toFloat()
+                            startPT = PointF(v.x, v.y)
+                            mainPointer2.x = (mainPointer2.x + mv.x).toInt().toFloat()
+                        }
+                        if (mainPointer1.x + mv.x + v.width.toFloat() < polygonView.width && mainPointer1.x + mv.x > 0) {
+                            v.x = (startPT.x + mv.x).toInt().toFloat()
+                            startPT = PointF(v.x, v.y)
+                            mainPointer1.x = (mainPointer1.x + mv.x).toInt().toFloat()
+                        }
+                    }
+                }
+                MotionEvent.ACTION_DOWN -> {
+                    downPT.x = event.x
+                    downPT.y = event.y
+                    startPT = PointF(v.x, v.y)
+                }
+                MotionEvent.ACTION_UP -> {
+                    paint.color = if (isValidShape(getPoints())) {
+                        Color.WHITE
+                    } else {
+                        ContextCompat.getColor(context, R.color.zdc_red)
+                    }
+                }
+                else -> {
+                }
+            }
+            polygonView.invalidate()
+            return true
+        }
     }
 }
