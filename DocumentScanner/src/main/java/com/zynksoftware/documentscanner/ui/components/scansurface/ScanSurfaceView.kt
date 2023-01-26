@@ -20,13 +20,16 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 
 package com.zynksoftware.documentscanner.ui.components.scansurface
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.os.CountDownTimer
 import android.util.AttributeSet
 import android.util.Log
+import android.util.Rational
 import android.view.LayoutInflater
 import android.view.Surface
 import android.widget.FrameLayout
+import androidx.camera.camera2.internal.compat.workaround.TargetAspectRatio.RATIO_4_3
 import androidx.camera.core.*
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
@@ -135,6 +138,7 @@ internal class ScanSurfaceView : FrameLayout {
         cameraProvider?.unbind(imageAnalysis)
     }
 
+    @SuppressLint("UnsafeOptInUsageError", "RestrictedApi")
     private fun setUseCases() {
         preview = Preview.Builder()
             .setTargetResolution(previewSize)
@@ -156,7 +160,7 @@ internal class ScanSurfaceView : FrameLayout {
             .setTargetRotation(Surface.ROTATION_0)
             .build()
 
-        imageAnalysis?.setAnalyzer(ContextCompat.getMainExecutor(context), { image ->
+        imageAnalysis?.setAnalyzer(ContextCompat.getMainExecutor(context)) { image ->
             if (isAutoCaptureOn) {
                 try {
                     val mat = image.yuvToRgba()
@@ -164,22 +168,34 @@ internal class ScanSurfaceView : FrameLayout {
                     val largestQuad = nativeClass.detectLargestQuadrilateral(mat)
                     mat.release()
                     if (null != largestQuad) {
-                        drawLargestRect(largestQuad.contour, largestQuad.points, originalPreviewSize)
+                        drawLargestRect(
+                            largestQuad.contour,
+                            largestQuad.points,
+                            originalPreviewSize
+                        )
                     } else {
                         clearAndInvalidateCanvas()
                     }
                 } catch (e: Exception) {
                     Log.e(TAG, ErrorMessage.DETECT_LARGEST_QUADRILATERAL_FAILED.error, e)
-                    listener.onError(DocumentScannerErrorModel(ErrorMessage.DETECT_LARGEST_QUADRILATERAL_FAILED, e))
+                    listener.onError(
+                        DocumentScannerErrorModel(
+                            ErrorMessage.DETECT_LARGEST_QUADRILATERAL_FAILED,
+                            e
+                        )
+                    )
                     clearAndInvalidateCanvas()
                 }
             } else {
                 clearAndInvalidateCanvas()
             }
             image.close()
-        })
+        }
 
-        camera = cameraProvider!!.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, imageAnalysis, imageCapture)
+
+        /*val viewPort =  ViewPort.Builder(Rational(100, 250), rotation.toInt()).build()*/
+
+        camera = cameraProvider!!.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, /*viewPort,*/preview, imageAnalysis, imageCapture)
     }
 
     private fun drawLargestRect(approx: MatOfPoint2f, points: Array<Point>, stdSize: Size) {

@@ -67,7 +67,9 @@ internal class ImageCropFragment : BaseFragment() {
 
         val sourceBitmap = BitmapFactory.decodeFile(getScanActivity().originalImageFile.absolutePath)
         if (sourceBitmap != null) {
-            selectedImage = determineImageRotation(getScanActivity().originalImageFile, sourceBitmap)
+            var croppedImage =
+                determineImageRotation(getScanActivity().originalImageFile, sourceBitmap)
+            selectedImage = croppedImage.toSquare()
         } else {
             Log.e(TAG, DocumentScannerErrorModel.ErrorMessage.INVALID_IMAGE.error)
             onError(DocumentScannerErrorModel(DocumentScannerErrorModel.ErrorMessage.INVALID_IMAGE))
@@ -99,7 +101,7 @@ internal class ImageCropFragment : BaseFragment() {
         try {
             if(selectedImage != null && selectedImage!!.width > 0 && selectedImage!!.height > 0) {
                 //val scaledBitmap: Bitmap = selectedImage!!.scaledBitmap(holderImageCrop.width, holderImageCrop.height)
-                //val scaledBitmap: Bitmap = selectedImage!!.scaledBitmap(720, 1080)
+               // val scaledBitmap: Bitmap = selectedImage!!.scaledBitmap(720, 1080)
 
                 val displayMetrics = DisplayMetrics()
                 requireActivity().windowManager.defaultDisplay.getMetrics(displayMetrics)
@@ -126,6 +128,24 @@ internal class ImageCropFragment : BaseFragment() {
         }
     }
 
+  /*  private fun initializeCropping() {
+        if (selectedImage != null && selectedImage!!.width > 0 && selectedImage!!.height > 0) {
+            val scaledBitmap: Bitmap =
+                selectedImage!!.scaledBitmap(holderImageCrop.width, holderImageCrop.height)
+            imagePreview.setImageBitmap(scaledBitmap)
+            val tempBitmap = (imagePreview.drawable as BitmapDrawable).bitmap
+            val pointFs = getEdgePoints(tempBitmap)
+            Log.d(TAG, "ZDCgetEdgePoints ends ${System.currentTimeMillis()}")
+            polygonView.setPoints(pointFs)
+            polygonView.visibility = View.VISIBLE
+            val padding = resources.getDimension(R.dimen.zdc_polygon_dimens).toInt()
+            val layoutParams =
+                FrameLayout.LayoutParams(tempBitmap.width + padding, tempBitmap.height + padding)
+            layoutParams.gravity = Gravity.CENTER
+            polygonView.layoutParams = layoutParams
+        }
+    }
+*/
     private fun onError(error: DocumentScannerErrorModel) {
         if (isAdded) {
             getScanActivity().onError(error)
@@ -190,5 +210,35 @@ internal class ImageCropFragment : BaseFragment() {
 
     private fun closeFragment() {
         getScanActivity().closeCurrentFragment()
+    }
+
+    fun Bitmap.toSquare(): Bitmap {
+        val srcBmp = this
+        Log.d(TAG, "toSquare: ${srcBmp.width} ${srcBmp.height}")
+        if (srcBmp.width >= srcBmp.height) {
+            return Bitmap.createBitmap(
+                srcBmp,
+                600,
+                0,
+                srcBmp.width-1200,
+                srcBmp.height
+            )
+        } else if (srcBmp.height > 1250) {
+            return Bitmap.createBitmap(
+                srcBmp,
+                600,
+                600,
+                srcBmp.width-1200,
+                srcBmp.height - 1250
+            );
+        } else {
+            return Bitmap.createBitmap(
+                srcBmp,
+                0,
+                0,
+                srcBmp.width,
+                srcBmp.height
+            );
+        }
     }
 }

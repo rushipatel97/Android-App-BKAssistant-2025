@@ -63,6 +63,8 @@ internal class CameraScreenFragment: BaseFragment(), ScanSurfaceListener  {
         scanSurfaceView.listener = this
         scanSurfaceView.originalImageFile = getScanActivity().originalImageFile
 
+        viewFinder_container.addView(ViewFinderView(requireContext()))
+
         checkForCameraPermissions()
         initListeners()
     }
