@@ -12,9 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/margin_100"
         android:layout_marginTop="@dimen/margin_80"
-        android:layout_marginStart="@dimen/margin_10"
-        android:layout_marginEnd="@dimen/margin_10"
-        android:src="@drawable/new_logo"
+        android:src="@drawable/bk_logo"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />

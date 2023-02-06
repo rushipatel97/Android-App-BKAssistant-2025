@@ -23,7 +23,6 @@ package com.zynksoftware.documentscanner.ui.components.polygon
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.PointF
 import android.util.AttributeSet
@@ -86,7 +85,7 @@ internal class PolygonView @JvmOverloads constructor(
         addView(pointer3)
         addView(pointer4)
 
-        paint.color = Color.WHITE
+        paint.color =   ContextCompat.getColor(context,R.color.main_color)
         paint.strokeWidth = context.resources.getDimension(R.dimen.zdc_polygon_line_stroke_width)
         paint.isAntiAlias = true
     }
@@ -94,6 +93,7 @@ internal class PolygonView @JvmOverloads constructor(
     fun getOrderedValidEdgePoints(tempBitmap: Bitmap, pointFs: List<PointF>): Map<Int, PointF> {
         var orderedPoints: Map<Int, PointF> = getOrderedPoints(pointFs)
         if (!isValidShape(orderedPoints)) {
+            tempBitmap.eraseColor( ContextCompat.getColor(context,R.color.main_color))
             orderedPoints = getOutlinePoints(tempBitmap)
         }
         return orderedPoints
@@ -174,7 +174,7 @@ internal class PolygonView @JvmOverloads constructor(
         canvas.drawLine(
             pointer1.x + pointer1.width / 2, pointer1.y + pointer1.height / 2,
             pointer3.x + pointer3.width / 2, pointer3.y + pointer3.height / 2,
-            paint
+            paint.apply { setColor(resources.getColor(R.color.main_color)) }
         )
         canvas.drawLine(
             pointer1.x + pointer1.width / 2, pointer1.y + pointer1.height / 2,
@@ -257,7 +257,7 @@ internal class PolygonView @JvmOverloads constructor(
                 }
                 MotionEvent.ACTION_UP -> {
                     paint.color = if (isValidShape(getPoints())) {
-                        Color.WHITE
+                        ContextCompat.getColor(context,R.color.main_color)
                     } else {
                         ContextCompat.getColor(context, R.color.zdc_red)
                     }

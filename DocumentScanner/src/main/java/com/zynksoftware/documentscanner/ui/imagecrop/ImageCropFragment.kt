@@ -22,6 +22,7 @@ package com.zynksoftware.documentscanner.ui.imagecrop
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Color
 import android.graphics.PointF
 import android.graphics.drawable.BitmapDrawable
 import android.os.Bundle
@@ -114,6 +115,7 @@ internal class ImageCropFragment : BaseFragment() {
 
                 imagePreview.setImageBitmap(tempImage)
                 val tempBitmap = (imagePreview.drawable as BitmapDrawable).bitmap
+
                 val pointFs = getEdgePoints(tempBitmap)
                 polygonView.setPoints(pointFs)
                 polygonView.visibility = View.VISIBLE
@@ -121,6 +123,7 @@ internal class ImageCropFragment : BaseFragment() {
                 val layoutParams = FrameLayout.LayoutParams(tempBitmap.width + padding, tempBitmap.height + padding)
                 layoutParams.gravity = Gravity.CENTER
                 polygonView.layoutParams = layoutParams
+                polygonView.paint.color=resources.getColor(R.color.main_color)
             }
 
         }catch (e : Exception){

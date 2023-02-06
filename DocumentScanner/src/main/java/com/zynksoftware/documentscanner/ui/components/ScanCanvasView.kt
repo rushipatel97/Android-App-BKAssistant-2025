@@ -57,8 +57,8 @@ internal class ScanCanvasView : FrameLayout {
     var pointer4: View = View(context)
 
     init {
-        paint.color = ContextCompat.getColor(context, R.color.zdc_white_transparent)
-        border.color = ContextCompat.getColor(context, android.R.color.white)
+        paint.color = ContextCompat.getColor(context, R.color.main_color)
+        border.color = ContextCompat.getColor(context, R.color.main_color)
         border.strokeWidth = context.resources.getDimension(R.dimen.zdc_polygon_line_stroke_width)
         border.style = Paint.Style.STROKE
         border.isAntiAlias = true

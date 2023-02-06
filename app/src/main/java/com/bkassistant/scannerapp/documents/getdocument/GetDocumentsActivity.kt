@@ -52,9 +52,9 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
                 intent.getSerializableExtra("documentsListItem") as DocumentListDatum?
 
             documentsListItem.let {
-                activityGetDocumentsBinding.titleName.text = documentsListItem!!.title
+                activityGetDocumentsBinding.titleName.text = documentsListItem?.title
             }
-            if (documentsListItem!!.title?.contains("Loan") == true || documentsListItem!!.title?.contains(
+            if (documentsListItem?.title?.contains("Loan") == true || documentsListItem?.title?.contains(
                     "Mortgage"
                 ) == true
             ) {

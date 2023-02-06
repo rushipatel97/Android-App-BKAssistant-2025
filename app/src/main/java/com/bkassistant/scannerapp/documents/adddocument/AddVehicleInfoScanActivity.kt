@@ -8,7 +8,6 @@ import android.os.Bundle
 import android.provider.Settings
 import android.text.InputFilter
 import android.text.InputFilter.AllCaps
-import android.util.Log
 import android.view.View
 import android.webkit.WebSettings
 import android.webkit.WebView
@@ -30,6 +29,7 @@ import com.bkassistant.scannerapp.model.documentslist.AutoLoanTypes
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
 import com.bkassistant.scannerapp.model.updatedocument.UpdateDocumentResponse
 import com.bkassistant.scannerapp.qrcode.QRCodeScannerActivity
+import com.bkassistant.scannerapp.utils.BottomSheetFragmentVehcileInnfromation
 import com.bkassistant.scannerapp.utils.ConstantUtils
 import com.bkassistant.scannerapp.utils.SharedData
 import com.bkassistant.scannerapp.utils.UPDATE_DOCUMENT
@@ -77,7 +77,14 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
         imageDeleted()
 
         activityVehicleInfoScanBinding.addImage.setOnClickListener {
-            captureImage()
+
+            var array=resources.getStringArray(R.array.vin_spinner)
+            array= array.filter { it !="Select Type" }.toTypedArray()
+       val bottomsheet=  BottomSheetFragmentVehcileInnfromation(array){
+           slecteSpinnerItem(it+1)
+           captureImage()
+       }
+            bottomsheet.show(supportFragmentManager, bottomsheet.tag)
         }
 
         activityVehicleInfoScanBinding.cancelDetails.setOnClickListener {
@@ -110,7 +117,7 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
             bottomsheetDilog()
         }
 
-        activityVehicleInfoScanBinding.spinnerSelectVinType!!.setOnItemSelectedListener(this)
+        activityVehicleInfoScanBinding.spinnerSelectVinType!!.onItemSelectedListener = this
         // Create an ArrayAdapter using a simple spinner layout and languages array
         val aa = ArrayAdapter(
             this,
@@ -120,11 +127,15 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
         // Set layout to use when the list of choices appear
         aa.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         // Set Adapter to Spinner
-        activityVehicleInfoScanBinding.spinnerSelectVinType!!.setAdapter(aa)
+        activityVehicleInfoScanBinding.spinnerSelectVinType!!.adapter = aa
     }
 
     override fun onBackPressed() {
         finish()
+    }
+    fun slecteSpinnerItem(post:Int){
+        activityVehicleInfoScanBinding.spinnerSelectVinType.setSelection(post)
+         captureImage()
     }
 
     private fun captureImage() {

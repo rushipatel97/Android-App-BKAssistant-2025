@@ -1,5 +1,6 @@
 package com.bkassistant.scannerapp.model.documentslist
 
+import com.bkassistant.scannerapp.pdf.SignDocument
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
 
@@ -11,6 +12,9 @@ class DocumentsList {
     @SerializedName("title")
     @Expose
     var title: String? = null
+    @SerializedName("sign_document")
+    @Expose
+    val signDocument: SignDocument? = null
 
     @SerializedName("list")
     @Expose

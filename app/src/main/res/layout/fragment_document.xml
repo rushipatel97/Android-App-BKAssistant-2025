@@ -88,6 +88,24 @@
 
         </LinearLayout>
 
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tv_document"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/bradley_hand"
+            android:gravity="center"
+            android:text="Documents to sign"
+            android:textColor="@color/black"
+            android:textSize="24sp"
+            android:padding="8dp"
+            android:visibility="gone"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/green_bg"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ll_stepBystepVideo" />
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_documents_list"
             android:layout_width="match_parent"
@@ -96,7 +114,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/ll_stepBystepVideo" />
+            app:layout_constraintTop_toBottomOf="@id/tv_document" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </FrameLayout>
