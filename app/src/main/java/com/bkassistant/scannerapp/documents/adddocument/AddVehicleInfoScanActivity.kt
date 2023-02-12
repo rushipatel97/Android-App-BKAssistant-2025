@@ -8,12 +8,14 @@ import android.os.Bundle
 import android.provider.Settings
 import android.text.InputFilter
 import android.text.InputFilter.AllCaps
+import android.util.Log
 import android.view.View
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.ImageView
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup
@@ -76,7 +78,7 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
         activityVehicleInfoScanBinding.editVinNumber.filters += InputFilter.LengthFilter(17)
         imageDeleted()
 
-        activityVehicleInfoScanBinding.addImage.setOnClickListener {
+        /*activityVehicleInfoScanBinding.addImage.setOnClickListener {
 
             var array=resources.getStringArray(R.array.vin_spinner)
             array= array.filter { it !="Select Type" }.toTypedArray()
@@ -85,6 +87,18 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
            captureImage()
        }
             bottomsheet.show(supportFragmentManager, bottomsheet.tag)
+        }*/
+
+        activityVehicleInfoScanBinding.ivAdd.setOnClickListener {
+            if (activityVehicleInfoScanBinding.spinnerSelectVinType.selectedItemPosition == 0) {
+                Toast.makeText(
+                    this@AddVehicleInfoScanActivity,
+                    "Please select type",
+                    Toast.LENGTH_SHORT
+                ).show()
+            } else {
+                captureImage()
+            }
         }
 
         activityVehicleInfoScanBinding.cancelDetails.setOnClickListener {
@@ -133,9 +147,10 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
     override fun onBackPressed() {
         finish()
     }
-    fun slecteSpinnerItem(post:Int){
+
+    fun slecteSpinnerItem(post: Int) {
         activityVehicleInfoScanBinding.spinnerSelectVinType.setSelection(post)
-         captureImage()
+        captureImage()
     }
 
     private fun captureImage() {
@@ -159,6 +174,11 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
             // There are no request codes
             val data = result.data
             vinNumberText = data?.getStringExtra("qrcodescanner_result")
+
+            if(vinNumberText!!.startsWith("I") || vinNumberText!!.startsWith("O") || vinNumberText!!.startsWith("Q")) {
+                vinNumberText = vinNumberText!!.drop(1)
+            }
+
             activityVehicleInfoScanBinding.profileImage.text = "VIN Number\n\n$vinNumberText"
             imageAdded()
         }
@@ -356,17 +376,17 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
         }*/
 
         if (position == 1) {
-            vehicleType = autoLoanTypes?.get(0)?.key?.replace(" ","_")
+            vehicleType = autoLoanTypes?.get(0)?.key?.replace(" ", "_")
         } else if (position == 2) {
-            vehicleType = autoLoanTypes?.get(1)?.key?.replace(" ","_")
+            vehicleType = autoLoanTypes?.get(1)?.key?.replace(" ", "_")
         } else if (position == 3) {
-            vehicleType = autoLoanTypes?.get(2)?.key?.replace(" ","_")
+            vehicleType = autoLoanTypes?.get(2)?.key?.replace(" ", "_")
         } else if (position == 4) {
-            vehicleType = autoLoanTypes?.get(3)?.key?.replace(" ","_")
+            vehicleType = autoLoanTypes?.get(3)?.key?.replace(" ", "_")
         } else if (position == 5) {
-            vehicleType = autoLoanTypes?.get(4)?.key?.replace(" ","_")
+            vehicleType = autoLoanTypes?.get(4)?.key?.replace(" ", "_")
         } else if (position == 6) {
-            vehicleType = autoLoanTypes?.get(5)?.key?.replace(" ","_")
+            vehicleType = autoLoanTypes?.get(5)?.key?.replace(" ", "_")
         }
     }
 

@@ -28,16 +28,12 @@ import android.view.View
 import android.view.ViewGroup
 import com.zynksoftware.documentscanner.R
 import com.zynksoftware.documentscanner.common.extensions.rotateBitmap
-import com.zynksoftware.documentscanner.common.extensions.toBitmap
-import com.zynksoftware.documentscanner.common.extensions.toMat
 import com.zynksoftware.documentscanner.ui.base.BaseFragment
 import com.zynksoftware.documentscanner.ui.scan.InternalScanActivity
 import kotlinx.android.synthetic.main.fragment_image_processing.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
-import org.opencv.core.Mat
-import org.opencv.imgproc.Imgproc
 
 internal class ImageProcessingFragment : BaseFragment() {
 
@@ -52,31 +48,14 @@ internal class ImageProcessingFragment : BaseFragment() {
 
     private var isInverted = false
 
-    override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.fragment_image_processing, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        Log.d(
-            TAG,
-            "onViewCreated: width: ${getScanActivity().croppedImage!!.width}  height: ${getScanActivity().croppedImage!!.height}"
-        )
-        val resizeBit = getResizedBitmap(
-            getScanActivity().croppedImage!!,
-            getScanActivity().croppedImage!!.height,
-            getScanActivity().croppedImage!!.width
-        )
-
-       val resized = Bitmap.createScaledBitmap(resizeBit!!, (resizeBit.width *2.0).toInt(),(resizeBit.height *2.0).toInt(), true)
-        val img = applyGrayscaleEffect(resized)
-
-        imagePreview.setImageBitmap(img)
+        imagePreview.setImageBitmap(getScanActivity().croppedImage)
 
         initListeners()
     }
@@ -96,58 +75,6 @@ internal class ImageProcessingFragment : BaseFragment() {
         }
     }
 
-    fun getResizedBitmap(bm: Bitmap, newHeight: Int, newWidth: Int): Bitmap? {
-        val width = bm.width
-        val height = bm.height
-        val scaleWidth = newWidth.toFloat() / width
-        val scaleHeight = newHeight.toFloat() / height
-        // create a matrix for the manipulation
-        val matrix = Matrix()
-        // resize the bit map
-        matrix.postScale(scaleWidth, scaleHeight)
-        // recreate the new Bitmap
-        return Bitmap.createBitmap(bm, 0, 0, width, height, matrix, false)
-    }
-
-    fun getResizedBitmap(image: Bitmap?, maxSize: Int): Bitmap {
-        var width = image!!.width
-        var height = image.height
-        val bitmapRatio = width.toFloat() / height.toFloat()
-        if (bitmapRatio > 0) {
-            width = maxSize
-            height = (width / bitmapRatio).toInt()
-        } else {
-            height = maxSize
-            width = (height * bitmapRatio).toInt()
-        }
-        return Bitmap.createScaledBitmap(image, width, height, true)
-    }
-
-    internal fun Mat.applyGrayscaleEffect(): Mat {
-        return createCopy().also { outputMat ->
-            Imgproc.cvtColor(this, outputMat, Imgproc.COLOR_BGR2GRAY)
-        }
-    }
-
-    internal fun Mat.createCopy(type: Int = type()): Mat {
-        return Mat(rows(), cols(), type)
-    }
-
-    fun applyGrayscaleEffect(source: Bitmap): Bitmap {
-        return applyEffect(source) { it.applyGrayscaleEffect() }
-    }
-
-    private fun applyEffect(source: Bitmap, action: (Mat) -> Mat): Bitmap {
-        val inputMat = source.toMat()
-        val outputMat = action(inputMat)
-        val outputBitmap = outputMat.toBitmap()
-
-        inputMat.release()
-        outputMat.release()
-
-        return outputBitmap
-    }
-
     private fun getScanActivity(): InternalScanActivity {
         return (requireActivity() as InternalScanActivity)
     }
@@ -156,14 +83,12 @@ internal class ImageProcessingFragment : BaseFragment() {
         Log.d(TAG, "ZDCrotate starts ${System.currentTimeMillis()}")
         showProgressBar()
         GlobalScope.launch(Dispatchers.IO) {
-            if (isAdded) {
-                getScanActivity().transformedImage =
-                    getScanActivity().transformedImage?.rotateBitmap(ANGLE_OF_ROTATION)
-                getScanActivity().croppedImage =
-                    getScanActivity().croppedImage?.rotateBitmap(ANGLE_OF_ROTATION)
+            if(isAdded) {
+                getScanActivity().transformedImage = getScanActivity().transformedImage?.rotateBitmap(ANGLE_OF_ROTATION)
+                getScanActivity().croppedImage = getScanActivity().croppedImage?.rotateBitmap(ANGLE_OF_ROTATION)
             }
 
-            if (isAdded) {
+            if(isAdded) {
                 getScanActivity().runOnUiThread {
                     hideProgressBar()
                     if (isInverted) {
@@ -182,25 +107,19 @@ internal class ImageProcessingFragment : BaseFragment() {
     }
 
     private fun applyGrayScaleFilter() {
-        Log.d(TAG, "applyGrayScaleFilter starts ${System.currentTimeMillis()}")
+        Log.d(TAG, "ZDCgrayscale starts ${System.currentTimeMillis()}")
         showProgressBar()
         GlobalScope.launch(Dispatchers.IO) {
-            if (isAdded) {
+            if(isAdded) {
                 if (!isInverted) {
-                    val bmpMonochrome = Bitmap.createBitmap(
-                        getScanActivity().croppedImage!!.width,
-                        getScanActivity().croppedImage!!.height,
-                        Bitmap.Config.ARGB_8888
-                    )
-//                    val bmpMonochrome = Bitmap.createBitmap(720, 1080, Bitmap.Config.ARGB_8888)
+                    val bmpMonochrome = Bitmap.createBitmap(getScanActivity().croppedImage!!.width, getScanActivity().croppedImage!!.height, Bitmap.Config.ARGB_8888)
                     val canvas = Canvas(bmpMonochrome)
                     val ma = ColorMatrix()
                     ma.setSaturation(0f)
                     val paint = Paint()
                     paint.colorFilter = ColorMatrixColorFilter(ma)
                     getScanActivity().croppedImage?.let { canvas.drawBitmap(it, 0f, 0f, paint) }
-                    getScanActivity().transformedImage =
-                        bmpMonochrome.copy(bmpMonochrome.config, true)
+                    getScanActivity().transformedImage = bmpMonochrome.copy(bmpMonochrome.config, true)
                     getScanActivity().runOnUiThread {
                         hideProgressBar()
                         imagePreview.setImageBitmap(getScanActivity().transformedImage)

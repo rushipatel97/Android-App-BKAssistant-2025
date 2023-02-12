@@ -20,17 +20,16 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 
 package com.zynksoftware.documentscanner.ui.components.scansurface
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.os.CountDownTimer
 import android.util.AttributeSet
 import android.util.Log
-import android.util.Rational
 import android.view.LayoutInflater
 import android.view.Surface
 import android.widget.FrameLayout
-import androidx.camera.camera2.internal.compat.workaround.TargetAspectRatio.RATIO_4_3
 import androidx.camera.core.*
+import androidx.camera.core.ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY
+import androidx.camera.core.ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleOwner
@@ -61,7 +60,11 @@ internal class ScanSurfaceView : FrameLayout {
 
     constructor(context: Context) : super(context)
     constructor(context: Context, attrs: AttributeSet?) : super(context, attrs)
-    constructor(context: Context, attrs: AttributeSet?, defStyle: Int) : super(context, attrs, defStyle)
+    constructor(context: Context, attrs: AttributeSet?, defStyle: Int) : super(
+        context,
+        attrs,
+        defStyle
+    )
 
     lateinit var lifecycleOwner: LifecycleOwner
     lateinit var listener: ScanSurfaceListener
@@ -92,6 +95,7 @@ internal class ScanSurfaceView : FrameLayout {
         viewFinder.post {
             viewFinder.measure(MeasureSpec.UNSPECIFIED, MeasureSpec.UNSPECIFIED)
             previewSize = android.util.Size(viewFinder.width, viewFinder.height)
+            Log.e("Size is", "${viewFinder.width - viewFinder.height} ")
             openCamera()
         }
     }
@@ -111,7 +115,12 @@ internal class ScanSurfaceView : FrameLayout {
                 checkIfFlashIsPresent()
             } catch (exc: Exception) {
                 Log.e(TAG, ErrorMessage.CAMERA_USE_CASE_BINDING_FAILED.error, exc)
-                listener.onError(DocumentScannerErrorModel(ErrorMessage.CAMERA_USE_CASE_BINDING_FAILED, exc))
+                listener.onError(
+                    DocumentScannerErrorModel(
+                        ErrorMessage.CAMERA_USE_CASE_BINDING_FAILED,
+                        exc
+                    )
+                )
             }
         }, ContextCompat.getMainExecutor(context))
     }
@@ -123,12 +132,13 @@ internal class ScanSurfaceView : FrameLayout {
     }
 
     private fun setImageCapture() {
-        if(imageCapture != null && cameraProvider?.isBound(imageCapture!!) == true) {
+        if (imageCapture != null && cameraProvider?.isBound(imageCapture!!) == true) {
             cameraProvider?.unbind(imageCapture)
         }
 
         imageCapture = null
         imageCapture = ImageCapture.Builder()
+            .setCaptureMode(CAPTURE_MODE_MINIMIZE_LATENCY)
             .setTargetRotation(Surface.ROTATION_0)
             .setFlashMode(flashMode)
             .build()
@@ -138,7 +148,6 @@ internal class ScanSurfaceView : FrameLayout {
         cameraProvider?.unbind(imageAnalysis)
     }
 
-    @SuppressLint("UnsafeOptInUsageError", "RestrictedApi")
     private fun setUseCases() {
         preview = Preview.Builder()
             .setTargetResolution(previewSize)
@@ -160,7 +169,7 @@ internal class ScanSurfaceView : FrameLayout {
             .setTargetRotation(Surface.ROTATION_0)
             .build()
 
-        imageAnalysis?.setAnalyzer(ContextCompat.getMainExecutor(context)) { image ->
+        imageAnalysis?.setAnalyzer(ContextCompat.getMainExecutor(context), { image ->
             if (isAutoCaptureOn) {
                 try {
                     val mat = image.yuvToRgba()
@@ -190,12 +199,15 @@ internal class ScanSurfaceView : FrameLayout {
                 clearAndInvalidateCanvas()
             }
             image.close()
-        }
+        })
 
-
-        /*val viewPort =  ViewPort.Builder(Rational(100, 250), rotation.toInt()).build()*/
-
-        camera = cameraProvider!!.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, /*viewPort,*/preview, imageAnalysis, imageCapture)
+        camera = cameraProvider!!.bindToLifecycle(
+            lifecycleOwner,
+            CameraSelector.DEFAULT_BACK_CAMERA,
+            preview,
+            imageAnalysis,
+            imageCapture
+        )
     }
 
     private fun drawLargestRect(approx: MatOfPoint2f, points: Array<Point>, stdSize: Size) {
@@ -203,13 +215,19 @@ internal class ScanSurfaceView : FrameLayout {
         val previewWidth = stdSize.height.toFloat()
         val previewHeight = stdSize.width.toFloat()
 
-        val resultWidth = max(previewWidth - points[0].y.toFloat(), previewWidth - points[1].y.toFloat()) -
-                min(previewWidth - points[2].y.toFloat(), previewWidth - points[3].y.toFloat())
+        val resultWidth =
+            max(previewWidth - points[0].y.toFloat(), previewWidth - points[1].y.toFloat()) -
+                    min(previewWidth - points[2].y.toFloat(), previewWidth - points[3].y.toFloat())
 
-        val resultHeight = max(points[1].x.toFloat(), points[2].x.toFloat()) - min(points[0].x.toFloat(), points[3].x.toFloat())
+        val resultHeight = max(points[1].x.toFloat(), points[2].x.toFloat()) - min(
+            points[0].x.toFloat(),
+            points[3].x.toFloat()
+        )
 
-        val imgDetectionPropsObj = ImageDetectionProperties(previewWidth.toDouble(), previewHeight.toDouble(),
-            points[0], points[1], points[2], points[3], resultWidth.toInt(), resultHeight.toInt())
+        val imgDetectionPropsObj = ImageDetectionProperties(
+            previewWidth.toDouble(), previewHeight.toDouble(),
+            points[0], points[1], points[2], points[3], resultWidth.toInt(), resultHeight.toInt()
+        )
         if (imgDetectionPropsObj.isNotValidImage(approx)) {
             scanCanvasView.clearShape()
             cancelAutoCapture()
@@ -259,7 +277,12 @@ internal class ScanSurfaceView : FrameLayout {
                 override fun onError(exc: ImageCaptureException) {
                     listener.scanSurfaceHideProgress()
                     Log.e(TAG, "${ErrorMessage.PHOTO_CAPTURE_FAILED.error}: ${exc.message}", exc)
-                    listener.onError(DocumentScannerErrorModel(ErrorMessage.PHOTO_CAPTURE_FAILED, exc))
+                    listener.onError(
+                        DocumentScannerErrorModel(
+                            ErrorMessage.PHOTO_CAPTURE_FAILED,
+                            exc
+                        )
+                    )
                 }
 
                 override fun onImageSaved(output: ImageCapture.OutputFileResults) {
@@ -300,6 +323,10 @@ internal class ScanSurfaceView : FrameLayout {
             ImageCapture.FLASH_MODE_OFF
         }
         setImageCapture()
-        camera = cameraProvider!!.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, imageCapture)
+        camera = cameraProvider!!.bindToLifecycle(
+            lifecycleOwner,
+            CameraSelector.DEFAULT_BACK_CAMERA,
+            imageCapture
+        )
     }
 }

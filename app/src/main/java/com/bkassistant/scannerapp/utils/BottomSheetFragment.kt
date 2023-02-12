@@ -9,6 +9,7 @@ import android.database.Cursor
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.MediaStore
 import android.provider.Settings
@@ -22,7 +23,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.fragment.app.DialogFragment
 import androidx.multidex.BuildConfig
+import androidx.recyclerview.widget.GridLayoutManager
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
 import com.androidnetworking.error.ANError
@@ -30,22 +33,25 @@ import com.androidnetworking.interfaces.ParsedRequestListener
 import com.bkassistant.scannerapp.AppScanActivity
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.databinding.BottomSheetBinding
+import com.bkassistant.scannerapp.databinding.DialogPickerBinding
+import com.bkassistant.scannerapp.documents.DocumentFragment
 import com.bkassistant.scannerapp.model.updatedocument.UpdateDocumentResponse
 import com.bkassistant.scannerapp.pdf.DocListItem
 import com.bkassistant.scannerapp.pdf.PDFAdapter
-import com.bkassistant.scannerapp.pdf.ParcelData
 import com.bkassistant.scannerapp.pdf.PdfShowActivity
 import com.google.android.gms.vision.text.TextRecognizer
-import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileNotFoundException
-import kotlin.math.log
 
 
-class BottomSheetFragment(val list: MutableList<DocListItem>,private val listner: ((url:String)-> Unit)): BottomSheetDialogFragment() {
-    private lateinit var binding:BottomSheetBinding
+class BottomSheetFragment(
+    val list: MutableList<DocListItem>,
+    private val listner: ((url: String) -> Unit)
+) : DialogFragment() {
+    private lateinit var binding: BottomSheetBinding
     var alertDialog: AlertDialog? = null
     private var outputFileUri: Uri? = null
     override fun onCreateView(
@@ -53,24 +59,73 @@ class BottomSheetFragment(val list: MutableList<DocListItem>,private val listner
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding=BottomSheetBinding.inflate(inflater, container, false)
+        binding = BottomSheetBinding.inflate(inflater, container, false)
         return binding.root
     }
+
     override fun onStart() {
         super.onStart()
         val bottomSheet = dialog?.findViewById<View>(R.id.design_bottom_sheet)
         bottomSheet?.layoutParams?.height = ViewGroup.LayoutParams.MATCH_PARENT
     }
 
+    private fun showCustomDialog() {
+        val pickerBinding = DialogPickerBinding.inflate(layoutInflater)
+        val dialog = BottomSheetDialog(requireContext(), R.style.BottomSheetStyle).apply {
+            setContentView(pickerBinding.root)
+            setCancelable(false)
+        }
+
+        pickerBinding.btnCancel.setOnClickListener {
+            dialog.dismiss()
+        }
+        pickerBinding.btnCamera.setOnClickListener {
+            dialog.dismiss()
+            captureImage()
+        }
+
+
+        pickerBinding.btnBrowse.setOnClickListener {
+            dialog.dismiss()
+
+            try {
+
+
+
+                selectImageFromGalleryResult.launch(
+                    arrayOf(
+                        "application/msword",
+                        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",  // .doc & .docx
+                        "application/vnd.ms-powerpoint",
+                        "application/vnd.openxmlformats-officedocument.presentationml.presentation",  // .ppt & .pptx
+                        "application/vnd.ms-excel",
+                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",  // .xls & .xlsx
+                        "text/plain",
+                        "application/pdf",
+                        "application/zip",
+                        "application/vnd.android.package-archive"
+                    )
+                )
+
+
+            } catch (e: Exception) {
+                Log.e("Error",e.toString())
+            }
+        }
+
+        dialog.show()
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.tvSelectDoc.setOnClickListener {
-            captureImage()
+            showCustomDialog()
+            //captureImage()
         }
-        val adapter=PDFAdapter(list){ name, path ->
+        val adapter = PDFAdapter(list) { name, path ->
             val intent = Intent(activity, PdfShowActivity::class.java)
-            intent.putExtra("name",name)
-            intent.putExtra("path",path)
+            intent.putExtra("name", name)
+            intent.putExtra("path", path)
             startActivity(intent)
             dismiss()
 
@@ -82,11 +137,14 @@ class BottomSheetFragment(val list: MutableList<DocListItem>,private val listner
         binding.tvCancelButton.setOnClickListener {
             dismiss()
         }
-        binding.pdfRcv.adapter=adapter
+        binding.pdfRcv.layoutManager = GridLayoutManager(requireContext(), 3)
+        binding.pdfRcv.adapter = adapter
     }
+
     override fun getTheme(): Int {
         return R.style.CustomBottomSheetDialogTheme
     }
+
     private fun captureImage() {
         if (!checkPermission(requireActivity())) {
             permissionsSetup()
@@ -99,6 +157,15 @@ class BottomSheetFragment(val list: MutableList<DocListItem>,private val listner
         startForResult.launch(Intent(requireContext(), AppScanActivity::class.java))
     }
 
+    val selectImageFromGalleryResult =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+            uri?.let {
+                outputFileUri = it
+                Toast.makeText(requireContext(),"Document selected",Toast.LENGTH_SHORT).show()
+            }
+        }
+
+
     val startForResult =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
             if (result.resultCode == Activity.RESULT_OK) {
@@ -107,17 +174,17 @@ class BottomSheetFragment(val list: MutableList<DocListItem>,private val listner
                 outputFileUri = Uri.parse(extras?.getString("filepath"))
                 outputFileUri?.let {
                     val bitmap = it.let { decodeBitmapUri(requireActivity(), it) }
-                    binding.image.visibility=View.VISIBLE
+                    binding.image.visibility = View.VISIBLE
                     binding.image.setImageBitmap(bitmap)
-                    Log.e("image bitmap", "$bitmap " )
+                    Log.e("image bitmap", "$bitmap ")
                     val bmOptions = BitmapFactory.Options()
                     val byteArrayOutputStream = ByteArrayOutputStream()
                     bitmap?.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream)
 
-                   /* Utils.bitmapToMat(bitmap, input_image)
-                    if (input_image.channels() == 4) {
-                        Imgproc.cvtColor(input_image, input_image, Imgproc.COLOR_RGBA2BGR)
-                    }*/
+                    /* Utils.bitmapToMat(bitmap, input_image)
+                     if (input_image.channels() == 4) {
+                         Imgproc.cvtColor(input_image, input_image, Imgproc.COLOR_RGBA2BGR)
+                     }*/
                     //Harshid
 
                     val textRecognizer = TextRecognizer.Builder(
@@ -131,36 +198,36 @@ class BottomSheetFragment(val list: MutableList<DocListItem>,private val listner
                     )
                     Log.e("Image loaded", "INPUT IMAGE: $newBitmap")
 
-                 //   val textBlocks = textRecognizer.detect(Frame.Builder().setBitmap(newBitmap).build())
-                 /*   for (i in 0 until textBlocks.size()) {
-                        val textBlock = textBlocks[textBlocks.keyAt(i)]
-                        if (textBlock.value.equals("firstname"))
-                            firstname = textBlock.value.replace("FN", "").replace("LN", "")
-                                .replace("EN", "")
-                        else if (textBlock.value.equals("lastname"))
-                            lastname = textBlock.value.replace("FN", "").replace("LN", "")
-                                .replace("EN", "")
-                        else if (textBlock.value.equals("dateofbirth"))
-                            dob = textBlock.value.replace("DOB", "").replace("DOR", "")
-                        else if (textBlock.value.equals("address"))
-                            address = textBlock.value
-                        else if (textBlock.value.equals("city"))
-                            city = textBlock.value
-                        else if (textBlock.value.equals("state"))
-                            state = textBlock.value
-                        else if (textBlock.value.equals("zip"))
-                            zip = textBlock.value
-                        else if (textBlock.value.equals("license"))
-                            license = textBlock.value.replace("DL", "").replace("DU", "")
-                    }
-                    // End of Harshid
+                    //   val textBlocks = textRecognizer.detect(Frame.Builder().setBitmap(newBitmap).build())
+                    /*   for (i in 0 until textBlocks.size()) {
+                           val textBlock = textBlocks[textBlocks.keyAt(i)]
+                           if (textBlock.value.equals("firstname"))
+                               firstname = textBlock.value.replace("FN", "").replace("LN", "")
+                                   .replace("EN", "")
+                           else if (textBlock.value.equals("lastname"))
+                               lastname = textBlock.value.replace("FN", "").replace("LN", "")
+                                   .replace("EN", "")
+                           else if (textBlock.value.equals("dateofbirth"))
+                               dob = textBlock.value.replace("DOB", "").replace("DOR", "")
+                           else if (textBlock.value.equals("address"))
+                               address = textBlock.value
+                           else if (textBlock.value.equals("city"))
+                               city = textBlock.value
+                           else if (textBlock.value.equals("state"))
+                               state = textBlock.value
+                           else if (textBlock.value.equals("zip"))
+                               zip = textBlock.value
+                           else if (textBlock.value.equals("license"))
+                               license = textBlock.value.replace("DL", "").replace("DU", "")
+                       }
+                       // End of Harshid
 
-                    readTextAPI(
-                        documentsListItem?.type, firstname + " " + lastname + " " + address + " " +
-                                city + " " + state + " " + zip + " " + dob + " " + license
-                    )
-                    activityClickPhotoBinding.profileImage.setImageURI(outputFileUri)
-                    imageAdded()*/
+                       readTextAPI(
+                           documentsListItem?.type, firstname + " " + lastname + " " + address + " " +
+                                   city + " " + state + " " + zip + " " + dob + " " + license
+                       )
+                       activityClickPhotoBinding.profileImage.setImageURI(outputFileUri)
+                       imageAdded()*/
                 }
             }
         }
@@ -238,11 +305,18 @@ class BottomSheetFragment(val list: MutableList<DocListItem>,private val listner
             }
             .show()
     }
+
     fun checkPermission(packageContext: Activity?): Boolean {
         val SD_CARD =
-            ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            ContextCompat.checkSelfPermission(
+                requireContext(),
+                Manifest.permission.WRITE_EXTERNAL_STORAGE
+            )
         val READ_CARD =
-            ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.READ_EXTERNAL_STORAGE)
+            ContextCompat.checkSelfPermission(
+                requireContext(),
+                Manifest.permission.READ_EXTERNAL_STORAGE
+            )
         val CAMERA = ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA)
 
         val listPermissionsNeeded: MutableList<String> = ArrayList()
@@ -258,6 +332,7 @@ class BottomSheetFragment(val list: MutableList<DocListItem>,private val listner
 
         return listPermissionsNeeded.isEmpty()
     }
+
     @Throws(FileNotFoundException::class)
     private fun decodeBitmapUri(ctx: Context, uri: Uri): Bitmap {
         val targetW = 600
@@ -275,10 +350,12 @@ class BottomSheetFragment(val list: MutableList<DocListItem>,private val listner
                 .openInputStream(uri), null, bmOptions
         )!!
     }
-    private  fun uploadDoc(){
+
+    private fun uploadDoc() {
         val fileRealPath = outputFileUri?.let { getRealPathFromURI(it) } ?: ""
-        if (fileRealPath.isNullOrBlank()){
-            Toast.makeText(requireContext(),"Unable to load image. Try again",Toast.LENGTH_LONG).show()
+        if (fileRealPath.isNullOrBlank()) {
+            Toast.makeText(requireContext(), "Unable to load image. Try again", Toast.LENGTH_LONG)
+                .show()
             return@uploadDoc
         }
         AndroidNetworking.upload(UPDATE_DOCUMENT)
@@ -296,23 +373,34 @@ class BottomSheetFragment(val list: MutableList<DocListItem>,private val listner
                 UpdateDocumentResponse::class.java,
                 object : ParsedRequestListener<UpdateDocumentResponse?> {
                     override fun onResponse(response: UpdateDocumentResponse?) {
-                     hideLoading()
-                        Log.e("image", "onResponse:${response
-                            ?.message} ", )
+                        hideLoading()
+                        Log.e(
+                            "image",
+                            "onResponse:${
+                                response
+                                    ?.message
+                            } ",
+                        )
+
+                        response?.message?.let {
+                            Toast.makeText(requireContext(),it,Toast.LENGTH_SHORT).show()
+                        }
                     }
 
                     override fun onError(anError: ANError) {
                         hideLoading()
-                        anError.message?.let { Log.e("image", "onError:$it ", ) }
+                        anError.message?.let { Log.e("image", "onError:$it ") }
                     }
                 })
         dismiss()
     }
+
     fun getRealPathFromURI(contentURI: Uri): String? {
         var result: String? = null
 
         try {
-            val cursor: Cursor? = requireActivity().contentResolver.query(contentURI, null, null, null, null)
+            val cursor: Cursor? =
+                requireActivity().contentResolver.query(contentURI, null, null, null, null)
             if (cursor == null) {
                 result = contentURI.path
             } else {
@@ -326,6 +414,7 @@ class BottomSheetFragment(val list: MutableList<DocListItem>,private val listner
         }
         return result
     }
+
     fun showLoading() {
         try {
             hideLoading()

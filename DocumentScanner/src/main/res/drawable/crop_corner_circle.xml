@@ -10,5 +10,5 @@
 
     <stroke
         android:width="@dimen/zdc_polygon_point_stroke_width"
-        android:color="#012BB3" />
+        android:color="@color/main_color" />
 </shape>

@@ -22,13 +22,11 @@ package com.zynksoftware.documentscanner.ui.imagecrop
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.Color
 import android.graphics.PointF
 import android.graphics.drawable.BitmapDrawable
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.util.DisplayMetrics
 import android.util.Log
 import android.view.Gravity
 import android.view.LayoutInflater
@@ -40,7 +38,6 @@ import com.zynksoftware.documentscanner.common.extensions.scaledBitmap
 import com.zynksoftware.documentscanner.common.utils.OpenCvNativeBridge
 import com.zynksoftware.documentscanner.model.DocumentScannerErrorModel
 import com.zynksoftware.documentscanner.ui.base.BaseFragment
-import com.zynksoftware.documentscanner.ui.camerascreen.CameraScreenFragment
 import com.zynksoftware.documentscanner.ui.scan.InternalScanActivity
 import id.zelory.compressor.determineImageRotation
 import kotlinx.android.synthetic.main.fragment_image_crop.*
@@ -68,9 +65,7 @@ internal class ImageCropFragment : BaseFragment() {
 
         val sourceBitmap = BitmapFactory.decodeFile(getScanActivity().originalImageFile.absolutePath)
         if (sourceBitmap != null) {
-            var croppedImage =
-                determineImageRotation(getScanActivity().originalImageFile, sourceBitmap)
-            selectedImage = croppedImage.toSquare()
+            selectedImage = determineImageRotation(getScanActivity().originalImageFile, sourceBitmap)
         } else {
             Log.e(TAG, DocumentScannerErrorModel.ErrorMessage.INVALID_IMAGE.error)
             onError(DocumentScannerErrorModel(DocumentScannerErrorModel.ErrorMessage.INVALID_IMAGE))
@@ -99,42 +94,8 @@ internal class ImageCropFragment : BaseFragment() {
     }
 
     private fun initializeCropping() {
-        try {
-            if(selectedImage != null && selectedImage!!.width > 0 && selectedImage!!.height > 0) {
-                //val scaledBitmap: Bitmap = selectedImage!!.scaledBitmap(holderImageCrop.width, holderImageCrop.height)
-               // val scaledBitmap: Bitmap = selectedImage!!.scaledBitmap(720, 1080)
-
-                val displayMetrics = DisplayMetrics()
-                requireActivity().windowManager.defaultDisplay.getMetrics(displayMetrics)
-
-                var width = displayMetrics.widthPixels
-                var height = displayMetrics.heightPixels
-                //val tempImage= selectedImage!!.scaledBitmap(720,1080)
-                val tempImage= selectedImage!!.scaledBitmap(width,height)
-                selectedImage=tempImage
-
-                imagePreview.setImageBitmap(tempImage)
-                val tempBitmap = (imagePreview.drawable as BitmapDrawable).bitmap
-
-                val pointFs = getEdgePoints(tempBitmap)
-                polygonView.setPoints(pointFs)
-                polygonView.visibility = View.VISIBLE
-                val padding = resources.getDimension(R.dimen.zdc_polygon_dimens).toInt()
-                val layoutParams = FrameLayout.LayoutParams(tempBitmap.width + padding, tempBitmap.height + padding)
-                layoutParams.gravity = Gravity.CENTER
-                polygonView.layoutParams = layoutParams
-                polygonView.paint.color=resources.getColor(R.color.main_color)
-            }
-
-        }catch (e : Exception){
-            e.printStackTrace()
-        }
-    }
-
-  /*  private fun initializeCropping() {
-        if (selectedImage != null && selectedImage!!.width > 0 && selectedImage!!.height > 0) {
-            val scaledBitmap: Bitmap =
-                selectedImage!!.scaledBitmap(holderImageCrop.width, holderImageCrop.height)
+        if(selectedImage != null && selectedImage!!.width > 0 && selectedImage!!.height > 0) {
+            val scaledBitmap: Bitmap = selectedImage!!.scaledBitmap(holderImageCrop.width, holderImageCrop.height)
             imagePreview.setImageBitmap(scaledBitmap)
             val tempBitmap = (imagePreview.drawable as BitmapDrawable).bitmap
             val pointFs = getEdgePoints(tempBitmap)
@@ -142,13 +103,12 @@ internal class ImageCropFragment : BaseFragment() {
             polygonView.setPoints(pointFs)
             polygonView.visibility = View.VISIBLE
             val padding = resources.getDimension(R.dimen.zdc_polygon_dimens).toInt()
-            val layoutParams =
-                FrameLayout.LayoutParams(tempBitmap.width + padding, tempBitmap.height + padding)
+            val layoutParams = FrameLayout.LayoutParams(tempBitmap.width + padding, tempBitmap.height + padding)
             layoutParams.gravity = Gravity.CENTER
             polygonView.layoutParams = layoutParams
         }
     }
-*/
+
     private fun onError(error: DocumentScannerErrorModel) {
         if (isAdded) {
             getScanActivity().onError(error)
@@ -157,7 +117,7 @@ internal class ImageCropFragment : BaseFragment() {
 
     private fun onConfirmButtonClicked() {
         getCroppedImage()
-        //startImageProcessingFragment()
+        startImageProcessingFragment()
     }
 
     private fun getEdgePoints(tempBitmap: Bitmap): Map<Int, PointF> {
@@ -169,16 +129,7 @@ internal class ImageCropFragment : BaseFragment() {
     private fun getCroppedImage() {
         if(selectedImage != null) {
             try {
-
-                /*val displayMetrics = DisplayMetrics()
-                requireActivity().windowManager.defaultDisplay.getMetrics(displayMetrics)
-
-                var width = displayMetrics.widthPixels
-                var height = displayMetrics.heightPixels
-                //val tempImage= selectedImage!!.scaledBitmap(720,1080)
-                val tempImage= selectedImage!!.scaledBitmap(width,height)
-                selectedImage=tempImage*/
-                Log.d(TAG, "getCroppedImage starts ${System.currentTimeMillis()}")
+                Log.d(TAG, "ZDCgetCroppedImage starts ${System.currentTimeMillis()}")
                 val points: Map<Int, PointF> = polygonView.getPoints()
                 val xRatio: Float = selectedImage!!.width.toFloat() / imagePreview.width
                 val yRatio: Float = selectedImage!!.height.toFloat() / imagePreview.height
@@ -191,12 +142,8 @@ internal class ImageCropFragment : BaseFragment() {
                 val y2: Float = (points.getValue(1).y + pointPadding) * yRatio
                 val y3: Float = (points.getValue(2).y + pointPadding) * yRatio
                 val y4: Float = (points.getValue(3).y + pointPadding) * yRatio
-
-
                 getScanActivity().croppedImage = nativeClass.getScannedBitmap(selectedImage!!, x1, y1, x2, y2, x3, y3, x4, y4)
-
-                startImageProcessingFragment()
-
+                Log.d(TAG, "ZDCgetCroppedImage ends ${System.currentTimeMillis()}")
             } catch (e: java.lang.Exception) {
                 Log.e(TAG, DocumentScannerErrorModel.ErrorMessage.CROPPING_FAILED.error, e)
                 onError(DocumentScannerErrorModel(DocumentScannerErrorModel.ErrorMessage.CROPPING_FAILED, e))
@@ -213,35 +160,5 @@ internal class ImageCropFragment : BaseFragment() {
 
     private fun closeFragment() {
         getScanActivity().closeCurrentFragment()
-    }
-
-    fun Bitmap.toSquare(): Bitmap {
-        val srcBmp = this
-        Log.d(TAG, "toSquare: ${srcBmp.width} ${srcBmp.height}")
-        if (srcBmp.width >= srcBmp.height) {
-            return Bitmap.createBitmap(
-                srcBmp,
-                600,
-                0,
-                srcBmp.width-1200,
-                srcBmp.height
-            )
-        } else if (srcBmp.height > 1250) {
-            return Bitmap.createBitmap(
-                srcBmp,
-                600,
-                600,
-                srcBmp.width-1200,
-                srcBmp.height - 1250
-            );
-        } else {
-            return Bitmap.createBitmap(
-                srcBmp,
-                0,
-                0,
-                srcBmp.width,
-                srcBmp.height
-            );
-        }
     }
 }

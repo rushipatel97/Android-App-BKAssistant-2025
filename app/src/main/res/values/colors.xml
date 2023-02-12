@@ -24,5 +24,6 @@
     <color name="receiver_layout_bg">#33A7A7A7</color>
     <color name="dark_grey_text_color">#7A7A7A</color>
     <color name="gray_2">#E1DFDF</color>
+    <color name="picker_text_color">#03A9F4</color>
 
 </resources>

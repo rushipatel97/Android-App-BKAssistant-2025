@@ -44,6 +44,8 @@ import com.bkassistant.scannerapp.model.documentslist.MortgageLoanCompanyListDat
 import com.bkassistant.scannerapp.model.updatedocument.UpdateDocumentResponse
 import com.bkassistant.scannerapp.profile.adapter.MyStateListAdapter
 import com.bkassistant.scannerapp.utils.*
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Android_test_1
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Android_test_2
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.BK_Questionnaire_edited
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Co_Debtor_Pay_Stubs
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Co_Debtor_Social_Security_Card
@@ -214,11 +216,13 @@ class AddDocumentPhotoActivity : BaseActivity() {
 
             }
             documentsListItem!!.type.equals(Co_Debtor_Social_Security_Card, true) -> {
+
+                activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.VISIBLE
+                activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.GONE
+
                 activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility = View.GONE
                 activityClickDocumentPhotoBinding.selectSecurityNumberLayout.visibility =
                     View.VISIBLE
-                activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.VISIBLE
-                activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.GONE
                 activityClickDocumentPhotoBinding.segmentGroupSecurityNumber.visibility =
                     View.VISIBLE
                 activityClickDocumentPhotoBinding.selectSecurityNumber.visibility = View.GONE
@@ -249,7 +253,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                     captureImage()
                 }
             }
-            documentsListItem!!.type?.equals(Vehicle_Registration) == true -> {
+            /*documentsListItem!!.type?.equals(Vehicle_Registration) == true -> {
                 activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.GONE
                 activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.VISIBLE
                 activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility = View.GONE
@@ -262,12 +266,15 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 if (isFromGetDocument!!) {
                     captureImage()
                 }
-            }
+            }*/
             documentsListItem!!.type?.equals(Vehicle_Registration) == true
                     || documentsListItem!!.type?.equals(W2_Last_Year) == true
                     || documentsListItem!!.type?.equals(W2_Year_Before) == true
                     || documentsListItem!!.type?.equals(Insurance_Documents) == true
-                    || documentsListItem!!.type?.equals(Other_Misc_Documents) == true -> {
+                    || documentsListItem!!.type?.equals(Other_Misc_Documents) == true
+                    || documentsListItem!!.type?.equals(Android_test_1) == true
+                    || documentsListItem!!.type?.equals(Android_test_2) == true
+                    || documentsListItem!!.type?.equals(BK_Questionnaire_edited) == true -> {
 
                 activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.GONE
                 activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.VISIBLE
@@ -282,7 +289,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 }
             }
 
-            documentsListItem!!.type?.equals(BK_Questionnaire_edited) == true -> {
+            /*documentsListItem!!.type?.equals(BK_Questionnaire_edited) == true -> {
 
                 activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.GONE
                 activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.VISIBLE
@@ -290,13 +297,11 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 activityClickDocumentPhotoBinding.selectSecurityNumberLayout.visibility = View.GONE
                 activityClickDocumentPhotoBinding.ivPlayIcon.visibility = View.GONE
 
-                activityClickDocumentPhotoBinding.ivPlayIcon.visibility = View.GONE
-
                 //to open direct camera if from documents
                 if (isFromGetDocument!!) {
                     captureImage()
                 }
-            }
+            }*/
             documentsListItem!!.type?.equals(Just_Added_this_Document_Scanner) == true -> {
 
                 activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.GONE
@@ -509,12 +514,12 @@ class AddDocumentPhotoActivity : BaseActivity() {
             Glide.with(this).load(R.drawable.img_thumb_pay_stub)
                 .into(activityClickDocumentPhotoBinding.sampleDlImg)
         } else {
-            if(documentsListItem!!.sampleImg!!.length>0){
-                activityClickDocumentPhotoBinding.sampleDlImg.visibility=View.VISIBLE
+            if (documentsListItem!!.sampleImg!!.length > 0) {
+                activityClickDocumentPhotoBinding.sampleDlImg.visibility = View.VISIBLE
                 Glide.with(this).load(documentsListItem?.sampleImg)
                     .into(activityClickDocumentPhotoBinding.sampleDlImg)
-            }else{
-                activityClickDocumentPhotoBinding.sampleDlImg.visibility=View.GONE
+            } else {
+                activityClickDocumentPhotoBinding.sampleDlImg.visibility = View.GONE
             }
 
         }
@@ -672,7 +677,10 @@ class AddDocumentPhotoActivity : BaseActivity() {
 
     fun bottomsheetDilog() {
 
-        Log.d("====","bottomsheetDilog :: "+documentsListItem?.tutorialVideo?.en!! + " :: tutorialVideo : sp ::  "+documentsListItem?.tutorialVideo?.sp!!)
+        Log.d(
+            "====",
+            "bottomsheetDilog :: " + documentsListItem?.tutorialVideo?.en!! + " :: tutorialVideo : sp ::  " + documentsListItem?.tutorialVideo?.sp!!
+        )
         val dialog = BottomSheetDialog(this)
         dialog.setContentView(R.layout.youtube_dilog)
         dialog.show()
@@ -1104,6 +1112,8 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 showLoading()
             }
             documentsListItem!!.type!!.contains("Mortgage_Statement") == true -> {
+                activityClickDocumentPhotoBinding.editInterestRateLayout.visibility =
+                    View.VISIBLE
                 activityClickDocumentPhotoBinding.editAutoLoanCompanyNameLayout.visibility =
                     View.VISIBLE
                 activityClickDocumentPhotoBinding.editAutoLoanStatementDateLayout.visibility =

@@ -61,6 +61,9 @@ class ConstantUtils {
         val BK_Questionnaire_edited = "BK Questionnaire edited"
         val Just_Added_this_Document_Scanner = "Just Added this Document Scanner"
 
+        val Android_test_1 = "Android Test 1"
+        val Android_test_2 = "Android Test 2"
+
 
         var PERMISSIONS = arrayOf(
             Manifest.permission.CAMERA,

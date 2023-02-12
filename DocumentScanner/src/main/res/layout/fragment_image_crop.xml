@@ -29,9 +29,7 @@
             android:id="@+id/polygonView"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:visibility="gone"
-            android:outlineSpotShadowColor="@color/main_color"
-            android:outlineAmbientShadowColor="@color/main_color"/>
+            android:visibility="gone" />
 
     </FrameLayout>
 

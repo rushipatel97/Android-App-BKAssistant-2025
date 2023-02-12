@@ -317,9 +317,9 @@ abstract class BaseActivity : AppCompatActivity() {
         jsonObject.put("state", state)
         jsonObject.put("zip", zip)
         jsonObject.put("past_due_amount", past_due_amount)
-        if (interestRate.equals("")){
+        //if (interestRate.equals("")){
             jsonObject.put("interest_rate", interestRate)
-        }
+        //}
 //        jsonObject.put("vin_number", vin_number)
         AndroidNetworking.post(UPLOAD_OCR)
             .addJSONObjectBody(jsonObject)

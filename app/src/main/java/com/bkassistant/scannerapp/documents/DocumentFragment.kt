@@ -74,7 +74,7 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
     private var mFirebaseRemoteConfig: FirebaseRemoteConfig? = null
     var documentVideo: TutorialVideoModel? = null
     var autoLonType: java.util.ArrayList<AutoLoanTypes>? = null
-    var docList:MutableList<DocListItem>?=null
+    var docList: MutableList<DocListItem>? = null
 //    var autoLonType: AutoLoanTypes? = null
 
     override fun onCreateView(
@@ -94,7 +94,7 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
             .into(fragmentDocumentBinding.logo)
         if (isNetworkConnected(requireActivity())) {
             getDocumentsListWS()
-         //   getDocumentsList()
+            //   getDocumentsList()
         } else {
             showToast(resources.getString(R.string.internet_not_available))
         }
@@ -103,15 +103,19 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
             dialog()
         }
         fragmentDocumentBinding.tvDocument.setOnClickListener {
-         //   docList?.let { it1 -> dialogUploadDocument(it1) }
-            val bottomSheetFragment = docList?.let { it1 -> BottomSheetFragment(it1){
+            //   docList?.let { it1 -> dialogUploadDocument(it1) }
+            val bottomSheetFragment = docList?.let { it1 ->
+                BottomSheetFragment(it1) {
 
-                if (it == "1"){
-                    captureImage()
+                    if (it == "1") {
+                        captureImage()
+                    }
                 }
             }
-            }
-            bottomSheetFragment?.show(requireActivity().supportFragmentManager, bottomSheetFragment.tag)
+            bottomSheetFragment?.show(
+                requireActivity().supportFragmentManager,
+                bottomSheetFragment.tag
+            )
 
         }
 
@@ -130,7 +134,7 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
 
         }*/
 
-        Log.d("====","ACCESS_TOKEN ::: "+SharedData.getString(ConstantUtils.ACCESS_TOKEN))
+        Log.d("====", "ACCESS_TOKEN ::: " + SharedData.getString(ConstantUtils.ACCESS_TOKEN))
 
     }
 
@@ -139,7 +143,7 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
             permissionsSetup()
         } else {
 
-           openNextActivity()
+            openNextActivity()
 
         }
     }
@@ -341,9 +345,9 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
                 object : ParsedRequestListener<DocumentsMainResponse?> {
                     override fun onResponse(response: DocumentsMainResponse?) {
                         hideLoading()
-                        docList=response?.data?.documents?.signDocument?.docList
-                        if (response?.data?.documents?.signDocument?.enableUpload?.equals(1) == true){
-                            fragmentDocumentBinding.tvDocument.visibility=View.VISIBLE
+                        docList = response?.data?.documents?.signDocument?.docList
+                        if (response?.data?.documents?.signDocument?.enableUpload?.equals(1) == true) {
+                            fragmentDocumentBinding.tvDocument.visibility = View.VISIBLE
                         }
 
                         successDocumentsListAPI(response)
@@ -355,25 +359,31 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
                     }
                 })
     }
+
     private fun getDocumentsList() {
         showLoading()
         val api = retrofit.create(Api::class.java)
-        val call = api.getData( "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN))
-        call.enqueue(object :Callback<DocumentList>{
+        val call = api.getData("Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN))
+        call.enqueue(object : Callback<DocumentList> {
             override fun onResponse(call: Call<DocumentList>, response: Response<DocumentList>) {
                 hideLoading()
-                if (response.isSuccessful && response.body()?.isStatus==true){
-                    var data: DocumentList? =response.body()
-                Log.e("responecheck", "successDocumentsListAPI: ${data?.data?.documents?.signDocument?.docList?.get(0)?.name}" +
-                        "URL: ${data?.data?.documents?.signDocument?.docList?.get(0)?.path}" )
-            }else{
-                    Log.e("responecheck", " else  successDocumentsListAPI: ${response.message()}" )
-            }
+                if (response.isSuccessful && response.body()?.isStatus == true) {
+                    var data: DocumentList? = response.body()
+                    Log.e(
+                        "responecheck",
+                        "successDocumentsListAPI: ${
+                            data?.data?.documents?.signDocument?.docList?.get(0)?.name
+                        }" +
+                                "URL: ${data?.data?.documents?.signDocument?.docList?.get(0)?.path}"
+                    )
+                } else {
+                    Log.e("responecheck", " else  successDocumentsListAPI: ${response.message()}")
+                }
             }
 
             override fun onFailure(call: Call<DocumentList>, t: Throwable) {
                 hideLoading()
-                Log.e("responecheck", " fail successDocumentsListAPI: ${t.message}" )
+                Log.e("responecheck", " fail successDocumentsListAPI: ${t.message}")
                 t.message?.let { showToast(it) }
             }
 

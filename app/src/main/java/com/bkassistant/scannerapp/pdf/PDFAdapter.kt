@@ -25,7 +25,7 @@ class PDFAdapter(
     private val listner: ((name: String, path: String) -> Unit)
 ) : RecyclerView.Adapter<PDFAdapter.PDFViewHolder>() {
     var stream: InputStream? = null
-    var listSize=pdfList.size
+    var listSize = pdfList.size
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PDFViewHolder {
         val view = LayoutInflater.from(parent.context).inflate(R.layout.pdf_item, parent, false)
         return PDFViewHolder(view)
@@ -35,18 +35,18 @@ class PDFAdapter(
         val pdf = pdfList[position]
         holder.pdfTitle.text = pdf?.name
 
-        CoroutineScope(Dispatchers.Main).launch {
+        /*CoroutineScope(Dispatchers.Main).launch {
             try {
                 stream = pdf?.path?.let { getPdfInputStream(it) }
                 holder.pdfView.fromStream(stream).load()
-                holder.lodigntxt.visibility = View.GONE
+                //holder.lodigntxt.visibility = View.GONE
             } catch (e: IOException) {
 
 
             }
 
-        }
-        holder.pdfView.setOnClickListener {
+        }*/
+        holder.img.setOnClickListener {
             pdf?.name?.let { it1 -> listner.invoke(it1, pdf.path) }
             //  pdf?.path?.let { it1 -> stream?.let { it2 -> listner.invoke(pdf.name, it2) } }
         }
@@ -70,10 +70,10 @@ class PDFAdapter(
 
     override fun getItemCount() = listSize
 
-   inner class PDFViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val pdfView: PDFView = itemView.findViewById(R.id.pdf_view)
+    inner class PDFViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        //val pdfView: PDFView = itemView.findViewById(R.id.pdf_view)
         val pdfTitle: TextView = itemView.findViewById(R.id.pdf_title)
-        val lodigntxt: TextView = itemView.findViewById(R.id.loading)
+        //val lodigntxt: TextView = itemView.findViewById(R.id.loading)
         val img = itemView.findViewById<AppCompatImageView>(R.id.image)
     }
 
