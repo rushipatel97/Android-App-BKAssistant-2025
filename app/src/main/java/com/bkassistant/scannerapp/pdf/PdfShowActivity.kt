@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.appcompat.widget.AppCompatImageView
 import androidx.appcompat.widget.AppCompatTextView
 import com.bkassistant.scannerapp.R
 import com.github.barteksc.pdfviewer.PDFView
@@ -25,6 +26,11 @@ class PdfShowActivity : AppCompatActivity() {
         val path = intent.getStringExtra("path")
         val pdf = findViewById<PDFView>(R.id.pdf_view)
         val title=findViewById<AppCompatTextView>(R.id.title_name)
+        val back=findViewById<AppCompatImageView>(R.id.back)
+
+        back.setOnClickListener {
+            onBackPressed()
+        }
         val loading=findViewById<AppCompatTextView>(R.id.loading)
 
         CoroutineScope(Dispatchers.Main).launch {

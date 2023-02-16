@@ -26,12 +26,8 @@ import com.bkassistant.scannerapp.databinding.ActivityClickDlPhotoBinding
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.PERMISSIONS
 import com.bumptech.glide.Glide
-import com.google.android.gms.vision.Frame
-import com.google.android.gms.vision.text.TextRecognizer
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.mlkit.vision.text.TextRecognition
-import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import java.io.ByteArrayOutputStream
 import java.io.FileNotFoundException
 
@@ -96,7 +92,6 @@ class AddDLPhotoActivity : BaseActivity() {
             }
         }
 
-        recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
 
 //      sample image
         //Harshid
@@ -200,7 +195,7 @@ class AddDLPhotoActivity : BaseActivity() {
                     }*/
                     //Harshid
 
-                    val textRecognizer = TextRecognizer.Builder(
+                    /*val textRecognizer = TextRecognizer.Builder(
                         applicationContext
                     ).build()
                     val newBitmap = bitmap
@@ -210,7 +205,8 @@ class AddDLPhotoActivity : BaseActivity() {
                         ByteArrayOutputStream()
                     )
 
-                    val textBlocks = textRecognizer.detect(Frame.Builder().setBitmap(newBitmap).build())
+                    //val textBlocks = textRecognizer.detect(Frame.Builder().setBitmap(newBitmap).build())
+                    val textBlocks = textRecognizer.dete
                     for (i in 0 until textBlocks.size()) {
                         val textBlock = textBlocks[textBlocks.keyAt(i)]
                         if (textBlock.value.equals("firstname"))
@@ -231,7 +227,7 @@ class AddDLPhotoActivity : BaseActivity() {
                             zip = textBlock.value
                         else if (textBlock.value.equals("license"))
                             license = textBlock.value.replace("DL", "").replace("DU", "")
-                    }
+                    }*/
                     // End of Harshid
 
                     readTextAPI(

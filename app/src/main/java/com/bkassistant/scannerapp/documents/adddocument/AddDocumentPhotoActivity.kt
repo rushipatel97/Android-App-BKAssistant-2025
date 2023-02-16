@@ -1,6 +1,7 @@
 package com.bkassistant.scannerapp.documents.adddocumen
 
 import android.Manifest
+import android.R.attr.bitmap
 import android.app.Activity
 import android.app.Dialog
 import android.content.Context
@@ -21,6 +22,7 @@ import android.widget.ListView
 import android.widget.Toast
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.text.toLowerCase
 import androidx.core.app.ActivityCompat
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup
 import com.androidnetworking.AndroidNetworking
@@ -44,27 +46,35 @@ import com.bkassistant.scannerapp.model.documentslist.MortgageLoanCompanyListDat
 import com.bkassistant.scannerapp.model.updatedocument.UpdateDocumentResponse
 import com.bkassistant.scannerapp.profile.adapter.MyStateListAdapter
 import com.bkassistant.scannerapp.utils.*
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.ACC_NO
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Android_test_1
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Android_test_2
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.BK_Questionnaire_edited
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Co_Debtor_Pay_Stubs
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Co_Debtor_Social_Security_Card
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Debtor_Pay_Stubs
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.IN_RATE
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Insurance_Documents
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Just_Added_this_Document_Scanner
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.LOAN_NO
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Last_Year_Tax_Returns
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.MONTHLY
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.OVERDUE
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Other_Misc_Documents
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.PERMISSIONS
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.PRINCIPAL
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Prior_Year_Tax_Returns
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Social_Security_Card
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Vehicle_Registration
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.W2_Last_Year
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.W2_Year_Before
 import com.bumptech.glide.Glide
-import com.google.android.gms.vision.Frame
-import com.google.android.gms.vision.text.TextRecognizer
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.TextRecognizer
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import kotlinx.android.synthetic.main.activity_click_document_photo.*
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -76,7 +86,6 @@ import java.io.FileNotFoundException
  * maroofahmedsiddique@gmail.com
  */
 class AddDocumentPhotoActivity : BaseActivity() {
-    private var recognizer: com.google.mlkit.vision.text.TextRecognizer? = null
     var configurationStateList: List<ConfigurationState> = arrayListOf()
     var autoLoanCompanyList: List<AutoLoanCompanyListData> = arrayListOf()
     var mortgageLoanCompanyList: List<MortgageLoanCompanyListData> = arrayListOf()
@@ -93,11 +102,13 @@ class AddDocumentPhotoActivity : BaseActivity() {
     var isFromGetDocument: Boolean? = false
 
     var state: String? = null
-    //var input_image = Mat()
+
+    lateinit var textRecognizer: TextRecognizer
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        textRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
         //activityClickDocumentPhotoBinding.editStatementDate.visibility = View.GONE
         println("autoLoanCompanyList" + autoLoanCompanyList.toString())
         activityClickDocumentPhotoBinding =
@@ -741,7 +752,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 val extras = intent?.extras
                 outputFileUri = Uri.parse(extras?.getString("filepath"))
 
-                outputFileUri?.let {
+                outputFileUri?.let { it ->
                     val bitmap = it.let { decodeBitmapUri(this, it) }
                     if (documentsListItem?.type == "Social_Security_Card") {
 
@@ -754,7 +765,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                         }*/
 
                         // Harshid
-                        var ssnumber = BkUtils.getTextInfoFromBitmap(applicationContext, bitmap)
+                        var ssnumber = ""//BkUtils.getTextInfoFromBitmap(applicationContext, bitmap)
                         // End of Harshid
 
                         editSSN(ssnumber.replace("-", ""))
@@ -773,7 +784,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                         }*/
 
                         //Harshid
-                        var ssnumber = BkUtils.getTextInfoFromBitmap(applicationContext, bitmap)
+                        var ssnumber = ""//BkUtils.getTextInfoFromBitmap(applicationContext, bitmap)
                         //End of Harshid
 
                         editSSN(ssnumber.replace("-", ""))
@@ -813,7 +824,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                             }*/
 
                             //Harshid
-                            val textRecognizer = TextRecognizer.Builder(
+                            /*val textRecognizer = TextRecognizer.Builder(
                                 applicationContext
                             ).build()
                             val newBitmap = bitmap
@@ -843,7 +854,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                                     pastDueAmount = textBlock.value
 //                            else if (r.label.equals("payoff"))
 //                                license = r.label
-                            }
+                            }*/
                             //End of Harshid
 
                             editAutoLoanDocument(
@@ -871,74 +882,130 @@ class AddDocumentPhotoActivity : BaseActivity() {
                         val bitmap = it.let { decodeBitmapUri(this, it) }
                         var loanCompany_name = autoLoanCompanyName.toString()
 
+                        val byteArrayOutputStream = ByteArrayOutputStream()
+                        bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream)
+
+                        var accountNo = ""
+                        var interestRate = ""
+                        var loanAmount = ""
+
                         var companyName = ""
 
                         var monthlyPayment = ""
                         var pastDueAmount = ""
-                        var accountNo = ""
                         var statementDate = ""
-                        var loanAmount = ""
                         var address = autoLoanCompanyAddress.toString()
                         var city = autoLoanCompanyCity.toString()
                         var state = autoLoanCompanyState.toString()
                         var zip = autoLoanCompanyZip.toString()
                         var vinNumber = ""
-                        var interestRate = ""
 
-                        val byteArrayOutputStream = ByteArrayOutputStream()
+                        /*textRecognizer.process(InputImage.fromBitmap(bitmap, 0))
+                            .addOnSuccessListener { visionText ->
+
+                                visionText.textBlocks.find { block ->
+                                    block.text.lowercase()
+                                        .contains(ACC_NO) || block.text.lowercase()
+                                        .contains(LOAN_NO)
+                                }?.let { textBlock ->
+                                    accountNo = textBlock.text.lowercase().replace(ACC_NO, "")
+                                        .replace(LOAN_NO, "").replace(".", "")
+                                        .replace(":", "").trim()
+                                }
+
+                                var rateBlockIndex = 0
+                                var rateLineIndex = 0
+
+                                var pBlockIndex = 0
+                                var pLineIndex = 0
+
+                                var overBlockIndex = 0
+                                var overLineIndex = 0
+
+                                var monthlyBlockIndex = 0
+                                var monthlyLineIndex = 0
+
+                                visionText.textBlocks.forEachIndexed { index, textBlock ->
+
+                                    Log.e("ML Text", textBlock.text)
+
+                                    textBlock.lines.forEachIndexed { lineIndex, line ->
+
+                                        if (line.text.lowercase().contains(IN_RATE)) {
+                                            rateBlockIndex = index + 1
+                                            rateLineIndex = lineIndex
+
+                                            if (visionText.textBlocks.size > rateBlockIndex && visionText.textBlocks[rateBlockIndex].lines.size > rateLineIndex) {
+                                                interestRate =
+                                                    visionText.textBlocks[rateBlockIndex].lines[rateLineIndex].text.replace(
+                                                        "$",
+                                                        ""
+                                                    )
+                                            }
+                                        } else if (line.text.lowercase().contains(PRINCIPAL)) {
+                                            pBlockIndex = index + 1
+                                            pLineIndex = lineIndex
+
+                                            if (visionText.textBlocks.size > pBlockIndex && visionText.textBlocks[pBlockIndex].lines.size > pLineIndex) {
+                                                loanAmount =
+                                                    visionText.textBlocks[pBlockIndex].lines[pLineIndex].text.replace(
+                                                        "$",
+                                                        ""
+                                                    )
+                                            }
+                                        } else if (line.text.lowercase().contains(OVERDUE)) {
+                                            overBlockIndex = index + 1
+                                            overLineIndex = lineIndex
+
+                                            if (visionText.textBlocks.size > overBlockIndex && visionText.textBlocks[overBlockIndex].lines.size > overLineIndex) {
+                                                pastDueAmount =
+                                                    visionText.textBlocks[overBlockIndex].lines[overLineIndex].text.replace(
+                                                        "$",
+                                                        ""
+                                                    )
+                                            }
+                                        } else if (line.text.lowercase().contains(MONTHLY)) {
+                                            monthlyBlockIndex = index + 1
+                                            monthlyLineIndex = lineIndex
+
+                                            if (visionText.textBlocks.size > monthlyBlockIndex && visionText.textBlocks[monthlyBlockIndex].lines.size > monthlyLineIndex) {
+                                                monthlyPayment =
+                                                    visionText.textBlocks[monthlyBlockIndex].lines[monthlyLineIndex].text.replace(
+                                                        "$",
+                                                        ""
+                                                    )
+                                            }
+                                        }
+                                    }
+
+                                }
+
+                                editAutoLoanDocument(
+                                    loanCompany_name,
+                                    accountNo,
+                                    loanAmount,
+                                    interestRate,
+                                    monthlyPayment,
+                                    pastDueAmount,
+                                    statementDate,
+                                    address,
+                                    city,
+                                    state,
+                                    zip,
+                                    vinNumber
+                                )
+                            }.addOnFailureListener {
+                                Log.e("ML DATA Error", it.toString())
+
+                                Toast.makeText(
+                                    this@AddDocumentPhotoActivity,
+                                    it.toString(),
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }*/
+
                         bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream)
 
-                        /*Utils.bitmapToMat(bitmap, input_image);
-                        if (input_image.channels() == 4) {
-                            Imgproc.cvtColor(input_image, input_image, Imgproc.COLOR_RGBA2BGR)
-                        }*/
-
-                        //Harshid
-                        val textRecognizer = TextRecognizer.Builder(
-                            applicationContext
-                        ).build()
-                        val newBitmap = bitmap
-                        newBitmap.compress(
-                            Bitmap.CompressFormat.JPEG,
-                            50,
-                            ByteArrayOutputStream()
-                        )
-
-                        val textBlocks =
-                            textRecognizer.detect(Frame.Builder().setBitmap(newBitmap).build())
-                        for (i in 0 until textBlocks.size()) {
-                            val textBlock = textBlocks[textBlocks.keyAt(i)]
-                            if (textBlock.value.equals("accountnumber"))
-                                accountNo = textBlock.value
-//                            else if (r.label.equals("outstanding"))
-//                                lastname = r.label.replace("LN", "")
-                            else if (textBlock.value.equals("interestrate"))
-                                interestRate = textBlock.value
-                            else if (textBlock.value.equals("regularpayment"))
-                                monthlyPayment = textBlock.value
-                            else if (textBlock.value.equals("totalamountdue"))
-                                loanAmount = textBlock.value
-                            else if (textBlock.value.equals("loannumber"))
-                                accountNo = textBlock.value
-                            else if (textBlock.value.equals("pastduepayment"))
-                                pastDueAmount = textBlock.value
-                        }
-                        //End of Harhsid
-
-                        editAutoLoanDocument(
-                            loanCompany_name,
-                            accountNo,
-                            loanAmount,
-                            interestRate,
-                            monthlyPayment,
-                            pastDueAmount,
-                            statementDate,
-                            address,
-                            city,
-                            state,
-                            zip,
-                            vinNumber
-                        )
                     }
                     if (documentsListItem?.type == "Prior_Year_Tax_Returns") {
                         val bitmap = it.let { decodeBitmapUri(this, it) }
@@ -964,10 +1031,6 @@ class AddDocumentPhotoActivity : BaseActivity() {
                         val bitmap = it.let { decodeBitmapUri(this, it) }
                         val byteArrayOutputStream = ByteArrayOutputStream()
                         bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream)
-                        /*Utils.bitmapToMat(bitmap, input_image);
-                        if (input_image.channels() == 4) {
-                            Imgproc.cvtColor(input_image, input_image, Imgproc.COLOR_RGBA2BGR)
-                        }*/
                     }
                     activityClickDocumentPhotoBinding.profileImage.setImageURI(outputFileUri)
                     imageAdded()
@@ -1434,3 +1497,5 @@ class AddDocumentPhotoActivity : BaseActivity() {
     }
 
 }
+
+// mikecroak@me.com Pass: Dodge162#

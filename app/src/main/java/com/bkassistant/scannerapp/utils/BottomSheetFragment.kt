@@ -2,6 +2,7 @@ package com.bkassistant.scannerapp.utils
 
 import android.Manifest
 import android.app.Activity
+import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -9,8 +10,8 @@ import android.database.Cursor
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
+import android.os.Environment
 import android.provider.MediaStore
 import android.provider.Settings
 import android.util.Log
@@ -23,6 +24,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import androidx.fragment.app.DialogFragment
 import androidx.multidex.BuildConfig
 import androidx.recyclerview.widget.GridLayoutManager
@@ -34,12 +36,12 @@ import com.bkassistant.scannerapp.AppScanActivity
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.databinding.BottomSheetBinding
 import com.bkassistant.scannerapp.databinding.DialogPickerBinding
-import com.bkassistant.scannerapp.documents.DocumentFragment
 import com.bkassistant.scannerapp.model.updatedocument.UpdateDocumentResponse
 import com.bkassistant.scannerapp.pdf.DocListItem
 import com.bkassistant.scannerapp.pdf.PDFAdapter
 import com.bkassistant.scannerapp.pdf.PdfShowActivity
-import com.google.android.gms.vision.text.TextRecognizer
+import com.bkassistant.scannerapp.utils.FilePath.getFile
+import com.bkassistant.scannerapp.utils.FileUtils.getPath
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.io.ByteArrayOutputStream
@@ -54,6 +56,11 @@ class BottomSheetFragment(
     private lateinit var binding: BottomSheetBinding
     var alertDialog: AlertDialog? = null
     private var outputFileUri: Uri? = null
+    private var documentUri: Uri? = null
+
+    var filePath: String? = null
+    lateinit var file: File
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -67,6 +74,8 @@ class BottomSheetFragment(
         super.onStart()
         val bottomSheet = dialog?.findViewById<View>(R.id.design_bottom_sheet)
         bottomSheet?.layoutParams?.height = ViewGroup.LayoutParams.MATCH_PARENT
+
+        Log.e("token", SharedData.getString(ConstantUtils.ACCESS_TOKEN)!!)
     }
 
     private fun showCustomDialog() {
@@ -79,9 +88,20 @@ class BottomSheetFragment(
         pickerBinding.btnCancel.setOnClickListener {
             dialog.dismiss()
         }
+
+        pickerBinding.btnGallery.setOnClickListener {
+            dialog.dismiss()
+            pickPhoto.launch("image/*")
+        }
+
         pickerBinding.btnCamera.setOnClickListener {
             dialog.dismiss()
-            captureImage()
+
+            if (!checkPermission(requireActivity())) {
+                permissionsSetup()
+            } else {
+                callTakePictureIntent()
+            }
         }
 
 
@@ -89,7 +109,6 @@ class BottomSheetFragment(
             dialog.dismiss()
 
             try {
-
 
 
                 selectImageFromGalleryResult.launch(
@@ -109,11 +128,27 @@ class BottomSheetFragment(
 
 
             } catch (e: Exception) {
-                Log.e("Error",e.toString())
+                Log.e("Error", e.toString())
             }
         }
 
         dialog.show()
+    }
+
+    private fun callTakePictureIntent() {
+        file = File.createTempFile(
+            "IMG_",
+            ".jpg",
+            requireContext().getExternalFilesDir(Environment.DIRECTORY_PICTURES)
+        )
+
+        outputFileUri = FileProvider.getUriForFile(
+            requireContext(),
+            "${requireContext().packageName}.provider",
+            file
+        )
+
+        takePicture.launch(outputFileUri)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -131,7 +166,11 @@ class BottomSheetFragment(
 
         }
         binding.tvSubmit.setOnClickListener {
-            uploadDoc()
+            if (documentUri != null) {
+                uploadFile()
+            } else {
+                uploadDoc()
+            }
 
         }
         binding.tvCancelButton.setOnClickListener {
@@ -145,6 +184,7 @@ class BottomSheetFragment(
         return R.style.CustomBottomSheetDialogTheme
     }
 
+/*
     private fun captureImage() {
         if (!checkPermission(requireActivity())) {
             permissionsSetup()
@@ -153,24 +193,70 @@ class BottomSheetFragment(
         }
     }
 
-    fun openActivityForResult() {
+     fun openActivityForResult() {
         startForResult.launch(Intent(requireContext(), AppScanActivity::class.java))
+    }*/
+
+    fun Context.getFileName(uri: Uri): String? = when (uri.scheme) {
+        ContentResolver.SCHEME_CONTENT -> getContentFileName(uri)
+        else -> uri.path?.let(::File)?.name
     }
+
+    private fun Context.getContentFileName(uri: Uri): String? = runCatching {
+        contentResolver.query(uri, null, null, null, null)?.use { cursor ->
+            cursor.moveToFirst()
+            return@use cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.DISPLAY_NAME)
+                .let(cursor::getString)
+        }
+    }.getOrNull()
 
     val selectImageFromGalleryResult =
         registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
             uri?.let {
-                outputFileUri = it
-                Toast.makeText(requireContext(),"Document selected",Toast.LENGTH_SHORT).show()
+                documentUri = it
             }
         }
 
 
+    private val takePicture =
+        registerForActivityResult(ActivityResultContracts.TakePicture()) { isSaved ->
+            if (isSaved) {
+                filePath = file.path
+                showImage()
+            } else {
+                Toast.makeText(
+                    requireContext(),
+                    "Fail to capture image, try again",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+
+    private fun showImage() {
+        outputFileUri?.let {
+            val bitmap = it.let { decodeBitmapUri(requireActivity(), it) }
+            binding.image.visibility = View.VISIBLE
+            binding.image.setImageBitmap(bitmap)
+            Log.e("image bitmap", "$bitmap ")
+            val byteArrayOutputStream = ByteArrayOutputStream()
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream)
+        }
+    }
+
+    private val pickPhoto = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        outputFileUri = uri
+        filePath = getFile(requireActivity(), outputFileUri!!).path
+        showImage()
+    }
+
+
+/*
     val startForResult =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
             if (result.resultCode == Activity.RESULT_OK) {
                 val intent = result.data
                 val extras = intent?.extras
+                documentUri = null
                 outputFileUri = Uri.parse(extras?.getString("filepath"))
                 outputFileUri?.let {
                     val bitmap = it.let { decodeBitmapUri(requireActivity(), it) }
@@ -181,25 +267,18 @@ class BottomSheetFragment(
                     val byteArrayOutputStream = ByteArrayOutputStream()
                     bitmap?.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream)
 
-                    /* Utils.bitmapToMat(bitmap, input_image)
+                    */
+/* Utils.bitmapToMat(bitmap, input_image)
                      if (input_image.channels() == 4) {
                          Imgproc.cvtColor(input_image, input_image, Imgproc.COLOR_RGBA2BGR)
-                     }*/
+                     }*//*
+
                     //Harshid
 
-                    val textRecognizer = TextRecognizer.Builder(
-                        requireContext()
-                    ).build()
-                    val newBitmap = bitmap
-                    newBitmap?.compress(
-                        Bitmap.CompressFormat.JPEG,
-                        50,
-                        ByteArrayOutputStream()
-                    )
-                    Log.e("Image loaded", "INPUT IMAGE: $newBitmap")
 
                     //   val textBlocks = textRecognizer.detect(Frame.Builder().setBitmap(newBitmap).build())
-                    /*   for (i in 0 until textBlocks.size()) {
+                    */
+/*   for (i in 0 until textBlocks.size()) {
                            val textBlock = textBlocks[textBlocks.keyAt(i)]
                            if (textBlock.value.equals("firstname"))
                                firstname = textBlock.value.replace("FN", "").replace("LN", "")
@@ -227,10 +306,12 @@ class BottomSheetFragment(
                                    city + " " + state + " " + zip + " " + dob + " " + license
                        )
                        activityClickPhotoBinding.profileImage.setImageURI(outputFileUri)
-                       imageAdded()*/
+                       imageAdded()*//*
+
                 }
             }
         }
+*/
 
     private fun permissionsSetup() {
         permissionsResultCallback.launch(ConstantUtils.PERMISSIONS)
@@ -243,7 +324,7 @@ class BottomSheetFragment(
             it.value == true
         }
         if (granted) {
-            openActivityForResult()
+            callTakePictureIntent()
         } else {
             if (ActivityCompat.shouldShowRequestPermissionRationale(
                     requireActivity(),
@@ -351,15 +432,76 @@ class BottomSheetFragment(
         )!!
     }
 
+    private fun uploadFile() {
+
+        if (documentUri == null) {
+            Toast.makeText(
+                requireContext(),
+                "Unable to load doc. Try again",
+                Toast.LENGTH_LONG
+            )
+        }
+
+        val file = getFile(requireActivity(), documentUri!!)
+        Log.e("File size", "${file.length()}" ?: "")
+
+        //Toast.makeText(requireContext(),"File size is: ${file.length()}",Toast.LENGTH_SHORT).show()
+
+        showLoading()
+
+        AndroidNetworking.upload(SIGNED_DOCUMENT)
+            .addMultipartFile("signed_document", file)
+            .addMultipartParameter("document_type", "signed_document")
+            .addHeaders(
+                "Authorization",
+                "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+            )
+            .setPriority(Priority.HIGH)
+            .setTag("UPDATE_DOCUMENT_FILES")
+            .build()
+            .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
+            .getAsObject(
+                UpdateDocumentResponse::class.java,
+                object : ParsedRequestListener<UpdateDocumentResponse?> {
+                    override fun onResponse(response: UpdateDocumentResponse?) {
+                        documentUri = null
+                        Log.e(
+                            "image",
+                            "onResponse:${
+                                response
+                                    ?.message
+                            } ",
+                        )
+                        response?.message?.let {
+                            Toast.makeText(requireActivity(), it, Toast.LENGTH_SHORT).show()
+                        }
+                        hideLoading()
+                        dismiss()
+                    }
+
+                    override fun onError(anError: ANError) {
+                        hideLoading()
+                        anError.message?.let { Log.e("image", "onError:$it ") }
+                    }
+                })
+    }
+
     private fun uploadDoc() {
-        val fileRealPath = outputFileUri?.let { getRealPathFromURI(it) } ?: ""
-        if (fileRealPath.isNullOrBlank()) {
-            Toast.makeText(requireContext(), "Unable to load image. Try again", Toast.LENGTH_LONG)
+        if (filePath.isNullOrBlank()) {
+            Toast.makeText(
+                requireContext(),
+                "Unable to load image. Try again",
+                Toast.LENGTH_LONG
+            )
                 .show()
             return@uploadDoc
         }
+        // }
+
+        showLoading()
+
         AndroidNetworking.upload(UPDATE_DOCUMENT)
-            .addMultipartFile("image", File(fileRealPath))
+            .addMultipartFile("image", File(filePath))
             .addMultipartParameter("document_type", "signed_document")
             .addHeaders(
                 "Authorization",
@@ -373,7 +515,7 @@ class BottomSheetFragment(
                 UpdateDocumentResponse::class.java,
                 object : ParsedRequestListener<UpdateDocumentResponse?> {
                     override fun onResponse(response: UpdateDocumentResponse?) {
-                        hideLoading()
+                        filePath = null;
                         Log.e(
                             "image",
                             "onResponse:${
@@ -383,8 +525,10 @@ class BottomSheetFragment(
                         )
 
                         response?.message?.let {
-                            Toast.makeText(requireContext(),it,Toast.LENGTH_SHORT).show()
+                            Toast.makeText(requireActivity(), it, Toast.LENGTH_SHORT).show()
                         }
+                        hideLoading()
+                        dismiss()
                     }
 
                     override fun onError(anError: ANError) {
@@ -392,27 +536,6 @@ class BottomSheetFragment(
                         anError.message?.let { Log.e("image", "onError:$it ") }
                     }
                 })
-        dismiss()
-    }
-
-    fun getRealPathFromURI(contentURI: Uri): String? {
-        var result: String? = null
-
-        try {
-            val cursor: Cursor? =
-                requireActivity().contentResolver.query(contentURI, null, null, null, null)
-            if (cursor == null) {
-                result = contentURI.path
-            } else {
-                cursor.moveToFirst()
-                val idx = cursor.getColumnIndex(MediaStore.Images.ImageColumns.DATA)
-                result = cursor.getString(idx)
-                cursor.close()
-            }
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-        return result
     }
 
     fun showLoading() {

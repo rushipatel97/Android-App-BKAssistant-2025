@@ -37,7 +37,22 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:minHeight="52dp"
-            android:text="Camera / Gallery"
+            android:text="Camera"
+            android:textColor="@color/picker_text_color"
+            android:textSize="15sp"></TextView>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/gray_2" />
+
+        <TextView
+            android:id="@+id/btnGallery"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:minHeight="52dp"
+            android:text="Gallery"
             android:textColor="@color/picker_text_color"
             android:textSize="15sp"></TextView>
 

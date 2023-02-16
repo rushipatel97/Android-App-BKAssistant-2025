@@ -60,6 +60,7 @@ class ConstantUtils {
         val Other_Misc_Documents = "Other_Misc_Documents"
         val BK_Questionnaire_edited = "BK Questionnaire edited"
         val Just_Added_this_Document_Scanner = "Just Added this Document Scanner"
+        val Mortgage_Statement = "Mortgage_Statement"
 
         val Android_test_1 = "Android Test 1"
         val Android_test_2 = "Android Test 2"
@@ -83,5 +84,14 @@ class ConstantUtils {
             dialog.show()
             return dialog
         }
+
+        const val ACC_NO = "account number"
+        const val LOAN_NO = "loan number"
+        const val IN_RATE = "interest rate"
+        const val PRINCIPAL = "outstanding principal"
+        const val OVERDUE = "overdue payment"
+        const val MONTHLY = "monthly payment"
     }
+
+
 }
