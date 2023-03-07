@@ -17,7 +17,7 @@ import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.callback.DocumentsListItemListener
 import com.bkassistant.scannerapp.databinding.ActivitySubDocumentsBinding
 import com.bkassistant.scannerapp.documents.adapter.DocumentsListAdapter
-import com.bkassistant.scannerapp.documents.adddocumen.AddDocumentPhotoActivity
+import com.bkassistant.scannerapp.documents.adddocument.AddDocumentPhotoActivity
 import com.bkassistant.scannerapp.documents.getdocument.GetDocumentsActivity
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
 import com.bkassistant.scannerapp.model.documentslist.DocumentsMainResponse

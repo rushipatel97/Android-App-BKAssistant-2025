@@ -150,7 +150,7 @@ internal class ScanSurfaceView : FrameLayout {
 
     private fun setUseCases() {
         preview = Preview.Builder()
-            .setTargetResolution(previewSize)
+            //.setTargetResolution(previewSize)
             .setTargetRotation(Surface.ROTATION_0)
             .build()
             .also {

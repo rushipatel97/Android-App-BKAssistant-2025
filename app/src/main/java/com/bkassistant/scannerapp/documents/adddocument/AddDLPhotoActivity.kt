@@ -23,7 +23,10 @@ import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.barcode.BarcodePreviewActivity
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.databinding.ActivityClickDlPhotoBinding
+import com.bkassistant.scannerapp.model.OCRResponse
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
+import com.bkassistant.scannerapp.utils.BkOcrLogics
+import com.bkassistant.scannerapp.utils.ConstantUtils
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.PERMISSIONS
 import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -38,7 +41,6 @@ import java.io.FileNotFoundException
  */
 class AddDLPhotoActivity : BaseActivity() {
 
-    private var recognizer: com.google.mlkit.vision.text.TextRecognizer? = null
     lateinit var activityClickPhotoBinding: ActivityClickDlPhotoBinding
     var outputFileUri: Uri? = null
 
@@ -183,6 +185,15 @@ class AddDLPhotoActivity : BaseActivity() {
                 val intent = result.data
                 val extras = intent?.extras
                 outputFileUri = Uri.parse(extras?.getString("filepath"))
+
+                var type = ""
+                if (documentsListItem!!.type!!.contains(ConstantUtils.Drivers_License) || documentsListItem!!.type!!.contains(
+                        ConstantUtils.Co_Debtor_Drivers_License)
+                ) {
+                    type = "driverLicense"
+                }
+                BkOcrLogics().mlkitReader(outputFileUri!!, this@AddDLPhotoActivity, type)
+
                 outputFileUri?.let {
                     val bitmap = it?.let { decodeBitmapUri(this, it) }
                     val bmOptions = BitmapFactory.Options()

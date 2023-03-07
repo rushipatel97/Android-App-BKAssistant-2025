@@ -95,7 +95,7 @@
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".documents.adddocumen.AddDocumentPhotoActivity"
+            android:name=".documents.adddocument.AddDocumentPhotoActivity"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity

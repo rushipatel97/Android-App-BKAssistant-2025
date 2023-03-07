@@ -29,7 +29,7 @@ import com.bkassistant.scannerapp.callback.DocumentsListItemListener
 import com.bkassistant.scannerapp.databinding.FragmentDocumentBinding
 import com.bkassistant.scannerapp.documents.adapter.AutoLoanCompanyAdapter
 import com.bkassistant.scannerapp.documents.adapter.DocumentsListAdapter
-import com.bkassistant.scannerapp.documents.adddocumen.AddDocumentPhotoActivity
+import com.bkassistant.scannerapp.documents.adddocument.AddDocumentPhotoActivity
 import com.bkassistant.scannerapp.documents.adddocument.AddDLPhotoActivity
 import com.bkassistant.scannerapp.documents.adddocument.AddVehicleInfoScanActivity
 import com.bkassistant.scannerapp.documents.getdocument.GetDLDocumentsActivity
@@ -147,7 +147,6 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
 
         }
     }
-
 
     fun updatePopup(message: String?) {
 

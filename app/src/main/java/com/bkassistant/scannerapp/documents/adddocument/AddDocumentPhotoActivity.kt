@@ -1,4 +1,4 @@
-package com.bkassistant.scannerapp.documents.adddocumen
+package com.bkassistant.scannerapp.documents.adddocument
 
 import android.Manifest
 import android.R.attr.bitmap
@@ -37,6 +37,7 @@ import com.bkassistant.scannerapp.documents.adapter.AutoLoanCompanyAdapter
 import com.bkassistant.scannerapp.documents.adapter.MortgageLoanCompanyAdapter
 import com.bkassistant.scannerapp.documents.getdocument.GetDocumentsActivity
 import com.bkassistant.scannerapp.home.HomeActivity
+import com.bkassistant.scannerapp.model.OCRResponse
 import com.bkassistant.scannerapp.model.configuration.ConfigurationMainResponse
 import com.bkassistant.scannerapp.model.configuration.ConfigurationState
 import com.bkassistant.scannerapp.model.documentslist.AutoLoanCompanyListData
@@ -103,12 +104,10 @@ class AddDocumentPhotoActivity : BaseActivity() {
 
     var state: String? = null
 
-    lateinit var textRecognizer: TextRecognizer
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        textRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
         //activityClickDocumentPhotoBinding.editStatementDate.visibility = View.GONE
         println("autoLoanCompanyList" + autoLoanCompanyList.toString())
         activityClickDocumentPhotoBinding =
@@ -752,17 +751,39 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 val extras = intent?.extras
                 outputFileUri = Uri.parse(extras?.getString("filepath"))
 
-                outputFileUri?.let { it ->
+                var type = ""
+                if (documentsListItem!!.type!!.contains("Mortgage_Statement")) {
+                    type = "mortgage"
+                } else if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains("Other_Loan")
+                ) {
+                    type = "loan"
+                } else if (documentsListItem!!.type!!.contains(Prior_Year_Tax_Returns)) {
+                    type = "tax"
+                } else if (documentsListItem!!.type!!.contains(Prior_Year_Tax_Returns)) {
+                    type = "tax2"
+                } else if (documentsListItem!!.type!!.contains(W2_Last_Year) || documentsListItem!!.type!!.contains(W2_Year_Before)) {
+                    type = "w2Statements"
+                } else if (documentsListItem!!.type!!.contains(Co_Debtor_Social_Security_Card) || documentsListItem!!.type!!.contains(Social_Security_Card)) {
+                    editSSN("")
+                    type = "ssn"
+                }
+
+                BkOcrLogics().mlkitReader(outputFileUri!!, this@AddDocumentPhotoActivity, type)
+
+                activityClickDocumentPhotoBinding.profileImage.setImageURI(outputFileUri)
+                imageAdded()
+
+                /*outputFileUri?.let { it ->
                     val bitmap = it.let { decodeBitmapUri(this, it) }
-                    if (documentsListItem?.type == "Social_Security_Card") {
+                    *//*if (documentsListItem?.type == "Social_Security_Card") {
 
                         val byteArrayOutputStream = ByteArrayOutputStream()
                         bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream)
 
-                        /*Utils.bitmapToMat(bitmap, input_image);
+                        *//**//*Utils.bitmapToMat(bitmap, input_image);
                         if (input_image.channels() == 4) {
                             Imgproc.cvtColor(input_image, input_image, Imgproc.COLOR_RGBA2BGR)
-                        }*/
+                        }*//**//*
 
                         // Harshid
                         var ssnumber = ""//BkUtils.getTextInfoFromBitmap(applicationContext, bitmap)
@@ -778,10 +799,10 @@ class AddDocumentPhotoActivity : BaseActivity() {
                         val byteArrayOutputStream = ByteArrayOutputStream()
                         bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream)
 
-                        /*Utils.bitmapToMat(bitmap, input_image);
+                        *//**//*Utils.bitmapToMat(bitmap, input_image);
                         if (input_image.channels() == 4) {
                             Imgproc.cvtColor(input_image, input_image, Imgproc.COLOR_RGBA2BGR)
-                        }*/
+                        }*//**//*
 
                         //Harshid
                         var ssnumber = ""//BkUtils.getTextInfoFromBitmap(applicationContext, bitmap)
@@ -789,15 +810,10 @@ class AddDocumentPhotoActivity : BaseActivity() {
 
                         editSSN(ssnumber.replace("-", ""))
                         readTextAPIforSSN(documentsListItem?.type, "", "")
-                    }
+                    }*//*
 
-                    if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains(
-                            "Other_Loan"
-                        )
-                    ) {
-
+                    if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains("Other_Loan")) {
                         try {
-
                             val bitmap = it.let { decodeBitmapUri(this, it) }
                             var loanCompany_name = autoLoanCompanyName.toString()
 
@@ -818,13 +834,13 @@ class AddDocumentPhotoActivity : BaseActivity() {
                             val byteArrayOutputStream = ByteArrayOutputStream()
                             bitmap.compress(Bitmap.CompressFormat.JPEG, 70, byteArrayOutputStream)
 
-                            /*Utils.bitmapToMat(bitmap, input_image);
+                            *//*Utils.bitmapToMat(bitmap, input_image);
                             if (input_image.channels() == 4) {
                                 Imgproc.cvtColor(input_image, input_image, Imgproc.COLOR_RGBA2BGR)
-                            }*/
+                            }*//*
 
                             //Harshid
-                            /*val textRecognizer = TextRecognizer.Builder(
+                            *//*val textRecognizer = TextRecognizer.Builder(
                                 applicationContext
                             ).build()
                             val newBitmap = bitmap
@@ -854,7 +870,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                                     pastDueAmount = textBlock.value
 //                            else if (r.label.equals("payoff"))
 //                                license = r.label
-                            }*/
+                            }*//*
                             //End of Harshid
 
                             editAutoLoanDocument(
@@ -900,7 +916,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                         var zip = autoLoanCompanyZip.toString()
                         var vinNumber = ""
 
-                        /*textRecognizer.process(InputImage.fromBitmap(bitmap, 0))
+                        *//*textRecognizer.process(InputImage.fromBitmap(bitmap, 0))
                             .addOnSuccessListener { visionText ->
 
                                 visionText.textBlocks.find { block ->
@@ -1002,7 +1018,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                                     it.toString(),
                                     Toast.LENGTH_SHORT
                                 ).show()
-                            }*/
+                            }*//*
 
                         bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream)
 
@@ -1016,10 +1032,10 @@ class AddDocumentPhotoActivity : BaseActivity() {
                         val byteArrayOutputStream = ByteArrayOutputStream()
                         bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream)
 
-                        /*Utils.bitmapToMat(bitmap, input_image);
+                        *//*Utils.bitmapToMat(bitmap, input_image);
                         if (input_image.channels() == 4) {
                             Imgproc.cvtColor(input_image, input_image, Imgproc.COLOR_RGBA2BGR)
-                        }*/
+                        }*//*
                     }
                     if (documentsListItem?.type == Vehicle_Registration
                         || documentsListItem!!.type == W2_Last_Year
@@ -1034,7 +1050,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                     }
                     activityClickDocumentPhotoBinding.profileImage.setImageURI(outputFileUri)
                     imageAdded()
-                }
+                }*/
             } else {
                 Toast.makeText(this, "Failed to load Image", Toast.LENGTH_SHORT)
                     .show()
@@ -1496,6 +1512,60 @@ class AddDocumentPhotoActivity : BaseActivity() {
         }
     }
 
+    fun setData(ocrResponse: OCRResponse) {
+
+        var name = activityClickDocumentPhotoBinding.selectAutoLoanCompany.text.toString()
+
+        if (activityClickDocumentPhotoBinding.selectAutoLoanCompany.text.toString() == "Mortgage Holder not listed above"){
+            name = ocrResponse.serviceName
+        }
+
+        var address = autoLoanCompanyAddress.toString()
+        var city = autoLoanCompanyCity.toString()
+        var state = autoLoanCompanyState.toString()
+        var zip = autoLoanCompanyZip.toString()
+
+        editAutoLoanDocument(
+            name,
+            ocrResponse.accountNumber,
+            ocrResponse.loanTotalAmount,
+            ocrResponse.interestRate,
+            ocrResponse.monthlyPayment,
+            ocrResponse.pastDueAmount,
+            ocrResponse.statementDate,
+            address,
+            city,
+            state,
+            zip,
+            ""
+        )
+    }
+
+    fun setDataTax(ocrResponse: OCRResponse) {
+        activityClickDocumentPhotoBinding.apply {
+            lastPriorTaxYearLayout.visibility = View.VISIBLE
+            lastPriorTaxWagesSalaryLayout.visibility = View.VISIBLE
+            lastPriorTaxExcemptInterestLayout.visibility = View.VISIBLE
+            lastPriorTaxQualifiedDividendsLayout.visibility = View.VISIBLE
+            lastPriorTaxIraDistributionsLayout.visibility = View.VISIBLE
+            lastPriorTaxPensionsAndAnnuitiesLayout.visibility = View.VISIBLE
+            lastPriorTaxSocialSecurityBenefitsLayout.visibility = View.VISIBLE
+        }
+        last_prior_tax_social_security_benefits_text.setText(ocrResponse.otherIncomeFromSchedule)
+        last_prior_tax_pensions_and_annuities_text.setText(ocrResponse.pensionsAndAnnuities)
+        last_prior_tax_ira_distributions_text.setText(ocrResponse.iraDistributions)
+        last_prior_tax_qualified_dividends_text.setText(ocrResponse.qualifiedDividends)
+        last_prior_tax_excempt_interest_text.setText(ocrResponse.taxExemptInterest)
+        last_prior_tax_wages_salary_text.setText(ocrResponse.wagesAndSalaries)
+        last_prior_tax_year_text.setText(ocrResponse.year)
+    }
+
+    fun setDataSSN(ocrResponse: OCRResponse){
+        hideLoading()
+        var str = ocrResponse.ssn
+        str = str.replace("-", "")
+        edit_ssn.setText(str)
+    }
 }
 
 // mikecroak@me.com Pass: Dodge162#

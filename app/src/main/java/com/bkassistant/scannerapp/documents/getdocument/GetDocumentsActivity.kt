@@ -16,7 +16,7 @@ import com.bkassistant.scannerapp.databinding.ActivityGetDocumentsBinding
 import com.bkassistant.scannerapp.documents.adapter.AutoLoanCompanyAdapter
 import com.bkassistant.scannerapp.documents.adapter.DocumentsListAdapter
 import com.bkassistant.scannerapp.documents.adapter.FetchDocumentsAdapter
-import com.bkassistant.scannerapp.documents.adddocumen.AddDocumentPhotoActivity
+import com.bkassistant.scannerapp.documents.adddocument.AddDocumentPhotoActivity
 import com.bkassistant.scannerapp.documents.viewdocument.ViewDocumentActivity
 import com.bkassistant.scannerapp.home.HomeActivity
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
