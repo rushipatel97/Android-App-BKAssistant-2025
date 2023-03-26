@@ -3,6 +3,7 @@ package com.bkassistant.scannerapp.documents
 import android.Manifest
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.result.contract.ActivityResultContracts
@@ -91,7 +92,11 @@ class SubDocumentsActivity : BaseActivity(), DocumentsListItemListener {
     }
 
     private fun permissionsSetup() {
-        permissionsResultCallback.launch(ConstantUtils.PERMISSIONS)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            permissionsResultCallback.launch(ConstantUtils.PERMISSIONS_TIRAMISU)
+        } else {
+            permissionsResultCallback.launch(ConstantUtils.PERMISSIONS)
+        }
     }
 
     private val permissionsResultCallback = registerForActivityResult(
@@ -113,6 +118,9 @@ class SubDocumentsActivity : BaseActivity(), DocumentsListItemListener {
                 ) || ActivityCompat.shouldShowRequestPermissionRationale(
                     this,
                     Manifest.permission.WRITE_EXTERNAL_STORAGE
+                ) || ActivityCompat.shouldShowRequestPermissionRationale(
+                    this,
+                    Manifest.permission.READ_MEDIA_IMAGES
                 )
             ) {
                 showDialogCamera(resources.getString(R.string.some_req_permissions))

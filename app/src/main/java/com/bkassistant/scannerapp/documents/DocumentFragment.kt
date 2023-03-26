@@ -5,6 +5,7 @@ import android.app.Dialog
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.util.Log
@@ -256,7 +257,11 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
     }
 
     private fun permissionsSetup() {
-        permissionsResultCallback.launch(ConstantUtils.PERMISSIONS)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            permissionsResultCallback.launch(ConstantUtils.PERMISSIONS_TIRAMISU)
+        } else {
+            permissionsResultCallback.launch(ConstantUtils.PERMISSIONS)
+        }
     }
 
     private val permissionsResultCallback = registerForActivityResult(
@@ -278,6 +283,9 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
                 ) || ActivityCompat.shouldShowRequestPermissionRationale(
                     requireActivity(),
                     Manifest.permission.WRITE_EXTERNAL_STORAGE
+                ) || ActivityCompat.shouldShowRequestPermissionRationale(
+                    requireActivity(),
+                    Manifest.permission.READ_MEDIA_IMAGES
                 )
             ) {
                 showDialogCamera(resources.getString(R.string.some_req_permissions))

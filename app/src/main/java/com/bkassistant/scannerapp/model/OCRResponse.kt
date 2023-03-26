@@ -1,6 +1,6 @@
 package com.bkassistant.scannerapp.model
 
-class OCRResponse {
+class OCRResponse : java.io.Serializable{
     var serviceName: String = ""
     var accountNumber: String = ""
     var statementDate: String = ""

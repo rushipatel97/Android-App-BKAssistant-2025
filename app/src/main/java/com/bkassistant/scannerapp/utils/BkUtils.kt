@@ -30,5 +30,10 @@ class BkUtils {
             }
             return ssnumber
         }*/
+
+        enum class ChatList {
+            english,
+            spanish
+        }
     }
 }

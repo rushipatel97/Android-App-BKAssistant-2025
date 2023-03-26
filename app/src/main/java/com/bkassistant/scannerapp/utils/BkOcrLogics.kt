@@ -465,6 +465,10 @@ class BkOcrLogics {
                     ocrResponse = parseAutoLoanOCRStatement(visionText)
                     ocrResponse.serviceName = serviceName
                     (context as AddDocumentPhotoActivity).setData(ocrResponse)
+                } else if (type == "driverLicense") {
+                    ocrResponse = parseDLOCRStatement(visionText)
+                    ocrResponse.serviceName = serviceName
+                    (context as AddDLPhotoActivity).setData(ocrResponse)
                 }/* else if (type == "tax") {
                     ocrResponse = parseTaxOCRStatement(visionText, DocumentType.priorYearTaxReturns)
                     ocrResponse.serviceName = serviceName
@@ -3066,17 +3070,14 @@ class BkOcrLogics {
                                 val dobRegexMatcher = Pattern.compile(dobRegex).matcher(split)
 
                                 if (dobRegexMatcher.find()) {
-                                    val subString = split.substring(
-                                        dobRegexMatcher.start(),
-                                        dobRegexMatcher.end()
-                                    )
+                                    val subStrings = split.substring(dobRegexMatcher.start(), dobRegexMatcher.end())
                                     /*if (val candidate = currentObservation.topCandidates(1).first) {
                                         val stringRange = subString.startIndex ..< subString.endIndex
                                         val boxObservation = try ? candidate.boundingBox(stringRange)
                                         val boundingBox = boxObservation?.boundingBox ?? .zero*/
                                     ////val boundingBox  = boundingBoxFromText(resultText, subString)
                                     val response =
-                                        OCRRectValueResponse(textElement.boundingBox!!, (subString))
+                                        OCRRectValueResponse(textElement.boundingBox!!, (subStrings))
                                     dateRectResponseArray.add(response)
                                     //}
                                 }
@@ -3158,11 +3159,11 @@ class BkOcrLogics {
         var expiryDate = ""
         val ySortedArray = array
         ySortedArray.sortBy { it.boundingRect.top > it.boundingRect.top }
-        if (ySortedArray.size > 0) {
-            dob = ySortedArray[0].text
+        if (ySortedArray.size > 1) {
+            dob = ySortedArray[1].text
         }
 
-        val arrayGroupOne: ArrayList<OCRRectValueResponse> = ArrayList()
+        /*val arrayGroupOne: ArrayList<OCRRectValueResponse> = ArrayList()
 
         for (item in ySortedArray) {
             val xOrigin = getX(item.boundingRect.left)
@@ -3171,10 +3172,10 @@ class BkOcrLogics {
             }
         }
 
-        arrayGroupOne.sortBy { it.boundingRect.top > it.boundingRect.top }
+        arrayGroupOne.sortBy { it.boundingRect.top > it.boundingRect.top }*/
 
-        if (arrayGroupOne.size > 1) {
-            expiryDate = arrayGroupOne[1].text
+        if (ySortedArray.size > 0) {
+            expiryDate = ySortedArray[0].text
         }
 
         val string: ArrayList<String> = ArrayList()

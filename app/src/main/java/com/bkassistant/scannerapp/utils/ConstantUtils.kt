@@ -32,6 +32,7 @@ class ConstantUtils {
         val EMAIL = "EMAIL"
         val PASSWORD = "PASSWORD"
         val LOGGED_IN = "LOGGED_IN"
+        val ISSPANISH = "LANGUAGE"
         val TUTORIAL = "TUTORIAL"
         val WEBVIEW_LINK = "WEBVIEW_LINK"
         val Drivers_License = "Drivers_License"
@@ -72,6 +73,11 @@ class ConstantUtils {
             Manifest.permission.READ_EXTERNAL_STORAGE
         )
 
+        var PERMISSIONS_TIRAMISU = arrayOf(
+            Manifest.permission.CAMERA,
+            Manifest.permission.READ_MEDIA_IMAGES
+        )
+
         fun showLoadingDialog(context: Context): AlertDialog {
             val builder: AlertDialog.Builder = AlertDialog.Builder(context)
             builder.setCancelable(false) // if you want user to wait for some process to finish,
@@ -95,3 +101,8 @@ class ConstantUtils {
 
 
 }
+//activity_click_document_photo.xml
+//activity_click_dl_photo.xml
+//activity_preview_barcode.xml
+//activity_vehicle_info_scan.xml
+//

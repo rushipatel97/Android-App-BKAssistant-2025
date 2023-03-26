@@ -9,6 +9,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.util.Log
@@ -1076,7 +1077,11 @@ class AddDocumentPhotoActivity : BaseActivity() {
     }
 
     private fun permissionsSetup() {
-        permissionsResultCallback.launch(PERMISSIONS)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            permissionsResultCallback.launch(ConstantUtils.PERMISSIONS_TIRAMISU)
+        } else {
+            permissionsResultCallback.launch(ConstantUtils.PERMISSIONS)
+        }
     }
 
     private val permissionsResultCallback = registerForActivityResult(
@@ -1098,6 +1103,9 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 ) || ActivityCompat.shouldShowRequestPermissionRationale(
                     this,
                     Manifest.permission.WRITE_EXTERNAL_STORAGE
+                ) || ActivityCompat.shouldShowRequestPermissionRationale(
+                    this,
+                    Manifest.permission.READ_MEDIA_IMAGES
                 )
             ) {
                 showDialogCamera(resources.getString(R.string.some_req_permissions))
@@ -1153,6 +1161,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
         activityClickDocumentPhotoBinding.profileImage.visibility = View.VISIBLE
         activityClickDocumentPhotoBinding.bottomDetails.visibility = View.VISIBLE
         activityClickDocumentPhotoBinding.addImage.visibility = View.GONE
+        activityClickDocumentPhotoBinding.imageViewAdd.visibility = View.GONE
         activityClickDocumentPhotoBinding.sampleDlImg.visibility = View.GONE
 
         when {
@@ -1352,6 +1361,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
         activityClickDocumentPhotoBinding.profileImage.visibility = View.GONE
         activityClickDocumentPhotoBinding.bottomDetails.visibility = View.GONE
         activityClickDocumentPhotoBinding.addImage.visibility = View.VISIBLE
+        activityClickDocumentPhotoBinding.imageViewAdd.visibility = View.VISIBLE
         activityClickDocumentPhotoBinding.sampleDlImg.visibility = View.VISIBLE
     }
 
@@ -1360,6 +1370,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
         activityClickDocumentPhotoBinding.bottomDetails.visibility = View.GONE
         activityClickDocumentPhotoBinding.scanImg.visibility = View.VISIBLE
         activityClickDocumentPhotoBinding.addImage.visibility = View.VISIBLE
+        activityClickDocumentPhotoBinding.imageViewAdd.visibility = View.VISIBLE
         activityClickDocumentPhotoBinding.sampleDlImg.visibility = View.VISIBLE
     }
 

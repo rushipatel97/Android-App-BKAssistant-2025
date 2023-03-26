@@ -42,7 +42,15 @@
                     android:textSize="@dimen/text_size_18"
                     android:textStyle="bold" />
 
-
+                <TextView
+                    android:id="@+id/tvChangeLanguage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="English"
+                    android:textSize="@dimen/text_size_17"
+                    android:layout_marginEnd="5dp"
+                    android:layout_alignParentEnd="true"
+                    android:textColor="@color/white" />
             </RelativeLayout>
 
             <androidx.recyclerview.widget.RecyclerView

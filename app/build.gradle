@@ -25,8 +25,8 @@ android {
         applicationId "com.bkassistant.scannerapp"
         minSdk 24
         targetSdk 33
-        versionCode 50
-        versionName "3.0.5"
+        versionCode 52
+        versionName "3.0.7"
         multiDexEnabled = true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         signingConfig signingConfigs.release

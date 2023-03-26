@@ -27,7 +27,11 @@ data class ChatListModel(
     @SerializedName("type")
     var type: Int = 0,
     @SerializedName("updated_at")
-    var updatedAt: String? = null
+    var updatedAt: String? = null,
+    @SerializedName("translated_message")
+    var translated_message: String? = null,
+    @SerializedName("original_language")
+    var original_language: Int = 0
 
 ) : JSONConvertable
 

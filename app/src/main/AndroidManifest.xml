@@ -13,6 +13,7 @@
         android:name="android.permission.CAMERA"
         android:required="true" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
 
     <uses-feature
         android:name="android.hardware.camera2"
@@ -155,5 +156,9 @@
         </provider>
 
     </application>
-
+    <queries>
+        <provider
+            android:authorities="com.bkassistant.scannerapp.FileProvider"
+            android:exported="false" />
+    </queries>
 </manifest>

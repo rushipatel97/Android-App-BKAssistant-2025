@@ -10,6 +10,7 @@ import android.database.Cursor
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
@@ -314,7 +315,11 @@ class BottomSheetFragment(
 */
 
     private fun permissionsSetup() {
-        permissionsResultCallback.launch(ConstantUtils.PERMISSIONS)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            permissionsResultCallback.launch(ConstantUtils.PERMISSIONS_TIRAMISU)
+        } else {
+            permissionsResultCallback.launch(ConstantUtils.PERMISSIONS)
+        }
     }
 
     private val permissionsResultCallback = registerForActivityResult(
@@ -336,6 +341,9 @@ class BottomSheetFragment(
                 ) || ActivityCompat.shouldShowRequestPermissionRationale(
                     requireActivity(),
                     Manifest.permission.WRITE_EXTERNAL_STORAGE
+                ) || ActivityCompat.shouldShowRequestPermissionRationale(
+                    requireActivity(),
+                    Manifest.permission.READ_MEDIA_IMAGES
                 )
             ) {
                 showDialogCamera(resources.getString(R.string.some_req_permissions))

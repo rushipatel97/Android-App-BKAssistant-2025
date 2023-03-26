@@ -5,6 +5,7 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.util.Log
@@ -25,6 +26,7 @@ import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.databinding.ActivityPreviewBarcodeBinding
 import com.bkassistant.scannerapp.home.HomeActivity
+import com.bkassistant.scannerapp.model.OCRResponse
 import com.bkassistant.scannerapp.model.configuration.ConfigurationMainResponse
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
 import com.bkassistant.scannerapp.model.updatedocument.UpdateDocumentResponse
@@ -51,6 +53,7 @@ class BarcodePreviewActivity : BaseActivity() {
     var outputFileUri: Uri? = null
     var driverLicense: DriverLicense? = null
     var documentsListItem: DocumentListDatum? = null
+    var ocrResponse: OCRResponse? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -62,8 +65,8 @@ class BarcodePreviewActivity : BaseActivity() {
         val intent = intent
         if (intent.hasExtra("filepath")) {
             outputFileUri = Uri.parse(intent?.extras?.getString("filepath"))
-            documentsListItem =
-                intent.getSerializableExtra("documentsListItem") as DocumentListDatum?
+            documentsListItem = intent.getSerializableExtra("documentsListItem") as DocumentListDatum?
+            ocrResponse = intent.getSerializableExtra("ocrResponse") as OCRResponse
         }
 
         activityPreviewBarcodeBinding.addImage.setOnClickListener {
@@ -206,7 +209,11 @@ class BarcodePreviewActivity : BaseActivity() {
         }
 
     private fun permissionsSetup() {
-        permissionsResultCallback.launch(ConstantUtils.PERMISSIONS)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            permissionsResultCallback.launch(ConstantUtils.PERMISSIONS_TIRAMISU)
+        } else {
+            permissionsResultCallback.launch(ConstantUtils.PERMISSIONS)
+        }
     }
 
     private val permissionsResultCallback = registerForActivityResult(
@@ -228,6 +235,9 @@ class BarcodePreviewActivity : BaseActivity() {
                 ) || ActivityCompat.shouldShowRequestPermissionRationale(
                     this,
                     Manifest.permission.WRITE_EXTERNAL_STORAGE
+                ) || ActivityCompat.shouldShowRequestPermissionRationale(
+                    this,
+                    Manifest.permission.READ_MEDIA_IMAGES
                 )
             ) {
                 showDialogCamera(resources.getString(R.string.some_req_permissions))
@@ -301,7 +311,8 @@ class BarcodePreviewActivity : BaseActivity() {
         }  else {
             activityPreviewBarcodeBinding.driverName.text =
                 license.firstName + " " + license.middleName + " " + license.lastName
-            activityPreviewBarcodeBinding.tvDateOfBirth.text = formatDate(license.dob)
+            activityPreviewBarcodeBinding.tvDateOfBirth.text = formatDate(license.getDOB(ocrResponse))
+            activityPreviewBarcodeBinding.tvDateOfBirth.text = formatDate(license.getDOB(ocrResponse))
             //activityPreviewBarcodeBinding.tvHeight.text = license.height.toString()
             activityPreviewBarcodeBinding.tvLicenseNumber.text = license.driverLicenseNumber
             // activityPreviewBarcodeBinding.tvEyeColor.text = license.eyeColor
@@ -344,7 +355,7 @@ class BarcodePreviewActivity : BaseActivity() {
             .addMultipartParameter("middle_name", driverLicense?.middleName ?: "")
             .addMultipartParameter("last_name", driverLicense?.lastName ?: "")
             .addMultipartParameter("license_number", driverLicense?.driverLicenseNumber ?: "")
-            .addMultipartParameter("date_of_birth", driverLicense?.let { formatDate(it.dob) })
+            .addMultipartParameter("date_of_birth", driverLicense?.let { formatDate(it.getDOB(ocrResponse)) })
             .addMultipartParameter(
                 "license_expiry_date",
                 driverLicense?.let { formatDate(it.licenseExpirationDate) })

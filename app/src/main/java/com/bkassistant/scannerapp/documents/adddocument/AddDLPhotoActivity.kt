@@ -7,6 +7,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.util.Log
@@ -57,6 +58,7 @@ class AddDLPhotoActivity : BaseActivity() {
     var zip: String? = ""
     var license: String? = ""
     var dob: String? = ""
+    lateinit var ocrResponse: OCRResponse
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -90,6 +92,7 @@ class AddDLPhotoActivity : BaseActivity() {
                 val previewIntent = Intent(this, BarcodePreviewActivity::class.java)
                 previewIntent.putExtra("filepath", outputFileUri.toString())
                 previewIntent.putExtra("documentsListItem", documentsListItem)
+                previewIntent.putExtra("ocrResponse", ocrResponse)
                 startActivity(previewIntent)
             }
         }
@@ -194,19 +197,19 @@ class AddDLPhotoActivity : BaseActivity() {
                 }
                 BkOcrLogics().mlkitReader(outputFileUri!!, this@AddDLPhotoActivity, type)
 
-                outputFileUri?.let {
+                /*outputFileUri?.let {
                     val bitmap = it?.let { decodeBitmapUri(this, it) }
                     val bmOptions = BitmapFactory.Options()
                     val byteArrayOutputStream = ByteArrayOutputStream()
                     bitmap?.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream)
-                    /*Log.e("TAG", "INPUT IMAGE: $input_image")
+                    *//*Log.e("TAG", "INPUT IMAGE: $input_image")
                     Utils.bitmapToMat(bitmap, input_image)
                     if (input_image.channels() == 4) {
                         Imgproc.cvtColor(input_image, input_image, Imgproc.COLOR_RGBA2BGR)
-                    }*/
+                    }*//*
                     //Harshid
 
-                    /*val textRecognizer = TextRecognizer.Builder(
+                    *//*val textRecognizer = TextRecognizer.Builder(
                         applicationContext
                     ).build()
                     val newBitmap = bitmap
@@ -238,7 +241,7 @@ class AddDLPhotoActivity : BaseActivity() {
                             zip = textBlock.value
                         else if (textBlock.value.equals("license"))
                             license = textBlock.value.replace("DL", "").replace("DU", "")
-                    }*/
+                    }*//*
                     // End of Harshid
 
                     readTextAPI(
@@ -247,12 +250,16 @@ class AddDLPhotoActivity : BaseActivity() {
                     )
                     activityClickPhotoBinding.profileImage.setImageURI(outputFileUri)
                     imageAdded()
-                }
+                }*/
             }
         }
 
     private fun permissionsSetup() {
-        permissionsResultCallback.launch(PERMISSIONS)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            permissionsResultCallback.launch(ConstantUtils.PERMISSIONS_TIRAMISU)
+         } else {
+            permissionsResultCallback.launch(ConstantUtils.PERMISSIONS)
+        }
     }
 
     private val permissionsResultCallback = registerForActivityResult(
@@ -274,6 +281,9 @@ class AddDLPhotoActivity : BaseActivity() {
                 ) || ActivityCompat.shouldShowRequestPermissionRationale(
                     this,
                     Manifest.permission.WRITE_EXTERNAL_STORAGE
+                ) || ActivityCompat.shouldShowRequestPermissionRationale(
+                    this,
+                    Manifest.permission.READ_MEDIA_IMAGES
                 )
             ) {
                 showDialogCamera(resources.getString(R.string.some_req_permissions))
@@ -330,6 +340,7 @@ class AddDLPhotoActivity : BaseActivity() {
         activityClickPhotoBinding.bottomDetails.visibility = View.VISIBLE
         activityClickPhotoBinding.addImage.visibility = View.GONE
         activityClickPhotoBinding.sampleDlImg.visibility = View.GONE
+        activityClickPhotoBinding.scanImg.visibility = View.GONE
     }
 
     private fun imageDeleted() {
@@ -338,6 +349,7 @@ class AddDLPhotoActivity : BaseActivity() {
         activityClickPhotoBinding.bottomDetails.visibility = View.GONE
         activityClickPhotoBinding.addImage.visibility = View.VISIBLE
         activityClickPhotoBinding.sampleDlImg.visibility = View.VISIBLE
+        activityClickPhotoBinding.scanImg.visibility = View.VISIBLE
     }
 
     @Throws(FileNotFoundException::class)
@@ -356,5 +368,16 @@ class AddDLPhotoActivity : BaseActivity() {
             ctx.contentResolver
                 .openInputStream(uri), null, bmOptions
         )!!
+    }
+
+    fun setData(ocrResponses: OCRResponse){
+        ocrResponse = ocrResponses
+
+        readTextAPI(
+            documentsListItem?.type, firstname + " " + lastname + " " + address + " " +
+                    city + " " + state + " " + zip + " " + dob + " " + license
+        )
+        activityClickPhotoBinding.profileImage.setImageURI(outputFileUri)
+        imageAdded()
     }
 }

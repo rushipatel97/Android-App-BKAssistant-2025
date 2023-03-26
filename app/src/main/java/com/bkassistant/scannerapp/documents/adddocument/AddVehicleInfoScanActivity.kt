@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.text.InputFilter
@@ -185,7 +186,11 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
     }
 
     private fun permissionsSetup() {
-        permissionsResultCallback.launch(ConstantUtils.PERMISSIONS)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            permissionsResultCallback.launch(ConstantUtils.PERMISSIONS_TIRAMISU)
+        } else {
+            permissionsResultCallback.launch(ConstantUtils.PERMISSIONS)
+        }
     }
 
     private val permissionsResultCallback = registerForActivityResult(
@@ -207,6 +212,9 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
                 ) || ActivityCompat.shouldShowRequestPermissionRationale(
                     this,
                     Manifest.permission.WRITE_EXTERNAL_STORAGE
+                ) || ActivityCompat.shouldShowRequestPermissionRationale(
+                    this,
+                    Manifest.permission.READ_MEDIA_IMAGES
                 )
             ) {
                 showDialogCamera(resources.getString(R.string.some_req_permissions))
@@ -263,6 +271,7 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
         activityVehicleInfoScanBinding.bottomDetails.visibility = View.VISIBLE
         activityVehicleInfoScanBinding.bottomDetails2.visibility = View.GONE
         activityVehicleInfoScanBinding.addImage.visibility = View.GONE
+        activityVehicleInfoScanBinding.ivAdd.visibility = View.GONE
     }
 
     private fun imageDeleted() {
@@ -270,6 +279,7 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
         activityVehicleInfoScanBinding.bottomDetails.visibility = View.GONE
         activityVehicleInfoScanBinding.bottomDetails2.visibility = View.VISIBLE
         activityVehicleInfoScanBinding.addImage.visibility = View.VISIBLE
+        activityVehicleInfoScanBinding.ivAdd.visibility = View.VISIBLE
     }
 
     private fun uploadDetailsWS() {

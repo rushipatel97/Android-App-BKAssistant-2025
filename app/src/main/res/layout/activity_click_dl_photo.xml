@@ -48,13 +48,18 @@
 
     </LinearLayout>
 
-    <RelativeLayout
-        android:layout_width="match_parent"
+    <ScrollView
         android:layout_height="match_parent"
         android:layout_above="@+id/bottom_details"
         android:layout_below="@+id/header_layout"
-        android:layout_centerInParent="true"
+        android:layout_width="match_parent">
+
+    <RelativeLayout
+        android:layout_height="wrap_content"
+        android:layout_width="match_parent"
         android:layout_marginStart="@dimen/margin_5"
+        android:layout_gravity="center"
+        android:gravity="center"
         android:layout_marginTop="3dp"
         android:layout_marginEnd="@dimen/margin_5"
         android:layout_marginBottom="6dp">
@@ -116,7 +121,7 @@
                         android:textColor="@color/gray"
                         android:textSize="@dimen/text_size_18"
                         android:textStyle="bold"
-                        android:visibility="gone"/>
+                        android:visibility="gone" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -132,7 +137,7 @@
 
             </LinearLayout>
 
-            <LinearLayout
+            <!--<LinearLayout
                 android:id="@+id/scan_img"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -156,7 +161,7 @@
                     android:textColor="@color/gray"
                     android:textSize="@dimen/text_size_16"
                     android:textStyle="bold" />
-            </LinearLayout>
+            </LinearLayout>-->
 
         </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -170,6 +175,19 @@
                   app:layout_constraintTop_toTopOf="parent" />-->
 
     </RelativeLayout>
+    </ScrollView>
+    <ImageView
+        android:id="@+id/scan_img"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        app:backgroundTint="@color/black"
+        android:tint="@color/white"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="70dp"
+        android:layout_marginEnd="15dp"
+        android:background="@drawable/ic_add_circle"
+        android:contentDescription="@string/app_name" />
 
     <androidx.appcompat.widget.LinearLayoutCompat
         android:id="@+id/bottom_details"

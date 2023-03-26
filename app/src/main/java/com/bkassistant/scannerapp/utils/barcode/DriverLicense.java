@@ -2,6 +2,7 @@ package com.bkassistant.scannerapp.utils.barcode;
 
 import android.util.Log;
 
+import com.bkassistant.scannerapp.model.OCRResponse;
 import com.google.gson.Gson;
 
 import java.text.SimpleDateFormat;
@@ -272,13 +273,18 @@ public class DriverLicense {
      *
      * @return DOB
      */
-    public Calendar getDOB() {
+    public Calendar getDOB(OCRResponse ocrResponse) {
         Calendar calendar =  Calendar.getInstance();
         String dob = dataHash.get("DOB");
         if (dob != null && !dob.isEmpty()) {
             calendar = parseDate(dob);
         } else {
             // Not found
+            if (ocrResponse != null){
+                if (!ocrResponse.getDob().equalsIgnoreCase("")){
+                    calendar = parseDate(ocrResponse.getDob());
+                }
+            }
         }
         return calendar;
     }
@@ -354,7 +360,7 @@ public class DriverLicense {
         jsonHash.put("eye_color", getEyeColor());
         jsonHash.put("height", getHeight());
         jsonHash.put("sex", getSex());
-        jsonHash.put("dob", formatDate(getDOB()));
+        jsonHash.put("dob", formatDate(getDOB(new OCRResponse())));
         jsonHash.put("license_issued_date", formatDate(getLicenseIssuedDate()));
         jsonHash.put("license_expiration_date",
                 formatDate(getLicenseExpirationDate()));

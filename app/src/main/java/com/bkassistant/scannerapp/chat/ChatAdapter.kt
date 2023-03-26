@@ -13,6 +13,7 @@ import com.bkassistant.scannerapp.databinding.LayoutSenderMessageChatBinding
 import com.bkassistant.scannerapp.load
 import com.bkassistant.scannerapp.utils.BASE_URL
 import com.bkassistant.scannerapp.utils.BASE_URL_IMG
+import com.bkassistant.scannerapp.utils.ConstantUtils
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.ATTORNEY_NAME
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.NAME
 import com.bkassistant.scannerapp.utils.SharedData
@@ -20,11 +21,7 @@ import java.text.SimpleDateFormat
 import java.util.*
 
 
-class ChatAdapter(
-    var context: Context,
-    private var ChatList: MutableList<ChatListModel>,
-) :
-    RecyclerView.Adapter<BaseViewHolder>() {
+class ChatAdapter(var context: Context, private var ChatList: MutableList<ChatListModel>, var isLanguageSpanish: Boolean) : RecyclerView.Adapter<BaseViewHolder>() {
 
     var listener: OnClickChatItem? = null
 
@@ -150,7 +147,7 @@ class ChatAdapter(
                     )
                 }
                 binding.tvSenderName.text = SharedData.getString(NAME)
-                binding.tvMessage.text = chatList.message
+                binding.tvMessage.text = getMessage(isLanguageSpanish, chatList)
 
             }
 
@@ -168,7 +165,7 @@ class ChatAdapter(
         }
 
         fun bind1(chatList: ChatListModel) {
-            binding.tvReceiverMessage.text = chatList.message
+            binding.tvReceiverMessage.text = getMessage(isLanguageSpanish, chatList)
             binding.tvSenderName.text = SharedData.getString(ATTORNEY_NAME)
 
             binding.tvTime.text = chatList.sentAt?.let {
@@ -198,16 +195,13 @@ class ChatAdapter(
                 }
                 binding.tvSenderName.text = SharedData.getString(NAME)
 
-                Log.e("ImageUrl", "Url : ${BASE_URL + chatList.message}")
+                //Log.e("ImageUrl", "Url : ${BASE_URL + chatList.message}")
                 binding.ivImage.load(BASE_URL_IMG + chatList.message)
 
                 binding.ivImage.setOnClickListener {
                     listener?.viewPhoto(BASE_URL_IMG + chatList.message)
                 }
-
             }
-
-
         }
     }
 
@@ -232,12 +226,18 @@ class ChatAdapter(
             binding.ivImage.setOnClickListener {
                 listener?.viewPhoto(BASE_URL_IMG + chatList.message)
             }
-
         }
-
     }
 }
 
+fun getMessage(isLanguageSpanish: Boolean, chatList: ChatListModel): String{
+    if (isLanguageSpanish){
+        if (chatList.translated_message != null){
+            return chatList.translated_message!!
+        }
+    }
+    return chatList.message!!
+}
 
 fun getServerFormattedDateHangoutTime(time: String): String {
     val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
@@ -260,10 +260,5 @@ fun getServerFormattedDateHangoutTime(time: String): String {
 
         }
     }
-
-
     return currentTime
 }
-
-
-

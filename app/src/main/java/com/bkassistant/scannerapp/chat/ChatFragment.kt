@@ -83,7 +83,34 @@ class ChatFragment : BaseFragment() {
             } else {
                 showToast(resources.getString(R.string.internet_not_available))
             }
+        }
 
+        val isLanguageSpanish = SharedData.getBool(ConstantUtils.ISSPANISH)
+
+        if (isLanguageSpanish) {
+            fragmentChatBinding.tvChangeLanguage.text = "English"
+        } else {
+            fragmentChatBinding.tvChangeLanguage.text = "Española"
+        }
+
+        fragmentChatBinding.tvChangeLanguage.setOnClickListener {
+
+            val isLanguageSpanishBool = SharedData.getBool(ConstantUtils.ISSPANISH)
+
+            if (isLanguageSpanishBool) {
+                SharedData.saveBool(ConstantUtils.ISSPANISH, false)
+                fragmentChatBinding.tvChangeLanguage.text = "Española"
+            } else {
+                SharedData.saveBool(ConstantUtils.ISSPANISH, true)
+                fragmentChatBinding.tvChangeLanguage.text = "English"
+            }
+
+            if (adapter != null) {
+                adapter.isLanguageSpanish = !isLanguageSpanishBool
+            }
+
+            chatList.clear()
+            getAllMessages()
         }
 
         fragmentChatBinding.clAttach.setOnClickListener {
@@ -107,11 +134,13 @@ class ChatFragment : BaseFragment() {
     }
 
     fun setupAdapter() {
+        val isLanguageSpanish = SharedData.getBool(ConstantUtils.ISSPANISH)
+
         layoutManager = LinearLayoutManager(requireContext())
         layoutManager?.stackFromEnd = true
         layoutManager?.reverseLayout = true
         fragmentChatBinding.rvChat.layoutManager = layoutManager
-        adapter = ChatAdapter(requireContext(), chatList)
+        adapter = ChatAdapter(requireContext(), chatList, isLanguageSpanish)
         fragmentChatBinding.rvChat.adapter = adapter
 
         adapter.listener = object : ChatAdapter.OnClickChatItem {

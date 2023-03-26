@@ -250,29 +250,58 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/ivAdd"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/margin_10"
-                    android:background="@drawable/ic_add_circle"
-                    android:backgroundTint="@color/black" />
 
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="@dimen/margin_5"
-                    android:layout_marginBottom="@dimen/margin_10"
-                    android:gravity="center_horizontal"
-                    android:text="@string/scan_vehicle_information"
-                    android:textColor="@color/gray"
-                    android:textSize="@dimen/text_size_16"
-                    android:textStyle="bold" />
             </androidx.appcompat.widget.LinearLayoutCompat>
 
         </RelativeLayout>
     </ScrollView>
+
+    <!--<com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/ivAdd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_10"
+        android:layout_alignParentEnd="true"
+        android:layout_marginBottom="80dp"
+        android:layout_marginEnd="20dp"
+        app:backgroundTint="@color/main_color"
+        app:elevation="5dp"
+        android:layout_alignParentBottom="true"
+        android:src="@drawable/baseline_add_24"
+        android:contentDescription="@string/app_name" />-->
+
+    <ImageView
+        android:id="@+id/ivAdd"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        app:backgroundTint="@color/black"
+        android:tint="@color/white"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="70dp"
+        android:layout_marginEnd="15dp"
+        android:background="@drawable/ic_add_circle"
+        android:contentDescription="@string/app_name" />
+
+    <!--<androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ivAdd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/margin_10"
+        android:background="@drawable/ic_add_circle"
+        android:backgroundTint="@color/black" />-->
+
+   <!-- <androidx.appcompat.widget.AppCompatTextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/margin_5"
+        android:layout_marginBottom="@dimen/margin_10"
+        android:gravity="center_horizontal"
+        android:text="@string/scan_vehicle_information"
+        android:textColor="@color/gray"
+        android:textSize="@dimen/text_size_16"
+        android:textStyle="bold" />-->
 
     <RelativeLayout
         android:id="@+id/rl_bottom"
