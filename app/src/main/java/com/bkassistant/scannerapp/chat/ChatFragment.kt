@@ -90,7 +90,7 @@ class ChatFragment : BaseFragment() {
         if (isLanguageSpanish) {
             fragmentChatBinding.tvChangeLanguage.text = "English"
         } else {
-            fragmentChatBinding.tvChangeLanguage.text = "Española"
+            fragmentChatBinding.tvChangeLanguage.text = "Español"
         }
 
         fragmentChatBinding.tvChangeLanguage.setOnClickListener {
@@ -99,7 +99,7 @@ class ChatFragment : BaseFragment() {
 
             if (isLanguageSpanishBool) {
                 SharedData.saveBool(ConstantUtils.ISSPANISH, false)
-                fragmentChatBinding.tvChangeLanguage.text = "Española"
+                fragmentChatBinding.tvChangeLanguage.text = "Español"
             } else {
                 SharedData.saveBool(ConstantUtils.ISSPANISH, true)
                 fragmentChatBinding.tvChangeLanguage.text = "English"

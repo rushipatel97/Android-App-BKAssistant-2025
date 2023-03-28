@@ -63,4 +63,8 @@ class ConfigurationMainResponse {
     @SerializedName("attorney_logo")
     @Expose
     var attorneyLogo: String? = null
+
+    @SerializedName("client_id")
+    @Expose
+    var client_id: Int = 0
 }

@@ -345,6 +345,8 @@ class TutorialFragment : BaseFragment() {
                 Log.e("Config", Gson().toJson(response).toString())
                 SharedData.saveObject(Configuration_Object, response)
 
+                fragmentTutorialBinding.idTextView.setText(response.client_id.toString())
+
                 Glide.with(requireActivity()).load(response.attorneyLogo)
                     .fallback(ContextCompat.getDrawable(requireContext(), R.drawable.splash_logo))
                     .into(fragmentTutorialBinding.logo)
