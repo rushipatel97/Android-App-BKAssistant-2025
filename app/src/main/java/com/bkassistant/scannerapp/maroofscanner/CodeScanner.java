@@ -61,7 +61,7 @@ public final class CodeScanner {
 
     private static final List<BarcodeFormat> DEFAULT_FORMATS = ALL_FORMATS;
     private static final ScanMode DEFAULT_SCAN_MODE = ScanMode.SINGLE;
-    private static final AutoFocusMode DEFAULT_AUTO_FOCUS_MODE = AutoFocusMode.SAFE;
+    private static final AutoFocusMode DEFAULT_AUTO_FOCUS_MODE = AutoFocusMode.CONTINUOUS;
     private static final boolean DEFAULT_AUTO_FOCUS_ENABLED = true;
     private static final boolean DEFAULT_TOUCH_FOCUS_ENABLED = true;
     private static final boolean DEFAULT_FLASH_ENABLED = false;

@@ -4,7 +4,6 @@ package com.bkassistant.scannerapp.tutorial
 
 import android.app.AlertDialog
 import android.app.Dialog
-import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager.NameNotFoundException
 import android.net.Uri
@@ -13,10 +12,8 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.webkit.WebSettings
-import android.widget.Button
+import android.webkit.*
 import android.widget.TextView
-import android.widget.Toast
 import androidx.core.content.ContextCompat
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
@@ -146,10 +143,13 @@ class TutorialFragment : BaseFragment() {
             val webSettings = fragmentTutorialBinding.tutorialWebview.settings
 
             webSettings.javaScriptEnabled = true
+
             fragmentTutorialBinding.tutorialWebview.settings.layoutAlgorithm =
                 WebSettings.LayoutAlgorithm.SINGLE_COLUMN
             fragmentTutorialBinding.tutorialWebview.settings.loadWithOverviewMode = true
             fragmentTutorialBinding.tutorialWebview.settings.useWideViewPort = true
+            fragmentTutorialBinding.tutorialWebview.webViewClient = mWebViewClient
+
 
             when (it) {
                 0 -> {
@@ -196,8 +196,6 @@ class TutorialFragment : BaseFragment() {
                 }
             }
         }
-
-
     }
 
     private fun logoutPopup(string: String) {
@@ -321,10 +319,12 @@ class TutorialFragment : BaseFragment() {
                     val webSettings = fragmentTutorialBinding.tutorialWebview.settings
 
                     webSettings.javaScriptEnabled = true
+
                     fragmentTutorialBinding.tutorialWebview.settings.layoutAlgorithm =
                         WebSettings.LayoutAlgorithm.SINGLE_COLUMN
                     fragmentTutorialBinding.tutorialWebview.settings.loadWithOverviewMode = true
                     fragmentTutorialBinding.tutorialWebview.settings.useWideViewPort = true
+                    fragmentTutorialBinding.tutorialWebview.webViewClient = mWebViewClient
 //                    fragmentTutorialBinding.youTubePlayerView.play(
 //                        it1,
 //                        this
@@ -352,6 +352,15 @@ class TutorialFragment : BaseFragment() {
                     .into(fragmentTutorialBinding.logo)
             } else {
                 response.message?.let { it1 -> showToast(it1) }
+            }
+        }
+    }
+
+    var mWebViewClient: WebViewClient = object : WebViewClient() {
+        override fun onLoadResource(view: WebView?, url: String?) {
+            super.onLoadResource(view, url)
+            if(url!!.contains("?request=related")) {
+                view!!.stopLoading()
             }
         }
     }

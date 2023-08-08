@@ -64,15 +64,17 @@ abstract class InternalScanActivity : AppCompatActivity() {
         internal const val CROPPED_IMAGE_NAME = "cropped"
         internal const val TRANSFORMED_IMAGE_NAME = "transformed"
         internal const val NOT_INITIALIZED = -1L
+        internal var isLicenseSSN = false
     }
 
     internal lateinit var originalImageFile: File
     internal var croppedImage: Bitmap? = null
     internal var transformedImage: Bitmap? = null
-    private var imageQuality: Int = 100
-    private var imageSize: Long = NOT_INITIALIZED
-    private lateinit var imageType: Bitmap.CompressFormat
+     var imageQuality: Int = 100
+     var imageSize: Long = NOT_INITIALIZED
+    lateinit var imageType: Bitmap.CompressFormat
     internal var shouldCallOnClose = true
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -88,7 +90,7 @@ abstract class InternalScanActivity : AppCompatActivity() {
         originalImageFile.delete()
     }
 
-    private fun showCameraScreen() {
+    fun showCameraScreen() {
         val cameraScreenFragment = CameraScreenFragment.newInstance()
         addFragmentToBackStack(cameraScreenFragment, CAMERA_SCREEN_FRAGMENT_TAG)
     }
@@ -171,7 +173,8 @@ abstract class InternalScanActivity : AppCompatActivity() {
         }
     }
 
-    internal fun addFragmentContentLayoutInternal() {
+    internal fun addFragmentContentLayoutInternal(isLicenseSSNs: Boolean) {
+        isLicenseSSN = isLicenseSSNs
         val frameLayout = FrameLayout(this)
         frameLayout.id = R.id.zdcContent
         addContentView(

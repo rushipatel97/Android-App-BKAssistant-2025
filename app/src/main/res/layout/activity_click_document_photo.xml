@@ -47,10 +47,111 @@
             android:layout_height="1dp"
             android:background="@color/zdc_gray" />
 
+        <CheckBox
+            android:id="@+id/checkbox"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginHorizontal="@dimen/margin_15"
+            android:layout_marginTop="10dp"
+            android:buttonTint="@color/main_color"
+            android:fontFamily="@font/bradley_hand"
+            android:gravity="center"
+            android:text="I do not have any vehicles"
+            android:textSize="18dp"
+            android:visibility="gone" />
+
     </LinearLayout>
 
+    <RelativeLayout
+        android:visibility="gone"
+        android:id="@+id/payStubsView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/header_layout"
+        android:layout_marginHorizontal="25dp">
+
+        <TextView
+            android:id="@+id/textViewPayroll"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="15dp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:text="Payroll Assistant"
+            android:textColor="@color/main_text_color"
+            android:textSize="24dp" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/videoImageView"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:layout_below="@+id/textViewPayroll"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="45dp"
+            android:src="@drawable/videoicon" />
+
+        <TextView
+            android:id="@+id/textView2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/videoImageView"
+            android:layout_centerHorizontal="true"
+            android:text="@string/payroll_assistance"
+            android:textColor="@color/black"
+            android:textSize="24dp" />
+
+        <TextView
+            android:id="@+id/textView4"
+            android:visibility="gone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/videoImageView"
+            android:layout_centerHorizontal="true"
+            android:text="@string/bank_assistance"
+            android:textColor="@color/black"
+            android:textSize="24dp" />
+
+        <TextView
+            android:id="@+id/textView3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/textView2"
+            android:layout_marginTop="30dp"
+            android:gravity="center"
+            android:text="Note: You must watch video first before selecting the log in link below. It's just a 1 minute video, but it will save you a lot of time."
+            android:textColor="@color/red"
+            android:textSize="14dp" />
+
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/textView3"
+            android:layout_marginTop="60dp"
+            android:gravity="center"
+            android:text="Log into your payroll account to upload employer payroll data and Pay stubs"
+            android:textColor="@color/black"
+            android:textSize="16dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/loginButton"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:layout_below="@id/textView"
+            android:layout_marginTop="45dp"
+            android:background="@drawable/rounded_corners"
+            android:gravity="center"
+            android:text="Login"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/text_size_16"
+            android:textStyle="bold" />
+    </RelativeLayout>
 
     <ScrollView
+        android:id="@+id/scrollView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_above="@+id/bottom_details"
@@ -59,6 +160,7 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -73,6 +175,14 @@
                     android:layout_gravity="center_horizontal"
                     android:adjustViewBounds="true"
                     android:cropToPadding="false"
+                    android:visibility="gone" />
+
+                <com.github.barteksc.pdfviewer.PDFView
+                    android:id="@+id/pdfView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_below="@+id/header_layout"
+                    android:layout_centerHorizontal="true"
                     android:visibility="gone" />
 
                 <LinearLayout
@@ -941,11 +1051,43 @@
                 android:orientation="vertical">
 
 
+                <!--select company-->
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    android:id="@+id/select_auto_loan_company_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/header_layout"
+                    android:layout_marginTop="@dimen/margin_20"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/select_auto_loan_company"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/margin_50"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="25dp"
+                        android:layout_marginEnd="25dp"
+                        android:background="@drawable/boxlines"
+                        android:drawableRight="@drawable/ic_drop_down"
+                        android:gravity="center"
+                        android:padding="@dimen/margin_10"
+                        android:text="@string/select_company"
+                        android:textAlignment="textStart"
+                        android:textSize="@dimen/text_size_16"
+                        android:textStyle="bold"
+                        app:startIconDrawable="@drawable/ic_arrow"
+                        tools:ignore="RtlCompat">
+
+                    </androidx.appcompat.widget.AppCompatTextView>
+                </androidx.appcompat.widget.LinearLayoutCompat>
+
                 <androidx.appcompat.widget.AppCompatImageView
                     android:id="@+id/sample_dl_img"
                     android:layout_width="match_parent"
                     android:layout_height="340dp"
-                    android:layout_below="@+id/header_layout"
+                    android:layout_below="@+id/select_auto_loan_company_layout"
                     android:layout_margin="@dimen/margin_10" />
 
                 <!--select company dropdown-->
@@ -981,7 +1123,7 @@
                     android:layout_marginTop="@dimen/margin_10"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:visibility="visible">
+                    android:visibility="gone">
 
                     <Spinner
                         android:id="@+id/select_security_number"
@@ -1062,40 +1204,6 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!--select company-->
-
-
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:id="@+id/select_auto_loan_company_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/sample_dl_img"
-                    android:layout_marginTop="@dimen/margin_20"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:visibility="visible">
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:id="@+id/select_auto_loan_company"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/margin_60"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="32dp"
-                        android:layout_marginEnd="32dp"
-                        android:background="@drawable/boxlines"
-                        android:drawableRight="@drawable/ic_drop_down"
-                        android:gravity="center"
-                        android:padding="@dimen/margin_10"
-                        android:text="@string/select_company"
-                        android:textAlignment="textStart"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold"
-                        app:startIconDrawable="@drawable/ic_arrow"
-                        tools:ignore="RtlCompat">
-
-                    </androidx.appcompat.widget.AppCompatTextView>
-                </androidx.appcompat.widget.LinearLayoutCompat>
-
                 <LinearLayout
                     android:id="@+id/add_image"
                     android:layout_width="match_parent"
@@ -1134,6 +1242,7 @@
                             android:layout_height="@dimen/margin_50"
                             android:layout_gravity="center"
                             android:src="@drawable/play_image"
+                            android:visibility="gone"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
@@ -1161,7 +1270,7 @@
                             android:layout_gravity="center"
                             android:layout_marginTop="@dimen/margin_10"
                             android:orientation="horizontal"
-                            android:visibility="visible">
+                            android:visibility="gone">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -1177,6 +1286,45 @@
 
                     </LinearLayout>
 
+                    <LinearLayout
+                        android:id="@+id/document_picker"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_25"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <ImageView
+                            android:id="@+id/ivDocIcon"
+                            android:layout_width="@dimen/margin_50"
+                            android:layout_height="@dimen/margin_50"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="10dp"
+                            android:src="@drawable/gallerynew"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/linearTutorialTextDoc"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginHorizontal="20dp"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginBottom="20dp"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="@string/select_icon"
+                            android:textColor="@color/black"
+                            android:textSize="18dp" />
+                    </LinearLayout>
                 </LinearLayout>
 
             </androidx.appcompat.widget.LinearLayoutCompat>
@@ -1188,10 +1336,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
         android:layout_marginTop="@dimen/margin_10"
-        android:layout_marginBottom="20dp"
         android:layout_marginEnd="20dp"
-        android:layout_alignParentBottom="true">
+        android:layout_marginBottom="20dp">
 
         <!-- <androidx.appcompat.widget.AppCompatImageView
              android:layout_width="wrap_content"
@@ -1213,10 +1361,22 @@
             android:id="@+id/imageViewAdd"
             android:layout_width="60dp"
             android:layout_height="60dp"
-            app:backgroundTint="@color/black"
-            android:tint="@color/white"
-            android:background="@drawable/ic_add_circle"
-            android:contentDescription="@string/app_name" />
+            android:src="@drawable/ic_add_circle"
+            android:contentDescription="@string/app_name"
+            android:tint="@color/black"
+            android:layout_alignEnd="@+id/scanTextView"
+            app:backgroundTint="@color/black" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/scanTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/imageViewAdd"
+            android:text="Click to Scan Document"
+            android:fontFamily="@font/bradley_hand"
+            android:textColor="@color/black"
+            android:textSize="@dimen/text_size_16"
+            android:textStyle="bold" />
     </RelativeLayout>
 
     <androidx.appcompat.widget.LinearLayoutCompat

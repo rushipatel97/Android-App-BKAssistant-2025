@@ -9,6 +9,8 @@ import com.bkassistant.scannerapp.callback.DocumentsListItemListener
 import com.bkassistant.scannerapp.databinding.ItemDocumentsListBinding
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
 import com.bkassistant.scannerapp.model.documentslist.DocumentStatus
+import com.bkassistant.scannerapp.utils.ConstantUtils
+import com.bkassistant.scannerapp.utils.SharedData
 
 /**
  * Created by Maroof Ahmed Siddique
@@ -23,7 +25,13 @@ class DocumentsListViewHolder(private val itemBinding: ItemDocumentsListBinding)
         context: Context
     ) {
 
-        val documentStatus = DocumentStatus.valueOf(documentsListItem.documentStatus)
+        val notowned = SharedData.getString(ConstantUtils.NOOWNED)
+        var documentStatus = DocumentStatus.valueOf(documentsListItem.documentStatus)
+
+        if (notowned?.contains(documentsListItem.title!!) == true){
+            documentStatus = DocumentStatus.NOT_OWNED
+        }
+
         itemBinding.documentName.setTextColor(
             ContextCompat.getColor(
                 context,
@@ -55,6 +63,7 @@ class DocumentsListViewHolder(private val itemBinding: ItemDocumentsListBinding)
         } else {
             documentsListItem.title
         }
+
         itemBinding.itemClick.setOnClickListener {
             documentsListItemListener.onItemSelected(
                 documentsListItem

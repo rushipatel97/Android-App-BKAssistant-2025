@@ -1,7 +1,6 @@
 package com.bkassistant.scannerapp.documents.adddocument
 
 import android.Manifest
-import android.R.attr.bitmap
 import android.app.Activity
 import android.app.Dialog
 import android.content.Context
@@ -23,7 +22,7 @@ import android.widget.ListView
 import android.widget.Toast
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.ui.text.toLowerCase
+import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup
 import com.androidnetworking.AndroidNetworking
@@ -32,8 +31,11 @@ import com.androidnetworking.error.ANError
 import com.androidnetworking.interfaces.ParsedRequestListener
 import com.bkassistant.scannerapp.AppScanActivity
 import com.bkassistant.scannerapp.R
+import com.bkassistant.scannerapp.ScannerApplication
 import com.bkassistant.scannerapp.base.BaseActivity
+import com.bkassistant.scannerapp.crop.CropScreen
 import com.bkassistant.scannerapp.databinding.ActivityClickDocumentPhotoBinding
+import com.bkassistant.scannerapp.documents.WebviewActivity
 import com.bkassistant.scannerapp.documents.adapter.AutoLoanCompanyAdapter
 import com.bkassistant.scannerapp.documents.adapter.MortgageLoanCompanyAdapter
 import com.bkassistant.scannerapp.documents.getdocument.GetDocumentsActivity
@@ -46,39 +48,41 @@ import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
 import com.bkassistant.scannerapp.model.documentslist.DocumentsMainResponse
 import com.bkassistant.scannerapp.model.documentslist.MortgageLoanCompanyListData
 import com.bkassistant.scannerapp.model.updatedocument.UpdateDocumentResponse
+import com.bkassistant.scannerapp.model.updatedocument.UpdateSettingsDocumentResponse
 import com.bkassistant.scannerapp.profile.adapter.MyStateListAdapter
 import com.bkassistant.scannerapp.utils.*
-import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.ACC_NO
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Android_test_1
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Android_test_2
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.BK_Questionnaire_edited
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Co_Debtor_Bank_Assistance
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Co_Debtor_Pay_Stubs
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Co_Debtor_Social_Security_Card
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Debtor_Bank_Assistance
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Debtor_Pay_Stubs
-import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.IN_RATE
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Insurance_Documents
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Just_Added_this_Document_Scanner
-import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.LOAN_NO
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Last_Year_Tax_Returns
-import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.MONTHLY
-import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.OVERDUE
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Other_Misc_Documents
-import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.PERMISSIONS
-import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.PRINCIPAL
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Prior_Year_Tax_Returns
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Social_Security_Card
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Vehicle_Registration
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.W2_Last_Year
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.W2_Year_Before
+import com.bkassistant.scannerapp.utils.ConversionUtil.PdfReady
+import com.bkassistant.scannerapp.utils.ConversionUtil.convertImageToPdf
+import com.bkassistant.scannerapp.utils.FilePicker.showPicker
 import com.bumptech.glide.Glide
+import com.github.dhaval2404.imagepicker.ImagePicker
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.text.TextRecognition
-import com.google.mlkit.vision.text.TextRecognizer
-import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import com.livinglifetechway.quickpermissions_kotlin.runWithPermissions
+import droidninja.filepicker.FilePickerConst
 import kotlinx.android.synthetic.main.activity_click_document_photo.*
-import java.io.ByteArrayOutputStream
+import kotlinx.android.synthetic.main.activity_click_document_photo.view.textView
+import kotlinx.android.synthetic.main.activity_click_document_photo.view.textView2
+import kotlinx.android.synthetic.main.activity_click_document_photo.view.textView4
+import kotlinx.android.synthetic.main.activity_click_document_photo.view.textViewPayroll
+import kotlinx.coroutines.launch
 import java.io.File
 import java.io.FileNotFoundException
 
@@ -87,11 +91,11 @@ import java.io.FileNotFoundException
  * Created by Maroof Ahmed Siddique
  * maroofahmedsiddique@gmail.com
  */
-class AddDocumentPhotoActivity : BaseActivity() {
-    var configurationStateList: List<ConfigurationState> = arrayListOf()
-    var autoLoanCompanyList: List<AutoLoanCompanyListData> = arrayListOf()
-    var mortgageLoanCompanyList: List<MortgageLoanCompanyListData> = arrayListOf()
-    lateinit var activityClickDocumentPhotoBinding: ActivityClickDocumentPhotoBinding
+class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
+    private var configurationStateList: List<ConfigurationState> = arrayListOf()
+    private var autoLoanCompanyList: List<AutoLoanCompanyListData> = arrayListOf()
+    private var mortgageLoanCompanyList: List<MortgageLoanCompanyListData> = arrayListOf()
+    private lateinit var activityClickDocumentPhotoBinding: ActivityClickDocumentPhotoBinding
     var outputFileUri: Uri? = null
     var documentsListItem: DocumentListDatum? = null
     var autoLoanCompanyName: String? = ""
@@ -104,6 +108,9 @@ class AddDocumentPhotoActivity : BaseActivity() {
     var isFromGetDocument: Boolean? = false
 
     var state: String? = null
+    var isCalledByAPi: Boolean = false
+    var propertyInt = 0
+    var documentType = ""
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -144,11 +151,221 @@ class AddDocumentPhotoActivity : BaseActivity() {
                             documentsListItem!!.type.toString().replace("_", " ")
                     }
                 }
+
+                if (documentsListItem!!.type!!.contains("Mortgage_Statement")) {
+                    checkbox.text = "I don't have any mortgage loans"
+                    documentType = BkUtils.Companion.DocumentType.Mortgage_Statement.name
+                } else {
+                    checkbox.text = "I don't have any auto loans"
+                    documentType = BkUtils.Companion.DocumentType.Auto_Loan.name
+                }
+
+                checkbox.visibility = View.VISIBLE
+
+                document_picker.visibility = View.VISIBLE
+                linearTutorialTextDoc.visibility = View.VISIBLE
+            } else if (documentsListItem!!.type!!.contains(Vehicle_Registration)) {
+                checkbox.visibility = View.VISIBLE
+                checkbox.text = "I don't have any vehicles"
+
+                document_picker.visibility = View.VISIBLE
+                linearTutorialTextDoc.visibility = View.VISIBLE
+                documentType = BkUtils.Companion.DocumentType.Vehicle_Registration.name
+            } else if (documentsListItem!!.type!!.contains(W2_Last_Year)) {
+                checkbox.visibility = View.VISIBLE
+                checkbox.text = "I don't have any W-2 last year documents"
+
+                document_picker.visibility = View.VISIBLE
+                linearTutorialTextDoc.visibility = View.VISIBLE
+                documentType = BkUtils.Companion.DocumentType.W2_Last_Year.name
+            } else if (documentsListItem!!.type!!.contains(W2_Year_Before)) {
+                checkbox.visibility = View.VISIBLE
+                checkbox.text = "I don't have any W-2 year before documents"
+
+                document_picker.visibility = View.VISIBLE
+                linearTutorialTextDoc.visibility = View.VISIBLE
+                documentType = BkUtils.Companion.DocumentType.W2_Year_Before.name
+            } else if (documentsListItem!!.type!!.contains(Insurance_Documents)) {
+                checkbox.visibility = View.VISIBLE
+                checkbox.text = "I don't have any insurance documents"
+
+                document_picker.visibility = View.VISIBLE
+                linearTutorialTextDoc.visibility = View.VISIBLE
+                documentType = BkUtils.Companion.DocumentType.Insurance_Documents.name
+            } else if (documentsListItem!!.type!!.contains(Last_Year_Tax_Returns)) {
+                checkbox.visibility = View.VISIBLE
+                checkbox.text = "I don't have any last year tax returns"
+
+                document_picker.visibility = View.VISIBLE
+                linearTutorialTextDoc.visibility = View.VISIBLE
+                documentType = BkUtils.Companion.DocumentType.Insurance_Documents.name
+            } else if (documentsListItem!!.type!!.contains(Prior_Year_Tax_Returns)) {
+                checkbox.visibility = View.VISIBLE
+                checkbox.text = "I don't have any prior year tax returns"
+
+                document_picker.visibility = View.VISIBLE
+                linearTutorialTextDoc.visibility = View.VISIBLE
+                documentType = BkUtils.Companion.DocumentType.Insurance_Documents.name
+            } else if ((documentsListItem!!.type!!.contains(Debtor_Pay_Stubs)) || (documentsListItem!!.type!!.contains(Co_Debtor_Pay_Stubs)) ||
+                (documentsListItem!!.type!!.contains(Debtor_Bank_Assistance)) || (documentsListItem!!.type!!.contains(Co_Debtor_Bank_Assistance))
+            ) {
+                //document_picker.visibility = View.VISIBLE
+                //linearTutorialTextDoc.visibility = View.VISIBLE
+                //documentType = BkUtils.Companion.DocumentType.PayStubs.name
+
+                if (documentsListItem!!.payroll_login_link == "") {
+                    activityClickDocumentPhotoBinding.scrollView.visibility = View.VISIBLE
+                    activityClickDocumentPhotoBinding.scanImg.visibility = View.VISIBLE
+                    activityClickDocumentPhotoBinding.bottomDetails.visibility = View.VISIBLE
+                    activityClickDocumentPhotoBinding.payStubsView.visibility = View.GONE
+                    activityClickDocumentPhotoBinding.imageViewAdd.visibility = View.VISIBLE
+                    activityClickDocumentPhotoBinding.scanTextView.visibility = View.VISIBLE
+                } else {
+                    activityClickDocumentPhotoBinding.scrollView.visibility = View.GONE
+                    activityClickDocumentPhotoBinding.scanImg.visibility = View.GONE
+                    activityClickDocumentPhotoBinding.bottomDetails.visibility = View.GONE
+                    activityClickDocumentPhotoBinding.payStubsView.visibility = View.VISIBLE
+                    activityClickDocumentPhotoBinding.imageViewAdd.visibility = View.GONE
+                    activityClickDocumentPhotoBinding.scanTextView.visibility = View.GONE
+
+                    if((documentsListItem!!.type!!.contains(Debtor_Bank_Assistance)) || (documentsListItem!!.type!!.contains(Co_Debtor_Bank_Assistance))){
+                        activityClickDocumentPhotoBinding.payStubsView.textViewPayroll.text = getString(R.string.bank_statement_assistance)
+                        activityClickDocumentPhotoBinding.payStubsView.textView4.visibility = View.VISIBLE
+                        activityClickDocumentPhotoBinding.payStubsView.textView2.visibility = View.INVISIBLE
+                        activityClickDocumentPhotoBinding.payStubsView.textView.text = getString(R.string.bank_assistance_login)
+                    }
+
+                    activityClickDocumentPhotoBinding.videoImageView.setOnClickListener {
+                        bottomsheetDilog()
+                    }
+                }
+
+                activityClickDocumentPhotoBinding.loginButton.setOnClickListener {
+                    ScannerApplication.isLoaded = true;
+
+                    val intnt = Intent(this, WebviewActivity::class.java)
+                    intnt.putExtra("title", documentsListItem!!.title)
+                    intnt.putExtra("url", documentsListItem!!.payroll_login_link)
+                    startActivity(intnt)
+                    finish()
+                }
+            } else if (!(documentsListItem!!.type!!.contains(Social_Security_Card)) &&
+                !documentsListItem!!.type!!.contains(Co_Debtor_Social_Security_Card)
+            ) {
+                document_picker.visibility = View.VISIBLE
+                linearTutorialTextDoc.visibility = View.VISIBLE
+                documentType = BkUtils.Companion.DocumentType.PayStubs.name
             }
         }
+
+        activityClickDocumentPhotoBinding.checkbox.setOnCheckedChangeListener { _, isChecked ->
+
+            documentType = documentsListItem!!.title!!
+            if (isCalledByAPi) {
+                isCalledByAPi = false
+                return@setOnCheckedChangeListener
+            }
+            if (isChecked) {
+                propertyInt = 1
+            } else {
+                propertyInt = 0
+            }
+
+            var message = ""
+            if (isChecked) {
+                propertyInt = 1
+                if (documentsListItem!!.type!!.contains("Mortgage_Statement")) {
+                    message = "Are you sure you don't have any mortgage loans?";
+                } else if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains(
+                        "Other_Loan"
+                    )
+                ) {
+                    message = "Are you sure you don't have auto loans?";
+                } else if (documentsListItem!!.type!!.contains(Vehicle_Registration)) {
+                    message = "Are you sure you don't have any vehicles?";
+                } else if (documentsListItem!!.type!!.contains(W2_Last_Year)) {
+                    message = "Are you sure you don't have any W-2 last year documents?";
+                } else if (documentsListItem!!.type!!.contains(W2_Year_Before)) {
+                    message = "Are you sure you don't have any W-2 year before documents?";
+                } else if (documentsListItem!!.type!!.contains(Insurance_Documents)) {
+                    message = "Are you sure you don't have any insurance documents?";
+                } else if (documentsListItem!!.type!!.contains(Last_Year_Tax_Returns)) {
+                    message = "Are you sure you don't have any last year tax returns?"
+                } else if (documentsListItem!!.type!!.contains(Prior_Year_Tax_Returns)) {
+                    message = "Are you sure you don't have any prior year tax returns?"
+                }
+            } else {
+                propertyInt = 0
+                message = "Are you sure you want to deselect \"" + checkbox.text + "\"";
+            }
+
+            AlertDialog.Builder(this)
+                .setTitle("Confirmation")
+                .setMessage(message)
+                .setCancelable(false)
+                .setPositiveButton("Confirm") { dialog, which ->
+                    noLoanVehichle()
+                    if (propertyInt == 0) {
+                        showToast("You have successfully deselected \"" + checkbox.text + "\"")
+                    }
+
+                }.setNegativeButton("Cancel") { dialog, which ->
+                    isCalledByAPi = true
+                    activityClickDocumentPhotoBinding.checkbox.isChecked =
+                        !activityClickDocumentPhotoBinding.checkbox.isChecked
+                }.show()
+        }
+
+        document_picker.setOnClickListener {
+            if (activityClickDocumentPhotoBinding.checkbox.isChecked) {
+                activityClickDocumentPhotoBinding.checkbox.isChecked = false
+                return@setOnClickListener
+            }
+
+            if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains(
+                    "Other_Loan"
+                )
+            ) {
+                if (activityClickDocumentPhotoBinding.selectAutoLoanCompany.text == getString(R.string.select_company)) {
+                    showToast("Please select company first")
+                    return@setOnClickListener
+                }
+            } else if (documentsListItem?.type!!.contains("Mortgage_Statement")) {
+                if (activityClickDocumentPhotoBinding.selectAutoLoanCompany.text == getString(R.string.select_company)) {
+                    showToast("Please select company first")
+                    return@setOnClickListener
+                }
+            }
+
+            runWithPermissions(
+                android.Manifest.permission.CAMERA,
+                android.Manifest.permission.READ_EXTERNAL_STORAGE,
+                android.Manifest.permission.WRITE_EXTERNAL_STORAGE
+
+            ) {
+                val colors = arrayOf("Gallery", "Files")
+                val builder: AlertDialog.Builder = AlertDialog.Builder(this)
+                builder.setItems(colors) { dialog, which ->
+                    if (which == 0) {
+                        ImagePicker.Companion.with(this)
+                            .galleryOnly()
+                            .start(122)
+                    } else {
+                        showPicker(this)
+                    }
+                }
+                builder.show()
+
+            }
+        }
+
         isFromGetDocument = false
         if (intent.hasExtra("isFromGetDocument")) {
             isFromGetDocument = intent.getBooleanExtra("isFromGetDocument", false)
+
+            if (isFromGetDocument!!) {
+                activityClickDocumentPhotoBinding.checkbox.visibility = View.GONE
+            }
         }
         val ocr_required = documentsListItem?.ocrNeeded
 
@@ -163,33 +380,34 @@ class AddDocumentPhotoActivity : BaseActivity() {
         when {
             documentsListItem!!.type.equals(Last_Year_Tax_Returns, true) -> {
                 activityClickDocumentPhotoBinding.pleaseUpload.setText(R.string.please_upload_this_document_shown_above_first)
-                activityClickDocumentPhotoBinding.pleaseUpload.visibility = View.VISIBLE
+                activityClickDocumentPhotoBinding.pleaseUpload.visibility = View.GONE
                 activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.GONE
-                activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.VISIBLE
+                activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.GONE
                 activityClickDocumentPhotoBinding.selectSecurityNumberLayout.visibility = View.GONE
                 activityClickDocumentPhotoBinding.segmentGroupSecurityNumber.visibility = View.GONE
                 activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility = View.GONE
 
                 activityClickDocumentPhotoBinding.ivPlayIcon.visibility = View.GONE
                 //harshid, to open direct camera if from documents
-                if (isFromGetDocument!!) {
+                /*if (isFromGetDocument!!) {
                     captureImage()
-                }
+                }*/
             }
+
             documentsListItem!!.type.equals(Prior_Year_Tax_Returns, true) -> {
                 activityClickDocumentPhotoBinding.pleaseUpload.setText(R.string.please_upload_this_document_shown_above_first)
-                activityClickDocumentPhotoBinding.pleaseUpload.visibility = View.VISIBLE
+                activityClickDocumentPhotoBinding.pleaseUpload.visibility = View.GONE
                 activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.GONE
-                activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.VISIBLE
+                activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.GONE
                 activityClickDocumentPhotoBinding.selectSecurityNumberLayout.visibility = View.GONE
                 activityClickDocumentPhotoBinding.segmentGroupSecurityNumber.visibility = View.GONE
                 activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility = View.GONE
 
                 activityClickDocumentPhotoBinding.ivPlayIcon.visibility = View.GONE
                 //harshid, to open direct camera if from documents
-                if (isFromGetDocument!!) {
+                /*if (isFromGetDocument!!) {
                     captureImage()
-                }
+                }*/
             }
 
             documentsListItem!!.type?.contains("Auto_Loan") == true || documentsListItem!!.type?.contains(
@@ -198,7 +416,8 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility =
                     View.VISIBLE
                 showSelectCompanyDropdown()
-                activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.VISIBLE
+                activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.GONE
+                activityClickDocumentPhotoBinding.ivPlayIcon.visibility = View.GONE
                 activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.GONE
                 activityClickDocumentPhotoBinding.selectSecurityNumberLayout.visibility = View.GONE
             }
@@ -206,29 +425,33 @@ class AddDocumentPhotoActivity : BaseActivity() {
             documentsListItem!!.type?.contains("Mortgage_Statement") == true -> {
                 activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility =
                     View.VISIBLE
-                activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.VISIBLE
+                activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.GONE
+                activityClickDocumentPhotoBinding.ivPlayIcon.visibility = View.GONE
                 activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.GONE
                 activityClickDocumentPhotoBinding.segmentGroupSecurityNumber.visibility = View.GONE
             }
+
             documentsListItem!!.type.equals(Social_Security_Card, true) -> {
                 activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility = View.GONE
                 activityClickDocumentPhotoBinding.selectSecurityNumberLayout.visibility =
                     View.VISIBLE
-                activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.VISIBLE
+                activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.GONE
+                activityClickDocumentPhotoBinding.ivPlayIcon.visibility = View.GONE
                 activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.GONE
                 activityClickDocumentPhotoBinding.segmentGroupSecurityNumber.visibility =
                     View.VISIBLE
                 activityClickDocumentPhotoBinding.selectSecurityNumber.visibility = View.GONE
 
                 //harshid, to open direct camera if from documents
-                if (isFromGetDocument!!) {
+                /*if (isFromGetDocument!!) {
                     captureImage()
-                }
-
+                }*/
             }
+
             documentsListItem!!.type.equals(Co_Debtor_Social_Security_Card, true) -> {
 
-                activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.VISIBLE
+                activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.GONE
+                activityClickDocumentPhotoBinding.ivPlayIcon.visibility = View.GONE
                 activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.GONE
 
                 activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility = View.GONE
@@ -239,30 +462,28 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 activityClickDocumentPhotoBinding.selectSecurityNumber.visibility = View.GONE
 
                 //harshid, to open direct camera if from documents
-                if (isFromGetDocument!!) {
+                /*if (isFromGetDocument!!) {
                     captureImage()
-                }
+                }*/
 
             }
 
             //harshid
-            documentsListItem!!.type?.equals(ConstantUtils.Debtor_Pay_Stubs) == true || documentsListItem!!.type?.equals(
-                ConstantUtils.Co_Debtor_Pay_Stubs
-            ) == true -> {
+            documentsListItem!!.type?.equals(Debtor_Pay_Stubs) == true || documentsListItem!!.type?.equals(Co_Debtor_Pay_Stubs) == true || documentsListItem!!.type!!.contains(Debtor_Bank_Assistance) || documentsListItem!!.type!!.contains(Co_Debtor_Bank_Assistance)
+            -> {
                 activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.VISIBLE
                 activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.GONE
                 activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility = View.GONE
                 activityClickDocumentPhotoBinding.selectSecurityNumberLayout.visibility = View.GONE
                 activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.GONE
-                activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.VISIBLE
 
                 activityClickDocumentPhotoBinding.ivPlayIcon.visibility = View.GONE
 
 
                 //to open direct camera if from documents
-                if (isFromGetDocument!!) {
+                /*if (isFromGetDocument!!) {
                     captureImage()
-                }
+                }*/
             }
             /*documentsListItem!!.type?.equals(Vehicle_Registration) == true -> {
                 activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.GONE
@@ -288,16 +509,16 @@ class AddDocumentPhotoActivity : BaseActivity() {
                     || documentsListItem!!.type?.equals(BK_Questionnaire_edited) == true -> {
 
                 activityClickDocumentPhotoBinding.linearTutorialText.visibility = View.GONE
-                activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.VISIBLE
+                //activityClickDocumentPhotoBinding.tvTutorialText.visibility = View.VISIBLE
                 activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility = View.GONE
                 activityClickDocumentPhotoBinding.selectSecurityNumberLayout.visibility = View.GONE
 
                 activityClickDocumentPhotoBinding.ivPlayIcon.visibility = View.GONE
 
                 //to open direct camera if from documents
-                if (isFromGetDocument!!) {
+                /*if (isFromGetDocument!!) {
                     captureImage()
-                }
+                }*/
             }
 
             /*documentsListItem!!.type?.equals(BK_Questionnaire_edited) == true -> {
@@ -332,6 +553,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                     selectedIdentificationNo = "0";
                     activityClickDocumentPhotoBinding.idTypeTextview.text = "SSN:"
                 }
+
                 1 -> {
                     selectedIdentificationNo = "1";
                     activityClickDocumentPhotoBinding.idTypeTextview.text = "ITIN:"
@@ -341,6 +563,12 @@ class AddDocumentPhotoActivity : BaseActivity() {
         //End of Harshid
 
         activityClickDocumentPhotoBinding.scanImg.setOnClickListener {
+
+            if (activityClickDocumentPhotoBinding.checkbox.isChecked) {
+                activityClickDocumentPhotoBinding.checkbox.isChecked = false
+                return@setOnClickListener
+            }
+
             if (documentsListItem?.type == "Social_Security_Card") {
                 //commented by Harshid
                 /*val selectedSecurityNumber =
@@ -504,25 +732,42 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 Co_Debtor_Social_Security_Card
             )
         ) {
-            Glide.with(this).load(R.drawable.img_thumb_social_security_card_image)
+            Glide.with(this).load(R.drawable.ssn_scan_v2)
+                .into(activityClickDocumentPhotoBinding.sampleDlImg)
+        } else if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains(
+                "Other_Loan"
+            )
+        ) {
+            Glide.with(this).load(R.drawable.auto_statements_v2)
+                .into(activityClickDocumentPhotoBinding.sampleDlImg)
+        } else if (documentsListItem!!.type!!.contains("Mortgage_Statement")
+        ) {
+            Glide.with(this).load(R.drawable.mortgage_scanner_v2)
+                .into(activityClickDocumentPhotoBinding.sampleDlImg)
+        } else if (documentsListItem!!.type!!.contains(Other_Misc_Documents)
+        ) {
+            Glide.with(this).load(R.drawable.misc_v2)
+                .into(activityClickDocumentPhotoBinding.sampleDlImg)
+        } else if (documentsListItem!!.type!!.contains(Vehicle_Registration)) {
+            Glide.with(this).load(R.drawable.vehicle_registration_v2)
                 .into(activityClickDocumentPhotoBinding.sampleDlImg)
         } else if (documentsListItem!!.type.equals(W2_Last_Year) || documentsListItem!!.type.equals(
                 W2_Year_Before
             )
         ) {
-            Glide.with(this).load(R.drawable.img_thumb_w_2)
+            Glide.with(this).load(R.drawable.tax_v2)
                 .into(activityClickDocumentPhotoBinding.sampleDlImg)
         } else if (documentsListItem!!.type.equals(Prior_Year_Tax_Returns) || documentsListItem!!.type.equals(
                 Last_Year_Tax_Returns
             )
         ) {
-            Glide.with(this).load(R.drawable.img_prior_year_tax_returns)
+            Glide.with(this).load(R.drawable.tax_v2)
                 .into(activityClickDocumentPhotoBinding.sampleDlImg)
         } else if (documentsListItem!!.type.equals(Debtor_Pay_Stubs) || documentsListItem!!.type.equals(
                 Co_Debtor_Pay_Stubs
             )
         ) {
-            Glide.with(this).load(R.drawable.img_thumb_pay_stub)
+            Glide.with(this).load(R.drawable.pay_stab_v2)
                 .into(activityClickDocumentPhotoBinding.sampleDlImg)
         } else {
             if (documentsListItem!!.sampleImg!!.length > 0) {
@@ -530,9 +775,15 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 Glide.with(this).load(documentsListItem?.sampleImg)
                     .into(activityClickDocumentPhotoBinding.sampleDlImg)
             } else {
-                activityClickDocumentPhotoBinding.sampleDlImg.visibility = View.GONE
+                activityClickDocumentPhotoBinding.sampleDlImg.visibility = View.VISIBLE
+                Glide.with(this).load(R.drawable.misc_v2)
+                    .into(activityClickDocumentPhotoBinding.sampleDlImg)
             }
 
+        }
+
+        if (!isFromGetDocument!!) {
+            getVehicles()
         }
     }
 
@@ -721,6 +972,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 0 -> {
                     webView?.loadUrl(documentsListItem?.tutorialVideo?.en!!)
                 }
+
                 1 -> {
                     webView?.loadUrl(documentsListItem?.tutorialVideo?.sp!!)
                 }
@@ -742,6 +994,14 @@ class AddDocumentPhotoActivity : BaseActivity() {
     }
 
     fun openActivityForResult() {
+        if (documentsListItem!!.type!!.contains(Co_Debtor_Social_Security_Card) || documentsListItem!!.type!!.contains(
+                Social_Security_Card
+            )
+        ) {
+            ConstantUtils.isLicenseSSN = true
+        } else {
+            ConstantUtils.isLicenseSSN = false
+        }
         startForResult.launch(Intent(this, AppScanActivity::class.java))
     }
 
@@ -751,20 +1011,29 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 val intent = result.data
                 val extras = intent?.extras
                 outputFileUri = Uri.parse(extras?.getString("filepath"))
+                ConstantUtils.isLicenseSSN = false
 
                 var type = ""
                 if (documentsListItem!!.type!!.contains("Mortgage_Statement")) {
                     type = "mortgage"
-                } else if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains("Other_Loan")
+                } else if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains(
+                        "Other_Loan"
+                    )
                 ) {
                     type = "loan"
                 } else if (documentsListItem!!.type!!.contains(Prior_Year_Tax_Returns)) {
                     type = "tax"
                 } else if (documentsListItem!!.type!!.contains(Prior_Year_Tax_Returns)) {
                     type = "tax2"
-                } else if (documentsListItem!!.type!!.contains(W2_Last_Year) || documentsListItem!!.type!!.contains(W2_Year_Before)) {
+                } else if (documentsListItem!!.type!!.contains(W2_Last_Year) || documentsListItem!!.type!!.contains(
+                        W2_Year_Before
+                    )
+                ) {
                     type = "w2Statements"
-                } else if (documentsListItem!!.type!!.contains(Co_Debtor_Social_Security_Card) || documentsListItem!!.type!!.contains(Social_Security_Card)) {
+                } else if (documentsListItem!!.type!!.contains(Co_Debtor_Social_Security_Card) || documentsListItem!!.type!!.contains(
+                        Social_Security_Card
+                    )
+                ) {
                     editSSN("")
                     type = "ssn"
                 }
@@ -1158,10 +1427,22 @@ class AddDocumentPhotoActivity : BaseActivity() {
     }
 
     private fun imageAdded() {
-        activityClickDocumentPhotoBinding.profileImage.visibility = View.VISIBLE
+
+        checkbox.visibility = View.GONE
+        if (outputFileUri!!.path?.contains(".jpg") == true || outputFileUri!!.path?.contains(".png") == true ||
+            outputFileUri!!.path?.contains(".jpeg") == true
+        ) {
+            activityClickDocumentPhotoBinding.profileImage.visibility = View.VISIBLE
+            activityClickDocumentPhotoBinding.pdfView.visibility = View.GONE
+        } else {
+            activityClickDocumentPhotoBinding.profileImage.visibility = View.GONE
+            activityClickDocumentPhotoBinding.pdfView.visibility = View.VISIBLE
+        }
+
         activityClickDocumentPhotoBinding.bottomDetails.visibility = View.VISIBLE
         activityClickDocumentPhotoBinding.addImage.visibility = View.GONE
         activityClickDocumentPhotoBinding.imageViewAdd.visibility = View.GONE
+        activityClickDocumentPhotoBinding.scanTextView.visibility = View.GONE
         activityClickDocumentPhotoBinding.sampleDlImg.visibility = View.GONE
 
         when {
@@ -1170,6 +1451,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 activityClickDocumentPhotoBinding.selectSecurityNumberLayout.visibility = View.GONE
                 showLoading()
             }
+
             documentsListItem!!.type.equals(Co_Debtor_Social_Security_Card, true) -> {
                 activityClickDocumentPhotoBinding.editSsnLayout.visibility = View.VISIBLE
                 activityClickDocumentPhotoBinding.selectSecurityNumberLayout.visibility = View.GONE
@@ -1199,6 +1481,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 getProfileSetupWS()
                 showLoading()
             }
+
             documentsListItem!!.type!!.contains("Mortgage_Statement") == true -> {
                 activityClickDocumentPhotoBinding.editInterestRateLayout.visibility =
                     View.VISIBLE
@@ -1222,6 +1505,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                 getProfileSetupWS()
                 showLoading()
             }
+
             documentsListItem!!.type.equals(Prior_Year_Tax_Returns, true) -> {
                 activityClickDocumentPhotoBinding.apply {
                     lastPriorTaxYearLayout.visibility = View.GONE
@@ -1233,6 +1517,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                     lastPriorTaxSocialSecurityBenefitsLayout.visibility = View.GONE
                 }
             }
+
             documentsListItem!!.type!!.equals(Last_Year_Tax_Returns, true) -> {
                 activityClickDocumentPhotoBinding.apply {
                     lastPriorTaxYearLayout.visibility = View.GONE
@@ -1244,6 +1529,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
                     lastPriorTaxSocialSecurityBenefitsLayout.visibility = View.GONE
                 }
             }
+
             documentsListItem!!.type!!.equals(Vehicle_Registration, true) -> {
                 activityClickDocumentPhotoBinding.apply {
                     activityClickDocumentPhotoBinding.selectAutoLoanCompanyLayout.visibility =
@@ -1362,6 +1648,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
         activityClickDocumentPhotoBinding.bottomDetails.visibility = View.GONE
         activityClickDocumentPhotoBinding.addImage.visibility = View.VISIBLE
         activityClickDocumentPhotoBinding.imageViewAdd.visibility = View.VISIBLE
+        activityClickDocumentPhotoBinding.scanTextView.visibility = View.VISIBLE
         activityClickDocumentPhotoBinding.sampleDlImg.visibility = View.VISIBLE
     }
 
@@ -1370,7 +1657,29 @@ class AddDocumentPhotoActivity : BaseActivity() {
         activityClickDocumentPhotoBinding.bottomDetails.visibility = View.GONE
         activityClickDocumentPhotoBinding.scanImg.visibility = View.VISIBLE
         activityClickDocumentPhotoBinding.addImage.visibility = View.VISIBLE
-        activityClickDocumentPhotoBinding.imageViewAdd.visibility = View.VISIBLE
+        if ((documentsListItem!!.type!!.contains(Debtor_Pay_Stubs)) || (documentsListItem!!.type!!.contains(
+                Co_Debtor_Pay_Stubs
+            )) ||
+            (documentsListItem!!.type!!.contains(Debtor_Bank_Assistance)) || (documentsListItem!!.type!!.contains(Co_Debtor_Bank_Assistance))
+        ) {
+            if (documentsListItem!!.payroll_login_link == "") {
+                document_picker.visibility = View.VISIBLE
+                linearTutorialTextDoc.visibility = View.VISIBLE
+
+                activityClickDocumentPhotoBinding.imageViewAdd.visibility = View.VISIBLE
+                activityClickDocumentPhotoBinding.scanTextView.visibility = View.VISIBLE
+            } else {
+                document_picker.visibility = View.GONE
+                linearTutorialTextDoc.visibility = View.GONE
+
+                activityClickDocumentPhotoBinding.imageViewAdd.visibility = View.GONE
+                activityClickDocumentPhotoBinding.scanTextView.visibility = View.GONE
+            }
+        } else {
+            activityClickDocumentPhotoBinding.imageViewAdd.visibility = View.VISIBLE
+            activityClickDocumentPhotoBinding.scanTextView.visibility = View.VISIBLE
+        }
+
         activityClickDocumentPhotoBinding.sampleDlImg.visibility = View.VISIBLE
     }
 
@@ -1414,85 +1723,14 @@ class AddDocumentPhotoActivity : BaseActivity() {
         showLoading()
         val fileRealPath = outputFileUri?.let { getRealPathFromURI(it) } ?: ""
         if (editedSSN.length == 9) {
-            AndroidNetworking.upload(UPDATE_DOCUMENT)
-                .addMultipartFile("image", File(fileRealPath))
-                .addMultipartParameter("document_type", documentsListItem?.type ?: "")
-                .addHeaders(
-                    "Authorization",
-                    "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
-                )
-                .setPriority(Priority.HIGH)
-                .setTag("UPDATE_DOCUMENT")
-                .build()
-                .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
-                .getAsObject(
-                    UpdateDocumentResponse::class.java,
-                    object : ParsedRequestListener<UpdateDocumentResponse?> {
-                        override fun onResponse(response: UpdateDocumentResponse?) {
-                            hideLoading()
-                            Log.e("this call for upload succeeded", "yes")
-                            successAPI(response)
-                        }
-
-                        override fun onError(anError: ANError) {
-                            hideLoading()
-                            anError.message?.let { showToast(it) }
-                        }
-                    })
-        }
-        if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains(
+            convertImageToPdf(this, Uri.parse(fileRealPath), 1)
+        } else if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains(
                 "Other_Loan"
             )
         ) {
-            AndroidNetworking.upload(UPDATE_DOCUMENT)
-                .addMultipartFile("image", File(fileRealPath))
-                .addMultipartParameter("document_type", documentsListItem?.type ?: "")
-                .addHeaders(
-                    "Authorization",
-                    "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
-                )
-                .setPriority(Priority.HIGH)
-                .setTag("UPDATE_DOCUMENT")
-                .build()
-                .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
-                .getAsObject(
-                    UpdateDocumentResponse::class.java,
-                    object : ParsedRequestListener<UpdateDocumentResponse?> {
-                        override fun onResponse(response: UpdateDocumentResponse?) {
-                            hideLoading()
-                            successAPI(response)
-                        }
-
-                        override fun onError(anError: ANError) {
-                            hideLoading()
-                            anError.message?.let { showToast(it) }
-                        }
-                    })
+            convertImageToPdf(this, Uri.parse(fileRealPath), 2)
         } else {
-            AndroidNetworking.upload(UPDATE_DOCUMENT)
-                .addMultipartFile("image", File(fileRealPath))
-                .addMultipartParameter("document_type", documentsListItem?.type ?: "")
-                .addHeaders(
-                    "Authorization",
-                    "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
-                )
-                .setPriority(Priority.HIGH)
-                .setTag("UPDATE_DOCUMENT")
-                .build()
-                .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
-                .getAsObject(
-                    UpdateDocumentResponse::class.java,
-                    object : ParsedRequestListener<UpdateDocumentResponse?> {
-                        override fun onResponse(response: UpdateDocumentResponse?) {
-                            hideLoading()
-                            successAPI(response)
-                        }
-
-                        override fun onError(anError: ANError) {
-                            hideLoading()
-                            anError.message?.let { showToast(it) }
-                        }
-                    })
+            convertImageToPdf(this, Uri.parse(fileRealPath), 3)
         }
     }
 
@@ -1527,7 +1765,7 @@ class AddDocumentPhotoActivity : BaseActivity() {
 
         var name = activityClickDocumentPhotoBinding.selectAutoLoanCompany.text.toString()
 
-        if (activityClickDocumentPhotoBinding.selectAutoLoanCompany.text.toString() == "Mortgage Holder not listed above"){
+        if (activityClickDocumentPhotoBinding.selectAutoLoanCompany.text.toString() == "Mortgage Holder not listed above") {
             name = ocrResponse.serviceName
         }
 
@@ -1571,11 +1809,243 @@ class AddDocumentPhotoActivity : BaseActivity() {
         last_prior_tax_year_text.setText(ocrResponse.year)
     }
 
-    fun setDataSSN(ocrResponse: OCRResponse){
+    fun setDataSSN(ocrResponse: OCRResponse) {
         hideLoading()
         var str = ocrResponse.ssn
         str = str.replace("-", "")
         edit_ssn.setText(str)
+    }
+
+    override fun onReady(path: String?, which: Int) {
+        if (which == 1) {
+            AndroidNetworking.upload(UPDATE_DOCUMENT)
+                .addMultipartFile("image", File(path))
+                .addMultipartParameter("document_type", documentsListItem?.type ?: "")
+                .addHeaders(
+                    "Authorization",
+                    "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+                )
+                .setPriority(Priority.HIGH)
+                .setTag("UPDATE_DOCUMENT")
+                .build()
+                .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
+                .getAsObject(
+                    UpdateDocumentResponse::class.java,
+                    object : ParsedRequestListener<UpdateDocumentResponse?> {
+                        override fun onResponse(response: UpdateDocumentResponse?) {
+                            hideLoading()
+                            Log.e("this call for upload succeeded", "yes")
+                            successAPI(response)
+                        }
+
+                        override fun onError(anError: ANError) {
+                            hideLoading()
+                            anError.message?.let { showToast(it) }
+                        }
+                    })
+        } else if (which == 2) {
+            AndroidNetworking.upload(UPDATE_DOCUMENT)
+                .addMultipartFile("image", File(path))
+                .addMultipartParameter("document_type", documentsListItem?.type ?: "")
+                .addHeaders(
+                    "Authorization",
+                    "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+                )
+                .setPriority(Priority.HIGH)
+                .setTag("UPDATE_DOCUMENT")
+                .build()
+                .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
+                .getAsObject(
+                    UpdateDocumentResponse::class.java,
+                    object : ParsedRequestListener<UpdateDocumentResponse?> {
+                        override fun onResponse(response: UpdateDocumentResponse?) {
+                            hideLoading()
+                            successAPI(response)
+                        }
+
+                        override fun onError(anError: ANError) {
+                            hideLoading()
+                            anError.message?.let { showToast(it) }
+                        }
+                    })
+        } else if (which == 3) {
+            AndroidNetworking.upload(UPDATE_DOCUMENT)
+                .addMultipartFile("image", File(path))
+                .addMultipartParameter("document_type", documentsListItem?.type ?: "")
+                .addHeaders(
+                    "Authorization",
+                    "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+                )
+                .setPriority(Priority.HIGH)
+                .setTag("UPDATE_DOCUMENT")
+                .build()
+                .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
+                .getAsObject(
+                    UpdateDocumentResponse::class.java,
+                    object : ParsedRequestListener<UpdateDocumentResponse?> {
+                        override fun onResponse(response: UpdateDocumentResponse?) {
+                            hideLoading()
+                            successAPI(response)
+                        }
+
+                        override fun onError(anError: ANError) {
+                            hideLoading()
+                            anError.message?.let { showToast(it) }
+                        }
+                    })
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+
+        if ((requestCode == 121 || requestCode == 122 || requestCode == 125) && resultCode == Activity.RESULT_OK) {
+            if (data != null) {
+                if (requestCode == 122) {
+                    outputFileUri = data.data!!
+
+                    var isLicenseSSN = false
+                    if (documentsListItem!!.type!!.contains(Co_Debtor_Social_Security_Card) || documentsListItem!!.type!!.contains(
+                            Social_Security_Card
+                        )
+                    ) {
+                        isLicenseSSN = true
+                    }
+
+                    val mainIntent = Intent(this, CropScreen::class.java)
+                    mainIntent.putExtra("outputFileUri", outputFileUri.toString())
+                    mainIntent.putExtra("isLicenseSSN", isLicenseSSN)
+                    startActivityForResult(mainIntent, 125)
+
+                    return
+                } else if (requestCode == 125) {
+                    val file = File(data.getStringExtra("uri"))
+                    outputFileUri = Uri.fromFile(file)
+                } else {
+                    val docPaths: ArrayList<Uri> = ArrayList()
+                    docPaths.addAll(data.getParcelableArrayListExtra<Uri>(FilePickerConst.KEY_SELECTED_DOCS)!!);
+
+                    if (docPaths.size == 0) {
+                        return
+                    }
+                    outputFileUri = docPaths.get(0)
+                }
+
+                var type = ""
+                if (documentsListItem!!.type!!.contains("Mortgage_Statement")) {
+                    type = "mortgage"
+                } else if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains(
+                        "Other_Loan"
+                    )
+                ) {
+                    type = "loan"
+                } else if (documentsListItem!!.type!!.contains(Prior_Year_Tax_Returns)) {
+                    type = "tax"
+                } else if (documentsListItem!!.type!!.contains(Prior_Year_Tax_Returns)) {
+                    type = "tax2"
+                } else if (documentsListItem!!.type!!.contains(W2_Last_Year) || documentsListItem!!.type!!.contains(
+                        W2_Year_Before
+                    )
+                ) {
+                    type = "w2Statements"
+                } else if (documentsListItem!!.type!!.contains(Co_Debtor_Social_Security_Card) || documentsListItem!!.type!!.contains(
+                        Social_Security_Card
+                    )
+                ) {
+                    editSSN("")
+                    type = "ssn"
+                }
+
+                if (outputFileUri!!.path?.contains(".jpg") == true || outputFileUri!!.path?.contains(
+                        ".png"
+                    ) == true ||
+                    outputFileUri!!.path?.contains(".jpeg") == true
+                ) {
+                    BkOcrLogics().mlkitReader(outputFileUri!!, this@AddDocumentPhotoActivity, type)
+                }
+
+                if (outputFileUri!!.path?.contains(".jpg") == true || outputFileUri!!.path?.contains(
+                        ".png"
+                    ) == true ||
+                    outputFileUri!!.path?.contains(".jpeg") == true
+                ) {
+                    activityClickDocumentPhotoBinding.profileImage.setImageURI(outputFileUri)
+                } else {
+                    activityClickDocumentPhotoBinding.pdfView.fromUri(outputFileUri).load()
+                }
+
+                imageAdded()
+            }
+        }
+    }
+
+    private fun noLoanVehichle() {
+        val s = documentType.replace(" ", "_")
+
+        val anbuilder = AndroidNetworking.post(UPDATE_SETTING)
+            .addBodyParameter("document_type", s)
+            .addBodyParameter("not_own", propertyInt.toString())
+            .addHeaders(
+                "Authorization",
+                "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+            )
+            .setPriority(Priority.HIGH)
+            .setTag("UPDATE_SETTING")
+
+        anbuilder.build()
+            .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
+            .getAsObject(
+                UpdateSettingsDocumentResponse::class.java,
+                object : ParsedRequestListener<UpdateSettingsDocumentResponse?> {
+                    override fun onResponse(response: UpdateSettingsDocumentResponse?) {
+                        ScannerApplication.isLoaded = true
+                        hideLoading()
+                        if (propertyInt == 1) {
+                            finish()
+                        }
+                    }
+
+                    override fun onError(anError: ANError) {
+                        hideLoading()
+                        anError.message?.let { showToast(it) }
+                    }
+                })
+    }
+
+    private fun getVehicles() {
+        AndroidNetworking.get(UPDATE_SETTING)
+            .addHeaders(
+                "Authorization",
+                "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+            )
+            .setPriority(Priority.HIGH)
+            .setTag("UPDATE_SETTING")
+            .build()
+            .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
+            .getAsObject(
+                UpdateSettingsDocumentResponse::class.java,
+                object : ParsedRequestListener<UpdateSettingsDocumentResponse?> {
+                    override fun onResponse(response: UpdateSettingsDocumentResponse?) {
+                        hideLoading()
+
+                        val s = response?.data.toString()
+                        val notowned = s.replace("_", " ")
+                        SharedData.saveString(ConstantUtils.NOOWNED, s)
+
+                        if (documentsListItem?.title!! in notowned) {
+                            propertyInt = 1
+                            isCalledByAPi = true
+                            checkbox.isChecked = true
+                        } else {
+                            propertyInt = 0
+                        }
+                    }
+
+                    override fun onError(anError: ANError) {
+                        hideLoading()
+                        anError.message?.let { showToast(it) }
+                    }
+                })
     }
 }
 

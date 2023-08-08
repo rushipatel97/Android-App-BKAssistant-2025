@@ -5,6 +5,7 @@ import android.app.NotificationManager
 import android.content.Context.NOTIFICATION_SERVICE
 import android.content.Intent
 import android.graphics.Bitmap
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -26,9 +27,12 @@ import com.bkassistant.scannerapp.base.BaseFragment
 import com.bkassistant.scannerapp.base.EndlessRecyclerViewScrollListener
 import com.bkassistant.scannerapp.base.Scope
 import com.bkassistant.scannerapp.databinding.FragmentChatBinding
+import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
 import com.bkassistant.scannerapp.model.uploadDocuments.UploadFileResponse
 import com.bkassistant.scannerapp.providers.socketio.SocketIO
 import com.bkassistant.scannerapp.utils.ConstantUtils
+import com.bkassistant.scannerapp.utils.ConversionUtil
+import com.bkassistant.scannerapp.utils.ConversionUtil.convertImageToPdf
 import com.bkassistant.scannerapp.utils.SharedData
 import com.bkassistant.scannerapp.utils.UPLOAD_FILE
 import com.github.dhaval2404.imagepicker.ImagePicker
@@ -49,7 +53,7 @@ import java.io.File
  * Created by Maroof Ahmed Siddique
  * maroofahmedsiddique@gmail.com
  */
-class ChatFragment : BaseFragment() {
+class ChatFragment : BaseFragment(), ConversionUtil.PdfReady {
 
     lateinit var fragmentChatBinding: FragmentChatBinding
     lateinit var adapter: ChatAdapter
@@ -343,10 +347,7 @@ class ChatFragment : BaseFragment() {
                 }
                 process.await()
                 compressedImageFile?.path?.let { getFileUrl(it) }
-
-
             }
-
         }
     }
 
@@ -354,35 +355,11 @@ class ChatFragment : BaseFragment() {
 
         if (checkIfHasNetwork()) {
             (requireActivity() as BaseActivity).showLoading()
-            AndroidNetworking.upload(UPLOAD_FILE)
-                .addMultipartFile("attachment", File(path))
-                .addMultipartParameter("to_user_id", "613")
-                .setTag("UploadFile")
-                .setPriority(Priority.HIGH)
-                .addHeaders(
-                    "Authorization",
-                    "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
-                )
-                .build()
-                .getAsObject(
-                    UploadFileResponse::class.java,
-                    object : ParsedRequestListener<UploadFileResponse?> {
-                        override fun onResponse(response: UploadFileResponse?) {
-                            println("UploadFileResponsee${response.toString()}")
-                            (requireActivity() as BaseActivity).hideLoading()
-                            sendMessage(response?.data.toString(), 2)
-                        }
 
-                        override fun onError(anError: ANError) {
-                            (requireActivity() as BaseActivity).hideLoading()
-                            println("UploadFileError${anError.message.toString()}")
-                        }
-                    })
+            convertImageToPdf(context, Uri.parse(path), 1);
         } else {
             showToast(resources.getString(R.string.internet_not_available))
         }
-
-
     }
 
     override fun onDestroy() {
@@ -415,5 +392,30 @@ class ChatFragment : BaseFragment() {
         }
     }
 
+    override fun onReady(path: String?, which: Int) {
+        AndroidNetworking.upload(UPLOAD_FILE)
+            .addMultipartFile("attachment", File(path))
+            .addMultipartParameter("to_user_id", "613")
+            .setTag("UploadFile")
+            .setPriority(Priority.HIGH)
+            .addHeaders(
+                "Authorization",
+                "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+            )
+            .build()
+            .getAsObject(
+                UploadFileResponse::class.java,
+                object : ParsedRequestListener<UploadFileResponse?> {
+                    override fun onResponse(response: UploadFileResponse?) {
+                        println("UploadFileResponsee${response.toString()}")
+                        (requireActivity() as BaseActivity).hideLoading()
+                        sendMessage(response?.data.toString(), 2)
+                    }
 
+                    override fun onError(anError: ANError) {
+                        (requireActivity() as BaseActivity).hideLoading()
+                        println("UploadFileError${anError.message.toString()}")
+                    }
+                })
+    }
 }

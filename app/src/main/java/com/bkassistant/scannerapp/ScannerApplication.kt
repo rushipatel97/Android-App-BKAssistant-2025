@@ -23,6 +23,7 @@ class ScannerApplication : Application() {
         private const val FILE_SIZE = 1000000L
         private const val FILE_QUALITY = 100
         private val FILE_TYPE = Bitmap.CompressFormat.JPEG
+        var isLoaded = false
 
         @SuppressLint("StaticFieldLeak")
         lateinit var instance: ScannerApplication

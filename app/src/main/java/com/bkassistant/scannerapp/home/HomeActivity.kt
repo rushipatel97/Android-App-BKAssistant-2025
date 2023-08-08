@@ -14,15 +14,22 @@ import androidx.navigation.NavDestination
 import androidx.navigation.NavGraph
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
+import com.androidnetworking.AndroidNetworking
+import com.androidnetworking.common.Priority
+import com.androidnetworking.error.ANError
+import com.androidnetworking.interfaces.ParsedRequestListener
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.base.Scope
 import com.bkassistant.scannerapp.databinding.ActivityHomeBinding
+import com.bkassistant.scannerapp.model.uploadDocuments.UploadFileResponse
 import com.bkassistant.scannerapp.providers.socketio.SocketIO
 import com.bkassistant.scannerapp.toJsonObject
+import com.bkassistant.scannerapp.utils.ConstantUtils
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.SOCKET_TOKEN
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.TUTORIAL
 import com.bkassistant.scannerapp.utils.SharedData
+import com.bkassistant.scannerapp.utils.UPLOAD_FILE
 import com.github.nkzawa.emitter.Emitter
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
 import com.google.android.play.core.install.model.UpdateAvailability
@@ -336,5 +343,4 @@ class HomeActivity : BaseActivity(), NavController.OnDestinationChangedListener 
             }
         }
     }
-
 }

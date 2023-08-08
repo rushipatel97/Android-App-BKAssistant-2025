@@ -41,6 +41,8 @@ import com.bkassistant.scannerapp.model.updatedocument.UpdateDocumentResponse
 import com.bkassistant.scannerapp.pdf.DocListItem
 import com.bkassistant.scannerapp.pdf.PDFAdapter
 import com.bkassistant.scannerapp.pdf.PdfShowActivity
+import com.bkassistant.scannerapp.utils.ConversionUtil.PdfReady
+import com.bkassistant.scannerapp.utils.ConversionUtil.convertImageToPdf
 import com.bkassistant.scannerapp.utils.FilePath.getFile
 import com.bkassistant.scannerapp.utils.FileUtils.getPath
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -53,7 +55,7 @@ import java.io.FileNotFoundException
 class BottomSheetFragment(
     val list: MutableList<DocListItem>,
     private val listner: ((url: String) -> Unit)
-) : DialogFragment() {
+) : DialogFragment(), PdfReady {
     private lateinit var binding: BottomSheetBinding
     var alertDialog: AlertDialog? = null
     private var outputFileUri: Uri? = null
@@ -457,41 +459,7 @@ class BottomSheetFragment(
 
         showLoading()
 
-        AndroidNetworking.upload(SIGNED_DOCUMENT)
-            .addMultipartFile("signed_document", file)
-            .addMultipartParameter("document_type", "signed_document")
-            .addHeaders(
-                "Authorization",
-                "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
-            )
-            .setPriority(Priority.HIGH)
-            .setTag("UPDATE_DOCUMENT_FILES")
-            .build()
-            .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
-            .getAsObject(
-                UpdateDocumentResponse::class.java,
-                object : ParsedRequestListener<UpdateDocumentResponse?> {
-                    override fun onResponse(response: UpdateDocumentResponse?) {
-                        documentUri = null
-                        Log.e(
-                            "image",
-                            "onResponse:${
-                                response
-                                    ?.message
-                            } ",
-                        )
-                        response?.message?.let {
-                            Toast.makeText(requireActivity(), it, Toast.LENGTH_SHORT).show()
-                        }
-                        hideLoading()
-                        dismiss()
-                    }
-
-                    override fun onError(anError: ANError) {
-                        hideLoading()
-                        anError.message?.let { Log.e("image", "onError:$it ") }
-                    }
-                })
+        convertImageToPdf(context, Uri.fromFile(file), 1)
     }
 
     private fun uploadDoc() {
@@ -508,42 +476,7 @@ class BottomSheetFragment(
 
         showLoading()
 
-        AndroidNetworking.upload(UPDATE_DOCUMENT)
-            .addMultipartFile("image", File(filePath))
-            .addMultipartParameter("document_type", "signed_document")
-            .addHeaders(
-                "Authorization",
-                "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
-            )
-            .setPriority(Priority.HIGH)
-            .setTag("UPDATE_DOCUMENT")
-            .build()
-            .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
-            .getAsObject(
-                UpdateDocumentResponse::class.java,
-                object : ParsedRequestListener<UpdateDocumentResponse?> {
-                    override fun onResponse(response: UpdateDocumentResponse?) {
-                        filePath = null;
-                        Log.e(
-                            "image",
-                            "onResponse:${
-                                response
-                                    ?.message
-                            } ",
-                        )
-
-                        response?.message?.let {
-                            Toast.makeText(requireActivity(), it, Toast.LENGTH_SHORT).show()
-                        }
-                        hideLoading()
-                        dismiss()
-                    }
-
-                    override fun onError(anError: ANError) {
-                        hideLoading()
-                        anError.message?.let { Log.e("image", "onError:$it ") }
-                    }
-                })
+        convertImageToPdf(context, Uri.parse(filePath), 2);
     }
 
     fun showLoading() {
@@ -562,6 +495,83 @@ class BottomSheetFragment(
             }
         } catch (e: Exception) {
             if (BuildConfig.DEBUG) e.printStackTrace()
+        }
+    }
+
+    override fun onReady(path: String?, which : Int) {
+        if (which == 1) {
+            AndroidNetworking.upload(SIGNED_DOCUMENT)
+                .addMultipartFile("signed_document", File(path))
+                .addMultipartParameter("document_type", "signed_document")
+                .addHeaders(
+                    "Authorization",
+                    "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+                )
+                .setPriority(Priority.HIGH)
+                .setTag("UPDATE_DOCUMENT_FILES")
+                .build()
+                .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
+                .getAsObject(
+                    UpdateDocumentResponse::class.java,
+                    object : ParsedRequestListener<UpdateDocumentResponse?> {
+                        override fun onResponse(response: UpdateDocumentResponse?) {
+                            documentUri = null
+                            Log.e(
+                                "image",
+                                "onResponse:${
+                                    response
+                                        ?.message
+                                } ",
+                            )
+                            response?.message?.let {
+                                Toast.makeText(requireActivity(), it, Toast.LENGTH_SHORT).show()
+                            }
+                            hideLoading()
+                            dismiss()
+                        }
+
+                        override fun onError(anError: ANError) {
+                            hideLoading()
+                            anError.message?.let { Log.e("image", "onError:$it ") }
+                        }
+                    })
+        }else{
+            AndroidNetworking.upload(UPDATE_DOCUMENT)
+                .addMultipartFile("image", File(filePath))
+                .addMultipartParameter("document_type", "signed_document")
+                .addHeaders(
+                    "Authorization",
+                    "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+                )
+                .setPriority(Priority.HIGH)
+                .setTag("UPDATE_DOCUMENT")
+                .build()
+                .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
+                .getAsObject(
+                    UpdateDocumentResponse::class.java,
+                    object : ParsedRequestListener<UpdateDocumentResponse?> {
+                        override fun onResponse(response: UpdateDocumentResponse?) {
+                            filePath = null;
+                            Log.e(
+                                "image",
+                                "onResponse:${
+                                    response
+                                        ?.message
+                                } ",
+                            )
+
+                            response?.message?.let {
+                                Toast.makeText(requireActivity(), it, Toast.LENGTH_SHORT).show()
+                            }
+                            hideLoading()
+                            dismiss()
+                        }
+
+                        override fun onError(anError: ANError) {
+                            hideLoading()
+                            anError.message?.let { Log.e("image", "onError:$it ") }
+                        }
+                    })
         }
     }
 }

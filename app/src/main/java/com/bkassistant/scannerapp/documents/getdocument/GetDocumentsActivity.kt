@@ -2,9 +2,9 @@ package com.bkassistant.scannerapp.documents.getdocument
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.StrictMode
 import android.util.Log
 import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
 import com.androidnetworking.error.ANError
@@ -13,8 +13,6 @@ import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.callback.FetchDocumentsItemListener
 import com.bkassistant.scannerapp.databinding.ActivityGetDocumentsBinding
-import com.bkassistant.scannerapp.documents.adapter.AutoLoanCompanyAdapter
-import com.bkassistant.scannerapp.documents.adapter.DocumentsListAdapter
 import com.bkassistant.scannerapp.documents.adapter.FetchDocumentsAdapter
 import com.bkassistant.scannerapp.documents.adddocument.AddDocumentPhotoActivity
 import com.bkassistant.scannerapp.documents.viewdocument.ViewDocumentActivity
@@ -45,6 +43,9 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
         super.onCreate(savedInstanceState)
         activityGetDocumentsBinding = ActivityGetDocumentsBinding.inflate(layoutInflater)
         setContentView(activityGetDocumentsBinding.root)
+
+        val policy: StrictMode.ThreadPolicy = StrictMode.ThreadPolicy.Builder().permitAll().build()
+        StrictMode.setThreadPolicy(policy)
 
         val intent = intent
         if (intent.hasExtra("documentsListItem")) {

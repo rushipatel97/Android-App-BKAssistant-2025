@@ -23,7 +23,7 @@ import com.zynksoftware.documentscanner.ui.scan.InternalScanActivity
 
 abstract class ScanActivity : InternalScanActivity() {
 
-    fun addFragmentContentLayout() {
-        addFragmentContentLayoutInternal()
+    fun addFragmentContentLayout(isLicenseSSN: Boolean) {
+        addFragmentContentLayoutInternal(isLicenseSSN)
     }
 }

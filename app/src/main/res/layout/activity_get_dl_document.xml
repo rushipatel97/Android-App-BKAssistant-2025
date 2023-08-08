@@ -316,6 +316,14 @@
                     android:layout_marginTop="@dimen/margin_20"
                     android:adjustViewBounds="true"
                     android:cropToPadding="false" />
+
+                <com.github.barteksc.pdfviewer.PDFView
+                    android:id="@+id/pdfView"
+                    android:layout_marginTop="@dimen/margin_20"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:adjustViewBounds="true"
+                    android:cropToPadding="false"/>
             </androidx.appcompat.widget.LinearLayoutCompat>
 
         </RelativeLayout>

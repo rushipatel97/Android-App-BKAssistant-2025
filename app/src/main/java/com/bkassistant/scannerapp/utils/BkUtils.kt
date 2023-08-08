@@ -35,5 +35,17 @@ class BkUtils {
             english,
             spanish
         }
+
+        enum class DocumentType{
+            Auto_Loan,
+            Other_Loan,
+            Mortgage_Statement,
+            Vehicle_Registration,
+            Vehicle_Information,
+            W2_Last_Year,
+            W2_Year_Before,
+            Insurance_Documents,
+            PayStubs
+        }
     }
 }

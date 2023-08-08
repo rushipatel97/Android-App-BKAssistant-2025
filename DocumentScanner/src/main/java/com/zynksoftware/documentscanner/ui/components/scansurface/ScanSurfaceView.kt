@@ -25,21 +25,29 @@ import android.os.CountDownTimer
 import android.util.AttributeSet
 import android.util.Log
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.Surface
 import android.widget.FrameLayout
-import androidx.camera.core.*
-import androidx.camera.core.ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY
+import androidx.camera.core.Camera
+import androidx.camera.core.CameraSelector
+import androidx.camera.core.FocusMeteringAction
+import androidx.camera.core.ImageAnalysis
+import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY
+import androidx.camera.core.ImageCaptureException
+import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
+import androidx.camera.view.PreviewView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleOwner
 import com.zynksoftware.documentscanner.R
-import com.zynksoftware.documentscanner.common.extensions.yuvToRgba
 import com.zynksoftware.documentscanner.common.utils.ImageDetectionProperties
 import com.zynksoftware.documentscanner.common.utils.OpenCvNativeBridge
 import com.zynksoftware.documentscanner.model.DocumentScannerErrorModel
 import com.zynksoftware.documentscanner.model.DocumentScannerErrorModel.ErrorMessage
-import kotlinx.android.synthetic.main.scan_surface_view.view.*
+import com.zynksoftware.documentscanner.ui.scan.InternalScanActivity.Companion.isLicenseSSN
+import kotlinx.android.synthetic.main.scan_surface_view.view.scanCanvasView
+import kotlinx.android.synthetic.main.scan_surface_view.view.viewFinder
 import org.opencv.core.MatOfPoint2f
 import org.opencv.core.Point
 import org.opencv.core.Size
@@ -53,8 +61,8 @@ internal class ScanSurfaceView : FrameLayout {
     companion object {
         private val TAG = ScanSurfaceView::class.simpleName
 
-        private const val TIME_POST_PICTURE = 1500L
-        private const val DEFAULT_TIME_POST_PICTURE = 1500L
+        private const val TIME_POST_PICTURE = 1000L
+        private const val DEFAULT_TIME_POST_PICTURE = 1000L
         private const val IMAGE_ANALYSIS_SCALE_WIDTH = 400
     }
 
@@ -83,7 +91,7 @@ internal class ScanSurfaceView : FrameLayout {
     private var cameraProvider: ProcessCameraProvider? = null
     private lateinit var previewSize: android.util.Size
 
-    var isAutoCaptureOn: Boolean = true
+    var isAutoCaptureOn: Boolean = false
     private var isFlashEnabled: Boolean = false
     private var flashMode: Int = ImageCapture.FLASH_MODE_OFF
 
@@ -92,11 +100,22 @@ internal class ScanSurfaceView : FrameLayout {
     }
 
     fun start() {
-        viewFinder.post {
-            viewFinder.measure(MeasureSpec.UNSPECIFIED, MeasureSpec.UNSPECIFIED)
-            previewSize = android.util.Size(viewFinder.width, viewFinder.height)
-            Log.e("Size is", "${viewFinder.width - viewFinder.height} ")
-            openCamera()
+        if (!isLicenseSSN){
+            viewFinder.scaleType = PreviewView.ScaleType.FIT_CENTER
+            viewFinder.post {
+                viewFinder.measure(MeasureSpec.UNSPECIFIED, MeasureSpec.UNSPECIFIED)
+                previewSize = android.util.Size(viewFinder.width, viewFinder.height)
+                Log.e("Size is", "${viewFinder.width - viewFinder.height} ")
+
+                openCamera()
+            }
+        }else{
+            viewFinder.post {
+                viewFinder.measure(MeasureSpec.UNSPECIFIED, MeasureSpec.UNSPECIFIED)
+                previewSize = android.util.Size(viewFinder.width, viewFinder.width)
+                Log.e("Size is", "${viewFinder.width - viewFinder.height} ")
+                openCamera()
+            }
         }
     }
 
@@ -165,11 +184,11 @@ internal class ScanSurfaceView : FrameLayout {
 
         imageAnalysis = ImageAnalysis.Builder()
             .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-            .setTargetResolution(android.util.Size(width, height))
+            //.setTargetResolution(android.util.Size(width, height))
             .setTargetRotation(Surface.ROTATION_0)
             .build()
 
-        imageAnalysis?.setAnalyzer(ContextCompat.getMainExecutor(context), { image ->
+        /*imageAnalysis?.setAnalyzer(ContextCompat.getMainExecutor(context), { image ->
             if (isAutoCaptureOn) {
                 try {
                     val mat = image.yuvToRgba()
@@ -199,7 +218,7 @@ internal class ScanSurfaceView : FrameLayout {
                 clearAndInvalidateCanvas()
             }
             image.close()
-        })
+        })*/
 
         camera = cameraProvider!!.bindToLifecycle(
             lifecycleOwner,
@@ -208,6 +227,9 @@ internal class ScanSurfaceView : FrameLayout {
             imageAnalysis,
             imageCapture
         )
+
+        setFocusOnTap()
+
     }
 
     private fun drawLargestRect(approx: MatOfPoint2f, points: Array<Point>, stdSize: Size) {
@@ -233,7 +255,7 @@ internal class ScanSurfaceView : FrameLayout {
             cancelAutoCapture()
         } else {
             if (!isAutoCaptureScheduled) {
-                scheduleAutoCapture()
+               // scheduleAutoCapture()
             }
             scanCanvasView.showShape(previewWidth, previewHeight, points)
         }
@@ -286,8 +308,6 @@ internal class ScanSurfaceView : FrameLayout {
                 }
 
                 override fun onImageSaved(output: ImageCapture.OutputFileResults) {
-                    listener.scanSurfaceHideProgress()
-
                     unbindCamera()
 
                     clearAndInvalidateCanvas()
@@ -328,5 +348,33 @@ internal class ScanSurfaceView : FrameLayout {
             CameraSelector.DEFAULT_BACK_CAMERA,
             imageCapture
         )
+
+        setFocusOnTap()
+
+    }
+
+    private fun setFocusOnTap() {
+        viewFinder.setOnTouchListener { _, event ->
+            if (camera != null && event.action == MotionEvent.ACTION_DOWN) {
+                val focusMeteringAction = FocusMeteringAction.Builder(
+                    viewFinder.meteringPointFactory.createPoint(event.x, event.y)
+                ).build()
+
+                val future = camera?.cameraControl?.startFocusAndMetering(focusMeteringAction)
+                future?.addListener({
+                    try {
+                        val result = future.get()
+                        if (result.isFocusSuccessful) {
+                            // Focus and metering were successful
+                        } else {
+                            // Focus and/or metering failed
+                        }
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }, ContextCompat.getMainExecutor(context))
+            }
+            true
+        }
     }
 }

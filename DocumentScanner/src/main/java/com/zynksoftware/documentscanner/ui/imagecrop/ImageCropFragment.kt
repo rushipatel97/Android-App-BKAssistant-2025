@@ -24,6 +24,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.PointF
 import android.graphics.drawable.BitmapDrawable
+import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -33,6 +34,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.zynksoftware.documentscanner.R
 import com.zynksoftware.documentscanner.common.extensions.scaledBitmap
 import com.zynksoftware.documentscanner.common.utils.OpenCvNativeBridge
@@ -56,28 +60,58 @@ internal class ImageCropFragment : BaseFragment() {
 
     private var selectedImage: Bitmap? = null
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         return inflater.inflate(R.layout.fragment_image_crop, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val sourceBitmap = BitmapFactory.decodeFile(getScanActivity().originalImageFile.absolutePath)
-        if (sourceBitmap != null) {
-            selectedImage = determineImageRotation(getScanActivity().originalImageFile, sourceBitmap)
-        } else {
-            Log.e(TAG, DocumentScannerErrorModel.ErrorMessage.INVALID_IMAGE.error)
-            onError(DocumentScannerErrorModel(DocumentScannerErrorModel.ErrorMessage.INVALID_IMAGE))
-            Handler(Looper.getMainLooper()).post{
-                closeFragment()
-            }
-        }
-        holderImageView.post {
-            initializeCropping()
-        }
+        val image = InputImage.fromFilePath(
+            getScanActivity(),
+            Uri.fromFile(getScanActivity().originalImageFile)
+        )
+        val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+        /*val result = */recognizer.process(image)
+            .addOnSuccessListener { visionText ->
 
-        initListeners()
+                val resultText = visionText.text
+
+                if (resultText == "") {
+                    Log.e("NEW", DocumentScannerErrorModel.ErrorMessage.INVALID_IMAGE.error)
+                    onError(DocumentScannerErrorModel(DocumentScannerErrorModel.ErrorMessage.INVALID_IMAGE))
+                    Handler(Looper.getMainLooper()).post {
+                        getScanActivity().closeCurrentFragment()
+                    }
+                } else {
+                    val sourceBitmap =
+                        BitmapFactory.decodeFile(getScanActivity().originalImageFile.absolutePath)
+                    if (sourceBitmap != null) {
+                        selectedImage = determineImageRotation(
+                            getScanActivity().originalImageFile,
+                            sourceBitmap
+                        )
+                    } else {
+                        Log.e(TAG, DocumentScannerErrorModel.ErrorMessage.INVALID_IMAGE.error)
+                        onError(DocumentScannerErrorModel(DocumentScannerErrorModel.ErrorMessage.INVALID_IMAGE))
+                        Handler(Looper.getMainLooper()).post {
+                            closeFragment()
+                        }
+                    }
+                    holderImageView.post {
+                        initializeCropping()
+                    }
+
+                    initListeners()
+                }
+            }
+            .addOnFailureListener { e ->
+                Log.d("MLKITRESULT", e.message.toString())
+            }
     }
 
     private fun initListeners() {
@@ -87,6 +121,10 @@ internal class ImageCropFragment : BaseFragment() {
         confirmButton.setOnClickListener {
             onConfirmButtonClicked()
         }
+
+        Handler().postDelayed({
+            confirmButton.performClick()
+        }, 200)
     }
 
     private fun getScanActivity(): InternalScanActivity {
@@ -94,8 +132,9 @@ internal class ImageCropFragment : BaseFragment() {
     }
 
     private fun initializeCropping() {
-        if(selectedImage != null && selectedImage!!.width > 0 && selectedImage!!.height > 0) {
-            val scaledBitmap: Bitmap = selectedImage!!.scaledBitmap(holderImageCrop.width, holderImageCrop.height)
+        if (selectedImage != null && selectedImage!!.width > 0 && selectedImage!!.height > 0) {
+            val scaledBitmap: Bitmap =
+                selectedImage!!.scaledBitmap(holderImageCrop.width, holderImageCrop.height)
             imagePreview.setImageBitmap(scaledBitmap)
             val tempBitmap = (imagePreview.drawable as BitmapDrawable).bitmap
             val pointFs = getEdgePoints(tempBitmap)
@@ -103,7 +142,8 @@ internal class ImageCropFragment : BaseFragment() {
             polygonView.setPoints(pointFs)
             polygonView.visibility = View.VISIBLE
             val padding = resources.getDimension(R.dimen.zdc_polygon_dimens).toInt()
-            val layoutParams = FrameLayout.LayoutParams(tempBitmap.width + padding, tempBitmap.height + padding)
+            val layoutParams =
+                FrameLayout.LayoutParams(tempBitmap.width + padding, tempBitmap.height + padding)
             layoutParams.gravity = Gravity.CENTER
             polygonView.layoutParams = layoutParams
         }
@@ -127,13 +167,14 @@ internal class ImageCropFragment : BaseFragment() {
     }
 
     private fun getCroppedImage() {
-        if(selectedImage != null) {
+        if (selectedImage != null) {
             try {
                 Log.d(TAG, "ZDCgetCroppedImage starts ${System.currentTimeMillis()}")
                 val points: Map<Int, PointF> = polygonView.getPoints()
                 val xRatio: Float = selectedImage!!.width.toFloat() / imagePreview.width
                 val yRatio: Float = selectedImage!!.height.toFloat() / imagePreview.height
-                val pointPadding = requireContext().resources.getDimension(R.dimen.zdc_point_padding).toInt()
+                val pointPadding =
+                    requireContext().resources.getDimension(R.dimen.zdc_point_padding).toInt()
                 val x1: Float = (points.getValue(0).x + pointPadding) * xRatio
                 val x2: Float = (points.getValue(1).x + pointPadding) * xRatio
                 val x3: Float = (points.getValue(2).x + pointPadding) * xRatio
@@ -142,11 +183,17 @@ internal class ImageCropFragment : BaseFragment() {
                 val y2: Float = (points.getValue(1).y + pointPadding) * yRatio
                 val y3: Float = (points.getValue(2).y + pointPadding) * yRatio
                 val y4: Float = (points.getValue(3).y + pointPadding) * yRatio
-                getScanActivity().croppedImage = nativeClass.getScannedBitmap(selectedImage!!, x1, y1, x2, y2, x3, y3, x4, y4)
+                getScanActivity().croppedImage =
+                    nativeClass.getScannedBitmap(selectedImage!!, x1, y1, x2, y2, x3, y3, x4, y4)
                 Log.d(TAG, "ZDCgetCroppedImage ends ${System.currentTimeMillis()}")
             } catch (e: java.lang.Exception) {
                 Log.e(TAG, DocumentScannerErrorModel.ErrorMessage.CROPPING_FAILED.error, e)
-                onError(DocumentScannerErrorModel(DocumentScannerErrorModel.ErrorMessage.CROPPING_FAILED, e))
+                onError(
+                    DocumentScannerErrorModel(
+                        DocumentScannerErrorModel.ErrorMessage.CROPPING_FAILED,
+                        e
+                    )
+                )
             }
         } else {
             Log.e(TAG, DocumentScannerErrorModel.ErrorMessage.INVALID_IMAGE.error)

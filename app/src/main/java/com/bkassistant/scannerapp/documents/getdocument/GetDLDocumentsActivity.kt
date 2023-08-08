@@ -3,6 +3,7 @@ package com.bkassistant.scannerapp.documents.getdocument
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
+import android.os.StrictMode
 import android.util.Log
 import android.view.View
 import com.androidnetworking.AndroidNetworking
@@ -24,6 +25,8 @@ import com.bkassistant.scannerapp.utils.GET_DOCUMENT
 import com.bkassistant.scannerapp.utils.SharedData
 import com.bumptech.glide.Glide
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import java.io.InputStream
+import java.net.URL
 
 
 /**
@@ -121,12 +124,30 @@ class GetDLDocumentsActivity : BaseActivity() {
     @SuppressLint("SetTextI18n")
     private fun imageAdded(getDLDocument: GetDLDocument) {
         documentID = getDLDocument.id?.toString()!!
-        Glide.with(this).load(getDLDocument.frontImage)
-            .thumbnail(Glide.with(this).load(R.drawable.image_loader))
-            .into(activityGetDocumentBinding.profileImage)
+        val policy = StrictMode.ThreadPolicy.Builder().permitAll().build()
+        StrictMode.setThreadPolicy(policy)
 
-        activityGetDocumentBinding.driverName.text =
-            getDLDocument.firstName + " " + getDLDocument.middleName + " " + getDLDocument.lastName
+        if (getDLDocument.frontImage!!.contains(".pdf")) {
+            runOnUiThread {
+                try {
+                    val input: InputStream = URL(getDLDocument.frontImage).openStream()
+                    activityGetDocumentBinding.pdfView.fromStream(input).load()
+                    activityGetDocumentBinding.profileImage.visibility = View.GONE
+                    activityGetDocumentBinding.pdfView.visibility = View.VISIBLE
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            }
+        } else {
+            Glide.with(this).load(getDLDocument.frontImage)
+                .thumbnail(Glide.with(this).load(R.drawable.image_loader))
+                .into(activityGetDocumentBinding.profileImage)
+
+            activityGetDocumentBinding.pdfView.visibility = View.GONE
+            activityGetDocumentBinding.profileImage.visibility = View.VISIBLE
+        }
+
+        activityGetDocumentBinding.driverName.text = getDLDocument.firstName + " " + getDLDocument.middleName + " " + getDLDocument.lastName
         activityGetDocumentBinding.tvDateOfBirth.text = getDLDocument.dateOfBirth
         //activityGetDocumentBinding.tvHeight.text = license.height.toString()
         activityGetDocumentBinding.tvLicenseNumber.text = getDLDocument.licenseNumber

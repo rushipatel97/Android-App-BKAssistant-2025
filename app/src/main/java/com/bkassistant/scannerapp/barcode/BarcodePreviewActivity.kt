@@ -32,6 +32,8 @@ import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
 import com.bkassistant.scannerapp.model.updatedocument.UpdateDocumentResponse
 import com.bkassistant.scannerapp.qrcode.QRCodeScannerActivity
 import com.bkassistant.scannerapp.utils.ConstantUtils
+import com.bkassistant.scannerapp.utils.ConversionUtil.PdfReady
+import com.bkassistant.scannerapp.utils.ConversionUtil.convertImageToPdf
 import com.bkassistant.scannerapp.utils.SharedData
 import com.bkassistant.scannerapp.utils.UPDATE_DOCUMENT
 import com.bkassistant.scannerapp.utils.barcode.DriverLicense
@@ -46,7 +48,7 @@ import java.util.*
  * Created by Maroof Ahmed Siddique
  * maroofahmedsiddique@gmail.com
  */
-class BarcodePreviewActivity : BaseActivity() {
+class BarcodePreviewActivity : BaseActivity(), PdfReady {
 
     lateinit var activityPreviewBarcodeBinding: ActivityPreviewBarcodeBinding
     var textData: String = ""
@@ -348,8 +350,24 @@ class BarcodePreviewActivity : BaseActivity() {
         showLoading()
         val fileRealPath = outputFileUri?.let { getRealPathFromURI(it) } ?: ""
 
+        convertImageToPdf(this, Uri.parse(fileRealPath), 1)
+    }
+
+    private fun successAPI(response: UpdateDocumentResponse?) {
+        response?.let {
+            if (response.status!!) {
+                val mainIntent = Intent(this, HomeActivity::class.java)
+                startActivity(mainIntent)
+                finishAffinity()
+            } else {
+                response.message?.let { it1 -> showToast(it1) }
+            }
+        }
+    }
+
+    override fun onReady(path: String?, which: Int) {
         AndroidNetworking.upload(UPDATE_DOCUMENT)
-            .addMultipartFile("front_image", File(fileRealPath))
+            .addMultipartFile("front_image", File(path))
             .addMultipartParameter("document_type", documentsListItem?.type ?: "")
             .addMultipartParameter("first_name", driverLicense?.firstName ?: "")
             .addMultipartParameter("middle_name", driverLicense?.middleName ?: "")
@@ -385,17 +403,5 @@ class BarcodePreviewActivity : BaseActivity() {
                         anError.message?.let { showToast(it) }
                     }
                 })
-    }
-
-    private fun successAPI(response: UpdateDocumentResponse?) {
-        response?.let {
-            if (response.status!!) {
-                val mainIntent = Intent(this, HomeActivity::class.java)
-                startActivity(mainIntent)
-                finishAffinity()
-            } else {
-                response.message?.let { it1 -> showToast(it1) }
-            }
-        }
     }
 }

@@ -31,6 +31,7 @@ class ConstantUtils {
         val ATTORNEY_NAME = "ATTORNEY_NAME"
         val EMAIL = "EMAIL"
         val PASSWORD = "PASSWORD"
+        val NOOWNED = "NOOWNED"
         val LOGGED_IN = "LOGGED_IN"
         val ISSPANISH = "LANGUAGE"
         val TUTORIAL = "TUTORIAL"
@@ -54,6 +55,8 @@ class ConstantUtils {
         val Current_Mortgage_Statement_1_1 = "Current_Mortgage_Statement_1_1"
         val Debtor_Pay_Stubs = "Debtor_Pay_Stubs"
         val Co_Debtor_Pay_Stubs = "Co_Debtor_Pay_Stubs"
+        val Debtor_Bank_Assistance = "bank_assistant_debtor"
+        val Co_Debtor_Bank_Assistance = "bank_assistant_codebtor"
         val Vehicle_Registration = "Vehicle_Registration"
         val W2_Last_Year = "W2_Last_Year"
         val W2_Year_Before = "W2_Year_Before"
@@ -97,6 +100,8 @@ class ConstantUtils {
         const val PRINCIPAL = "outstanding principal"
         const val OVERDUE = "overdue payment"
         const val MONTHLY = "monthly payment"
+
+        var isLicenseSSN = false
     }
 
 

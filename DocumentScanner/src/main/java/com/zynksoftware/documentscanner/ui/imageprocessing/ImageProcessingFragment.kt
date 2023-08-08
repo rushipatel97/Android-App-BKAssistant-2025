@@ -20,8 +20,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 
 package com.zynksoftware.documentscanner.ui.imageprocessing
 
-import android.graphics.*
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
+import android.graphics.Paint
 import android.os.Bundle
+import android.os.Handler
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -30,7 +35,11 @@ import com.zynksoftware.documentscanner.R
 import com.zynksoftware.documentscanner.common.extensions.rotateBitmap
 import com.zynksoftware.documentscanner.ui.base.BaseFragment
 import com.zynksoftware.documentscanner.ui.scan.InternalScanActivity
-import kotlinx.android.synthetic.main.fragment_image_processing.*
+import kotlinx.android.synthetic.main.fragment_image_crop.confirmButton
+import kotlinx.android.synthetic.main.fragment_image_processing.closeButton
+import kotlinx.android.synthetic.main.fragment_image_processing.imagePreview
+import kotlinx.android.synthetic.main.fragment_image_processing.magicButton
+import kotlinx.android.synthetic.main.fragment_image_processing.rotateButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
@@ -73,6 +82,9 @@ internal class ImageProcessingFragment : BaseFragment() {
         rotateButton.setOnClickListener {
             rotateImage()
         }
+        Handler().postDelayed({
+            confirmButton.performClick()
+        }, 200)
     }
 
     private fun getScanActivity(): InternalScanActivity {

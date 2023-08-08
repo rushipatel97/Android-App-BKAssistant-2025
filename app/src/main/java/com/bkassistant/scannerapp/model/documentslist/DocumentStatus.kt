@@ -12,7 +12,8 @@ enum class DocumentStatus(
     NOT_UPLOADED("", R.string.status_not_uploaded, R.color.gray),
     UPLOADED("0", R.string.status_uploaded, R.color.yellow),
     ACCEPTED("1", R.string.status_accepted, R.color.green),
-    DECLINED("2", R.string.status_declined, R.color.red);
+    DECLINED("2", R.string.status_declined, R.color.red),
+    NOT_OWNED("3", R.string.not_owned, R.color.green);
 
     companion object {
         fun valueOf(value: String?): DocumentStatus {

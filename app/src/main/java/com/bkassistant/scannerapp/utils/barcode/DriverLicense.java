@@ -282,7 +282,8 @@ public class DriverLicense {
             // Not found
             if (ocrResponse != null){
                 if (!ocrResponse.getDob().equalsIgnoreCase("")){
-                    calendar = parseDate(ocrResponse.getDob());
+                    String date = ocrResponse.getDob().replaceAll("/", "");
+                    calendar = parseDate(date);
                 }
             }
         }
@@ -373,24 +374,32 @@ public class DriverLicense {
 
     protected Calendar parseDate(String date) {
         String format = "ISO";
-        int potentialYear = Integer.parseInt(date.substring(0, 4));
-        if (potentialYear > 1300) {
-            format = "Other";
+
+        if (date.length() >= 4 && date.matches("[0-9]+")) {
+            int potentialYear = Integer.parseInt(date.substring(0, 4));
+            if (potentialYear > 1300) {
+                format = "Other";
+            }
         }
 
         // Parse calendar based on format
         int year, month, day;
         Calendar calendar = Calendar.getInstance();
         if (format.equals("ISO")) {
-            year = Integer.parseInt(date.substring(4, 8));
-            month = Integer.parseInt(date.substring(0, 2));
-            day = Integer.parseInt(date.substring(2, 4));
+            if (date.length() >= 4 && date.matches("[0-9]+")) {
+                year = Integer.parseInt(date.substring(4, 8));
+                month = Integer.parseInt(date.substring(0, 2));
+                day = Integer.parseInt(date.substring(2, 4));
+                calendar.set(year, month - 1, day, 0, 0, 0);
+            }
         } else {
-            year = Integer.parseInt(date.substring(0, 4));
-            month = Integer.parseInt(date.substring(4, 6));
-            day = Integer.parseInt(date.substring(6, 8));
+            if (date.length() >= 4 && date.matches("[0-9]+")) {
+                year = Integer.parseInt(date.substring(0, 4));
+                month = Integer.parseInt(date.substring(4, 6));
+                day = Integer.parseInt(date.substring(6, 8));
+                calendar.set(year, month - 1, day, 0, 0, 0);
+            }
         }
-        calendar.set(year, month - 1, day, 0, 0, 0);
         return calendar;
     }
 

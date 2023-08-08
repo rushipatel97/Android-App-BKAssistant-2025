@@ -1,7 +1,9 @@
 package com.bkassistant.scannerapp.documents.viewdocument
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
 import com.androidnetworking.error.ANError
@@ -19,6 +21,8 @@ import com.bkassistant.scannerapp.utils.DELETE_DOCUMENT
 import com.bkassistant.scannerapp.utils.SharedData
 import com.bumptech.glide.Glide
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import java.io.InputStream
+import java.net.URL
 
 
 /**
@@ -57,10 +61,26 @@ class ViewDocumentActivity : BaseActivity() {
             documentID = getDocument?.id?.toString()!!
         }
 
-        Glide.with(this).load(getDocument?.image)
-            .thumbnail(Glide.with(this).load(R.drawable.image_loader))
-            .fitCenter()
-            .into(activityViewDocumentBinding.profileImage)
+        if (getDocument?.image!!.contains(".pdf")) {
+            runOnUiThread(Runnable {
+                try {
+                    val input: InputStream = URL(getDocument?.image).openStream()
+                    activityViewDocumentBinding.pdfView.fromStream(input)
+                        .load()
+                    activityViewDocumentBinding.profileImage.visibility = View.GONE
+                    activityViewDocumentBinding.pdfView.visibility = View.VISIBLE
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            })
+        } else {
+            Glide.with(this).load(getDocument?.image)
+                .thumbnail(Glide.with(this).load(R.drawable.image_loader))
+                .fitCenter()
+                .into(activityViewDocumentBinding.profileImage)
+            activityViewDocumentBinding.pdfView.visibility = View.GONE
+            activityViewDocumentBinding.profileImage.visibility = View.VISIBLE
+        }
 
         activityViewDocumentBinding.back.setOnClickListener {
             finish()

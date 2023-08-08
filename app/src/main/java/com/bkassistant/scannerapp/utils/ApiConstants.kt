@@ -8,9 +8,11 @@ package com.bkassistant.scannerapp.utils
 
 //const val BASE_URL = "http://bkassistant.net/api/"
 const val BASE_URL = "https://www.bkquestionnaire.com/api/"
+//const val BASE_URL = "http://dev.bkassistant.net/api/"
 
 //const val BASE_URL = "http://192.168.3.123/bkassistant_web/api/"
 const val BASE_URL_IMG = "https://www.bkquestionnaire.com/storage/chats_file/"
+//const val BASE_URL_IMG = "http://dev.bkassistant.net/storage/chats_file/"
 
 //const val BASE_URL_IMG = "http://192.168.3.123/bkassistant_web/storage/chats_file/"
 const val LOGIN = BASE_URL + "login"
@@ -27,3 +29,4 @@ const val GET_PROFILE = BASE_URL + "basic-information"
 const val UPDATE_PROFILE = BASE_URL + "basic-information-update"
 const val UPLOAD_OCR = BASE_URL + "upload-ocr-data"
 const val LOAN_COMPANY_AUTO_SUGGEST = BASE_URL + "property/autosuggest"
+const val UPDATE_SETTING = BASE_URL + "porperty/setting"

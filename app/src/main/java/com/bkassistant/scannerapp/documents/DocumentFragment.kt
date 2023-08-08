@@ -9,7 +9,11 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.util.Log
-import android.view.*
+import android.view.Gravity
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.view.Window
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.widget.ImageView
@@ -18,39 +22,48 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
 import com.androidnetworking.error.ANError
 import com.androidnetworking.interfaces.ParsedRequestListener
 import com.bkassistant.scannerapp.R
+import com.bkassistant.scannerapp.ScannerApplication
 import com.bkassistant.scannerapp.base.BaseFragment
 import com.bkassistant.scannerapp.callback.DocumentsListItemListener
 import com.bkassistant.scannerapp.databinding.FragmentDocumentBinding
 import com.bkassistant.scannerapp.documents.adapter.AutoLoanCompanyAdapter
 import com.bkassistant.scannerapp.documents.adapter.DocumentsListAdapter
-import com.bkassistant.scannerapp.documents.adddocument.AddDocumentPhotoActivity
 import com.bkassistant.scannerapp.documents.adddocument.AddDLPhotoActivity
+import com.bkassistant.scannerapp.documents.adddocument.AddDocumentPhotoActivity
 import com.bkassistant.scannerapp.documents.adddocument.AddVehicleInfoScanActivity
 import com.bkassistant.scannerapp.documents.getdocument.GetDLDocumentsActivity
 import com.bkassistant.scannerapp.documents.getdocument.GetDocumentsActivity
 import com.bkassistant.scannerapp.documents.getdocument.GetVehicleInfoDocumentsActivity
 import com.bkassistant.scannerapp.model.configuration.ConfigurationMainResponse
-import com.bkassistant.scannerapp.model.documentslist.*
+import com.bkassistant.scannerapp.model.documentslist.AutoLoanCompanyListData
+import com.bkassistant.scannerapp.model.documentslist.AutoLoanTypes
+import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
+import com.bkassistant.scannerapp.model.documentslist.DocumentsMainResponse
+import com.bkassistant.scannerapp.model.documentslist.MortgageLoanCompanyListData
+import com.bkassistant.scannerapp.model.documentslist.TutorialVideoModel
+import com.bkassistant.scannerapp.model.updatedocument.UpdateSettingsDocumentResponse
 import com.bkassistant.scannerapp.pdf.Api
 import com.bkassistant.scannerapp.pdf.DocListItem
 import com.bkassistant.scannerapp.pdf.DocumentList
-import com.bkassistant.scannerapp.pdf.PDFAdapter
 import com.bkassistant.scannerapp.pdf.RetrofitBuilder.retrofit
-import com.bkassistant.scannerapp.utils.*
+import com.bkassistant.scannerapp.utils.BottomSheetFragment
+import com.bkassistant.scannerapp.utils.ConstantUtils
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Co_Debtor_Drivers_License
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Configuration_Object
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Drivers_License
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Miscellaneous_Doucments
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Vehicle_Information
+import com.bkassistant.scannerapp.utils.DOCUMENTS_LIST
+import com.bkassistant.scannerapp.utils.SharedData
+import com.bkassistant.scannerapp.utils.UPDATE_SETTING
+import com.bkassistant.scannerapp.utils.setDivider
 import com.bumptech.glide.Glide
-import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
@@ -94,7 +107,8 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
             .fallback(ContextCompat.getDrawable(requireContext(), R.drawable.splash_logo))
             .into(fragmentDocumentBinding.logo)
         if (isNetworkConnected(requireActivity())) {
-            getDocumentsListWS()
+            getNotOwnedApi()
+
             //   getDocumentsList()
         } else {
             showToast(resources.getString(R.string.internet_not_available))
@@ -120,20 +134,20 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
 
         }
 
-/*        db = FirebaseFirestore.getInstance()
-        db!!.collection("VersionCheck").get().addOnSuccessListener {
-                queryDocumentSnapshots -> val list = queryDocumentSnapshots.documents[0].get("Version")
-            Log.e("List",list.toString())
+        /*        db = FirebaseFirestore.getInstance()
+                db!!.collection("VersionCheck").get().addOnSuccessListener {
+                        queryDocumentSnapshots -> val list = queryDocumentSnapshots.documents[0].get("Version")
+                    Log.e("List",list.toString())
 
-            if (list.toString().toInt() > getCurrentVersionCode()){
-                val message = queryDocumentSnapshots.documents[0].get("Message")
+                    if (list.toString().toInt() > getCurrentVersionCode()){
+                        val message = queryDocumentSnapshots.documents[0].get("Message")
 
-                updatePopup(message as String?)
-            }
+                        updatePopup(message as String?)
+                    }
 
-        }.addOnFailureListener {
+                }.addOnFailureListener {
 
-        }*/
+                }*/
 
         Log.d("====", "ACCESS_TOKEN ::: " + SharedData.getString(ConstantUtils.ACCESS_TOKEN))
 
@@ -190,7 +204,6 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
     }
 
     private fun openNextActivity() {
-
         if (documentsListItem?.isUploaded == false) {
             when {
                 documentsListItem!!.type.equals(Drivers_License, true) -> {
@@ -198,16 +211,19 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
                     intent.putExtra("documentsListItem", documentsListItem)
                     startActivity(intent)
                 }
+
                 documentsListItem!!.type.equals(Co_Debtor_Drivers_License, true) -> {
                     val intent = Intent(requireActivity(), AddDLPhotoActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
                     startActivity(intent)
                 }
+
                 documentsListItem!!.type.equals(Miscellaneous_Doucments, true) -> {
                     val intent = Intent(requireActivity(), SubDocumentsActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
                     startActivity(intent)
                 }
+
                 documentsListItem!!.type.equals(Vehicle_Information, true) -> {
                     val intent = Intent(requireActivity(), AddVehicleInfoScanActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
@@ -215,6 +231,7 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
 
                     startActivity(intent)
                 }
+
                 else -> {
                     val intent = Intent(requireActivity(), AddDocumentPhotoActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
@@ -228,22 +245,26 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
                     intent.putExtra("documentsListItem", documentsListItem)
                     startActivity(intent)
                 }
+
                 documentsListItem?.type.equals(Co_Debtor_Drivers_License, true) -> {
                     val intent = Intent(requireActivity(), GetDLDocumentsActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
                     startActivity(intent)
                 }
+
                 documentsListItem!!.type.equals(Miscellaneous_Doucments, true) -> {
                     val intent = Intent(requireActivity(), SubDocumentsActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
                     startActivity(intent)
                 }
+
                 documentsListItem!!.type.equals(Vehicle_Information, true) -> {
                     val intent =
                         Intent(requireActivity(), GetVehicleInfoDocumentsActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
                     startActivity(intent)
                 }
+
                 else -> {
 
                     val intent = Intent(requireActivity(), GetDocumentsActivity::class.java)
@@ -335,6 +356,34 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
                 permissionsSetup()
             }
             .show()
+    }
+
+    private fun getNotOwnedApi() {
+        AndroidNetworking.get(UPDATE_SETTING)
+            .addHeaders(
+                "Authorization",
+                "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+            )
+            .setPriority(Priority.HIGH)
+            .setTag("UPDATE_SETTING")
+            .build()
+            .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
+            .getAsObject(
+                UpdateSettingsDocumentResponse::class.java,
+                object : ParsedRequestListener<UpdateSettingsDocumentResponse?> {
+                    override fun onResponse(response: UpdateSettingsDocumentResponse?) {
+                        hideLoading()
+                        var s = response?.data.toString()
+                        s = s.replace("_", " ")
+                        SharedData.saveString(ConstantUtils.NOOWNED, s)
+                        getDocumentsListWS()
+                    }
+
+                    override fun onError(anError: ANError) {
+                        hideLoading()
+                        anError.message?.let { showToast(it) }
+                    }
+                })
     }
 
     private fun getDocumentsListWS() {
@@ -470,6 +519,7 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
                 0 -> {
                     webView?.loadUrl(documentVideo?.en!!)
                 }
+
                 1 -> {
                     webView?.loadUrl(documentVideo?.sp!!)
                 }
@@ -494,4 +544,12 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
 
     }*/
 
+    override fun onResume() {
+        super.onResume()
+
+        if (ScannerApplication.isLoaded) {
+            ScannerApplication.isLoaded = false
+            getNotOwnedApi()
+        }
+    }
 }

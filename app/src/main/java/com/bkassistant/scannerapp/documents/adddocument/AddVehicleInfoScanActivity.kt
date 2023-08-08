@@ -2,6 +2,8 @@ package com.bkassistant.scannerapp.documents.adddocument
 
 import android.Manifest
 import android.app.Activity
+import android.app.AlertDialog
+import android.content.DialogInterface
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -9,7 +11,6 @@ import android.os.Bundle
 import android.provider.Settings
 import android.text.InputFilter
 import android.text.InputFilter.AllCaps
-import android.util.Log
 import android.view.View
 import android.webkit.WebSettings
 import android.webkit.WebView
@@ -25,20 +26,25 @@ import com.androidnetworking.common.Priority
 import com.androidnetworking.error.ANError
 import com.androidnetworking.interfaces.ParsedRequestListener
 import com.bkassistant.scannerapp.R
+import com.bkassistant.scannerapp.ScannerApplication
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.databinding.ActivityVehicleInfoScanBinding
 import com.bkassistant.scannerapp.home.HomeActivity
 import com.bkassistant.scannerapp.model.documentslist.AutoLoanTypes
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
 import com.bkassistant.scannerapp.model.updatedocument.UpdateDocumentResponse
+import com.bkassistant.scannerapp.model.updatedocument.UpdateSettingsDocumentResponse
 import com.bkassistant.scannerapp.qrcode.QRCodeScannerActivity
-import com.bkassistant.scannerapp.utils.BottomSheetFragmentVehcileInnfromation
 import com.bkassistant.scannerapp.utils.ConstantUtils
 import com.bkassistant.scannerapp.utils.SharedData
 import com.bkassistant.scannerapp.utils.UPDATE_DOCUMENT
+import com.bkassistant.scannerapp.utils.UPDATE_SETTING
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.livinglifetechway.quickpermissions_kotlin.runWithPermissions
+import kotlinx.android.synthetic.main.activity_click_document_photo.*
 import kotlinx.android.synthetic.main.activity_vehicle_info_scan.*
+import kotlinx.android.synthetic.main.activity_vehicle_info_scan.document_picker
 
 
 /**
@@ -53,6 +59,8 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
     var vinNumberText: String? = null
     var vehicleType: String? = null
     var spinnerPosition: Int? = null
+    var isCalledByAPi: Boolean = false
+    var propertyInt = 0
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -79,6 +87,55 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
         activityVehicleInfoScanBinding.editVinNumber.filters += InputFilter.LengthFilter(17)
         imageDeleted()
 
+        activityVehicleInfoScanBinding.checkbox.setOnCheckedChangeListener { _, isChecked ->
+
+            if (isCalledByAPi){
+                isCalledByAPi = false
+                return@setOnCheckedChangeListener
+            }
+
+            var message = ""
+            if (isChecked) {
+                propertyInt = 1
+                message = "Are you sure you don't have any vehicles?";
+            } else {
+                propertyInt = 0
+                message = "Are you sure you want to deselect \"I don't have any vehicles?\"";
+            }
+
+            AlertDialog.Builder(this)
+                .setTitle("Confirmation")
+                .setMessage(message)
+                .setCancelable(false)
+                .setPositiveButton("Confirm") { dialog, which ->
+                    noVehichles()
+                    if (propertyInt == 0){
+                        showToast("You have successfully deselected \"I don't have any vehicles?\"")
+                    }
+                }.setNegativeButton("Cancel") { dialog, which ->
+                    isCalledByAPi = true
+                    activityVehicleInfoScanBinding.checkbox.isChecked = !activityVehicleInfoScanBinding.checkbox.isChecked
+                }.show()
+        }
+
+        getVehicles()
+
+        document_picker.setOnClickListener {
+
+            if (activityVehicleInfoScanBinding.checkbox.isChecked){
+                activityVehicleInfoScanBinding.checkbox.isChecked = false
+                return@setOnClickListener
+            }
+            runWithPermissions(
+                android.Manifest.permission.CAMERA,
+                android.Manifest.permission.READ_EXTERNAL_STORAGE,
+                android.Manifest.permission.WRITE_EXTERNAL_STORAGE
+
+            ) {
+
+            }
+        }
+
         /*activityVehicleInfoScanBinding.addImage.setOnClickListener {
 
             var array=resources.getStringArray(R.array.vin_spinner)
@@ -91,6 +148,28 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
         }*/
 
         activityVehicleInfoScanBinding.ivAdd.setOnClickListener {
+            if (activityVehicleInfoScanBinding.checkbox.isChecked){
+                activityVehicleInfoScanBinding.checkbox.isChecked = false
+                return@setOnClickListener
+            }
+
+            if (activityVehicleInfoScanBinding.spinnerSelectVinType.selectedItemPosition == 0) {
+                Toast.makeText(
+                    this@AddVehicleInfoScanActivity,
+                    "Please select type",
+                    Toast.LENGTH_SHORT
+                ).show()
+            } else {
+                captureImage()
+            }
+        }
+
+        activityVehicleInfoScanBinding.scanTextView.setOnClickListener {
+            if (activityVehicleInfoScanBinding.checkbox.isChecked){
+                activityVehicleInfoScanBinding.checkbox.isChecked = false
+                return@setOnClickListener
+            }
+
             if (activityVehicleInfoScanBinding.spinnerSelectVinType.selectedItemPosition == 0) {
                 Toast.makeText(
                     this@AddVehicleInfoScanActivity,
@@ -267,11 +346,14 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
     }
 
     private fun imageAdded() {
+        activityVehicleInfoScanBinding.checkbox.visibility = View.GONE
+
         activityVehicleInfoScanBinding.profileImage.visibility = View.VISIBLE
         activityVehicleInfoScanBinding.bottomDetails.visibility = View.VISIBLE
         activityVehicleInfoScanBinding.bottomDetails2.visibility = View.GONE
         activityVehicleInfoScanBinding.addImage.visibility = View.GONE
         activityVehicleInfoScanBinding.ivAdd.visibility = View.GONE
+        activityVehicleInfoScanBinding.scanTextView.visibility = View.GONE
     }
 
     private fun imageDeleted() {
@@ -280,6 +362,7 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
         activityVehicleInfoScanBinding.bottomDetails2.visibility = View.VISIBLE
         activityVehicleInfoScanBinding.addImage.visibility = View.VISIBLE
         activityVehicleInfoScanBinding.ivAdd.visibility = View.VISIBLE
+        activityVehicleInfoScanBinding.scanTextView.visibility = View.VISIBLE
     }
 
     private fun uploadDetailsWS() {
@@ -302,6 +385,75 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
                     override fun onResponse(response: UpdateDocumentResponse?) {
                         hideLoading()
                         successAPI(response)
+                    }
+
+                    override fun onError(anError: ANError) {
+                        hideLoading()
+                        anError.message?.let { showToast(it) }
+                    }
+                })
+    }
+
+    private fun noVehichles(){
+        val documentType = documentsListItem?.title
+        val s = documentType?.replace(" ", "_")
+        AndroidNetworking.post(UPDATE_SETTING)
+            .addBodyParameter("document_type", s)
+            .addBodyParameter("not_own", propertyInt.toString())
+            .addHeaders(
+                "Authorization",
+                "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+            )
+            .setPriority(Priority.HIGH)
+            .setTag("UPDATE_SETTING")
+            .build()
+            .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
+            .getAsObject(
+                UpdateSettingsDocumentResponse::class.java,
+                object : ParsedRequestListener<UpdateSettingsDocumentResponse?> {
+                    override fun onResponse(response: UpdateSettingsDocumentResponse?) {
+                        ScannerApplication.isLoaded = true
+
+                        hideLoading()
+
+                        if (propertyInt == 1) {
+                            finish()
+                        }
+                    }
+
+                    override fun onError(anError: ANError) {
+                        hideLoading()
+                        anError.message?.let { showToast(it) }
+                    }
+                })
+    }
+
+    private fun getVehicles(){
+        AndroidNetworking.get(UPDATE_SETTING)
+            .addHeaders(
+                "Authorization",
+                "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+            )
+            .setPriority(Priority.HIGH)
+            .setTag("UPDATE_SETTING")
+            .build()
+            .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
+            .getAsObject(
+                UpdateSettingsDocumentResponse::class.java,
+                object : ParsedRequestListener<UpdateSettingsDocumentResponse?> {
+                    override fun onResponse(response: UpdateSettingsDocumentResponse?) {
+                        hideLoading()
+                        val s = response?.data.toString()
+                        val notowned = s.replace("_", " ")
+                        SharedData.saveString(ConstantUtils.NOOWNED, s)
+
+                        if (documentsListItem?.title!! in notowned){
+                            propertyInt = 1
+                            isCalledByAPi = true
+                            activityVehicleInfoScanBinding.checkbox.isChecked = true
+                        }else{
+                            propertyInt = 0
+                        }
                     }
 
                     override fun onError(anError: ANError) {

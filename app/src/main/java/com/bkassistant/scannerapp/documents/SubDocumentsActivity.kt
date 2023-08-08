@@ -202,13 +202,15 @@ class SubDocumentsActivity : BaseActivity(), DocumentsListItemListener {
         response?.let {
             if (response.status) {
                 response.data?.let {
-                    documentsListAdapter = response.data!!.documents?.list?.let { it1 ->
-                        DocumentsListAdapter(
-                            it1, this, this
-                        )
-                    }!!
-                    activitySubDocumentsBinding.rvDocumentsList.layoutManager =
-                        LinearLayoutManager(this)
+
+                    val list: ArrayList<DocumentListDatum> = ArrayList()
+                    for (data in response.data!!.documents?.list!!) {
+                        if (!data.title.toString().contains("W-2")) {
+                            list.add(data)
+                        }
+                    }
+                    documentsListAdapter = DocumentsListAdapter(list, this, this)
+                    activitySubDocumentsBinding.rvDocumentsList.layoutManager = LinearLayoutManager(this)
                     activitySubDocumentsBinding.rvDocumentsList.setDivider(R.drawable.recycler_view_divider)
 
                     activitySubDocumentsBinding.rvDocumentsList.adapter = documentsListAdapter

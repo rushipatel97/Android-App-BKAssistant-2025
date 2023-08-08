@@ -22,6 +22,10 @@ class DocumentListDatum : Serializable {
     @Expose
     var title: String? = null
 
+    @SerializedName("payroll_login_link")
+    @Expose
+    var payroll_login_link: String = ""
+
     @SerializedName("is_uploaded")
     @Expose
     var isUploaded: Boolean? = null

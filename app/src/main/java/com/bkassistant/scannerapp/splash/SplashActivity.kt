@@ -10,7 +10,6 @@ import android.os.Looper
 import com.bkassistant.scannerapp.AppClass.Companion.setPopup
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.databinding.ActivitySplashBinding
-import com.bkassistant.scannerapp.home.HomeActivity
 import com.bkassistant.scannerapp.login.LoginActivity
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.DEVICE_TOKEN
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.EMAIL

@@ -7,6 +7,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bkassistant.scannerapp.callback.DocumentsListItemListener
 import com.bkassistant.scannerapp.databinding.ItemDocumentsListBinding
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
+import com.bkassistant.scannerapp.utils.ConstantUtils
 
 
 /**
@@ -27,6 +28,24 @@ class DocumentsListAdapter(
     }
 
     override fun onBindViewHolder(holder: DocumentsListViewHolder, position: Int) {
+        if (documentsLists[position].type!!.contains(ConstantUtils.Co_Debtor_Pay_Stubs)) {
+            for (dl in documentsLists) {
+                if (dl.type!!.contains("Mortgage_Statement")) {
+                    documentsLists[position].tutorialVideo!!.en = dl.tutorialVideo!!.en
+                    documentsLists[position].tutorialVideo!!.sp = dl.tutorialVideo.sp
+                    break
+                }
+            }
+        } else if (documentsLists[position].type!!.contains(ConstantUtils.Debtor_Pay_Stubs)) {
+            for (dl in documentsLists) {
+                if (dl.type!!.contains("Auto_Loan")) {
+                    documentsLists[position].tutorialVideo!!.en = dl.tutorialVideo!!.en
+                    documentsLists[position].tutorialVideo!!.sp = dl.tutorialVideo.sp
+                    break
+                }
+            }
+        }
+
         holder.bind(documentsLists[position], documentsListItemListener, context)
     }
 

@@ -7,9 +7,9 @@ import java.io.Serializable
 class TutorialVideoModel : Serializable  {
     @SerializedName("en")
     @Expose
-     val en: String? = null
+     var en: String? = null
 
     @SerializedName("sp")
     @Expose
-     val sp: String? = null
+     var sp: String? = null
 }
