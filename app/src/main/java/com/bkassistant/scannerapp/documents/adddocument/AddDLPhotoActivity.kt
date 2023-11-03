@@ -26,6 +26,7 @@ import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.databinding.ActivityClickDlPhotoBinding
 import com.bkassistant.scannerapp.model.OCRResponse
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
+import com.bkassistant.scannerapp.scanner.CameraScanner
 import com.bkassistant.scannerapp.utils.BkOcrLogics
 import com.bkassistant.scannerapp.utils.ConstantUtils
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.PERMISSIONS
@@ -34,8 +35,8 @@ import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import droidninja.filepicker.FilePickerConst
-import kotlinx.android.synthetic.main.activity_click_dl_photo.*
 import java.io.ByteArrayOutputStream
+import java.io.File
 import java.io.FileNotFoundException
 
 
@@ -178,7 +179,7 @@ class AddDLPhotoActivity : BaseActivity() {
         }
     }
 
-    fun openActivityForResult() {
+    private fun openActivityForResult() {
         isLicenseSSN = true
         startForResult.launch(Intent(this, AppScanActivity::class.java))
     }
@@ -190,13 +191,11 @@ class AddDLPhotoActivity : BaseActivity() {
 
                 val intent = result.data
                 val extras = intent?.extras
+                //outputFileUri = Uri.fromFile(File(extras?.getString("filepath")))
                 outputFileUri = Uri.parse(extras?.getString("filepath"))
 
                 var type = ""
-                if (documentsListItem!!.type!!.contains(ConstantUtils.Drivers_License) || documentsListItem!!.type!!.contains(
-                        ConstantUtils.Co_Debtor_Drivers_License
-                    )
-                ) {
+                if (documentsListItem!!.type!!.contains(ConstantUtils.Drivers_License) || documentsListItem!!.type!!.contains(ConstantUtils.Co_Debtor_Drivers_License)) {
                     type = "driverLicense"
                 }
                 BkOcrLogics().mlkitReader(outputFileUri!!, this@AddDLPhotoActivity, type)
@@ -211,33 +210,28 @@ class AddDLPhotoActivity : BaseActivity() {
         }
     }
 
-    private val permissionsResultCallback = registerForActivityResult(
-        ActivityResultContracts.RequestMultiplePermissions()
-    ) {
+    private val permissionsResultCallback = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         val granted = it.entries.all {
             it.value == true
         }
         if (granted) {
             openActivityForResult()
         } else {
-            if (ActivityCompat.shouldShowRequestPermissionRationale(
-                    this,
-                    Manifest.permission.CAMERA
-                )
-                || ActivityCompat.shouldShowRequestPermissionRationale(
-                    this,
-                    Manifest.permission.READ_EXTERNAL_STORAGE
-                ) || ActivityCompat.shouldShowRequestPermissionRationale(
-                    this,
-                    Manifest.permission.WRITE_EXTERNAL_STORAGE
-                ) || ActivityCompat.shouldShowRequestPermissionRationale(
-                    this,
-                    Manifest.permission.READ_MEDIA_IMAGES
-                )
-            ) {
-                showDialogCamera(resources.getString(R.string.some_req_permissions))
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.CAMERA) ||
+                    ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.READ_MEDIA_IMAGES)) {
+                    showDialogCamera(resources.getString(R.string.some_req_permissions))
+                } else {
+                    explainPermission(resources.getString(R.string.open_settings))
+                }
             } else {
-                explainPermission(resources.getString(R.string.open_settings))
+                if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.CAMERA) ||
+                    ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.READ_EXTERNAL_STORAGE) ||
+                    ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+                    showDialogCamera(resources.getString(R.string.some_req_permissions))
+                } else {
+                    explainPermission(resources.getString(R.string.open_settings))
+                }
             }
         }
     }

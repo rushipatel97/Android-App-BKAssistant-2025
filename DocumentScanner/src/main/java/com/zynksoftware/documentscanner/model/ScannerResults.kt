@@ -19,10 +19,13 @@
 
 package com.zynksoftware.documentscanner.model
 
+import android.graphics.PointF
 import java.io.File
 
 data class ScannerResults (
     val originalImageFile: File? = null,
     val croppedImageFile: File? = null,
-    val transformedImageFile: File? = null
+    val transformedImageFile: File? = null,
+    val height: Int? = null,
+    val width: Int? = null
 )

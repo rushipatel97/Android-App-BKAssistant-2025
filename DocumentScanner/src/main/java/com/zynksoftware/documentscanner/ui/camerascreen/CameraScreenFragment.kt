@@ -21,57 +21,50 @@ package com.zynksoftware.documentscanner.ui.camerascreen
 
 import android.Manifest
 import android.app.Activity
-import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.PointF
 import android.graphics.Rect
+import android.graphics.drawable.BitmapDrawable
 import android.os.Bundle
-import android.util.DisplayMetrics
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.tbruyelle.rxpermissions3.RxPermissions
 import com.zynksoftware.documentscanner.ImageUtils
 import com.zynksoftware.documentscanner.R
 import com.zynksoftware.documentscanner.common.extensions.hide
+import com.zynksoftware.documentscanner.common.extensions.scaledBitmap
 import com.zynksoftware.documentscanner.common.extensions.show
 import com.zynksoftware.documentscanner.common.utils.FileUriUtils
 import com.zynksoftware.documentscanner.common.utils.OpenCvNativeBridge
+import com.zynksoftware.documentscanner.databinding.FragmentCameraScreenBinding
+import com.zynksoftware.documentscanner.databinding.FragmentCameraScreenSsnBinding
 import com.zynksoftware.documentscanner.model.DocumentScannerErrorModel
 import com.zynksoftware.documentscanner.model.ScannerResults
 import com.zynksoftware.documentscanner.ui.base.BaseFragment
 import com.zynksoftware.documentscanner.ui.components.scansurface.ScanSurfaceListener
 import com.zynksoftware.documentscanner.ui.scan.InternalScanActivity
+import com.zynksoftware.documentscanner.ui.scan.InternalScanActivity.Companion.isButtonClicked
 import com.zynksoftware.documentscanner.ui.scan.InternalScanActivity.Companion.isLicenseSSN
-import id.zelory.compressor.Compressor
-import id.zelory.compressor.constraint.format
-import id.zelory.compressor.constraint.quality
-import id.zelory.compressor.constraint.size
 import id.zelory.compressor.determineImageRotation
 import id.zelory.compressor.extension
 import id.zelory.compressor.saveBitmap
-import kotlinx.android.synthetic.main.fragment_camera_screen.autoButton
-import kotlinx.android.synthetic.main.fragment_camera_screen.cameraCaptureButton
-import kotlinx.android.synthetic.main.fragment_camera_screen.cancelButton
-import kotlinx.android.synthetic.main.fragment_camera_screen.flashButton
-import kotlinx.android.synthetic.main.fragment_camera_screen.galleryButton
-import kotlinx.android.synthetic.main.fragment_camera_screen.polygonView
-import kotlinx.android.synthetic.main.fragment_camera_screen.scanSurfaceView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import java.io.File
 import java.io.FileNotFoundException
-import kotlinx.android.synthetic.main.fragment_camera_screen_ssn.autoButton as autoButtonSSN
-import kotlinx.android.synthetic.main.fragment_camera_screen_ssn.cameraCaptureButton as cameraCaptureButtonSSN
-import kotlinx.android.synthetic.main.fragment_camera_screen_ssn.cancelButton as cancelButtonSSN
-import kotlinx.android.synthetic.main.fragment_camera_screen_ssn.flashButton as flashButtonSSN
-import kotlinx.android.synthetic.main.fragment_camera_screen_ssn.galleryButton as galleryButtonSSN
-import kotlinx.android.synthetic.main.fragment_camera_screen_ssn.scanSurfaceView as scanSurfaceViewSSN
 
 
 internal class CameraScreenFragment : BaseFragment(), ScanSurfaceListener {
@@ -79,24 +72,31 @@ internal class CameraScreenFragment : BaseFragment(), ScanSurfaceListener {
     private var selectedImage: Bitmap? = null
     private val nativeClass = OpenCvNativeBridge()
 
+
     companion object {
         private const val GALLERY_REQUEST_CODE = 878
         private val TAG = CameraScreenFragment::class.simpleName
 
         fun newInstance(): CameraScreenFragment {
+            InternalScanActivity.isImageDetected = false
             return CameraScreenFragment()
         }
     }
+
+    lateinit var bindSSN : FragmentCameraScreenSsnBinding
+    lateinit var binding : FragmentCameraScreenBinding
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        return if (isLicenseSSN) {
-            inflater.inflate(R.layout.fragment_camera_screen_ssn, container, false)
+    ): View {
+        if (isLicenseSSN) {
+            bindSSN = FragmentCameraScreenSsnBinding.inflate(inflater)
+            return bindSSN.root
         } else {
-            inflater.inflate(R.layout.fragment_camera_screen, container, false)
+            binding = FragmentCameraScreenBinding.inflate(inflater)
+            return binding.root
         }
     }
 
@@ -104,39 +104,14 @@ internal class CameraScreenFragment : BaseFragment(), ScanSurfaceListener {
         super.onViewCreated(view, savedInstanceState)
 
         if (isLicenseSSN) {
-            scanSurfaceViewSSN.lifecycleOwner = this
-            scanSurfaceViewSSN.listener = this
-            scanSurfaceViewSSN.originalImageFile = getScanActivity().originalImageFile
+            bindSSN.scanSurfaceView.lifecycleOwner = this
+            bindSSN.scanSurfaceView.listener = this
+            bindSSN.scanSurfaceView.originalImageFile = getScanActivity().originalImageFile
         } else {
-            scanSurfaceView.lifecycleOwner = this
-            scanSurfaceView.listener = this
-            scanSurfaceView.originalImageFile = getScanActivity().originalImageFile
+            binding.scanSurfaceView.lifecycleOwner = this
+            binding.scanSurfaceView.listener = this
+            binding.scanSurfaceView.originalImageFile = getScanActivity().originalImageFile
         }
-
-        /*val displayMetrics = DisplayMetrics()
-        requireActivity().windowManager.defaultDisplay.getMetrics(displayMetrics)
-        val height = displayMetrics.heightPixels
-
-        viewDown.layoutParams = RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height / 10)
-        viewTop.layoutParams = RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height / 10)
-
-        val params2 = RelativeLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, (height / 8.5).toInt()
-        )
-        params2.addRule(RelativeLayout.BELOW, R.id.topBar)
-        params2.topMargin = convertDpToPixel(60F, requireActivity()).toInt();
-        viewTop.layoutParams = params2
-
-        val params = RelativeLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, height / 9
-        )
-        params.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM)
-        params.bottomMargin = convertDpToPixel(100F, requireActivity()).toInt();
-
-        viewDown.layoutParams = params
-
-        viewDown.requestLayout()
-        viewTop.requestLayout()*/
 
         checkForCameraPermissions()
         initListeners()
@@ -153,44 +128,44 @@ internal class CameraScreenFragment : BaseFragment(), ScanSurfaceListener {
         super.onResume()
         getScanActivity().reInitOriginalImageFile()
         if (isLicenseSSN) {
-            scanSurfaceViewSSN.originalImageFile = getScanActivity().originalImageFile
+            bindSSN.scanSurfaceView.originalImageFile = getScanActivity().originalImageFile
         } else {
-            scanSurfaceView.originalImageFile = getScanActivity().originalImageFile
+            binding.scanSurfaceView.originalImageFile = getScanActivity().originalImageFile
         }
     }
 
     private fun initListeners() {
 
         if (isLicenseSSN) {
-            cameraCaptureButtonSSN.setOnClickListener {
+            bindSSN.cameraCaptureButton.setOnClickListener {
                 takePhoto()
             }
-            cancelButtonSSN.setOnClickListener {
+            bindSSN.cancelButton.setOnClickListener {
                 finishActivity()
             }
-            flashButtonSSN.setOnClickListener {
+            bindSSN.flashButton.setOnClickListener {
                 switchFlashState()
             }
-            galleryButtonSSN.setOnClickListener {
+            bindSSN.galleryButton.setOnClickListener {
                 checkForStoragePermissions()
             }
-            autoButtonSSN.setOnClickListener {
+            bindSSN.autoButton.setOnClickListener {
                 toggleAutoManualButton()
             }
         } else {
-            cameraCaptureButton.setOnClickListener {
+            binding.cameraCaptureButton.setOnClickListener {
                 takePhoto()
             }
-            cancelButton.setOnClickListener {
+            binding.cancelButton.setOnClickListener {
                 finishActivity()
             }
-            flashButton.setOnClickListener {
+            binding.flashButton.setOnClickListener {
                 switchFlashState()
             }
-            galleryButton.setOnClickListener {
+            binding.galleryButton.setOnClickListener {
                 checkForStoragePermissions()
             }
-            autoButton.setOnClickListener {
+            binding.autoButton.setOnClickListener {
                 toggleAutoManualButton()
             }
         }
@@ -198,18 +173,18 @@ internal class CameraScreenFragment : BaseFragment(), ScanSurfaceListener {
 
     private fun toggleAutoManualButton() {
         if (isLicenseSSN) {
-            scanSurfaceViewSSN.isAutoCaptureOn = !scanSurfaceViewSSN.isAutoCaptureOn
-            if (scanSurfaceViewSSN.isAutoCaptureOn) {
-                autoButtonSSN.text = getString(R.string.zdc_auto)
+            bindSSN.scanSurfaceView.isAutoCaptureOn = !bindSSN.scanSurfaceView.isAutoCaptureOn
+            if (bindSSN.scanSurfaceView.isAutoCaptureOn) {
+                bindSSN.autoButton.text = getString(R.string.zdc_auto)
             } else {
-                autoButtonSSN.text = getString(R.string.zdc_manual)
+                bindSSN.autoButton.text = getString(R.string.zdc_manual)
             }
         } else {
-            scanSurfaceView.isAutoCaptureOn = !scanSurfaceView.isAutoCaptureOn
-            if (scanSurfaceView.isAutoCaptureOn) {
-                autoButton.text = getString(R.string.zdc_auto)
+            binding.scanSurfaceView.isAutoCaptureOn = !binding.scanSurfaceView.isAutoCaptureOn
+            if (binding.scanSurfaceView.isAutoCaptureOn) {
+                binding.autoButton.text = getString(R.string.zdc_auto)
             } else {
-                autoButton.text = getString(R.string.zdc_manual)
+                binding.autoButton.text = getString(R.string.zdc_manual)
             }
         }
     }
@@ -256,17 +231,18 @@ internal class CameraScreenFragment : BaseFragment(), ScanSurfaceListener {
 
     private fun startCamera() {
         if (isLicenseSSN) {
-            scanSurfaceViewSSN.start()
+            bindSSN.scanSurfaceView.start()
         } else {
-            scanSurfaceView.start()
+            binding.scanSurfaceView.start()
         }
     }
 
     private fun takePhoto() {
+        isButtonClicked = true;
         if (isLicenseSSN) {
-            scanSurfaceViewSSN.takePicture()
+            bindSSN.scanSurfaceView.takePicture()
         } else {
-            scanSurfaceView.takePicture()
+            binding.scanSurfaceView.takePicture()
         }
     }
 
@@ -275,30 +251,32 @@ internal class CameraScreenFragment : BaseFragment(), ScanSurfaceListener {
     }
 
     private fun finishActivity() {
+        val intent = Intent()
+        getScanActivity().setResult(Activity.RESULT_FIRST_USER, intent)
         getScanActivity().finish()
     }
 
     private fun switchFlashState() {
         if (isLicenseSSN) {
-            scanSurfaceViewSSN.switchFlashState()
+            bindSSN.scanSurfaceView.switchFlashState()
         } else {
-            scanSurfaceView.switchFlashState()
+            binding.scanSurfaceView.switchFlashState()
         }
     }
 
     override fun showFlash() {
         if (isLicenseSSN) {
-            flashButtonSSN?.show()
+            bindSSN.flashButton?.show()
         } else {
-            flashButton?.show()
+            binding.flashButton?.show()
         }
     }
 
     override fun hideFlash() {
         if (isLicenseSSN) {
-            flashButtonSSN?.hide()
+            bindSSN.flashButton?.hide()
         } else {
-            flashButton?.hide()
+            binding.flashButton?.hide()
         }
     }
 
@@ -360,174 +338,87 @@ internal class CameraScreenFragment : BaseFragment(), ScanSurfaceListener {
     }
 
     private fun startCroppingProcess() {
-        if (isLicenseSSN) {
-            selectedImage = ImageUtils.getInstant().getCompressedBitmap(getScanActivity().originalImageFile.absolutePath)
+        if (isButtonClicked) {
+            if (isLicenseSSN) {
+                selectedImage = ImageUtils.getInstant().getCompressedBitmap(getScanActivity().originalImageFile.absolutePath)
 
-            getScanActivity().imageQuality = 30
-            getScanActivity().imageSize = 1500000
-            val w = selectedImage?.width!!
-            val h = selectedImage?.height!!
-            val croppedBitmap = cropBitmap(selectedImage!!, 0, h / 4, w, h / 2)
-            getScanActivity().croppedImage = croppedBitmap
-        } else {
-            val sourceBitmap = BitmapFactory.decodeFile(getScanActivity().originalImageFile.absolutePath)
-            selectedImage = determineImageRotation(getScanActivity().originalImageFile, sourceBitmap)
+                getScanActivity().imageQuality = 30
+                getScanActivity().imageSize = 1500000
+                val w = selectedImage?.width!!
+                val h = selectedImage?.height!!
+                val croppedBitmap = cropBitmap(selectedImage!!, 0, h / 4, w, h / 2)
+                getScanActivity().croppedImage = croppedBitmap
+            } else {
+                val sourceBitmap =
+                    BitmapFactory.decodeFile(getScanActivity().originalImageFile.absolutePath)
+                selectedImage =
+                    determineImageRotation(getScanActivity().originalImageFile, sourceBitmap)
 
-            getScanActivity().imageQuality = 100
-            getScanActivity().imageSize = 3000000
-            getScanActivity().croppedImage = selectedImage
-            //Log.d("TAGTAGTAGTAG", getScanActivity().imageQuality.toString())
+                getScanActivity().imageQuality = 100
+                getScanActivity().imageSize = 3000000
+                getScanActivity().croppedImage = selectedImage
+            }
+
+            finalProcess()
+            isButtonClicked = false;
+            return
         }
 
-        GlobalScope.launch(Dispatchers.IO) {
-            var croppedImageFile: File? = null
-            getScanActivity().croppedImage?.let {
-                croppedImageFile = File(
-                    getScanActivity().filesDir,
-                    "${InternalScanActivity.CROPPED_IMAGE_NAME}.${getScanActivity().imageType.extension()}"
-                )
-                saveBitmap(
-                    it,
-                    croppedImageFile!!,
-                    getScanActivity().imageType,
-                    getScanActivity().imageQuality
-                )
-            }
+        getScanActivity().imageQuality = 100
+        getScanActivity().imageSize = 5000000
 
-            /*var transformedImageFile: File? = null
-            getScanActivity().transformedImage?.let {
-                transformedImageFile = File(
-                    getScanActivity().filesDir,
-                    "${InternalScanActivity.TRANSFORMED_IMAGE_NAME}.${getScanActivity().imageType.extension()}"
-                )
-                saveBitmap(
-                    it,
-                    transformedImageFile!!,
-                    getScanActivity().imageType,
-                    getScanActivity().imageQuality
-                )
-            }*/
+        selectedImage = ImageUtils.getInstant().getCompressedBitmap(getScanActivity().originalImageFile.absolutePath)
 
-           /* getScanActivity().originalImageFile =
-                Compressor.compress(getScanActivity(), getScanActivity().originalImageFile) {
-                    quality(getScanActivity().imageQuality)
-                    if (getScanActivity().imageSize != InternalScanActivity.NOT_INITIALIZED) size(
-                        getScanActivity().imageSize
-                    )
-                    format(getScanActivity().imageType)
-                }*/
-
-            croppedImageFile = croppedImageFile?.let {
-                Compressor.compress(getScanActivity(), it) {
-                    quality(getScanActivity().imageQuality)
-                    if (getScanActivity().imageSize != InternalScanActivity.NOT_INITIALIZED) size(
-                        getScanActivity().imageSize
-                    )
-                    format(getScanActivity().imageType)
-                }
-            }
-
-            /*transformedImageFile = transformedImageFile?.let {
-                Compressor.compress(getScanActivity(), it) {
-                    quality(getScanActivity().imageQuality)
-                    if (getScanActivity().imageSize != InternalScanActivity.NOT_INITIALIZED) size(
-                        getScanActivity().imageSize
-                    )
-                    format(getScanActivity().imageType)
-                }
-            }*/
-
-            val scannerResults = ScannerResults(
-                getScanActivity().originalImageFile,
-                croppedImageFile,
-                null
-            )
-            getScanActivity().runOnUiThread {
-                scanSurfaceHideProgress()
-                getScanActivity().shouldCallOnClose = false
-                //getScanActivity().supportFragmentManager.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
-                getScanActivity().shouldCallOnClose = true
-                getScanActivity().onSuccess(scannerResults)
-                //Log.d("InternalScanAct", "ZDCcompress ends ${System.currentTimeMillis()}")
-            }
-        }
-
-        /*val image = InputImage.fromFilePath(
-            getScanActivity(),
-            Uri.fromFile(getScanActivity().originalImageFile)
-        )
         val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-        *//*val result = *//*recognizer.process(image)
-            .addOnSuccessListener { visionText ->
+        val image = InputImage.fromBitmap(selectedImage!!, 0)
+        recognizer.process(image).addOnSuccessListener { visionText ->
+            val resultText = visionText.text
+            if (resultText == "" || resultText.length < 10) {
+                scanSurfaceHideProgress()
 
-                val resultText = visionText.text
-
-                Log.d("resultTextresultText", resultText + "")
-
-                if (resultText == "" || resultText.length < 10) {
-                    scanSurfaceHideProgress()
-                    Log.e("NEW", DocumentScannerErrorModel.ErrorMessage.NOT_DOCUMENT.error)
-                    onError(DocumentScannerErrorModel(DocumentScannerErrorModel.ErrorMessage.NOT_DOCUMENT))
-                    Handler(Looper.getMainLooper()).post {
-                        getScanActivity().showCameraScreen()
-                    }
-                } else {
-                    val sourceBitmap =
-                        BitmapFactory.decodeFile(getScanActivity().originalImageFile.absolutePath)
-                    if (sourceBitmap != null) {
-                        selectedImage = determineImageRotation(
-                            getScanActivity().originalImageFile,
-                            sourceBitmap
-                        )
-                    } else {
-                        Log.e(
-                            "ImageCropFragment.TAG",
-                            DocumentScannerErrorModel.ErrorMessage.INVALID_IMAGE.error
-                        )
-                        onError(DocumentScannerErrorModel(DocumentScannerErrorModel.ErrorMessage.INVALID_IMAGE))
-                        Handler(Looper.getMainLooper()).post {
-                            getScanActivity().showCameraScreen()
-                        }
-                    }
-
+                onError(DocumentScannerErrorModel(DocumentScannerErrorModel.ErrorMessage.NOT_DOCUMENT))
+                Handler(Looper.getMainLooper()).post {
+                    getScanActivity().showCameraScreen()
+                }
+            } else {
+                binding.holderImageView.post {
                     initializeCropping()
                 }
             }
-            .addOnFailureListener { e ->
-                scanSurfaceHideProgress()
-                Log.d("MLKITRESULT", e.message.toString())
-            }*/
+        }.addOnFailureListener { e ->
+            scanSurfaceHideProgress()
+            Log.d("MLKITRESULT", e.message.toString())
+        }
     }
 
-    /*private fun initializeCropping() {
+    private fun initializeCropping() {
         if (selectedImage != null && selectedImage!!.width > 0 && selectedImage!!.height > 0) {
-            val scaledBitmap: Bitmap =
-                selectedImage!!.scaledBitmap(holderImageCrop.width, holderImageCrop.height)
-            imagePreview.setImageBitmap(scaledBitmap)
-            val tempBitmap = (imagePreview.drawable as BitmapDrawable).bitmap
+
+            val scaledBitmap: Bitmap = selectedImage!!.scaledBitmap(binding.holderImageCrop.width, binding.holderImageCrop.height)
+            binding.imagePreview.setImageBitmap(scaledBitmap)
+            val tempBitmap = (binding.imagePreview.drawable as BitmapDrawable).bitmap
             val pointFs = getEdgePoints(tempBitmap)
             Log.d("ImageCropFragment.TAG", "ZDCgetEdgePoints ends ${System.currentTimeMillis()}")
-            polygonView.setPoints(pointFs)
-            polygonView.visibility = View.VISIBLE
+            binding.polygonView.setPoints(pointFs)
+            binding.polygonView.visibility = View.VISIBLE
             val padding = resources.getDimension(R.dimen.zdc_polygon_dimens).toInt()
-            val layoutParams =
-                FrameLayout.LayoutParams(tempBitmap.width + padding, tempBitmap.height + padding)
+            val layoutParams = FrameLayout.LayoutParams(tempBitmap.width + padding, tempBitmap.height + padding)
             layoutParams.gravity = Gravity.CENTER
-            polygonView.layoutParams = layoutParams
+            binding.polygonView.layoutParams = layoutParams
 
-            Handler().postDelayed({
+            Handler(Looper.getMainLooper()).postDelayed({
                 getCroppedImage()
-            }, 200)
+            }, 500)
         }
-    }*/
+    }
 
     private fun getEdgePoints(tempBitmap: Bitmap): Map<Int, PointF> {
         Log.d("ImageCropFragment.TAG", "ZDCgetEdgePoints Starts ${System.currentTimeMillis()}")
         val pointFs: List<PointF> = nativeClass.getContourEdgePoints(tempBitmap)
-        return polygonView.getOrderedValidEdgePoints(tempBitmap, pointFs)
+        return binding.polygonView.getOrderedValidEdgePoints(tempBitmap, pointFs)
     }
 
-    fun cropBitmap(
+    private fun cropBitmap(
         originalBitmap: Bitmap,
         startX: Int,
         startY: Int,
@@ -552,127 +443,67 @@ internal class CameraScreenFragment : BaseFragment(), ScanSurfaceListener {
     }
 
 
-    /* private fun getCroppedImage() {
-         if (selectedImage != null) {
-             try {
-                 Log.d(
-                     "ImageCropFragment.TAG",
-                     "ZDCgetCroppedImage starts ${System.currentTimeMillis()}"
-                 )
-                 val points: Map<Int, PointF> = polygonView.getPoints()
-                 val xRatio: Float = selectedImage!!.width.toFloat() / imagePreview.width
-                 val yRatio: Float = selectedImage!!.height.toFloat() / imagePreview.height
-                 val pointPadding =
-                     requireContext().resources.getDimension(R.dimen.zdc_point_padding).toInt()
-                 val x1: Float = (points.getValue(0).x + pointPadding) * xRatio
-                 val x2: Float = (points.getValue(1).x + pointPadding) * xRatio
-                 val x3: Float = (points.getValue(2).x + pointPadding) * xRatio
-                 val x4: Float = (points.getValue(3).x + pointPadding) * xRatio
-                 val y1: Float = (points.getValue(0).y + pointPadding) * yRatio
-                 val y2: Float = (points.getValue(1).y + pointPadding) * yRatio
-                 val y3: Float = (points.getValue(2).y + pointPadding) * yRatio
-                 val y4: Float = (points.getValue(3).y + pointPadding) * yRatio
-                 getScanActivity().croppedImage =
-                     nativeClass.getScannedBitmap(selectedImage!!, x1, y1, x2, y2, x3, y3, x4, y4)
-                 Log.d(
-                     "ImageCropFragment.TAG",
-                     "ZDCgetCroppedImage ends ${System.currentTimeMillis()}"
-                 )
-             } catch (e: java.lang.Exception) {
-                 Log.e(
-                     "ImageCropFragment.TAG",
-                     DocumentScannerErrorModel.ErrorMessage.CROPPING_FAILED.error,
-                     e
-                 )
-                 onError(
-                     DocumentScannerErrorModel(
-                         DocumentScannerErrorModel.ErrorMessage.CROPPING_FAILED,
-                         e
-                     )
-                 )
-             }
-         } else {
-             Log.e(
-                 "ImageCropFragment.TAG",
-                 DocumentScannerErrorModel.ErrorMessage.INVALID_IMAGE.error
-             )
-             onError(DocumentScannerErrorModel(DocumentScannerErrorModel.ErrorMessage.INVALID_IMAGE))
-         }
+    private fun getCroppedImage() {
+        if (selectedImage != null) {
+            try {
+                Log.d("ImageCropFragment.TAG", "ZDCgetCroppedImage starts ${System.currentTimeMillis()}")
+                val points: Map<Int, PointF> = binding.polygonView.getPoints()
+                val xRatio: Float = selectedImage!!.width.toFloat() / binding.imagePreview.width
+                val yRatio: Float = selectedImage!!.height.toFloat() / binding.imagePreview.height
+                val pointPadding = requireContext().resources.getDimension(R.dimen.zdc_point_padding).toInt()
+                val x1: Float = (points.getValue(0).x + pointPadding) * xRatio
+                val x2: Float = (points.getValue(1).x + pointPadding) * xRatio
+                val x3: Float = (points.getValue(2).x + pointPadding) * xRatio
+                val x4: Float = (points.getValue(3).x + pointPadding) * xRatio
+                val y1: Float = (points.getValue(0).y + pointPadding) * yRatio
+                val y2: Float = (points.getValue(1).y + pointPadding) * yRatio
+                val y3: Float = (points.getValue(2).y + pointPadding) * yRatio
+                val y4: Float = (points.getValue(3).y + pointPadding) * yRatio
+                getScanActivity().croppedImage = nativeClass.getScannedBitmap(selectedImage!!, x1, y1, x2, y2, x3, y3, x4, y4)
 
-         scanSurfaceHideProgress()
+                finalProcess()
+                Log.d("ImageCropFragment.TAG", "ZDCgetCroppedImage ends ${System.currentTimeMillis()}")
+            } catch (e: java.lang.Exception) {
+                Log.e("ImageCropFragment.TAG", DocumentScannerErrorModel.ErrorMessage.CROPPING_FAILED.error, e)
+                onError(DocumentScannerErrorModel(DocumentScannerErrorModel.ErrorMessage.CROPPING_FAILED, e))
+            }
+        } else {
+            Log.e("ImageCropFragment.TAG", DocumentScannerErrorModel.ErrorMessage.INVALID_IMAGE.error)
+            onError(DocumentScannerErrorModel(DocumentScannerErrorModel.ErrorMessage.INVALID_IMAGE))
+        }
 
-         GlobalScope.launch(Dispatchers.IO) {
-             var croppedImageFile: File? = null
-             getScanActivity().croppedImage?.let {
-                 croppedImageFile = File(
-                     getScanActivity().filesDir,
-                     "${InternalScanActivity.CROPPED_IMAGE_NAME}.${getScanActivity().imageType.extension()}"
-                 )
-                 saveBitmap(
-                     it,
-                     croppedImageFile!!,
-                     getScanActivity().imageType,
-                     getScanActivity().imageQuality
-                 )
-             }
+        scanSurfaceHideProgress()
+    }
 
-             var transformedImageFile: File? = null
-             getScanActivity().transformedImage?.let {
-                 transformedImageFile = File(
-                     getScanActivity().filesDir,
-                     "${InternalScanActivity.TRANSFORMED_IMAGE_NAME}.${getScanActivity().imageType.extension()}"
-                 )
-                 saveBitmap(
-                     it,
-                     transformedImageFile!!,
-                     getScanActivity().imageType,
-                     getScanActivity().imageQuality
-                 )
-             }
+    private fun finalProcess() {
 
-             getScanActivity().originalImageFile =
-                 Compressor.compress(getScanActivity(), getScanActivity().originalImageFile) {
-                     quality(getScanActivity().imageQuality)
-                     if (getScanActivity().imageSize != InternalScanActivity.NOT_INITIALIZED) size(
-                         getScanActivity().imageSize
-                     )
-                     format(getScanActivity().imageType)
-                 }
+        GlobalScope.launch(Dispatchers.IO) {
+            var croppedImageFile: File? = null
+            getScanActivity().croppedImage?.let {
+                croppedImageFile = File(
+                    getScanActivity().filesDir,
+                    "${InternalScanActivity.CROPPED_IMAGE_NAME}.${getScanActivity().imageType.extension()}"
+                )
+                saveBitmap(
+                    it,
+                    croppedImageFile!!,
+                    getScanActivity().imageType,
+                    getScanActivity().imageQuality
+                )
+            }
 
-             croppedImageFile = croppedImageFile?.let {
-                 Compressor.compress(getScanActivity(), it) {
-                     quality(getScanActivity().imageQuality)
-                     if (getScanActivity().imageSize != InternalScanActivity.NOT_INITIALIZED) size(
-                         getScanActivity().imageSize
-                     )
-                     format(getScanActivity().imageType)
-                 }
-             }
-
-             transformedImageFile = transformedImageFile?.let {
-                 Compressor.compress(getScanActivity(), it) {
-                     quality(getScanActivity().imageQuality)
-                     if (getScanActivity().imageSize != InternalScanActivity.NOT_INITIALIZED) size(
-                         getScanActivity().imageSize
-                     )
-                     format(getScanActivity().imageType)
-                 }
-             }
-
-             val scannerResults = ScannerResults(
-                 getScanActivity().originalImageFile,
-                 croppedImageFile,
-                 transformedImageFile
-             )
-             getScanActivity().runOnUiThread {
-                 getScanActivity().shouldCallOnClose = false
-                 //getScanActivity().supportFragmentManager.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
-                 getScanActivity().shouldCallOnClose = true
-                 getScanActivity().onSuccess(scannerResults)
-                 Log.d("InternalScanAct", "ZDCcompress ends ${System.currentTimeMillis()}")
-             }
-         }
-     }*/
+            val scannerResults = ScannerResults(
+                getScanActivity().originalImageFile,
+                croppedImageFile,
+                null, selectedImage?.height, selectedImage?.width)
+            getScanActivity().runOnUiThread {
+                scanSurfaceHideProgress()
+                getScanActivity().shouldCallOnClose = false
+                getScanActivity().shouldCallOnClose = true
+                getScanActivity().onSuccess(scannerResults)
+            }
+        }
+    }
 
     override fun scanSurfaceShowProgress() {
         showProgressBar()
@@ -690,21 +521,17 @@ internal class CameraScreenFragment : BaseFragment(), ScanSurfaceListener {
 
     override fun showFlashModeOn() {
         if (isLicenseSSN) {
-            flashButtonSSN.setImageResource(R.drawable.zdc_flash_on)
+            bindSSN.flashButton.setImageResource(R.drawable.zdc_flash_on)
         } else {
-            flashButton.setImageResource(R.drawable.zdc_flash_on)
+            binding.flashButton.setImageResource(R.drawable.zdc_flash_on)
         }
     }
 
     override fun showFlashModeOff() {
         if (isLicenseSSN) {
-            flashButtonSSN.setImageResource(R.drawable.zdc_flash_off)
+            bindSSN.flashButton.setImageResource(R.drawable.zdc_flash_off)
         } else {
-            flashButton.setImageResource(R.drawable.zdc_flash_off)
+            binding.flashButton.setImageResource(R.drawable.zdc_flash_off)
         }
-    }
-
-    fun convertDpToPixel(dp: Float, context: Context): Float {
-        return dp * (context.resources.displayMetrics.densityDpi.toFloat() / DisplayMetrics.DENSITY_DEFAULT)
     }
 }

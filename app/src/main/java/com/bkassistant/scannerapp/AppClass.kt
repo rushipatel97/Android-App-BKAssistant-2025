@@ -1,6 +1,5 @@
 package com.bkassistant.scannerapp
 
-import android.content.Context
 import android.content.SharedPreferences
 
 class AppClass {
@@ -14,7 +13,4 @@ class AppClass {
             sharedPreferences?.edit()?.putBoolean("poupup", position)?.apply()
         }
     }
-
-
-
 }

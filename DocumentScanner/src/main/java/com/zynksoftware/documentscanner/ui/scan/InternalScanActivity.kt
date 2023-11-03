@@ -65,6 +65,8 @@ abstract class InternalScanActivity : AppCompatActivity() {
         internal const val TRANSFORMED_IMAGE_NAME = "transformed"
         internal const val NOT_INITIALIZED = -1L
         internal var isLicenseSSN = false
+        internal var isImageDetected = false
+        internal var isButtonClicked = false
     }
 
     internal lateinit var originalImageFile: File
@@ -74,7 +76,6 @@ abstract class InternalScanActivity : AppCompatActivity() {
      var imageSize: Long = NOT_INITIALIZED
     lateinit var imageType: Bitmap.CompressFormat
     internal var shouldCallOnClose = true
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -143,14 +144,6 @@ abstract class InternalScanActivity : AppCompatActivity() {
                 quality(imageQuality)
                 if (imageSize != NOT_INITIALIZED) size(imageSize)
                 format(imageType)
-            }
-
-            croppedImageFile = croppedImageFile?.let {
-                Compressor.compress(this@InternalScanActivity, it) {
-                    quality(imageQuality)
-                    if (imageSize != NOT_INITIALIZED) size(imageSize)
-                    format(imageType)
-                }
             }
 
             transformedImageFile = transformedImageFile?.let {

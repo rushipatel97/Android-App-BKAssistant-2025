@@ -9,7 +9,6 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bkassistant.scannerapp.R
 import com.github.barteksc.pdfviewer.PDFView
-import kotlinx.android.synthetic.main.vehcile_information_item.view.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

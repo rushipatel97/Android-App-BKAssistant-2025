@@ -34,6 +34,18 @@ internal class ImageDetectionProperties(
         private const val SMALLEST_ANGLE_COS = 0.172 //80 degrees
     }
 
+    fun isNotValidImage3(approx: MatOfPoint2f): Boolean {
+        return isAngleNotCorrect(approx)
+    }
+
+    fun isNotValidImage2(approx: MatOfPoint2f): Boolean {
+        return isDetectedAreaBelowLimits()
+    }
+
+    fun isNotValidImage1(approx: MatOfPoint2f): Boolean {
+        return false
+    }
+
     fun isNotValidImage(approx: MatOfPoint2f): Boolean {
         return isEdgeTouching || isAngleNotCorrect(approx) || isDetectedAreaBelowLimits()
     }
@@ -55,7 +67,7 @@ internal class ImageDetectionProperties(
         return maxCosine >= SMALLEST_ANGLE_COS
     }
 
-    private val isEdgeTouching: Boolean
+    public val isEdgeTouching: Boolean
         get() = isTopEdgeTouching || isBottomEdgeTouching || isLeftEdgeTouching || isRightEdgeTouching
 
     private val isBottomEdgeTouching: Boolean
@@ -70,7 +82,7 @@ internal class ImageDetectionProperties(
     private val isLeftEdgeTouching: Boolean
         get() = topLeftPoint.y <= 10 || bottomLeftPoint.y <= 10
 
-    private fun isDetectedAreaBelowLimits(): Boolean {
+    public fun isDetectedAreaBelowLimits(): Boolean {
         return !(previewWidth / previewHeight >= 1 &&
                 resultWidth.toDouble() / resultHeight.toDouble() >= 0.9 &&
                 resultHeight.toDouble() >= 0.70 * previewHeight ||

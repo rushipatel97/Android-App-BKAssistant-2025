@@ -4,7 +4,11 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Point
-import android.os.*
+import android.os.Build
+import android.os.Bundle
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewParent
@@ -108,27 +112,27 @@ abstract class BaseFragment : Fragment() {
     }
 
     open fun checkPermission(packageContext: Context): Boolean {
-        val SD_CARD =
-            ContextCompat.checkSelfPermission(
-                packageContext,
-                Manifest.permission.WRITE_EXTERNAL_STORAGE
-            )
-        val READ_CARD =
-            ContextCompat.checkSelfPermission(
-                packageContext,
-                Manifest.permission.READ_EXTERNAL_STORAGE
-            )
+        val SD_CARD = ContextCompat.checkSelfPermission(packageContext, Manifest.permission.WRITE_EXTERNAL_STORAGE)
+        val READ_CARD = ContextCompat.checkSelfPermission(packageContext, Manifest.permission.READ_EXTERNAL_STORAGE)
         val CAMERA = ContextCompat.checkSelfPermission(packageContext, Manifest.permission.CAMERA)
 
         val listPermissionsNeeded: MutableList<String> = ArrayList()
         if (CAMERA != PackageManager.PERMISSION_GRANTED) {
             listPermissionsNeeded.add(Manifest.permission.CAMERA)
         }
-        if (READ_CARD != PackageManager.PERMISSION_GRANTED) {
-            listPermissionsNeeded.add(Manifest.permission.READ_EXTERNAL_STORAGE)
-        }
-        if (SD_CARD != PackageManager.PERMISSION_GRANTED) {
-            listPermissionsNeeded.add(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val readImages = ContextCompat.checkSelfPermission(packageContext, Manifest.permission.READ_MEDIA_IMAGES)
+            if (readImages != PackageManager.PERMISSION_GRANTED) {
+                listPermissionsNeeded.add(Manifest.permission.READ_MEDIA_IMAGES)
+            }
+        } else {
+            if (READ_CARD != PackageManager.PERMISSION_GRANTED) {
+                listPermissionsNeeded.add(Manifest.permission.READ_EXTERNAL_STORAGE)
+            }
+            if (SD_CARD != PackageManager.PERMISSION_GRANTED) {
+                listPermissionsNeeded.add(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            }
         }
 
         return listPermissionsNeeded.isEmpty()

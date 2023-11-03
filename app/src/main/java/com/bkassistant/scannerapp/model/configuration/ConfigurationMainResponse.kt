@@ -67,4 +67,12 @@ class ConfigurationMainResponse {
     @SerializedName("client_id")
     @Expose
     var client_id: Int = 0
+
+    @SerializedName("forogot_password_page")
+    @Expose
+    var forogot_password_page: String = ""
+
+    @SerializedName("drop_box_link")
+    @Expose
+    var drop_box_link: String = ""
 }

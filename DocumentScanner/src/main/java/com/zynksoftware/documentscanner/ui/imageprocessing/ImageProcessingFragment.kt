@@ -1,23 +1,3 @@
-/**
-Copyright 2020 ZynkSoftware SRL
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
-associated documentation files (the "Software"), to deal in the Software without restriction,
-including without limitation the rights to use, copy, modify, merge, publish, distribute,
-sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or
-substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
-INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
-NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
-DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
- */
-
-
 package com.zynksoftware.documentscanner.ui.imageprocessing
 
 import android.graphics.Bitmap
@@ -31,15 +11,10 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.zynksoftware.documentscanner.R
 import com.zynksoftware.documentscanner.common.extensions.rotateBitmap
+import com.zynksoftware.documentscanner.databinding.FragmentImageProcessingBinding
 import com.zynksoftware.documentscanner.ui.base.BaseFragment
 import com.zynksoftware.documentscanner.ui.scan.InternalScanActivity
-import kotlinx.android.synthetic.main.fragment_image_crop.confirmButton
-import kotlinx.android.synthetic.main.fragment_image_processing.closeButton
-import kotlinx.android.synthetic.main.fragment_image_processing.imagePreview
-import kotlinx.android.synthetic.main.fragment_image_processing.magicButton
-import kotlinx.android.synthetic.main.fragment_image_processing.rotateButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
@@ -56,34 +31,38 @@ internal class ImageProcessingFragment : BaseFragment() {
     }
 
     private var isInverted = false
+    private lateinit var binding : FragmentImageProcessingBinding
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
-        return inflater.inflate(R.layout.fragment_image_processing, container, false)
+
+        binding = FragmentImageProcessingBinding.inflate(inflater)
+        //return inflater.inflate(R.layout.fragment_image_processing, container, false)
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        imagePreview.setImageBitmap(getScanActivity().croppedImage)
+        binding.imagePreview.setImageBitmap(getScanActivity().croppedImage)
 
         initListeners()
     }
 
     private fun initListeners() {
-        closeButton.setOnClickListener {
+        binding.closeButton.setOnClickListener {
             closeFragment()
         }
-        confirmButton.setOnClickListener {
+        binding.confirmButton.setOnClickListener {
             selectFinalScannerResults()
         }
-        magicButton.setOnClickListener {
+        binding.magicButton.setOnClickListener {
             applyGrayScaleFilter()
         }
-        rotateButton.setOnClickListener {
+        binding.rotateButton.setOnClickListener {
             rotateImage()
         }
         Handler().postDelayed({
-            confirmButton.performClick()
+            binding.confirmButton.performClick()
         }, 200)
     }
 
@@ -104,9 +83,9 @@ internal class ImageProcessingFragment : BaseFragment() {
                 getScanActivity().runOnUiThread {
                     hideProgressBar()
                     if (isInverted) {
-                        imagePreview?.setImageBitmap(getScanActivity().transformedImage)
+                        binding.imagePreview?.setImageBitmap(getScanActivity().transformedImage)
                     } else {
-                        imagePreview?.setImageBitmap(getScanActivity().croppedImage)
+                        binding.imagePreview?.setImageBitmap(getScanActivity().croppedImage)
                     }
                 }
             }
@@ -134,12 +113,12 @@ internal class ImageProcessingFragment : BaseFragment() {
                     getScanActivity().transformedImage = bmpMonochrome.copy(bmpMonochrome.config, true)
                     getScanActivity().runOnUiThread {
                         hideProgressBar()
-                        imagePreview.setImageBitmap(getScanActivity().transformedImage)
+                        binding.imagePreview.setImageBitmap(getScanActivity().transformedImage)
                     }
                 } else {
                     getScanActivity().runOnUiThread {
                         hideProgressBar()
-                        imagePreview.setImageBitmap(getScanActivity().croppedImage)
+                        binding.imagePreview.setImageBitmap(getScanActivity().croppedImage)
                     }
                 }
                 isInverted = !isInverted

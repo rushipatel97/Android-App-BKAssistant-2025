@@ -9,7 +9,6 @@ import com.bkassistant.scannerapp.databinding.ItemDocumentsListBinding
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
 import com.bkassistant.scannerapp.utils.ConstantUtils
 
-
 /**
  * Created by Maroof Ahmed Siddique
  * maroofahmedsiddique@gmail.com
@@ -28,7 +27,8 @@ class DocumentsListAdapter(
     }
 
     override fun onBindViewHolder(holder: DocumentsListViewHolder, position: Int) {
-        if (documentsLists[position].type!!.contains(ConstantUtils.Co_Debtor_Pay_Stubs)) {
+        if (documentsLists[position].type!!.contains(ConstantUtils.Co_Debtor_Pay_Stubs) ||
+            documentsLists[position].type!!.contains(ConstantUtils.Co_Debtor_Bank_Assistance)) {
             for (dl in documentsLists) {
                 if (dl.type!!.contains("Mortgage_Statement")) {
                     documentsLists[position].tutorialVideo!!.en = dl.tutorialVideo!!.en
@@ -36,7 +36,8 @@ class DocumentsListAdapter(
                     break
                 }
             }
-        } else if (documentsLists[position].type!!.contains(ConstantUtils.Debtor_Pay_Stubs)) {
+        } else if (documentsLists[position].type!!.contains(ConstantUtils.Debtor_Pay_Stubs) ||
+            documentsLists[position].type!!.contains(ConstantUtils.Debtor_Bank_Assistance)) {
             for (dl in documentsLists) {
                 if (dl.type!!.contains("Auto_Loan")) {
                     documentsLists[position].tutorialVideo!!.en = dl.tutorialVideo!!.en

@@ -117,6 +117,30 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
         fragmentDocumentBinding.llStepBystepVideo.setOnClickListener {
             dialog()
         }
+
+
+        /*if (SharedData.getObject<ConfigurationMainResponse>(Configuration_Object)?.drop_box_link != null &&
+            !SharedData.getObject<ConfigurationMainResponse>(Configuration_Object)?.drop_box_link.equals(
+                ""
+            )
+        ) {
+            fragmentDocumentBinding.dropBox.visibility = View.VISIBLE
+        } else {
+            fragmentDocumentBinding.dropBox.visibility = View.GONE
+        }*/
+
+        fragmentDocumentBinding.dropBox.visibility = View.GONE
+        fragmentDocumentBinding.dropBox.setOnClickListener {
+            if (SharedData.getObject<ConfigurationMainResponse>(Configuration_Object)?.drop_box_link != null &&
+                !SharedData.getObject<ConfigurationMainResponse>(Configuration_Object)?.drop_box_link.equals(
+                    "")) {
+                val intent = Intent(activity, WebviewActivity::class.java)
+                intent.putExtra("title", "Dropbox")
+                intent.putExtra("url", SharedData.getObject<ConfigurationMainResponse>(Configuration_Object)?.drop_box_link)
+                startActivity(intent)
+            }
+        }
+
         fragmentDocumentBinding.tvDocument.setOnClickListener {
             //   docList?.let { it1 -> dialogUploadDocument(it1) }
             val bottomSheetFragment = docList?.let { it1 ->
@@ -264,15 +288,12 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
                     intent.putExtra("documentsListItem", documentsListItem)
                     startActivity(intent)
                 }
-
                 else -> {
-
                     val intent = Intent(requireActivity(), GetDocumentsActivity::class.java)
                     intent.putExtra("documentsListItem", documentsListItem)
                     intent.putExtra("autoLoan_documents_temp_list", autoLoan_documents_temp_list)
                     startActivity(intent)
                 }
-
             }
         }
     }
@@ -294,24 +315,21 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
         if (granted) {
             openNextActivity()
         } else {
-            if (ActivityCompat.shouldShowRequestPermissionRationale(
-                    requireActivity(),
-                    Manifest.permission.CAMERA
-                )
-                || ActivityCompat.shouldShowRequestPermissionRationale(
-                    requireActivity(),
-                    Manifest.permission.READ_EXTERNAL_STORAGE
-                ) || ActivityCompat.shouldShowRequestPermissionRationale(
-                    requireActivity(),
-                    Manifest.permission.WRITE_EXTERNAL_STORAGE
-                ) || ActivityCompat.shouldShowRequestPermissionRationale(
-                    requireActivity(),
-                    Manifest.permission.READ_MEDIA_IMAGES
-                )
-            ) {
-                showDialogCamera(resources.getString(R.string.some_req_permissions))
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                if (ActivityCompat.shouldShowRequestPermissionRationale(activity!!, Manifest.permission.CAMERA) ||
+                    ActivityCompat.shouldShowRequestPermissionRationale(activity!!, Manifest.permission.READ_MEDIA_IMAGES)) {
+                    showDialogCamera(resources.getString(R.string.some_req_permissions))
+                } else {
+                    explainPermission(resources.getString(R.string.open_settings))
+                }
             } else {
-                explainPermission(resources.getString(R.string.open_settings))
+                if (ActivityCompat.shouldShowRequestPermissionRationale(activity!!, Manifest.permission.CAMERA) ||
+                    ActivityCompat.shouldShowRequestPermissionRationale(activity!!, Manifest.permission.READ_EXTERNAL_STORAGE) ||
+                    ActivityCompat.shouldShowRequestPermissionRationale(activity!!, Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+                    showDialogCamera(resources.getString(R.string.some_req_permissions))
+                } else {
+                    explainPermission(resources.getString(R.string.open_settings))
+                }
             }
         }
     }
@@ -487,16 +505,23 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
     }
 
     fun dialog() {
-        val dialog = activity?.let { Dialog(it) }
-        dialog?.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog?.setCancelable(false)
-        dialog?.setContentView(R.layout.youtube_dilog)
-        dialog?.getWindow()?.setGravity(Gravity.TOP);
-        val webView = dialog?.findViewById<WebView>(R.id.webview_tutorial)
-        val img_cancel = dialog?.findViewById<ImageView>(R.id.img_cancel)
-        img_cancel?.setOnClickListener {
-            dialog?.cancel()
+
+        if ((activity == null) || (activity?.isDestroyed == true)) {
+            return
         }
+
+        val dialog = Dialog(activity!!)
+
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(false)
+        dialog.setContentView(R.layout.youtube_dilog)
+        dialog.window?.setGravity(Gravity.TOP);
+        val webView = dialog.findViewById<WebView>(R.id.webview_tutorial)
+        val img_cancel = dialog.findViewById<ImageView>(R.id.img_cancel)
+        img_cancel?.setOnClickListener {
+            dialog.cancel()
+        }
+
         val webSettings = webView?.settings
         webSettings?.javaScriptEnabled = true
         webView?.settings?.layoutAlgorithm = WebSettings.LayoutAlgorithm.SINGLE_COLUMN
@@ -506,7 +531,7 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
         if (documentVideo?.en != null) {
             webView?.loadUrl(documentVideo?.en!!)
         }
-        val segment = dialog?.findViewById<SegmentedButtonGroup>(R.id.segment_group_medicine)
+        val segment = dialog.findViewById<SegmentedButtonGroup>(R.id.segment_group_medicine)
 
         segment?.setOnPositionChangedListener {
             val webSettings = webView?.settings
@@ -525,8 +550,8 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
                 }
             }
         }
-        dialog?.setCancelable(true)
-        dialog?.show()
+        dialog.setCancelable(true)
+        dialog.show()
 
     }
     /*fun dialogUploadDocument(docList: MutableList<DocListItem>) {

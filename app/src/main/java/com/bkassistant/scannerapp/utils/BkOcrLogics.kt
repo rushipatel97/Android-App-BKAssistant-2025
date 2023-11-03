@@ -4,19 +4,19 @@ import android.content.Context
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.util.Log
-import androidx.compose.ui.text.toLowerCase
 import com.bkassistant.scannerapp.documents.adddocument.AddDLPhotoActivity
 import com.bkassistant.scannerapp.documents.adddocument.AddDocumentPhotoActivity
 import com.bkassistant.scannerapp.model.OCRRectValueResponse
 import com.bkassistant.scannerapp.model.OCRResponse
-import com.google.android.youtube.player.internal.s
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.Text
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import java.io.File
+import java.text.ParseException
 import java.text.SimpleDateFormat
-import java.util.*
+import java.util.Date
+import java.util.Locale
 import java.util.regex.Matcher
 import java.util.regex.Pattern
 
@@ -120,7 +120,8 @@ class BkOcrLogics {
         } else {
             if (string.contains("SERVICING".toLowerCase()) || string.contains("fayserv")
                 || string.contains("fay se") || string.contains("fayse") || string.contains("FSERVICING".toLowerCase()) ||
-                string.contains("www.feyse")){
+                string.contains("www.feyse")
+            ) {
                 serviceName = "Fay Servicing"
                 return DocumentType.fayServicingMortgage
             }
@@ -242,13 +243,17 @@ class BkOcrLogics {
             DocumentType.wellsFargoMortgage, DocumentType.flagStarBankMortgage, DocumentType.freedomMortgage, DocumentType.bayViewMortgage, DocumentType.loanDepotMortgage,
             DocumentType.usBankMortgage, DocumentType.carringtonMortgage, DocumentType.specializedLoanServicing
             -> dateFormat = "MM/dd/yy"
+
             DocumentType.pennyMacMortgage
             -> dateFormat = "MMMM dd, yyyy"
+
             DocumentType.newRezMortgage, DocumentType.fayServicingMortgage, DocumentType.chaseMortgage, DocumentType.mrCooperMortgage, DocumentType.spsMortgage,
             DocumentType.shellPointMortgage, DocumentType.rushMoreMortgage, DocumentType.twentyFirstCentMortgage, DocumentType.seleneFinanceMortgage
             -> dateFormat = "MM/dd/yyyy"
+
             DocumentType.gregoryFundingMortgage, DocumentType.roundPointMortgage, DocumentType.none
             -> dateFormat = ""
+
             else -> { // Note the block
                 dateFormat = ""
             }
@@ -287,7 +292,8 @@ class BkOcrLogics {
                     val nineMatcher = Pattern.compile(nineNumbersRegex).matcher(newText)
 
                     if (dashMatcher.find()) {
-                        resultSSN = textElement.text.substring(dashMatcher.start(), dashMatcher.end())
+                        resultSSN =
+                            textElement.text.substring(dashMatcher.start(), dashMatcher.end())
                         ocrResponse.ssn = resultSSN
                         return ocrResponse
                     } else if (spaceMatcher.find()) {
@@ -560,6 +566,7 @@ class BkOcrLogics {
                         "$$subString"
                     }
                 }
+
                 DocumentType.pennyMacMortgage, DocumentType.fayServicingMortgage, DocumentType.specializedLoanServicing, DocumentType.roundPointMortgage
                 -> {
                     val splittedSubStrings = subString.split(" ")
@@ -574,6 +581,7 @@ class BkOcrLogics {
                         "$$subString"
                     }
                 }
+
                 DocumentType.carringtonMortgage -> {
                     val splittedSubStrings = subString.split(" ")
 
@@ -590,6 +598,7 @@ class BkOcrLogics {
                         "$$subString"
                     }
                 }
+
                 DocumentType.shellPointMortgage -> {
                     val splittedSubStrings = subString.split(" ")
 
@@ -606,6 +615,7 @@ class BkOcrLogics {
                         "$$subString"
                     }
                 }
+
                 else -> return "$$subString"
             }
         } else {
@@ -1869,15 +1879,19 @@ class BkOcrLogics {
             AutoLoanDocumentType.globalLendingAutoLoan, AutoLoanDocumentType.cpsAutoLoan, AutoLoanDocumentType.santanderConsumerUSAutoLoan -> {
                 patternText = "^[0-9]{10}$"
             }
+
             AutoLoanDocumentType.capitalOneAutoLoan -> {
                 patternText = "^[0-9]{13}$"
             }
+
             AutoLoanDocumentType.toyotaFinanceAutoLoan -> {
                 patternText = "^[0-9]+[0-9]{7}$"
             }
+
             AutoLoanDocumentType.mrCooperAutoLoan -> {
                 patternText = "[0-9]{10}"
             }
+
             else -> {
                 patternText = ""
             }
@@ -1903,8 +1917,10 @@ class BkOcrLogics {
         when (documentType) {
             AutoLoanDocumentType.globalLendingAutoLoan
             -> dateFormat = "MMMM dd, yyyy"
+
             AutoLoanDocumentType.capitalOneAutoLoan, AutoLoanDocumentType.toyotaFinanceAutoLoan, AutoLoanDocumentType.cpsAutoLoan, AutoLoanDocumentType.santanderConsumerUSAutoLoan, AutoLoanDocumentType.mrCooperAutoLoan
             -> dateFormat = "MM/dd/yyyy"
+
             else -> {
                 dateFormat = ""
             }
@@ -3070,14 +3086,20 @@ class BkOcrLogics {
                                 val dobRegexMatcher = Pattern.compile(dobRegex).matcher(split)
 
                                 if (dobRegexMatcher.find()) {
-                                    val subStrings = split.substring(dobRegexMatcher.start(), dobRegexMatcher.end())
+                                    val subStrings = split.substring(
+                                        dobRegexMatcher.start(),
+                                        dobRegexMatcher.end()
+                                    )
                                     /*if (val candidate = currentObservation.topCandidates(1).first) {
                                         val stringRange = subString.startIndex ..< subString.endIndex
                                         val boxObservation = try ? candidate.boundingBox(stringRange)
                                         val boundingBox = boxObservation?.boundingBox ?? .zero*/
                                     ////val boundingBox  = boundingBoxFromText(resultText, subString)
                                     val response =
-                                        OCRRectValueResponse(textElement.boundingBox!!, (subStrings))
+                                        OCRRectValueResponse(
+                                            textElement.boundingBox!!,
+                                            (subStrings)
+                                        )
                                     dateRectResponseArray.add(response)
                                     //}
                                 }
@@ -3157,25 +3179,54 @@ class BkOcrLogics {
     private fun getDates(array: ArrayList<OCRRectValueResponse>): ArrayList<String> {
         var dob = ""
         var expiryDate = ""
-        val ySortedArray = array
+        /*val ySortedArray = array
         ySortedArray.sortBy { it.boundingRect.top > it.boundingRect.top }
         if (ySortedArray.size > 1) {
             dob = ySortedArray[1].text
         }
 
-        /*val arrayGroupOne: ArrayList<OCRRectValueResponse> = ArrayList()
-
-        for (item in ySortedArray) {
-            val xOrigin = getX(item.boundingRect.left)
-            if (xOrigin < 0.5) {
-                arrayGroupOne.add(item)
+        if (ySortedArray.size > 0) {
+            expiryDate = ySortedArray[0].text
+        }*/
+        val ySortedArray : ArrayList<Date> = ArrayList()
+        val format = SimpleDateFormat("MM/dd/yyyy")
+        for (ar in array) {
+            try {
+                if (ar.text != "") {
+                    val date = format.parse(ar.text)
+                        if (date != null) {
+                        ySortedArray.add(date)
+                    }
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
         }
 
-        arrayGroupOne.sortBy { it.boundingRect.top > it.boundingRect.top }*/
+        val dateFormat = SimpleDateFormat("MM/dd/yyyy")
+
+        ySortedArray.sortBy { it.time }
 
         if (ySortedArray.size > 0) {
-            expiryDate = ySortedArray[0].text
+            try {
+                dob = dateFormat.format(ySortedArray[0])
+            } catch (e: ParseException) {
+                e.printStackTrace()
+            }
+        }
+
+        if (ySortedArray.size > 2) {
+            try {
+                expiryDate = dateFormat.format(ySortedArray[2])
+            } catch (e: ParseException) {
+                e.printStackTrace()
+            }
+        } else if (ySortedArray.size > 1) {
+            try {
+                expiryDate = dateFormat.format(ySortedArray[1])
+            } catch (e: ParseException) {
+                e.printStackTrace()
+            }
         }
 
         val string: ArrayList<String> = ArrayList()

@@ -41,16 +41,7 @@ import com.bkassistant.scannerapp.utils.UPDATE_DOCUMENT
 import com.bkassistant.scannerapp.utils.UPDATE_SETTING
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.livinglifetechway.quickpermissions_kotlin.runWithPermissions
-import kotlinx.android.synthetic.main.activity_click_document_photo.*
-import kotlinx.android.synthetic.main.activity_vehicle_info_scan.*
-import kotlinx.android.synthetic.main.activity_vehicle_info_scan.document_picker
 
-
-/**
- * Created by Maroof Ahmed Siddique
- * maroofahmedsiddique@gmail.com
- */
 class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedListener {
 
     lateinit var activityVehicleInfoScanBinding: ActivityVehicleInfoScanBinding
@@ -120,19 +111,10 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
 
         getVehicles()
 
-        document_picker.setOnClickListener {
-
+        activityVehicleInfoScanBinding.documentPicker.setOnClickListener {
             if (activityVehicleInfoScanBinding.checkbox.isChecked){
                 activityVehicleInfoScanBinding.checkbox.isChecked = false
                 return@setOnClickListener
-            }
-            runWithPermissions(
-                android.Manifest.permission.CAMERA,
-                android.Manifest.permission.READ_EXTERNAL_STORAGE,
-                android.Manifest.permission.WRITE_EXTERNAL_STORAGE
-
-            ) {
-
             }
         }
 
@@ -225,6 +207,7 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
     }
 
     override fun onBackPressed() {
+        super.onBackPressed()
         finish()
     }
 
@@ -281,24 +264,21 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
         if (granted) {
             openQRActivityForResult()
         } else {
-            if (ActivityCompat.shouldShowRequestPermissionRationale(
-                    this,
-                    Manifest.permission.CAMERA
-                )
-                || ActivityCompat.shouldShowRequestPermissionRationale(
-                    this,
-                    Manifest.permission.READ_EXTERNAL_STORAGE
-                ) || ActivityCompat.shouldShowRequestPermissionRationale(
-                    this,
-                    Manifest.permission.WRITE_EXTERNAL_STORAGE
-                ) || ActivityCompat.shouldShowRequestPermissionRationale(
-                    this,
-                    Manifest.permission.READ_MEDIA_IMAGES
-                )
-            ) {
-                showDialogCamera(resources.getString(R.string.some_req_permissions))
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.CAMERA) ||
+                    ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.READ_MEDIA_IMAGES)) {
+                    showDialogCamera(resources.getString(R.string.some_req_permissions))
+                } else {
+                    explainPermission(resources.getString(R.string.open_settings))
+                }
             } else {
-                explainPermission(resources.getString(R.string.open_settings))
+                if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.CAMERA) ||
+                    ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.READ_EXTERNAL_STORAGE) ||
+                    ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+                    showDialogCamera(resources.getString(R.string.some_req_permissions))
+                } else {
+                    explainPermission(resources.getString(R.string.open_settings))
+                }
             }
         }
     }

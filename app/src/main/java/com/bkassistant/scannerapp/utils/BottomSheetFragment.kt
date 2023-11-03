@@ -6,7 +6,6 @@ import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.database.Cursor
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -20,7 +19,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
-import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
@@ -33,7 +31,6 @@ import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
 import com.androidnetworking.error.ANError
 import com.androidnetworking.interfaces.ParsedRequestListener
-import com.bkassistant.scannerapp.AppScanActivity
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.databinding.BottomSheetBinding
 import com.bkassistant.scannerapp.databinding.DialogPickerBinding
@@ -44,7 +41,6 @@ import com.bkassistant.scannerapp.pdf.PdfShowActivity
 import com.bkassistant.scannerapp.utils.ConversionUtil.PdfReady
 import com.bkassistant.scannerapp.utils.ConversionUtil.convertImageToPdf
 import com.bkassistant.scannerapp.utils.FilePath.getFile
-import com.bkassistant.scannerapp.utils.FileUtils.getPath
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.io.ByteArrayOutputStream
@@ -333,24 +329,21 @@ class BottomSheetFragment(
         if (granted) {
             callTakePictureIntent()
         } else {
-            if (ActivityCompat.shouldShowRequestPermissionRationale(
-                    requireActivity(),
-                    Manifest.permission.CAMERA
-                )
-                || ActivityCompat.shouldShowRequestPermissionRationale(
-                    requireActivity(),
-                    Manifest.permission.READ_EXTERNAL_STORAGE
-                ) || ActivityCompat.shouldShowRequestPermissionRationale(
-                    requireActivity(),
-                    Manifest.permission.WRITE_EXTERNAL_STORAGE
-                ) || ActivityCompat.shouldShowRequestPermissionRationale(
-                    requireActivity(),
-                    Manifest.permission.READ_MEDIA_IMAGES
-                )
-            ) {
-                showDialogCamera(resources.getString(R.string.some_req_permissions))
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                if (ActivityCompat.shouldShowRequestPermissionRationale(activity!!, Manifest.permission.CAMERA) ||
+                    ActivityCompat.shouldShowRequestPermissionRationale(activity!!, Manifest.permission.READ_MEDIA_IMAGES)) {
+                    showDialogCamera(resources.getString(R.string.some_req_permissions))
+                } else {
+                    explainPermission(resources.getString(R.string.open_settings))
+                }
             } else {
-                explainPermission(resources.getString(R.string.open_settings))
+                if (ActivityCompat.shouldShowRequestPermissionRationale(activity!!, Manifest.permission.CAMERA) ||
+                    ActivityCompat.shouldShowRequestPermissionRationale(activity!!, Manifest.permission.READ_EXTERNAL_STORAGE) ||
+                    ActivityCompat.shouldShowRequestPermissionRationale(activity!!, Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+                    showDialogCamera(resources.getString(R.string.some_req_permissions))
+                } else {
+                    explainPermission(resources.getString(R.string.open_settings))
+                }
             }
         }
     }

@@ -37,7 +37,6 @@ import com.google.firebase.firestore.FirebaseFirestoreSettings
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
 import com.google.gson.Gson
-import kotlinx.android.synthetic.main.fragment_questionnaire.*
 import java.util.concurrent.TimeUnit
 
 

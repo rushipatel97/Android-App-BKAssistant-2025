@@ -1,11 +1,13 @@
 package com.bkassistant.scannerapp.chat
 
+import android.Manifest
 import android.app.Activity
 import android.app.NotificationManager
 import android.content.Context.NOTIFICATION_SERVICE
 import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -21,15 +23,18 @@ import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
 import com.androidnetworking.error.ANError
 import com.androidnetworking.interfaces.ParsedRequestListener
-import com.bkassistant.scannerapp.*
+import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.base.BaseFragment
 import com.bkassistant.scannerapp.base.EndlessRecyclerViewScrollListener
 import com.bkassistant.scannerapp.base.Scope
+import com.bkassistant.scannerapp.checkIfHasNetwork
 import com.bkassistant.scannerapp.databinding.FragmentChatBinding
-import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
+import com.bkassistant.scannerapp.disable
 import com.bkassistant.scannerapp.model.uploadDocuments.UploadFileResponse
 import com.bkassistant.scannerapp.providers.socketio.SocketIO
+import com.bkassistant.scannerapp.toJsonObject
+import com.bkassistant.scannerapp.toObject
 import com.bkassistant.scannerapp.utils.ConstantUtils
 import com.bkassistant.scannerapp.utils.ConversionUtil
 import com.bkassistant.scannerapp.utils.ConversionUtil.convertImageToPdf
@@ -119,25 +124,27 @@ class ChatFragment : BaseFragment(), ConversionUtil.PdfReady {
 
         fragmentChatBinding.clAttach.setOnClickListener {
             fragmentChatBinding.clAttach.disable()
-            runWithPermissions(
-                android.Manifest.permission.CAMERA,
-                android.Manifest.permission.READ_EXTERNAL_STORAGE,
-                android.Manifest.permission.WRITE_EXTERNAL_STORAGE
-
-            ) {
-                ImagePicker.Companion.with(this)
-                    .crop()
-                    .compress(1024)
-                    .maxResultSize(
-                        1080,
-                        1080
-                    )
-                    .start()
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                runWithPermissions(
+                    Manifest.permission.CAMERA,
+                    Manifest.permission.READ_MEDIA_IMAGES
+                ) {
+                    ImagePicker.Companion.with(this).crop()
+                        .compress(1024).maxResultSize(1080, 1080).start()
+                }
+            } else {
+                runWithPermissions(
+                    Manifest.permission.CAMERA,
+                    Manifest.permission.READ_EXTERNAL_STORAGE,
+                    Manifest.permission.WRITE_EXTERNAL_STORAGE) {
+                    ImagePicker.Companion.with(this).crop()
+                        .compress(1024).maxResultSize(1080, 1080).start()
+                }
             }
         }
     }
 
-    fun setupAdapter() {
+    private fun setupAdapter() {
         val isLanguageSpanish = SharedData.getBool(ConstantUtils.ISSPANISH)
 
         layoutManager = LinearLayoutManager(requireContext())

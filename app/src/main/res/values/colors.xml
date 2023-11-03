@@ -22,8 +22,16 @@
     <color name="edittext_hint_color">#A7A7A7</color>
     <color name="tv_sender_message_color">#6B70B4</color>
     <color name="receiver_layout_bg">#33A7A7A7</color>
+    <color name="receiver_layout_bg2">#10A7A7A7</color>
     <color name="dark_grey_text_color">#7A7A7A</color>
     <color name="gray_2">#E1DFDF</color>
     <color name="picker_text_color">#03A9F4</color>
+
+    <color name="edge_color">#00d1fe</color>
+    <color name="crop_color">#00d1fe</color>
+    <color name="polygonViewCircleStrokeColor">#2979FF</color>
+    <color name="colorBlackThirtyFivePercentAlpha">#59000000</color>
+    <color name="polygonViewCircleBackground">#90e5f8ff</color>
+    <color name="colorBlackFortyPercentAlpha">#66000000</color>
 
 </resources>

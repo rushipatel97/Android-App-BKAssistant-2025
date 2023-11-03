@@ -62,6 +62,7 @@
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:padding="@dimen/zdc_x_small_padding"
+                android:visibility="gone"
                 android:text="@string/zdc_auto" />
         </RelativeLayout>
 
@@ -96,6 +97,7 @@
             android:layout_centerHorizontal="true"
             android:layout_marginEnd="@dimen/zdc_medium_padding"
             android:layout_marginBottom="@dimen/zdc_medium_padding"
+            android:visibility="gone"
             android:src="@drawable/zdc_gallery_icon" />
 
         <View
@@ -112,12 +114,10 @@
             style="@style/ZdcTextView14sp.White"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/zdc_gallery_button_dimens"
-            android:layout_alignStart="@+id/cameraCaptureButton"
-            android:layout_alignParentStart="true"
-            android:layout_alignParentBottom="true"
-            android:layout_marginStart="@dimen/zdc_medium_padding"
-            android:layout_marginBottom="@dimen/zdc_medium_padding"
-            android:gravity="center"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:gravity="center|end"
             android:padding="@dimen/zdc_x_small_padding"
             android:text="@string/zdc_cancel" />
 

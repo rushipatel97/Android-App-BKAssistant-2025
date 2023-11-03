@@ -34,5 +34,4 @@ internal abstract class BaseFragment : Fragment() {
     fun hideProgressBar() {
         view?.findViewById<RelativeLayout>(R.id.progressLayout)?.hide()
     }
-
 }

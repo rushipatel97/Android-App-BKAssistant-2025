@@ -4,13 +4,20 @@
     <color name="zdc_transparent_black">#99000000</color>
     <color name="zdc_gray">#afadae</color>
 
-    <color name="zdc_red">#E9001C</color>
+    <color name="zdc_red">#012BB3</color>
 
     <!--<color name="zdc_white_transparent">#77ffffff</color>-->
-    <color name="zdc_white_transparent">#01ffffff</color>
+    <color name="zdc_white_transparent">#25012BB3</color>
     <color name="white">#ffffff</color>
     <color name="black">#000000</color>
 
     <color name="main_color">#012BB3</color>
+
+    <color name="edge_color">#00d1fe</color>
+    <color name="crop_color">#00d1fe</color>
+    <color name="polygonViewCircleStrokeColor">#2979FF</color>
+    <color name="colorBlackThirtyFivePercentAlpha">#59000000</color>
+    <color name="polygonViewCircleBackground">#90e5f8ff</color>
+    <color name="colorBlackFortyPercentAlpha">#66000000</color>
 
 </resources>

@@ -1,10 +1,12 @@
 package com.bkassistant.scannerapp.login
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.TextUtils
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.databinding.ActivityLoginBinding
+import com.bkassistant.scannerapp.documents.WebviewActivity
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.isEmailValid
 
 /**
@@ -16,6 +18,7 @@ class LoginActivity : BaseActivity() {
     lateinit var activityLoginBinding: ActivityLoginBinding
     var email: String = ""
     var password: String = ""
+    var forogot_password_page: String = "https://www.bkquestionnaire.com/password/reset"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,6 +34,15 @@ class LoginActivity : BaseActivity() {
                 } else {
                     showToast(resources.getString(R.string.internet_not_available))
                 }
+            }
+        }
+
+        activityLoginBinding.forgotPasswordTextView.setOnClickListener{
+            if (forogot_password_page != ""){
+                val intent = Intent(this@LoginActivity, WebviewActivity::class.java)
+                intent.putExtra("title", "Forgot Password")
+                intent.putExtra("url", forogot_password_page)
+                startActivity(intent)
             }
         }
     }

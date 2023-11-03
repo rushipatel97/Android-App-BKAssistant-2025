@@ -1,6 +1,5 @@
 apply plugin: 'com.android.library'
 apply plugin: 'kotlin-android'
-apply plugin: 'kotlin-android-extensions'
 
 group="com.zynkware"
 
@@ -14,14 +13,11 @@ repositories {
 }
 
 android {
-    compileSdkVersion 29
-    buildToolsVersion "29.0.3"
+    compileSdk 34
 
     defaultConfig {
         minSdkVersion 21
-        targetSdkVersion 29
-        versionCode libraryVersionCode
-        versionName libraryVersionName
+        targetSdkVersion 34
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles "consumer-rules.pro"
@@ -43,11 +39,16 @@ android {
         jvmTarget = "1.8"
     }
 
+    buildFeatures {
+        viewBinding true
+    }
+
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
         main.res.srcDirs = ['src/main/res']
         main.manifest.srcFile 'src/main/AndroidManifest.xml'
     }
+    namespace 'com.zynksoftware.documentscanner'
 }
 
 repositories {
@@ -60,36 +61,37 @@ dependencies {
     implementation fileTree(dir: "libs", include: ["*.jar"])
     implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
 
-    implementation 'androidx.core:core-ktx:1.3.2'
-    implementation 'androidx.appcompat:appcompat:1.2.0'
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
 
     implementation 'io.reactivex.rxjava3:rxandroid:3.0.0'
 
     implementation 'com.github.zynkware:Tiny-OpenCV:4.4.0-4'
 
-    implementation "androidx.camera:camera-camera2:1.0.0"
-    implementation "androidx.camera:camera-lifecycle:1.0.0"
-    implementation "androidx.camera:camera-view:1.0.0-alpha24"
+    implementation "androidx.camera:camera-camera2:1.3.0"
+    implementation "androidx.camera:camera-lifecycle:1.3.0"
+    implementation "androidx.camera:camera-view:1.4.0-alpha02"
     
     implementation 'com.github.tbruyelle:rxpermissions:0.12'
 
+    //noinspection GradleDependency
     implementation 'androidx.exifinterface:exifinterface:1.3.2'
-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.4.3'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.4'
     implementation 'id.zelory:compressor:3.0.1'
-    implementation 'com.google.mlkit:vision-common:17.1.0'
+    implementation 'com.google.mlkit:vision-common:17.3.0'
     implementation 'com.google.android.gms:play-services-mlkit-text-recognition-common:19.0.0'
     implementation 'com.google.android.gms:play-services-mlkit-text-recognition:19.0.0'
 
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
 }
 
-task sourceJar(type: Jar) {
+tasks.register('sourceJar', Jar) {
     from android.sourceSets.main.java.srcDirs
     from fileTree(dir: 'src/libs', include: ['*.jar'])
     classifier "sources"
 }
 
-task androidSourcesJar(type: Jar) {
+tasks.register('androidSourcesJar', Jar) {
     archiveClassifier.set('sources')
     from android.sourceSets.main.java.srcDirs
 }

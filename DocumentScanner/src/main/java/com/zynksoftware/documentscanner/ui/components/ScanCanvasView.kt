@@ -41,8 +41,8 @@ internal class ScanCanvasView : FrameLayout {
     constructor(context: Context, attrs: AttributeSet?, defStyle: Int) : super(context, attrs, defStyle)
 
     companion object {
-        private const val CLEAR_SHAPE_DELAY_IN_MILLIS = 600L
-        private const val POINTER_ANIMATION_DURATION = 300L
+        private const val CLEAR_SHAPE_DELAY_IN_MILLIS = 800L
+        private const val POINTER_ANIMATION_DURATION = 400L
     }
 
     private var paint = Paint()
@@ -58,7 +58,7 @@ internal class ScanCanvasView : FrameLayout {
 
     init {
         paint.color = ContextCompat.getColor(context, R.color.zdc_white_transparent)
-        border.color = ContextCompat.getColor(context, R.color.zdc_white_transparent)
+        border.color = ContextCompat.getColor(context, R.color.zdc_red)
         border.strokeWidth = context.resources.getDimension(R.dimen.zdc_polygon_line_stroke_width)
         border.style = Paint.Style.STROKE
         border.isAntiAlias = true

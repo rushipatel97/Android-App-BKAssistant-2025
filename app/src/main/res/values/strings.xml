@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name_before">BK-Assistant</string>
     <string name="app_name">BK Questionnaire</string>
     <string name="email">Email</string>
@@ -155,6 +155,7 @@
     <string name="bank_assistance"><font color="#012BB3">Bank</font> Assistant <font color="#012BB3">Tutorial</font></string>
     <string name="bank_assistance_login">Log into your bank assistant to upload your bank statements.</string>
     <string name="select_icon">Select icon to upload image from a file on your device</string>
+    <string name="forgot_password">Forgot Password?</string>
 
 
     <string-array name="select_company_array">
@@ -178,4 +179,13 @@
         <item>Recreational 1</item>
         <item>Recreational 2</item>
     </string-array>
+
+    <string name="permission_denied_camera_toast">Please go to app settings and grant camera permission</string>
+    <string name="permission_denied_external_storage_toast" tools:ignore="MissingTranslation">Please go to app settings and grant external storage permission</string>
+    <string name="finding_rect">Use darker background</string>
+    <string name="move_away">Move away</string>
+    <string name="move_closer">Move closer</string>
+    <string name="adjust_angle">Adjust angle</string>
+    <string name="hold_still">Hold still</string>
+    <string name="capturing">Capturing image</string>
 </resources>

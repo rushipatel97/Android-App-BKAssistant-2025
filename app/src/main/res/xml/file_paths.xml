@@ -1,6 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
+    <external-path
+        name="external"
+        path="." />
     <external-files-path
+        name="external_files"
+        path="." />
+    <cache-path
+        name="cache"
+        path="." />
+    <external-cache-path
+        name="external_cache"
+        path="." />
+    <files-path
+        name="files"
+        path="." />
+    <external-path
         name="my_images"
-        path="/" />
+        path="Android/data/com.bkassistant.scannerapp/files/Pictures" />
+    <external-path
+        name="my_pdfs"
+        path="Android/data/com.bkassistant.scannerapp/files/Documents" />
+    <external-path
+        name="Categorizr"
+        path="Android/data/com.bkassistant.scannerapp/files/Documents/Categorizr" />
+    <external-path
+        name="Categorizr"
+        path="Android/data/com.bkassistant.scannerapp/files/Documents/Categorizr/PDF" />
+    <external-path
+        name="my_reports"
+        path="Android/data/com.bkassistant.scannerapp/files" />
+    <files-path
+        name="files"
+        path="." />
+    <external-cache-path
+        name="external_cache"
+        path="." />
+    <external-path
+        name="external_files"
+        path="." />
+    <root-path
+        name="external_files"
+        path="/storage/" />
+
+    <files-path name="shared" path="shared/"/>
+
 </paths>
