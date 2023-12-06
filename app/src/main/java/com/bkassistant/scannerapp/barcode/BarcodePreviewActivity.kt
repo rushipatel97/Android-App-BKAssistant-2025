@@ -12,6 +12,8 @@ import android.util.Log
 import android.view.View
 import android.webkit.WebSettings
 import android.webkit.WebView
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.activity.result.ActivityResult
@@ -25,6 +27,7 @@ import com.androidnetworking.interfaces.ParsedRequestListener
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.databinding.ActivityPreviewBarcodeBinding
+import com.bkassistant.scannerapp.documents.WebviewActivity
 import com.bkassistant.scannerapp.home.HomeActivity
 import com.bkassistant.scannerapp.model.OCRResponse
 import com.bkassistant.scannerapp.model.configuration.ConfigurationMainResponse
@@ -42,6 +45,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.*
+import kotlin.collections.ArrayList
 
 
 /**
@@ -71,12 +75,21 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
             ocrResponse = intent.getSerializableExtra("ocrResponse") as OCRResponse
         }
 
+        if (intent.hasExtra("documentsListItem")) {
+            documentsListItem =
+                intent.getSerializableExtra("documentsListItem") as DocumentListDatum?
+            documentsListItem.let {
+                activityPreviewBarcodeBinding.titleName.text = documentsListItem!!.title
+            }
+        }
+
         activityPreviewBarcodeBinding.addImage.setOnClickListener {
             captureImage()
         }
 
         activityPreviewBarcodeBinding.cancelDetails.setOnClickListener {
-            captureImage()
+            setResult(RESULT_OK)
+            finish()
         }
 
         activityPreviewBarcodeBinding.back.setOnClickListener {
@@ -94,6 +107,8 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
         activityPreviewBarcodeBinding.videoImg.setOnClickListener{
             bottomsheetDilog()
         }
+
+        activityPreviewBarcodeBinding.addImage.performClick()
     }
 
 
@@ -183,9 +198,12 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
     }
 
     private fun openActivityForResult() {
-        val intent = Intent(this, QRCodeScannerActivity::class.java)
+        /*val intent = Intent(this, QRCodeScannerActivity::class.java)
         intent.putExtra("ANSI", true)
-        startForResult.launch(intent)
+        startForResult.launch(intent)*/
+
+        val license = DriverLicense("textData")
+        imageAdded(license)
     }
 
     val startForResult =
@@ -302,8 +320,7 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
             activityPreviewBarcodeBinding.profileImage.visibility = View.VISIBLE
         }
 
-
-        if(license.driverLicenseNumber.isEmpty() ||
+       /* if(license.driverLicenseNumber.isEmpty() ||
                 license.address.isEmpty()|| license.city.isEmpty()||license.state.isEmpty()||license.zipCode.isEmpty()|| formatDate(license.licenseIssuedDate)!!.isEmpty() ||
                 formatDate(license.licenseExpirationDate)!!.isEmpty()) {
             Toast.makeText(this,"Please scan the QR code properly", Toast.LENGTH_SHORT).show()
@@ -322,8 +339,53 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
             activityPreviewBarcodeBinding.tvDateOfIssue.text = formatDate(license.licenseIssuedDate)
             activityPreviewBarcodeBinding.tvExpiryDate.text =
                 formatDate(license.licenseExpirationDate)
+        }*/
 
+        val states = SharedData.getObject<ConfigurationMainResponse>(ConstantUtils.Configuration_Object)?.states
+        val statesList : ArrayList<String> = ArrayList()
+        if (states != null) {
+            for (st in states){
+                if (st.stateName != null) {
+                    statesList.add(st.stateName!!)
+                }
+            }
         }
+
+        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, statesList)
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        activityPreviewBarcodeBinding.stateSpinner.adapter = adapter
+
+        activityPreviewBarcodeBinding.stateSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                val selectedItem = parent?.getItemAtPosition(position).toString()
+                activityPreviewBarcodeBinding.tvState.setText(selectedItem)
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>?) {
+                // Handle when nothing is selected
+            }
+        }
+
+        activityPreviewBarcodeBinding.tvState.setOnClickListener {
+            activityPreviewBarcodeBinding.stateSpinner.performClick()
+        }
+
+        activityPreviewBarcodeBinding.driverName.text = ocrResponse?.nameOnLicense + " " + ocrResponse?.lastName
+        activityPreviewBarcodeBinding.firstNameTextView.setText(ocrResponse?.nameOnLicense)
+        activityPreviewBarcodeBinding.lastNameTextView.setText(ocrResponse?.lastName)
+        activityPreviewBarcodeBinding.middleNameTextView.setText("")
+        activityPreviewBarcodeBinding.tvDateOfBirth.setText(formatDate(license.getDOB(ocrResponse)))
+        activityPreviewBarcodeBinding.tvDateOfBirth.setText(formatDate(license.getDOB(ocrResponse)))
+        //activityPreviewBarcodeBinding.tvHeight.text = license.height.toString()
+        activityPreviewBarcodeBinding.tvLicenseNumber.setText(ocrResponse?.licenseNumber)
+        // activityPreviewBarcodeBinding.tvEyeColor.text = license.eyeColor
+        activityPreviewBarcodeBinding.tvAddress.setText(ocrResponse?.address)
+        activityPreviewBarcodeBinding.tvCity.setText(ocrResponse?.city)
+        activityPreviewBarcodeBinding.tvState.setText(ocrResponse?.state)
+        activityPreviewBarcodeBinding.tvZip.setText(ocrResponse?.postalCode)
+        activityPreviewBarcodeBinding.tvDateOfIssue.text = ocrResponse?.expireDate
+        activityPreviewBarcodeBinding.tvExpiryDate.text = ocrResponse?.expireDate
+
             activityPreviewBarcodeBinding.dataAdded.visibility = View.VISIBLE
             activityPreviewBarcodeBinding.bottomDetails.visibility = View.VISIBLE
             activityPreviewBarcodeBinding.addImage.visibility = View.GONE
@@ -366,7 +428,7 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
         AndroidNetworking.upload(UPDATE_DOCUMENT)
             .addMultipartFile("front_image", File(path))
             .addMultipartParameter("document_type", documentsListItem?.type ?: "")
-            .addMultipartParameter("first_name", driverLicense?.firstName ?: "")
+            /*.addMultipartParameter("first_name", driverLicense?.firstName ?: "")
             .addMultipartParameter("middle_name", driverLicense?.middleName ?: "")
             .addMultipartParameter("last_name", driverLicense?.lastName ?: "")
             .addMultipartParameter("license_number", driverLicense?.driverLicenseNumber ?: "")
@@ -377,7 +439,18 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
             .addMultipartParameter("zip", driverLicense?.zipCode ?: "")
             .addMultipartParameter("city", driverLicense?.city ?: "")
             .addMultipartParameter("state", driverLicense?.state ?: "")
-            .addMultipartParameter("address", driverLicense?.address ?: "")
+            .addMultipartParameter("address", driverLicense?.address ?: "")*/
+            .addMultipartParameter("first_name", activityPreviewBarcodeBinding.firstNameTextView.text.toString())
+            .addMultipartParameter("middle_name", activityPreviewBarcodeBinding.middleNameTextView.text.toString())
+            .addMultipartParameter("last_name", activityPreviewBarcodeBinding.lastNameTextView.text.toString())
+            .addMultipartParameter("license_number", activityPreviewBarcodeBinding.tvLicenseNumber.text.toString())
+            .addMultipartParameter("date_of_birth", activityPreviewBarcodeBinding.tvDateOfBirth.text.toString())
+            .addMultipartParameter(
+                "license_expiry_date", ocrResponse?.expireDate)
+            .addMultipartParameter("zip", activityPreviewBarcodeBinding.tvZip.text.toString())
+            .addMultipartParameter("city", activityPreviewBarcodeBinding.tvCity.text.toString())
+            .addMultipartParameter("state", activityPreviewBarcodeBinding.tvState.text.toString())
+            .addMultipartParameter("address", activityPreviewBarcodeBinding.tvAddress.text.toString())
             .addHeaders(
                 "Authorization",
                 "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)

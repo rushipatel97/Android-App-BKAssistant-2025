@@ -4,7 +4,7 @@
     <item
         android:id="@+id/tutorialFragment"
         android:icon="@drawable/ic_tutorial"
-        android:title="@string/tutorial" />
+        android:title="@string/guide" />
 
     <item
         android:id="@+id/documentFragment"
@@ -19,6 +19,6 @@
     <item
         android:id="@+id/chatFragment"
         android:icon="@drawable/chat"
-        android:title="@string/chat" />
+        android:title="@string/help_contact" />
 
 </menu>

@@ -75,4 +75,8 @@ class ConfigurationMainResponse {
     @SerializedName("drop_box_link")
     @Expose
     var drop_box_link: String = ""
+
+    @SerializedName("manual_doc_upload_link")
+    @Expose
+    var manual_doc_upload_link: String = ""
 }

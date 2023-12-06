@@ -4,10 +4,16 @@ import android.Manifest
 import android.app.Dialog
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.TextPaint
+import android.text.method.LinkMovementMethod
+import android.text.style.ClickableSpan
 import android.util.Log
 import android.view.Gravity
 import android.view.LayoutInflater
@@ -21,6 +27,7 @@ import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.ContextCompat.getColor
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup
 import com.androidnetworking.AndroidNetworking
@@ -106,6 +113,8 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
             .load(SharedData.getObject<ConfigurationMainResponse>(Configuration_Object)?.attorneyLogo)
             .fallback(ContextCompat.getDrawable(requireContext(), R.drawable.splash_logo))
             .into(fragmentDocumentBinding.logo)
+
+        fragmentDocumentBinding.clientIdValue.text = SharedData.getObject<ConfigurationMainResponse>(Configuration_Object)?.client_id.toString()
         if (isNetworkConnected(requireActivity())) {
             getNotOwnedApi()
 
@@ -175,6 +184,32 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
 
         Log.d("====", "ACCESS_TOKEN ::: " + SharedData.getString(ConstantUtils.ACCESS_TOKEN))
 
+        val ss = SpannableString("Use this link to upload any documents you already have in electronic form: Document Upload Link")
+        val clickableSpan: ClickableSpan = object : ClickableSpan() {
+            override fun onClick(textView: View) {
+                if (SharedData.getObject<ConfigurationMainResponse>(Configuration_Object)?.manual_doc_upload_link == null ||
+                    SharedData.getObject<ConfigurationMainResponse>(Configuration_Object)?.manual_doc_upload_link == ""){
+                    showToast("Please log-in to the application again to use this feature.")
+                    return
+                }
+                val intent = Intent(activity, WebviewActivity::class.java)
+                intent.putExtra("title", "Document Upload")
+                intent.putExtra("url", SharedData.getObject<ConfigurationMainResponse>(Configuration_Object)?.manual_doc_upload_link)
+                startActivity(intent)
+            }
+
+            override fun updateDrawState(ds: TextPaint) {
+                super.updateDrawState(ds)
+                ds.isUnderlineText = false
+                ds.bgColor = getColor(activity!!, R.color.white)
+            }
+        }
+
+        ss.setSpan(clickableSpan, 75, 95, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+
+        fragmentDocumentBinding.uploadDocs.text = ss
+        fragmentDocumentBinding.uploadDocs.movementMethod = LinkMovementMethod.getInstance()
+        fragmentDocumentBinding.uploadDocs.highlightColor = Color.parseColor("#012BB3")
     }
 
     private fun captureImage() {

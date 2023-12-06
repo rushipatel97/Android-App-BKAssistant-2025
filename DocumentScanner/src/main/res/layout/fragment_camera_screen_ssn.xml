@@ -3,7 +3,6 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/black"
     android:orientation="vertical">
 
     <FrameLayout
@@ -62,16 +61,42 @@
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:padding="@dimen/zdc_x_small_padding"
-                android:visibility="gone"
-                android:text="@string/zdc_auto" />
+                android:text="@string/zdc_auto"
+                android:visibility="gone" />
         </RelativeLayout>
+
+        <com.zynksoftware.documentscanner.ui.components.scansurface.ScanSurfaceView
+            android:id="@+id/scanSurfaceView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_centerInParent="true"
+            android:background="@color/zdc_white_transparent2">
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@+id/frameLayout"
+            android:background="@color/zdc_white_transparent2" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/frameLayout"
+            android:background="@color/zdc_white_transparent2" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/frameLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
-            android:layout_marginHorizontal="30dp">
+            android:layout_marginHorizontal="30dp"
+            android:background="@null">
 
             <FrameLayout
                 android:layout_width="0dp"
@@ -81,12 +106,59 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
-                <com.zynksoftware.documentscanner.ui.components.scansurface.ScanSurfaceView
-                    android:id="@+id/scanSurfaceView"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent" />
+
             </FrameLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_alignTop="@+id/frameLayout"
+            android:layout_alignEnd="@+id/frameLayout"
+            android:src="@drawable/right"
+            android:tint="@color/zdc_red" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_alignStart="@+id/frameLayout"
+            android:layout_alignBottom="@+id/frameLayout"
+            android:rotation="180"
+            android:src="@drawable/right"
+            android:tint="@color/zdc_red" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_alignStart="@+id/frameLayout"
+            android:layout_alignTop="@+id/frameLayout"
+            android:rotation="270"
+            android:src="@drawable/right"
+            android:tint="@color/zdc_red" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_alignEnd="@+id/frameLayout"
+            android:layout_alignBottom="@+id/frameLayout"
+            android:rotation="90"
+            android:src="@drawable/right"
+            android:tint="@color/zdc_red" />
+
+        <View
+            android:layout_width="30dp"
+            android:layout_height="wrap_content"
+            android:layout_alignTop="@+id/frameLayout"
+            android:layout_alignBottom="@+id/frameLayout"
+            android:background="@color/zdc_white_transparent2" />
+
+        <View
+            android:layout_width="30dp"
+            android:layout_height="wrap_content"
+            android:layout_alignTop="@+id/frameLayout"
+            android:layout_alignBottom="@+id/frameLayout"
+            android:layout_alignParentEnd="true"
+            android:background="@color/zdc_white_transparent2" />
 
         <ImageView
             android:id="@+id/galleryButton"
@@ -97,8 +169,8 @@
             android:layout_centerHorizontal="true"
             android:layout_marginEnd="@dimen/zdc_medium_padding"
             android:layout_marginBottom="@dimen/zdc_medium_padding"
-            android:visibility="gone"
-            android:src="@drawable/zdc_gallery_icon" />
+            android:src="@drawable/zdc_gallery_icon"
+            android:visibility="gone" />
 
         <View
             android:id="@+id/cameraCaptureButton"
@@ -108,6 +180,18 @@
             android:layout_centerHorizontal="true"
             android:layout_marginBottom="@dimen/zdc_xxx_big_padding"
             android:background="@drawable/camera_button_circle" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/topBar"
+            android:layout_marginHorizontal="30dp"
+            android:layout_marginTop="25dp"
+            android:fontFamily="sans-serif"
+            android:gravity="center"
+            android:text="Center your drivers lic. or gov ID in Box below and select the scan button on the bottom of the screen"
+            android:textColor="@color/red"
+            android:textSize="@dimen/text_size_18" />
 
         <TextView
             android:id="@+id/cancelButton"

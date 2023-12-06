@@ -21,9 +21,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 package com.zynksoftware.documentscanner.ui.components.scansurface
 
 import com.zynksoftware.documentscanner.model.DocumentScannerErrorModel
+import java.io.File
 
 internal interface ScanSurfaceListener {
-    fun scanSurfacePictureTaken()
+    fun scanSurfacePictureTaken(originalImageFile: File)
     fun scanSurfaceShowProgress()
     fun scanSurfaceHideProgress()
     fun onError(error: DocumentScannerErrorModel)

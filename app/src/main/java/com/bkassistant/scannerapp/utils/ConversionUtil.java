@@ -30,8 +30,8 @@ public class ConversionUtil {
         String TAG = "BKASSISTANCE";
         try {
             PdfPage pdfPage = new PdfPage(context);
-
             ImageToPdf imageToPdf = new ImageToPdf(pdfPage, context);
+
             File pdfFile = getFileName(true);
 
             ArrayList<String> array = new ArrayList<>();

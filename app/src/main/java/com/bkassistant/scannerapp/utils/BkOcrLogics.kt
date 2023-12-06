@@ -3041,6 +3041,7 @@ class BkOcrLogics {
 
     // OCR detection for Driver's License
     private fun parseDLOCRStatement(resultText: Text): OCRResponse {
+
         val dlNoRegex = "[A-Z]*[0-9]+$"
         val nameRegex = "[A-Z]+$"
         val dobRegex = "[0-9]{2}/[0-9]{2}/[0-9]{4}"
@@ -3060,11 +3061,68 @@ class BkOcrLogics {
         val nameRectResponseArray: ArrayList<OCRRectValueResponse> = ArrayList()
         val dateRectResponseArray: ArrayList<OCRRectValueResponse> = ArrayList()
 
-
+        var nextTrue = false
         for (textBlock in resultText.textBlocks) {
+            var position = -1
+
             for (textLine in textBlock.lines) {
+                if (isAddress(textLine.text)) {
+                    ocrResponse.address = textLine.text
+                }
+                if (textLine.text.contains("GIVEN NAMES", true)) {
+                    ocrResponse.nameOnLicense = isLikelyName(textLine.text)
+                }
+                position = position.plus(1)
+                if (ocrResponse.address == "" && textLine.text.contains("Address", true)) {
+                    if (textLine.text.split("Address").size > 1) {
+                        ocrResponse.address = textLine.text.split("Address")[1].toString().trim()
+                    } else {
+                        ocrResponse.address = textBlock.lines[position + 1].text
+                    }
+                }
+
+                if (nextTrue) {
+
+                    if (textLine.text.equals("DRIVER LICENSE", true)) {
+
+                    } else {
+                        ocrResponse.address = textLine.text
+                        if (textLine.text.contains("DOB")) {
+                            ocrResponse.address = textLine.text.split("DOB")[0]
+                        }
+
+                        if (isPostalCode(ocrResponse.address)) {
+                            ocrResponse.postalCode = ocrResponse.address
+                        }else{
+                            ocrResponse.postalCode = ""
+                            ocrResponse.city = ""
+                            ocrResponse.state = ""
+                        }
+                        nextTrue = false
+                    }
+                }
+
+                if (textLine.text.contains("FN")) {
+                    var fn = textLine.text.split("FN")
+                    if (fn.size > 1) {
+                        ocrResponse.nameOnLicense = fn[1]
+                    }
+                    nextTrue = true
+                }
+
+                if (textLine.text.contains("LN")) {
+                    var fn = textLine.text.split("LN")
+                    if (fn.size > 1) {
+                        ocrResponse.lastName = fn[1]
+                    }
+                }
+
                 for (textElement in textLine.elements) {
                     val value = textElement.text.trim()
+
+                    if (isPostalCode(value)) {
+                        ocrResponse.postalCode = value
+                    }
 
                     val dlNoRegexMatcher = Pattern.compile(dlNoRegex).matcher(value)
                     val nameRegexMatcher = Pattern.compile(nameRegex).matcher(value)
@@ -3090,11 +3148,7 @@ class BkOcrLogics {
                                         dobRegexMatcher.start(),
                                         dobRegexMatcher.end()
                                     )
-                                    /*if (val candidate = currentObservation.topCandidates(1).first) {
-                                        val stringRange = subString.startIndex ..< subString.endIndex
-                                        val boxObservation = try ? candidate.boundingBox(stringRange)
-                                        val boundingBox = boxObservation?.boundingBox ?? .zero*/
-                                    ////val boundingBox  = boundingBoxFromText(resultText, subString)
+
                                     val response =
                                         OCRRectValueResponse(
                                             textElement.boundingBox!!,
@@ -3108,11 +3162,6 @@ class BkOcrLogics {
                     } else if (nameRegexMatcher.find()) {
                         val subString =
                             value.substring(nameRegexMatcher.start(), nameRegexMatcher.end())
-                        /*if ( val candidate = currentObservation.topCandidates(1).first) {
-                            val stringRange = 0 ..< subString.lastIndex
-                            val boxObservation = try ? candidate.boundingBox(stringRange)
-                            val boundingBox = boxObservation?.boundingBox ?? .zero*/
-                        ////val boundingBox  = boundingBoxFromText(resultText, subString)
                         val response = OCRRectValueResponse(textElement.boundingBox!!, (subString))
                         nameRectResponseArray.add(response)
                         //}
@@ -3126,12 +3175,6 @@ class BkOcrLogics {
                             if (dobRegexMatcher.find()) {
                                 val subString =
                                     split.substring(dobRegexMatcher.start(), dobRegexMatcher.end())
-                                /*if ( val candidate = currentObservation.topCandidates(1).first) {
-                                    val stringRange = 0 ..< subString.lastIndex
-                                    val boxObservation = try ? candidate.boundingBox(stringRange)
-                                        val boundingBox = boxObservation?.boundingBox ?? .zero*/
-
-                                ////val boundingBox  = boundingBoxFromText(resultText, subString)
                                 val response =
                                     OCRRectValueResponse(textElement.boundingBox!!, (subString))
                                 dateRectResponseArray.add(response)
@@ -3146,11 +3189,38 @@ class BkOcrLogics {
         nameRectResponseArray.sortBy { it.boundingRect.top > it.boundingRect.top }
         dateRectResponseArray.sortBy { it.boundingRect.top > it.boundingRect.top }
 
-        ocrResponse.nameOnLicense = getLicenseName(nameRectResponseArray)
+        if (ocrResponse.nameOnLicense == "") {
+            ocrResponse.nameOnLicense = getLicenseName(nameRectResponseArray)
+        }
         val strings = getDates(dateRectResponseArray)
         ocrResponse.dob = strings[0]
         ocrResponse.expireDate = strings[1]
         return ocrResponse
+    }
+
+    fun isPostalCode(text: String): Boolean {
+        // Define a regular expression pattern for a US postal code (ZIP code)
+        val postalCodePattern = Regex("\b\\d{5}(?:-\\d{4})?\b")
+
+        // Check if the text matches the postal code pattern
+        return postalCodePattern.containsMatchIn(text)
+    }
+
+    fun isAddress(text: String): Boolean {
+        // Define a regular expression pattern for a US address (simplified for example purposes)
+        val addressPattern = Regex("""\d+\s+\w+\s+\w+\s*,\s*\w+\s*,?\s*\d{5}(-\d{4})?""")
+
+        // Check if the text matches the address pattern
+        return addressPattern.containsMatchIn(text)
+    }
+
+    fun isLikelyName(text: String): String {
+        // Define a regular expression pattern for a name (simplified for example purposes)
+
+        if (text.contains("GIVEN NAME")) {
+            return text.split("GIVEN NAMES")[1].toString().trim()
+        }
+        return ""
     }
 
     private fun getLicenseName(array: ArrayList<OCRRectValueResponse>): String {
@@ -3188,13 +3258,13 @@ class BkOcrLogics {
         if (ySortedArray.size > 0) {
             expiryDate = ySortedArray[0].text
         }*/
-        val ySortedArray : ArrayList<Date> = ArrayList()
+        val ySortedArray: ArrayList<Date> = ArrayList()
         val format = SimpleDateFormat("MM/dd/yyyy")
         for (ar in array) {
             try {
                 if (ar.text != "") {
                     val date = format.parse(ar.text)
-                        if (date != null) {
+                    if (date != null) {
                         ySortedArray.add(date)
                     }
                 }

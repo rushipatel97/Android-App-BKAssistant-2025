@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:clickable="true"
+    android:focusable="true">
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/logout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:text="@string/logout"
+        android:textColor="@color/main_text_color"
+        android:textSize="@dimen/_11sdp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="MissingConstraints" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/logo"
+        android:layout_width="200dp"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_below="@+id/logout"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_marginBottom="@dimen/_5sdp"/>
+
+    <RelativeLayout
+        android:id="@+id/constraint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/logo"
+        android:background="@color/white2"
+        android:gravity="center">
+
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Welcome to the"
+            android:textColor="@color/black2"
+            android:textSize="@dimen/_14sdp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/textView2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@+id/textView"
+            android:gravity="center"
+            android:text=" bkquestionnaire.com"
+            android:textColor="@color/main_color"
+            android:textSize="@dimen/_14sdp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/textView3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@+id/textView2"
+            android:text=" APP"
+            android:textColor="@color/black2"
+            android:textSize="@dimen/_14sdp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/tutorial_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/constraint"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:autoLink="web"
+        android:gravity="center"
+        android:linksClickable="true"
+        android:text="@string/bk_guide_screen"
+        android:textColor="@color/dark_grey_text_color"
+        android:textColorLink="@color/main_text_color"
+        android:textSize="@dimen/_12sdp" />
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tutorial_text"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:layout_marginEnd="5dp">
+
+        <RelativeLayout
+            android:id="@+id/firstLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/stepOneTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="(Step 1)"
+                android:textColor="@color/blue"
+                android:textSize="@dimen/_11sdp" />
+
+            <View
+                android:id="@+id/firstView1"
+                android:layout_width="@dimen/_1sdp"
+                android:layout_height="match_parent"
+                android:layout_below="@+id/stepOneTextView"
+                android:layout_marginStart="@dimen/_25sdp"
+                android:layout_marginBottom="@dimen/_62sdp"
+                android:background="@color/blue" />
+
+            <TextView
+                android:id="@+id/descriptionText1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_toEndOf="@+id/firstView1"
+                android:text="This is a list of document you need to scan and upload using the APP scanners to support the information your filling out in the questionnaire.Most if not all of these documents will be sent over to the Trustee in your case.So its important they are excellent quality and complete.For example you need  to upload  every page of any multi page documents."
+                android:textColor="@color/blue_dark"
+                android:textSize="@dimen/_9sdp" />
+
+            <View
+                android:id="@+id/firstView2"
+                android:layout_width="@dimen/_89sdp"
+                android:layout_height="@dimen/_1sdp"
+                android:layout_alignParentBottom="true"
+                android:layout_marginBottom="@dimen/_62sdp"
+                android:layout_toEndOf="@id/firstView1"
+                android:background="@color/blue" />
+
+            <View
+                android:id="@+id/firstView3"
+                android:layout_width="@dimen/_1sdp"
+                android:layout_height="@dimen/_51sdp"
+                android:layout_alignParentBottom="true"
+                android:layout_marginBottom="@dimen/_12sdp"
+                android:layout_toEndOf="@+id/firstView2"
+                android:background="@color/blue" />
+
+            <ImageView
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentBottom="true"
+                android:layout_marginStart="@dimen/_100sdp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/ic_bottom_arrow"
+                app:tint="@color/blue" />
+        </RelativeLayout>
+
+        <TextView
+            android:id="@+id/titleText1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:text="Documents Tab:"
+            android:textColor="@color/blue_dark"
+            android:textSize="@dimen/_11sdp" />
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/secondlayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="50dp"
+        android:layout_marginTop="@dimen/_270sdp">
+
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="@dimen/_15sdp">
+
+            <TextView
+                android:id="@+id/stepTwoTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="(Step 2)"
+                android:textColor="@color/black2"
+                android:textSize="@dimen/_11sdp" />
+
+            <View
+                android:id="@+id/secondView1"
+                android:layout_width="@dimen/_1sdp"
+                android:layout_height="match_parent"
+                android:layout_below="@+id/stepTwoTextView"
+                android:layout_marginStart="@dimen/_25sdp"
+                android:layout_marginBottom="@dimen/_90sdp"
+                android:background="@color/black2" />
+
+            <TextView
+                android:id="@+id/descriptionText2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_toEndOf="@+id/secondView1"
+                android:text="After complete Step 1 go to Questionnaire Tab below and fill out each page. All tabs need to be 100% complete. Please input any and all data even if its in the documents you uploaded already. The documents are what show what was put into the questionnaire is accurate."
+                android:textColor="@color/black2"
+                android:textSize="@dimen/_9sdp" />
+
+            <View
+                android:id="@+id/secondView2"
+                android:layout_width="@dimen/_133sdp"
+                android:layout_height="@dimen/_1sdp"
+                android:layout_alignParentBottom="true"
+                android:layout_marginBottom="@dimen/_90sdp"
+                android:layout_toEndOf="@id/secondView1"
+                android:background="@color/black2" />
+
+            <View
+                android:id="@+id/secondView3"
+                android:layout_width="@dimen/_1sdp"
+                android:layout_height="@dimen/_79sdp"
+                android:layout_alignParentBottom="true"
+                android:layout_marginBottom="@dimen/_12sdp"
+                android:layout_toEndOf="@+id/secondView2"
+                android:background="@color/black2" />
+
+            <ImageView
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentBottom="true"
+                android:layout_marginStart="@dimen/_144sdp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/ic_bottom_arrow"
+                app:tint="@color/black2" />
+
+        </RelativeLayout>
+
+        <TextView
+            android:id="@+id/titleText2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:text="Questionnaire Tab:"
+            android:textColor="@color/black2"
+            android:textSize="@dimen/_11sdp" />
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/threelayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="100dp"
+        android:layout_marginTop="@dimen/_360sdp">
+
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="@dimen/_5sdp">
+
+            <TextView
+                android:id="@+id/stepThreeTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Help, Questions or for an appointment"
+                android:textColor="@color/green"
+                android:textSize="@dimen/_11sdp" />
+
+            <View
+                android:id="@+id/threeView1"
+                android:layout_width="@dimen/_1sdp"
+                android:layout_height="match_parent"
+                android:layout_below="@+id/stepThreeTextView"
+                android:layout_marginStart="@dimen/_25sdp"
+                android:layout_marginBottom="@dimen/_120sdp"
+                android:background="@color/green_light" />
+
+            <TextView
+                android:id="@+id/descriptionText3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_15sdp"
+                android:layout_toEndOf="@+id/threeView1"
+                android:text="Contact BK Questionnaire if you need help with: Technical Issues, Help with documents and/or filling out the questionnaire. For legal Advise: Contact your attorney."
+                android:textColor="@color/green"
+                android:textSize="@dimen/_9sdp" />
+
+            <View
+                android:id="@+id/threeView2"
+                android:layout_width="@dimen/_173sdp"
+                android:layout_height="@dimen/_1sdp"
+                android:layout_alignParentBottom="true"
+                android:layout_marginBottom="@dimen/_120sdp"
+                android:layout_toEndOf="@id/threeView1"
+                android:background="@color/green_light" />
+
+            <View
+                android:id="@+id/threeView3"
+                android:layout_width="@dimen/_1sdp"
+                android:layout_height="@dimen/_109sdp"
+                android:layout_alignParentBottom="true"
+                android:layout_marginBottom="@dimen/_12sdp"
+                android:layout_toEndOf="@+id/threeView2"
+                android:background="@color/green_light" />
+
+            <ImageView
+                android:layout_width="@dimen/_30sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:layout_alignParentBottom="true"
+                android:layout_marginStart="@dimen/_185sdp"
+                android:src="@drawable/ic_bottom_arrow"
+                app:tint="@color/green_light" />
+
+        </RelativeLayout>
+
+
+    </RelativeLayout>
+
+</RelativeLayout>

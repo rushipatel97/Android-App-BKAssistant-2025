@@ -13,11 +13,38 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/clientId"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Client ID: "
+            android:textColor="@color/black"
+            android:textSize="18dp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="50dp"
+            android:paddingTop="@dimen/margin_15"
+            tools:ignore="MissingConstraints" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/clientIdValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/main_color"
+            android:textSize="18dp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@+id/clientId"
+            android:layout_marginTop="50dp"
+            android:paddingTop="@dimen/margin_15"
+            tools:ignore="MissingConstraints" />
+
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/logo"
             android:layout_width="@dimen/margin_190"
             android:layout_height="@dimen/margin_95"
             android:layout_margin="@dimen/margin_20"
+            android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -43,9 +70,10 @@
             android:textColor="@color/main_color"
             android:textSize="@dimen/text_size_26"
             android:textStyle="bold"
+            android:layout_marginTop="@dimen/margin_20"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/logo" />
+            app:layout_constraintTop_toBottomOf="@+id/clientIdValue" />
 
         <LinearLayout
             android:id="@+id/ll_stepBystepVideo"
@@ -55,6 +83,7 @@
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingHorizontal="@dimen/margin_15"
+            android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/login_text"
@@ -90,14 +119,29 @@
                 android:textSize="@dimen/text_size_18"
                 android:textStyle="bold" />
 
-
             <ImageView
                 android:layout_width="25dp"
                 android:layout_height="25dp"
-                android:layout_marginLeft="12dp"
-                android:src="@drawable/play_image" />
-
+                android:layout_marginStart="12dp"
+                android:src="@drawable/play_image"
+                android:contentDescription="@string/app_name" />
         </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/uploadDocs"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/documents_list_link"
+            android:textColor="@color/black"
+            android:textSize="16dp"
+            android:padding="8dp"
+            android:textStyle="bold"
+            android:layout_marginHorizontal="@dimen/margin_10"
+            android:layout_marginTop="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ll_stepBystepVideo" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tv_document"
@@ -115,7 +159,7 @@
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/ll_stepBystepVideo" />
+            app:layout_constraintTop_toBottomOf="@id/uploadDocs" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_documents_list"

@@ -156,7 +156,7 @@
     <string name="bank_assistance_login">Log into your bank assistant to upload your bank statements.</string>
     <string name="select_icon">Select icon to upload image from a file on your device</string>
     <string name="forgot_password">Forgot Password?</string>
-
+    <string name="see_login">If you need any technical support\nCall: <font color="#012BB3">1-888-356-5777</font>\nor\nText: <font color="#012BB3">(949) 994-4190</font></string>
 
     <string-array name="select_company_array">
         <item>a</item>
@@ -188,4 +188,11 @@
     <string name="adjust_angle">Adjust angle</string>
     <string name="hold_still">Hold still</string>
     <string name="capturing">Capturing image</string>
+    <string name="dl_license">DL License #</string>
+    <string name="street_address">Street Address</string>
+    <string name="zip_code">Zip Code</string>
+    <string name="help_contact">Help/Contact</string>
+    <string name="guide">Guide</string>
+    <string name="bk_guide_screen">You can use BK Questionnaire on a Desktop, Laptop, or Tablet at: <font color="#012BB3">www.bkquestionnaire.com</font> with the same username and password or use our app.</string>
+    <string name="documents_list_link">Use this link to upload any documents you already have in electronic form: <font color="#012BB3">Document Upload Link</font></string>
 </resources>

@@ -7,16 +7,26 @@ import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
 import com.bkassistant.scannerapp.scanner.ViewerActivity
+import com.bkassistant.scannerapp.scanner.android.OpenCVLoader
 import com.bkassistant.scannerapp.utils.ConstantUtils
 import com.zynksoftware.documentscanner.ScanActivity
 import com.zynksoftware.documentscanner.model.DocumentScannerErrorModel
 import com.zynksoftware.documentscanner.model.ScannerResults
+import org.opencv.core.Core
+import org.opencv.core.CvType
+import org.opencv.core.Mat
+import org.opencv.core.Size
+import org.opencv.imgcodecs.Imgcodecs
+import org.opencv.imgproc.Imgproc
 import java.io.File
 
 class AppScanActivity : ScanActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.app_scan_activity_layout)
+
+        OpenCVLoader.initDebug()
+
         addFragmentContentLayout(ConstantUtils.isLicenseSSN)
         Log.e("is this app scan running", "YES")
     }

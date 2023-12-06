@@ -41,6 +41,12 @@ import com.dynamsoft.ddn.DocumentNormalizerException;
 import com.dynamsoft.ddn.NormalizedImageResult;
 import com.jsibbold.zoomage.ZoomageView;
 
+import net.alhazmy13.imagefilter.ImageFilter;
+
+import org.opencv.android.Utils;
+import org.opencv.core.Mat;
+import org.opencv.imgproc.Imgproc;
+
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -140,9 +146,15 @@ public class ViewerActivity extends AppCompatActivity {
             } else {
                 filterTextView.setText("SHOW ORIGINAL");
                 isFiltered = true;
-                documentFilter.getMagicFilter(gb1, bitmap -> {
-                    normalized = bitmap;
-                    imageView.setImageBitmap(bitmap);
+
+                /*normalized = ImageFilter.applyFilter(gb1, ImageFilter.Filter.SOFT_GLOW);
+                imageView.setImageBitmap(normalized);*/
+
+                documentFilter.getGreyScaleFilter(gb1, bitmap -> {
+                    documentFilter.getMagicFilter(bitmap, bitmap2 -> {
+                        normalized = bitmap2;
+                        imageView.setImageBitmap(bitmap2);
+                    });
                 });
             }
         });

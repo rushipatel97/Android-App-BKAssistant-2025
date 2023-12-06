@@ -156,4 +156,7 @@ dependencies {
     implementation 'com.github.zynkware:Tiny-OpenCV:4.4.0-4'
     implementation 'com.jsibbold:zoomage:1.3.1'
     implementation 'com.dynamsoft:dynamsoftdocumentnormalizer:1.0.10'
+    implementation 'net.alhazmy13.ImageFilters:library:0.1.2-beta'
+    implementation ("com.intuit.ssp:ssp-android:1.0.5")
+    implementation ("com.intuit.sdp:sdp-android:1.0.5")
 }

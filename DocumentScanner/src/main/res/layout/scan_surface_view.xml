@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    android:layout_height="match_parent">
 
     <androidx.camera.view.PreviewView
         android:id="@+id/viewFinder"
@@ -39,6 +38,6 @@
                 android:textSize="@dimen/text_size_18" />
         </LinearLayout>
 
-    </com.zynksoftware.documentscanner.ui.components.ScanCanvasView>.
+    </com.zynksoftware.documentscanner.ui.components.ScanCanvasView>
 
 </FrameLayout>

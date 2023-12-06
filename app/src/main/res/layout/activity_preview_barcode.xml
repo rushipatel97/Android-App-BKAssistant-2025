@@ -70,23 +70,58 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/margin_20"
-                android:layout_marginTop="@dimen/margin_20"
+                android:layout_marginTop="@dimen/margin_10"
                 android:layout_marginEnd="@dimen/margin_20"
                 android:layout_marginBottom="@dimen/margin_20"
                 android:orientation="vertical"
-                android:visibility="gone">
+                android:visibility="visible">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/textViewInfo"
+                    android:text="Please input/correct any data in the fields below then select submit:"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/text_size_16"
+                    android:textColor="@color/edittext_font_color"
+                    android:layout_marginBottom="10dp"
+                    android:textStyle="bold" />
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/driver_name"
+                    android:visibility="gone"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-
                     android:textSize="@dimen/text_size_24"
                     android:textStyle="bold" />
 
                 <androidx.appcompat.widget.LinearLayoutCompat
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="30dp"
+                    android:layout_marginTop="@dimen/margin_10"
+                    android:orientation="horizontal"
+                    android:weightSum="1">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="@dimen/margin_140"
+                        android:layout_height="wrap_content"
+                        android:text="@string/first_name"
+                        android:textSize="@dimen/text_size_16" />
+
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/firstNameTextView"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/edittext_bg"
+                        android:textSize="@dimen/text_size_16"
+                        android:paddingStart="@dimen/margin_10"
+                        android:textStyle="bold" />
+
+                </androidx.appcompat.widget.LinearLayoutCompat>
+
+
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp"
                     android:layout_marginTop="@dimen/margin_20"
                     android:orientation="horizontal"
                     android:weightSum="1">
@@ -94,23 +129,74 @@
                     <androidx.appcompat.widget.AppCompatTextView
                         android:layout_width="@dimen/margin_140"
                         android:layout_height="wrap_content"
-                        android:text="@string/license_number"
+                        android:text="@string/middle_name"
                         android:textSize="@dimen/text_size_16" />
 
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:id="@+id/tv_license_number"
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/middleNameTextView"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/edittext_bg"
                         android:textSize="@dimen/text_size_16"
+                        android:paddingStart="@dimen/margin_10"
                         android:textStyle="bold" />
 
                 </androidx.appcompat.widget.LinearLayoutCompat>
 
                 <androidx.appcompat.widget.LinearLayoutCompat
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="30dp"
                     android:layout_marginTop="@dimen/margin_20"
                     android:orientation="horizontal"
+                    android:weightSum="1">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="@dimen/margin_140"
+                        android:layout_height="wrap_content"
+                        android:text="@string/last_name"
+                        android:textSize="@dimen/text_size_16" />
+
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/lastNameTextView"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/edittext_bg"
+                        android:textSize="@dimen/text_size_16"
+                        android:paddingStart="@dimen/margin_10"
+                        android:textStyle="bold" />
+
+                </androidx.appcompat.widget.LinearLayoutCompat>
+
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp"
+                    android:layout_marginTop="@dimen/margin_20"
+                    android:orientation="horizontal"
+                    android:weightSum="1">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="@dimen/margin_140"
+                        android:layout_height="wrap_content"
+                        android:text="@string/dl_license"
+                        android:textSize="@dimen/text_size_16" />
+
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/tv_license_number"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/edittext_bg"
+                        android:textSize="@dimen/text_size_16"
+                        android:paddingStart="@dimen/margin_10"
+                        android:textStyle="bold" />
+
+                </androidx.appcompat.widget.LinearLayoutCompat>
+
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    android:layout_width="match_parent"
+                    android:layout_height="30dp"
+                    android:layout_marginTop="@dimen/margin_20"
+                    android:orientation="horizontal"
+                    android:visibility="gone"
                     android:weightSum="1">
 
                     <androidx.appcompat.widget.AppCompatTextView
@@ -119,11 +205,13 @@
                         android:text="@string/date_of_birth"
                         android:textSize="@dimen/text_size_16" />
 
-                    <androidx.appcompat.widget.AppCompatTextView
+                    <androidx.appcompat.widget.AppCompatEditText
                         android:id="@+id/tv_date_of_birth"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/edittext_bg"
                         android:textSize="@dimen/text_size_16"
+                        android:paddingStart="@dimen/margin_10"
                         android:textStyle="bold" />
 
                 </androidx.appcompat.widget.LinearLayoutCompat>
@@ -142,11 +230,12 @@
                         android:text="@string/height"
                         android:textSize="@dimen/text_size_16" />
 
-                    <androidx.appcompat.widget.AppCompatTextView
+                    <androidx.appcompat.widget.AppCompatEditText
                         android:id="@+id/tv_height"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/text_size_16"
+                        android:paddingStart="@dimen/margin_10"
                         android:textStyle="bold" />
 
                 </androidx.appcompat.widget.LinearLayoutCompat>
@@ -170,13 +259,14 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textSize="@dimen/text_size_16"
+                        android:paddingStart="@dimen/margin_10"
                         android:textStyle="bold" />
 
                 </androidx.appcompat.widget.LinearLayoutCompat>
 
                 <androidx.appcompat.widget.LinearLayoutCompat
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="30dp"
                     android:layout_marginTop="@dimen/margin_20"
                     android:orientation="horizontal"
                     android:weightSum="1">
@@ -184,14 +274,16 @@
                     <androidx.appcompat.widget.AppCompatTextView
                         android:layout_width="@dimen/margin_140"
                         android:layout_height="wrap_content"
-                        android:text="@string/address"
+                        android:text="@string/street_address"
                         android:textSize="@dimen/text_size_16" />
 
-                    <androidx.appcompat.widget.AppCompatTextView
+                    <androidx.appcompat.widget.AppCompatEditText
                         android:id="@+id/tv_address"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/edittext_bg"
                         android:textSize="@dimen/text_size_16"
+                        android:paddingStart="@dimen/margin_10"
                         android:textStyle="bold" />
 
                 </androidx.appcompat.widget.LinearLayoutCompat>
@@ -199,7 +291,7 @@
 
                 <androidx.appcompat.widget.LinearLayoutCompat
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="30dp"
                     android:layout_marginTop="@dimen/margin_20"
                     android:orientation="horizontal"
                     android:weightSum="1">
@@ -210,18 +302,20 @@
                         android:text="@string/city"
                         android:textSize="@dimen/text_size_16" />
 
-                    <androidx.appcompat.widget.AppCompatTextView
+                    <androidx.appcompat.widget.AppCompatEditText
                         android:id="@+id/tv_city"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
                         android:textSize="@dimen/text_size_16"
+                        android:paddingStart="@dimen/margin_10"
+                        android:background="@drawable/edittext_bg"
                         android:textStyle="bold" />
 
                 </androidx.appcompat.widget.LinearLayoutCompat>
 
                 <androidx.appcompat.widget.LinearLayoutCompat
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="30dp"
                     android:layout_marginTop="@dimen/margin_20"
                     android:orientation="horizontal"
                     android:weightSum="1">
@@ -232,18 +326,44 @@
                         android:text="@string/state"
                         android:textSize="@dimen/text_size_16" />
 
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:id="@+id/tv_state"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
+                   <RelativeLayout
+                       android:layout_width="match_parent"
+                       android:layout_height="wrap_content">
+
+                       <Spinner
+                           android:id="@+id/stateSpinner"
+                           android:visibility="invisible"
+                           android:layout_width="match_parent"
+                           android:layout_height="wrap_content"/>
+
+                       <androidx.appcompat.widget.AppCompatEditText
+                           android:id="@+id/tv_state"
+                           android:layout_width="match_parent"
+                           android:layout_height="match_parent"
+                           android:textSize="@dimen/text_size_16"
+                           android:paddingStart="@dimen/margin_10"
+                           android:focusable="false"
+                           android:focusableInTouchMode="false"
+                           android:background="@drawable/edittext_bg"
+                           android:textStyle="bold" />
+
+                       <androidx.appcompat.widget.AppCompatImageView
+                           android:id="@+id/tv_stateImg"
+                           android:layout_width="20dp"
+                           android:layout_height="20dp"
+                           android:tint="@color/black"
+                           android:padding="2dp"
+                           android:layout_marginEnd="@dimen/margin_5"
+                           android:layout_centerVertical="true"
+                           android:layout_alignParentEnd="true"
+                           android:src="@drawable/ic_round_keyboard_arrow_down_24"/>
+                   </RelativeLayout>
 
                 </androidx.appcompat.widget.LinearLayoutCompat>
 
                 <androidx.appcompat.widget.LinearLayoutCompat
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="30dp"
                     android:layout_marginTop="@dimen/margin_20"
                     android:orientation="horizontal"
                     android:weightSum="1">
@@ -251,14 +371,16 @@
                     <androidx.appcompat.widget.AppCompatTextView
                         android:layout_width="@dimen/margin_140"
                         android:layout_height="wrap_content"
-                        android:text="@string/zip"
+                        android:text="@string/zip_code"
                         android:textSize="@dimen/text_size_16" />
 
-                    <androidx.appcompat.widget.AppCompatTextView
+                    <androidx.appcompat.widget.AppCompatEditText
                         android:id="@+id/tv_zip"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
                         android:textSize="@dimen/text_size_16"
+                        android:paddingStart="@dimen/margin_10"
+                        android:background="@drawable/edittext_bg"
                         android:textStyle="bold" />
 
                 </androidx.appcompat.widget.LinearLayoutCompat>
@@ -328,7 +450,7 @@
                 android:layout_centerInParent="true"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:visibility="visible">
+                android:visibility="gone">
 
                 <androidx.appcompat.widget.AppCompatImageView
                     android:id="@+id/card_img"

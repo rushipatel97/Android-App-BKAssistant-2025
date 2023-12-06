@@ -10,7 +10,6 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
-import android.util.Log
 import android.view.View
 import android.webkit.WebSettings
 import android.webkit.WebView
@@ -26,17 +25,12 @@ import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.databinding.ActivityClickDlPhotoBinding
 import com.bkassistant.scannerapp.model.OCRResponse
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
-import com.bkassistant.scannerapp.scanner.CameraScanner
 import com.bkassistant.scannerapp.utils.BkOcrLogics
 import com.bkassistant.scannerapp.utils.ConstantUtils
-import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.PERMISSIONS
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.isLicenseSSN
 import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import droidninja.filepicker.FilePickerConst
-import java.io.ByteArrayOutputStream
-import java.io.File
 import java.io.FileNotFoundException
 
 
@@ -99,12 +93,11 @@ class AddDLPhotoActivity : BaseActivity() {
                 previewIntent.putExtra("filepath", outputFileUri.toString())
                 previewIntent.putExtra("documentsListItem", documentsListItem)
                 previewIntent.putExtra("ocrResponse", ocrResponse)
-                startActivity(previewIntent)
+                startActivityForResult(previewIntent, 121)
             }
         }
 
-        Glide.with(this).load(R.drawable.drivers_license_v2)
-            .into(activityClickPhotoBinding.sampleDlImg)
+        Glide.with(this).load(R.drawable.drivers_license_v2).into(activityClickPhotoBinding.sampleDlImg)
 
         activityClickPhotoBinding.videoImg.visibility = View.GONE
         activityClickPhotoBinding.videoImg.setOnClickListener {
@@ -198,6 +191,10 @@ class AddDLPhotoActivity : BaseActivity() {
                 if (documentsListItem!!.type!!.contains(ConstantUtils.Drivers_License) || documentsListItem!!.type!!.contains(ConstantUtils.Co_Debtor_Drivers_License)) {
                     type = "driverLicense"
                 }
+                activityClickPhotoBinding.profileImage.setImageURI(null)
+
+                activityClickPhotoBinding.profileImage.setImageURI(outputFileUri)
+
                 BkOcrLogics().mlkitReader(outputFileUri!!, this@AddDLPhotoActivity, type)
             }
         }
@@ -332,5 +329,13 @@ class AddDLPhotoActivity : BaseActivity() {
         )
         activityClickPhotoBinding.profileImage.setImageURI(outputFileUri)
         imageAdded()
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+
+        if (requestCode == 121 && resultCode == RESULT_OK){
+            captureImage()
+        }
     }
 }

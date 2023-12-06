@@ -131,8 +131,30 @@
             android:layout_marginTop="75dp"
             android:background="#000000" />-->
 
+        <com.zynksoftware.documentscanner.ui.components.scansurface.ScanSurfaceView
+            android:id="@+id/scanSurfaceView"
+            android:layout_marginTop="-50dp"
+            android:layout_marginBottom="-50dp"
+            android:layout_alignTop="@+id/frameLayout"
+            android:layout_alignBottom="@+id/frameLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@+id/frameLayout"
+            android:background="@color/zdc_white_transparent2" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/frameLayout"
+            android:background="@color/zdc_white_transparent2" />
+
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/frameLayout"
+            android:layout_marginHorizontal="25dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true">
@@ -148,13 +170,58 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
-                <com.zynksoftware.documentscanner.ui.components.scansurface.ScanSurfaceView
-                    android:id="@+id/scanSurfaceView"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent" />
-
             </FrameLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_alignTop="@+id/frameLayout"
+            android:layout_alignEnd="@+id/frameLayout"
+            android:src="@drawable/right"
+            android:tint="@color/zdc_red" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_alignStart="@+id/frameLayout"
+            android:layout_alignBottom="@+id/frameLayout"
+            android:rotation="180"
+            android:src="@drawable/right"
+            android:tint="@color/zdc_red" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_alignStart="@+id/frameLayout"
+            android:layout_alignTop="@+id/frameLayout"
+            android:rotation="270"
+            android:src="@drawable/right"
+            android:tint="@color/zdc_red" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_alignEnd="@+id/frameLayout"
+            android:layout_alignBottom="@+id/frameLayout"
+            android:rotation="90"
+            android:src="@drawable/right"
+            android:tint="@color/zdc_red" />
+
+        <View
+            android:layout_width="30dp"
+            android:layout_height="wrap_content"
+            android:layout_alignTop="@+id/frameLayout"
+            android:layout_alignBottom="@+id/frameLayout"
+            android:background="@color/zdc_white_transparent2" />
+
+        <View
+            android:layout_width="30dp"
+            android:layout_height="wrap_content"
+            android:layout_alignTop="@+id/frameLayout"
+            android:layout_alignBottom="@+id/frameLayout"
+            android:layout_alignParentEnd="true"
+            android:background="@color/zdc_white_transparent2" />
 
         <ImageView
             android:id="@+id/galleryButton"

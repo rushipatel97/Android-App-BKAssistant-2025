@@ -913,6 +913,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
 
                 BkOcrLogics().mlkitReader(outputFileUri!!, this, type)
 
+                activityClickDocumentPhotoBinding.profileImage.setImageURI(null)
                 activityClickDocumentPhotoBinding.profileImage.setImageURI(outputFileUri)
                 imageAdded()
             } else {
@@ -1444,6 +1445,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                     ".png"
                 ) == true || outputFileUri!!.path?.contains(".jpeg") == true
             ) {
+                activityClickDocumentPhotoBinding.profileImage.setImageURI(null)
                 activityClickDocumentPhotoBinding.profileImage.setImageURI(outputFileUri)
             } else {
                 activityClickDocumentPhotoBinding.pdfView.fromUri(outputFileUri).load()
@@ -1524,6 +1526,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                         ".png"
                     ) == true || outputFileUri!!.path?.contains(".jpeg") == true
                 ) {
+                    activityClickDocumentPhotoBinding.profileImage.setImageURI(null)
                     activityClickDocumentPhotoBinding.profileImage.setImageURI(outputFileUri)
                 } else {
                     activityClickDocumentPhotoBinding.pdfView.fromUri(outputFileUri).load()

@@ -21,8 +21,13 @@ class OCRResponse : java.io.Serializable{
 
     var licenseNumber = ""
     var nameOnLicense = ""
+    var address = ""
+    var lastName = ""
     var dob = ""
     var expireDate = ""
+    var postalCode = ""
+    var city = ""
+    var state = ""
 
     var w2Name = ""
     var w2GrossDistribution = ""

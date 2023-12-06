@@ -5,9 +5,9 @@
 
     <fragment
         android:id="@+id/tutorialFragment"
-        android:name="com.bkassistant.scannerapp.tutorial.TutorialFragment"
+        android:name="com.bkassistant.scannerapp.tutorial.GuideFragment"
         android:label="fragment_tutorial"
-        tools:layout="@layout/fragment_tutorial" />
+        tools:layout="@layout/fragment_guide_old" />
 
     <fragment
         android:id="@+id/documentFragment"
@@ -23,9 +23,9 @@
 
     <fragment
         android:id="@+id/chatFragment"
-        android:name="com.bkassistant.scannerapp.chat.ChatFragment"
+        android:name="com.bkassistant.scannerapp.chat.HelpFragment"
         android:label="fragment_chat"
-        tools:layout="@layout/fragment_chat" />
+        tools:layout="@layout/fragment_help" />
     <dialog
         android:id="@+id/viewPhotoDialog"
         android:name="com.bkassistant.scannerapp.dialogs.ViewPhotoFragment"
