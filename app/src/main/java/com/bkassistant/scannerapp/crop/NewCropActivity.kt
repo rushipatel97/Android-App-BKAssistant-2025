@@ -1,10 +1,12 @@
 package com.bkassistant.scannerapp.crop
 
 import android.Manifest
+import android.R.attr.bitmap
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Matrix
 import android.graphics.Rect
 import android.net.Uri
 import android.os.Build
@@ -17,6 +19,7 @@ import android.widget.Button
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
+import androidx.exifinterface.media.ExifInterface
 import com.bkassistant.scannerapp.R
 import me.pqpo.smartcropperlib.view.CropImageView
 import pub.devrel.easypermissions.EasyPermissions
@@ -167,22 +170,23 @@ class NewCropActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
             }
         }
         if (selectedBitmap != null) {
+            selectedBitmap = rotate(tempFile!!.path,selectedBitmap)
             ivCrop!!.setImageToCrop(selectedBitmap)
         }
     }
 
 
-    private fun startFreeCrop() {
-        val options = BitmapFactory.Options()
-        options.inJustDecodeBounds = true
-        BitmapFactory.decodeFile(tempFile!!.path, options)
-        options.inJustDecodeBounds = false
-        options.inSampleSize = calculateSampleSize(options)
-        val selectedBitmap = BitmapFactory.decodeFile(tempFile!!.path, options)
-        if (selectedBitmap != null) {
-            ivCrop!!.setImageToCrop(selectedBitmap)
-        }
-    }
+//    private fun startFreeCrop() {
+//        val options = BitmapFactory.Options()
+//        options.inJustDecodeBounds = true
+//        BitmapFactory.decodeFile(tempFile!!.path, options)
+//        options.inJustDecodeBounds = false
+//        options.inSampleSize = calculateSampleSize(options)
+//        val selectedBitmap = BitmapFactory.decodeFile(tempFile!!.path, options)
+//        if (selectedBitmap != null) {
+//            ivCrop!!.setImageToCrop(selectedBitmap)
+//        }
+//    }
 
 
     private fun saveImage(bitmap: Bitmap, saveFile: File?) {
@@ -214,6 +218,30 @@ class NewCropActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
         }
         return sampleSize
     }
+
+
+    private fun rotate(photoPath:String,bitmap: Bitmap) : Bitmap{
+        val ei = ExifInterface(photoPath)
+        val orientation: Int = ei.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
+
+        var rotatedBitmap: Bitmap? = null
+        when (orientation) {
+            ExifInterface.ORIENTATION_ROTATE_90 -> rotatedBitmap = rotateImage(bitmap, 90f)
+            ExifInterface.ORIENTATION_ROTATE_180 -> rotatedBitmap = rotateImage(bitmap, 180f)
+            ExifInterface.ORIENTATION_ROTATE_270 -> rotatedBitmap = rotateImage(bitmap, 270f)
+            ExifInterface.ORIENTATION_NORMAL -> rotatedBitmap = bitmap
+            else -> rotatedBitmap = bitmap
+        }
+        return rotatedBitmap
+    }
+
+
+    private fun rotateImage(source: Bitmap, angle: Float): Bitmap {
+        val matrix = Matrix()
+        matrix.postRotate(angle)
+        return Bitmap.createBitmap(source, 0, 0, source.width, source.height, matrix, true)
+    }
+
 
     companion object {
         private const val EXTRA_FROM_ALBUM = "extra_from_album"
