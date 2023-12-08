@@ -7,7 +7,10 @@ import android.util.Log;
 
 import com.kerols.pdfconverter.CallBacks;
 import com.kerols.pdfconverter.ImageToPdf;
+import com.kerols.pdfconverter.InSize;
+import com.kerols.pdfconverter.PdfImageSetting;
 import com.kerols.pdfconverter.PdfPage;
+import com.kerols.pdfconverter.Value;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -20,6 +23,11 @@ public class ConversionUtil {
     }
 
     public static String convertImageToPdf(final Context context, final Uri uri, int which) {
+//        PdfReady a = (PdfReady) context;
+//        a.onReady(uri.getPath(), which);
+//        return "";
+//
+//
 
         if (uri != null && uri.getPath() != null && uri.getPath().contains(".pdf")) {
             PdfReady pdfReady = (PdfReady) context;
@@ -30,6 +38,15 @@ public class ConversionUtil {
         String TAG = "BKASSISTANCE";
         try {
             PdfPage pdfPage = new PdfPage(context);
+           // pdfPage.setPageSize(Value.PAGE_A4);
+            PdfImageSetting mPdfImageSetting = new PdfImageSetting();
+            // Custom Image Size
+
+            mPdfImageSetting.setImageSize(InSize.IMAGE_SIZE);
+            pdfPage.add(mPdfImageSetting);
+
+            // you Can Use the original  Image Size
+            // mPdfImageSetting.setImageSize(InSize.IMAGE_SIZE);
             ImageToPdf imageToPdf = new ImageToPdf(pdfPage, context);
 
             File pdfFile = getFileName(true);

@@ -27,3 +27,6 @@ include ':youtube-player-view'
 //include ':opencv'
 //include ':DocumentScanner'
 include ':DocumentScanner'
+
+include ':smartcropperlib'
+

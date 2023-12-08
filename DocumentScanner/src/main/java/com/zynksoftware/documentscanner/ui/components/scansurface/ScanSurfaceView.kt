@@ -175,7 +175,7 @@ internal class ScanSurfaceView : FrameLayout {
 
         imageCapture = null
         imageCapture = ImageCapture.Builder()
-            .setCaptureMode(CAPTURE_MODE_MINIMIZE_LATENCY)
+            .setCaptureMode(CAPTURE_MODE_MAXIMIZE_QUALITY)
             .setJpegQuality(100)
             .setTargetRotation(Surface.ROTATION_0)
             .setFlashMode(flashMode)

@@ -6,8 +6,12 @@ import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
+import androidx.activity.result.ActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import com.bkassistant.scannerapp.crop.NewCropActivity
 import com.bkassistant.scannerapp.scanner.ViewerActivity
 import com.bkassistant.scannerapp.scanner.android.OpenCVLoader
+import com.bkassistant.scannerapp.utils.BkOcrLogics
 import com.bkassistant.scannerapp.utils.ConstantUtils
 import com.zynksoftware.documentscanner.ScanActivity
 import com.zynksoftware.documentscanner.model.DocumentScannerErrorModel
@@ -43,30 +47,7 @@ class AppScanActivity : ScanActivity() {
             scannerResults.croppedImageFile?.let { fileList.add(it) }
             Log.e("====file list pedro = ", "$fileList")
             if (fileList.size > 0) {
-                val savedUri = Uri.fromFile(fileList[0])
-
-                /*val pointsts = arrayOfNulls<android.graphics.Point>(points.size)
-                var i = 0
-                for (pt in points) {
-                    pointsts[i] = android.graphics.Point(pt.x.roundToInt(), pt.y.roundToInt()) as android.graphics.Point
-                    i = i.plus(1)
-                }*/
-
-                /*val returnIntent = Intent()
-                returnIntent.putExtra("filepath", savedUri.toString())
-                setResult(Activity.RESULT_OK, returnIntent)
-                finish()*/
-
-                if (ConstantUtils.isLicenseSSN) {
-                    val returnIntent = Intent()
-                    returnIntent.putExtra("filepath", savedUri.toString())
-                    setResult(Activity.RESULT_OK, returnIntent)
-                    finish()
-                } else {
-                    val returnIntent = Intent(this@AppScanActivity, ViewerActivity::class.java)
-                    returnIntent.putExtra("fileUri", savedUri.toString())
-                    startActivityForResult(returnIntent, 121)
-                }
+                openFreeCropScreen(fileList[0])
             }
         } catch (e: Exception) {
             e.printStackTrace()
@@ -74,29 +55,64 @@ class AppScanActivity : ScanActivity() {
 
     }
 
+    private fun openFreeCropScreen(file:File){
+        freeCropResult.launch( NewCropActivity.getJumpIntent(this@AppScanActivity, false, file))
+
+    }
+
+    private val freeCropResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val intent = result.data
+            val extras = intent?.extras
+
+            val savedUri = Uri.fromFile(  File(extras?.getString("filepath")))
+
+            /*val pointsts = arrayOfNulls<android.graphics.Point>(points.size)
+  var i = 0
+  for (pt in points) {
+      pointsts[i] = android.graphics.Point(pt.x.roundToInt(), pt.y.roundToInt()) as android.graphics.Point
+      i = i.plus(1)
+  }*/
+
+            /*val returnIntent = Intent()
+            returnIntent.putExtra("filepath", savedUri.toString())
+            setResult(Activity.RESULT_OK, returnIntent)
+            finish()*/
+
+            if (ConstantUtils.isLicenseSSN) {
+                val returnIntent = Intent()
+                returnIntent.putExtra("filepath", savedUri.toString())
+                setResult(Activity.RESULT_OK, returnIntent)
+                finish()
+            } else {
+                val viewIntent = Intent(this@AppScanActivity, ViewerActivity::class.java)
+                viewIntent.putExtra("fileUri", savedUri.toString())
+                viewResult.launch(viewIntent)
+            }
+
+        } else {
+            Toast.makeText(this, "Failed to load Image", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+
     override fun onClose() {
         finish()
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
 
-        if (requestCode == 121) {
-            if (resultCode == Activity.RESULT_OK) {
-                val returnIntent = Intent()
-                returnIntent.putExtra("filepath", data?.getStringExtra("filepath"))
-                setResult(Activity.RESULT_OK, returnIntent)
-                finish()
-            } else if (resultCode == Activity.RESULT_FIRST_USER) {
-                val intent = Intent()
-                setResult(Activity.RESULT_FIRST_USER)
-                finish()
-            } else {
-                val returnIntent = Intent(this@AppScanActivity, AppScanActivity::class.java)
-                startActivityForResult(returnIntent, 121)
-            }
+    private val viewResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val returnIntent = Intent()
+            returnIntent.putExtra("filepath", result.data?.getStringExtra("filepath"))
+            setResult(Activity.RESULT_OK, returnIntent)
+            finish()
+
+        } else {
+            Toast.makeText(this, "Failed to load Image", Toast.LENGTH_SHORT).show()
         }
     }
+
 
     override fun onBackPressed() {
         val intent = Intent()

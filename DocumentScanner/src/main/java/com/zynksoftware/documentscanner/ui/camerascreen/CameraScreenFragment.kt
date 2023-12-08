@@ -349,8 +349,8 @@ internal class CameraScreenFragment : BaseFragment(), ScanSurfaceListener {
             selectedImage = ImageUtils.getInstant()
                 .getCompressedBitmap(getScanActivity().originalImageFile.absolutePath)
 
-            getScanActivity().imageQuality = 30
-            getScanActivity().imageSize = 1500000
+            getScanActivity().imageQuality = 100
+            getScanActivity().imageSize = 5000000
             val imageWidth = selectedImage?.width!!
             val imageHeight = selectedImage?.height!!
 

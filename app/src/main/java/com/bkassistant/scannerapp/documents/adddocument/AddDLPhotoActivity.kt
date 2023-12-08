@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -14,23 +15,28 @@ import android.view.View
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.widget.ImageView
+import android.widget.Toast
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup
 import com.bkassistant.scannerapp.AppScanActivity
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.barcode.BarcodePreviewActivity
 import com.bkassistant.scannerapp.base.BaseActivity
+import com.bkassistant.scannerapp.crop.NewCropActivity
 import com.bkassistant.scannerapp.databinding.ActivityClickDlPhotoBinding
 import com.bkassistant.scannerapp.model.OCRResponse
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
+import com.bkassistant.scannerapp.scanner.ViewerActivity
 import com.bkassistant.scannerapp.utils.BkOcrLogics
 import com.bkassistant.scannerapp.utils.ConstantUtils
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.isLicenseSSN
 import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import java.io.File
 import java.io.FileNotFoundException
 
 
@@ -58,14 +64,15 @@ class AddDLPhotoActivity : BaseActivity() {
     var dob: String? = ""
     lateinit var ocrResponse: OCRResponse
 
+    var photoFile: File? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         activityClickPhotoBinding = ActivityClickDlPhotoBinding.inflate(layoutInflater)
         setContentView(activityClickPhotoBinding.root)
         val intent = intent
         if (intent.hasExtra("documentsListItem")) {
-            documentsListItem =
-                intent.getSerializableExtra("documentsListItem") as DocumentListDatum?
+            documentsListItem = intent.getSerializableExtra("documentsListItem") as DocumentListDatum?
             documentsListItem.let {
                 activityClickPhotoBinding.titleName.text = documentsListItem!!.title
             }
@@ -108,6 +115,7 @@ class AddDLPhotoActivity : BaseActivity() {
                 showToast(resources.getString(R.string.internet_not_available))
             }
         }
+        photoFile = File(getExternalFilesDir("img"), "scan.jpg")
     }
 
 
@@ -172,32 +180,113 @@ class AddDLPhotoActivity : BaseActivity() {
         }
     }
 
+
+    private val requiredPermissionsArray: ArrayList<String>
+        private get() {
+            val requiredPermissionList = ArrayList<String>()
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                requiredPermissionList.add(Manifest.permission.READ_MEDIA_VIDEO)
+                requiredPermissionList.add(Manifest.permission.READ_MEDIA_IMAGES)
+                requiredPermissionList.add(Manifest.permission.CAMERA)
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                requiredPermissionList.add(Manifest.permission.CAMERA)
+                requiredPermissionList.add(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            } else {
+                requiredPermissionList.add(Manifest.permission.CAMERA)
+                requiredPermissionList.add(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                requiredPermissionList.add(Manifest.permission.READ_EXTERNAL_STORAGE)
+            }
+            //camera
+            return requiredPermissionList
+        }
+
+
     private fun openActivityForResult() {
         isLicenseSSN = true
-        startForResult.launch(Intent(this, AppScanActivity::class.java))
+        //startForResult.launch(Intent(this, AppScanActivity::class.java))
+        val notGrantedPermissions = requiredPermissionsArray.filter {
+            ContextCompat.checkSelfPermission(applicationContext, it) != PackageManager.PERMISSION_GRANTED
+        }
+        if (notGrantedPermissions.isNotEmpty()) {
+            ActivityCompat.requestPermissions(this, notGrantedPermissions.toTypedArray(), 11)
+        } else {
+            freeCropResult.launch(NewCropActivity.getJumpIntent(this@AddDLPhotoActivity, false, photoFile))
+        }
     }
 
-    val startForResult =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
-            if (result.resultCode == Activity.RESULT_OK) {
-                isLicenseSSN = false
 
-                val intent = result.data
-                val extras = intent?.extras
-                //outputFileUri = Uri.fromFile(File(extras?.getString("filepath")))
-                outputFileUri = Uri.parse(extras?.getString("filepath"))
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+    }
 
-                var type = ""
-                if (documentsListItem!!.type!!.contains(ConstantUtils.Drivers_License) || documentsListItem!!.type!!.contains(ConstantUtils.Co_Debtor_Drivers_License)) {
-                    type = "driverLicense"
-                }
-                activityClickPhotoBinding.profileImage.setImageURI(null)
 
-                activityClickPhotoBinding.profileImage.setImageURI(outputFileUri)
+    private val freeCropResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val intent = result.data
+            val extras = intent?.extras
+            val savedUri = Uri.fromFile(File(extras?.getString("filepath")))
+            if (ConstantUtils.isLicenseSSN) {
+                handleScanResult(savedUri.toString())
+            } else {
+                val viewIntent = Intent(this@AddDLPhotoActivity, ViewerActivity::class.java)
+                viewIntent.putExtra("fileUri", savedUri.toString())
+                viewResult.launch(viewIntent)
+            }
 
-                BkOcrLogics().mlkitReader(outputFileUri!!, this@AddDLPhotoActivity, type)
+        } else {
+            Toast.makeText(this, "Failed to load Image", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private val viewResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val path = result.data?.getStringExtra("filepath")
+            if (path.isNullOrBlank().not()) {
+                handleScanResult(path!!)
+                return@registerForActivityResult
             }
         }
+        Toast.makeText(this, "Failed to load Image", Toast.LENGTH_SHORT).show()
+    }
+
+
+    private fun handleScanResult(filePath: String) {
+        isLicenseSSN = false
+        //outputFileUri = Uri.fromFile(File(extras?.getString("filepath")))
+        outputFileUri = Uri.parse(filePath)
+        var type = ""
+        if (documentsListItem!!.type!!.contains(ConstantUtils.Drivers_License) || documentsListItem!!.type!!.contains(
+                    ConstantUtils.Co_Debtor_Drivers_License)
+        ) {
+            type = "driverLicense"
+        }
+        activityClickPhotoBinding.profileImage.setImageURI(null)
+        activityClickPhotoBinding.profileImage.setImageURI(outputFileUri)
+        BkOcrLogics().mlkitReader(outputFileUri!!, this@AddDLPhotoActivity, type)
+    }
+
+
+//    val startForResult =
+//        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
+//            if (result.resultCode == Activity.RESULT_OK) {
+//                isLicenseSSN = false
+//
+//                val intent = result.data
+//                val extras = intent?.extras
+//                //outputFileUri = Uri.fromFile(File(extras?.getString("filepath")))
+//                outputFileUri = Uri.parse(extras?.getString("filepath"))
+//
+//                var type = ""
+//                if (documentsListItem!!.type!!.contains(ConstantUtils.Drivers_License) || documentsListItem!!.type!!.contains(ConstantUtils.Co_Debtor_Drivers_License)) {
+//                    type = "driverLicense"
+//                }
+//                activityClickPhotoBinding.profileImage.setImageURI(null)
+//
+//                activityClickPhotoBinding.profileImage.setImageURI(outputFileUri)
+//
+//                BkOcrLogics().mlkitReader(outputFileUri!!, this@AddDLPhotoActivity, type)
+//            }
+//        }
 
     private fun permissionsSetup() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -215,16 +304,20 @@ class AddDLPhotoActivity : BaseActivity() {
             openActivityForResult()
         } else {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.CAMERA) ||
-                    ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.READ_MEDIA_IMAGES)) {
+                if (ActivityCompat.shouldShowRequestPermissionRationale(this,
+                            Manifest.permission.CAMERA) || ActivityCompat.shouldShowRequestPermissionRationale(this,
+                            Manifest.permission.READ_MEDIA_IMAGES)
+                ) {
                     showDialogCamera(resources.getString(R.string.some_req_permissions))
                 } else {
                     explainPermission(resources.getString(R.string.open_settings))
                 }
             } else {
-                if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.CAMERA) ||
-                    ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.READ_EXTERNAL_STORAGE) ||
-                    ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+                if (ActivityCompat.shouldShowRequestPermissionRationale(this,
+                            Manifest.permission.CAMERA) || ActivityCompat.shouldShowRequestPermissionRationale(this,
+                            Manifest.permission.READ_EXTERNAL_STORAGE) || ActivityCompat.shouldShowRequestPermissionRationale(this,
+                            Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                ) {
                     showDialogCamera(resources.getString(R.string.some_req_permissions))
                 } else {
                     explainPermission(resources.getString(R.string.open_settings))
@@ -234,45 +327,31 @@ class AddDLPhotoActivity : BaseActivity() {
     }
 
     private fun explainPermission(string: String) {
-        MaterialAlertDialogBuilder(this)
-            .setTitle(resources.getString(R.string.missing_permission))
-            .setMessage(string)
-            .setCancelable(false)
+        MaterialAlertDialogBuilder(this).setTitle(resources.getString(R.string.missing_permission)).setMessage(string).setCancelable(false)
             .setNeutralButton(resources.getString(R.string.cancel)) { dialog, which ->
                 // Respond to neutral button press
                 dialog.cancel()
-            }
-            .setPositiveButton(resources.getString(R.string.okay)) { dialog, which ->
+            }.setPositiveButton(resources.getString(R.string.okay)) { dialog, which ->
                 // Respond to positive button press
                 dialog.cancel()
                 val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
-                val uri = Uri.fromParts(
-                    "package",
-                    this.packageName,
-                    null
-                )
+                val uri = Uri.fromParts("package", this.packageName, null)
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 intent.data = uri
                 startActivity(intent)
-            }
-            .show()
+            }.show()
     }
 
     private fun showDialogCamera(string: String) {
-        MaterialAlertDialogBuilder(this)
-            .setTitle(resources.getString(R.string.missing_permission))
-            .setMessage(string)
-            .setCancelable(false)
+        MaterialAlertDialogBuilder(this).setTitle(resources.getString(R.string.missing_permission)).setMessage(string).setCancelable(false)
             .setNeutralButton(resources.getString(R.string.cancel)) { dialog, which ->
                 // Respond to neutral button press
                 dialog.cancel()
-            }
-            .setPositiveButton(resources.getString(R.string.okay)) { dialog, which ->
+            }.setPositiveButton(resources.getString(R.string.okay)) { dialog, which ->
                 // Respond to positive button press
                 dialog.cancel()
                 permissionsSetup()
-            }
-            .show()
+            }.show()
     }
 
     private fun imageAdded() {
@@ -314,19 +393,14 @@ class AddDLPhotoActivity : BaseActivity() {
         val scaleFactor = Math.min(photoW / targetW, photoH / targetH)
         bmOptions.inJustDecodeBounds = false
         bmOptions.inSampleSize = scaleFactor
-        return BitmapFactory.decodeStream(
-            ctx.contentResolver
-                .openInputStream(uri), null, bmOptions
-        )!!
+        return BitmapFactory.decodeStream(ctx.contentResolver.openInputStream(uri), null, bmOptions)!!
     }
 
     fun setData(ocrResponses: OCRResponse) {
         ocrResponse = ocrResponses
 
-        readTextAPI(
-            documentsListItem?.type,
-            firstname + " " + lastname + " " + address + " " + city + " " + state + " " + zip + " " + ocrResponse.dob + " " + license
-        )
+        readTextAPI(documentsListItem?.type,
+                firstname + " " + lastname + " " + address + " " + city + " " + state + " " + zip + " " + ocrResponse.dob + " " + license)
         activityClickPhotoBinding.profileImage.setImageURI(outputFileUri)
         imageAdded()
     }
@@ -334,7 +408,7 @@ class AddDLPhotoActivity : BaseActivity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 
-        if (requestCode == 121 && resultCode == RESULT_OK){
+        if (requestCode == 121 && resultCode == RESULT_OK) {
             captureImage()
         }
     }

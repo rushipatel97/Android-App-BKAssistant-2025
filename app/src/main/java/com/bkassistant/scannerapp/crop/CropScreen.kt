@@ -1,6 +1,5 @@
 package com.bkassistant.scannerapp.crop
 
-import android.R.attr.bitmap
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -23,8 +22,6 @@ import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.OutputStream
-import java.lang.System.`in`
-import java.lang.System.out
 import java.util.Arrays
 import java.util.Calendar
 

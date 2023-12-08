@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Activity
 import android.app.Dialog
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -21,6 +22,7 @@ import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
@@ -31,6 +33,7 @@ import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.ScannerApplication
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.crop.CropScreen
+import com.bkassistant.scannerapp.crop.NewCropActivity
 import com.bkassistant.scannerapp.databinding.ActivityClickDocumentPhotoBinding
 import com.bkassistant.scannerapp.documents.WebviewActivity
 import com.bkassistant.scannerapp.documents.adapter.AutoLoanCompanyAdapter
@@ -47,6 +50,7 @@ import com.bkassistant.scannerapp.model.documentslist.MortgageLoanCompanyListDat
 import com.bkassistant.scannerapp.model.updatedocument.UpdateDocumentResponse
 import com.bkassistant.scannerapp.model.updatedocument.UpdateSettingsDocumentResponse
 import com.bkassistant.scannerapp.profile.adapter.MyStateListAdapter
+import com.bkassistant.scannerapp.scanner.ViewerActivity
 import com.bkassistant.scannerapp.utils.BkOcrLogics
 import com.bkassistant.scannerapp.utils.BkUtils
 import com.bkassistant.scannerapp.utils.CONFIGURATION
@@ -105,7 +109,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
     private var isCalledByAPi: Boolean = false
     private var propertyInt = 0
     private var documentType = ""
-
+    var photoFile: File? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -672,6 +676,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         if (!isFromGetDocument!!) {
             getVehicles()
         }
+        photoFile = File(getExternalFilesDir("img"), "scan.jpg")
     }
 
     private fun submitDocumentPopup(string: String, editedSSN: String) {
@@ -865,61 +870,170 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         }
     }
 
+    private val requiredPermissionsArray: ArrayList<String>
+        private get() {
+            val requiredPermissionList = ArrayList<String>()
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                requiredPermissionList.add(Manifest.permission.READ_MEDIA_VIDEO)
+                requiredPermissionList.add(Manifest.permission.READ_MEDIA_IMAGES)
+                requiredPermissionList.add(Manifest.permission.CAMERA)
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                requiredPermissionList.add(Manifest.permission.CAMERA)
+                requiredPermissionList.add(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            } else {
+                requiredPermissionList.add(Manifest.permission.CAMERA)
+                requiredPermissionList.add(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                requiredPermissionList.add(Manifest.permission.READ_EXTERNAL_STORAGE)
+            }
+            //camera
+            return requiredPermissionList
+        }
     private fun openActivityForResult() {
         ConstantUtils.isLicenseSSN =
             documentsListItem!!.type!!.contains(Co_Debtor_Social_Security_Card) || documentsListItem!!.type!!.contains(
                 Social_Security_Card
             )
-        startForResult.launch(Intent(this, AppScanActivity::class.java))
+       // startForResult.launch(Intent(this, AppScanActivity::class.java))
+        val notGrantedPermissions = requiredPermissionsArray.filter {
+            ContextCompat.checkSelfPermission(applicationContext, it) != PackageManager.PERMISSION_GRANTED
+        }
+        if (notGrantedPermissions.isNotEmpty()) {
+            ActivityCompat.requestPermissions(this, notGrantedPermissions.toTypedArray(), 11)
+        } else {
+            freeCropResult.launch(NewCropActivity.getJumpIntent(this@AddDocumentPhotoActivity, false, photoFile))
+        }
     }
 
-    private val startForResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
-            if (result.resultCode == Activity.RESULT_OK) {
-                val intent = result.data
-                val extras = intent?.extras
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+    }
 
-                //outputFileUri = Uri.parse(extras?.getString("filepath"))
-                if (ConstantUtils.isLicenseSSN){
-                    outputFileUri = Uri.parse(extras?.getString("filepath"))
-                }else{
-                    outputFileUri = Uri.fromFile(File(extras?.getString("filepath")))
-                }
-                ConstantUtils.isLicenseSSN = false
 
-                var type = ""
-                if (documentsListItem!!.type!!.contains("Mortgage_Statement")) {
-                    type = "mortgage"
-                } else if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains(
-                        "Other_Loan"
-                    )
-                ) {
-                    type = "loan"
-                } else if (documentsListItem!!.type!!.contains(Prior_Year_Tax_Returns)) {
-                    type = "tax"
-                } else if (documentsListItem!!.type!!.contains(Prior_Year_Tax_Returns)) {
-                    type = "tax2"
-                } else if (documentsListItem!!.type!!.contains(W2_Last_Year) || documentsListItem!!.type!!.contains(
-                        W2_Year_Before
-                    )
-                ) {
-                    type = "w2Statements"
-                } else if (documentsListItem!!.type!!.contains(Co_Debtor_Social_Security_Card) || documentsListItem!!.type!!.contains(
-                        Social_Security_Card
-                    )
-                ) {
-                    editSSN("")
-                    type = "ssn"
-                }
-
-                BkOcrLogics().mlkitReader(outputFileUri!!, this, type)
-
-                activityClickDocumentPhotoBinding.profileImage.setImageURI(null)
-                activityClickDocumentPhotoBinding.profileImage.setImageURI(outputFileUri)
-                imageAdded()
+    private val freeCropResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val intent = result.data
+            val extras = intent?.extras
+            val savedUri = Uri.fromFile(File(extras?.getString("filepath")))
+            if (ConstantUtils.isLicenseSSN) {
+                handleScanResult(savedUri.toString())
             } else {
-                Toast.makeText(this, "Failed to load Image", Toast.LENGTH_SHORT).show()
+                val viewIntent = Intent(this@AddDocumentPhotoActivity, ViewerActivity::class.java)
+                viewIntent.putExtra("fileUri", savedUri.toString())
+                viewResult.launch(viewIntent)
+            }
+
+        } else {
+            Toast.makeText(this, "Failed to load Image", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private val viewResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val path = result.data?.getStringExtra("filepath")
+            if (path.isNullOrBlank().not()) {
+                handleScanResult(path!!)
+                return@registerForActivityResult
             }
         }
+        Toast.makeText(this, "Failed to load Image", Toast.LENGTH_SHORT).show()
+    }
+
+
+    private fun handleScanResult(filePath: String) {
+        //outputFileUri = Uri.parse(extras?.getString("filepath"))
+        if (ConstantUtils.isLicenseSSN){
+            outputFileUri = Uri.parse(filePath)
+        }else{
+            outputFileUri = Uri.fromFile(File(filePath))
+        }
+        ConstantUtils.isLicenseSSN = false
+
+        var type = ""
+        if (documentsListItem!!.type!!.contains("Mortgage_Statement")) {
+            type = "mortgage"
+        } else if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains(
+                    "Other_Loan"
+            )
+        ) {
+            type = "loan"
+        } else if (documentsListItem!!.type!!.contains(Prior_Year_Tax_Returns)) {
+            type = "tax"
+        } else if (documentsListItem!!.type!!.contains(Prior_Year_Tax_Returns)) {
+            type = "tax2"
+        } else if (documentsListItem!!.type!!.contains(W2_Last_Year) || documentsListItem!!.type!!.contains(
+                    W2_Year_Before
+            )
+        ) {
+            type = "w2Statements"
+        } else if (documentsListItem!!.type!!.contains(Co_Debtor_Social_Security_Card) || documentsListItem!!.type!!.contains(
+                    Social_Security_Card
+            )
+        ) {
+            editSSN("")
+            type = "ssn"
+        }
+
+        BkOcrLogics().mlkitReader(outputFileUri!!, this, type)
+
+        activityClickDocumentPhotoBinding.profileImage.setImageURI(null)
+        activityClickDocumentPhotoBinding.profileImage.setImageURI(outputFileUri)
+        imageAdded()
+    }
+
+
+
+
+
+
+
+
+//    private val startForResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
+//            if (result.resultCode == Activity.RESULT_OK) {
+//                val intent = result.data
+//                val extras = intent?.extras
+//
+//                //outputFileUri = Uri.parse(extras?.getString("filepath"))
+//                if (ConstantUtils.isLicenseSSN){
+//                    outputFileUri = Uri.parse(extras?.getString("filepath"))
+//                }else{
+//                    outputFileUri = Uri.fromFile(File(extras?.getString("filepath")))
+//                }
+//                ConstantUtils.isLicenseSSN = false
+//
+//                var type = ""
+//                if (documentsListItem!!.type!!.contains("Mortgage_Statement")) {
+//                    type = "mortgage"
+//                } else if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains(
+//                        "Other_Loan"
+//                    )
+//                ) {
+//                    type = "loan"
+//                } else if (documentsListItem!!.type!!.contains(Prior_Year_Tax_Returns)) {
+//                    type = "tax"
+//                } else if (documentsListItem!!.type!!.contains(Prior_Year_Tax_Returns)) {
+//                    type = "tax2"
+//                } else if (documentsListItem!!.type!!.contains(W2_Last_Year) || documentsListItem!!.type!!.contains(
+//                        W2_Year_Before
+//                    )
+//                ) {
+//                    type = "w2Statements"
+//                } else if (documentsListItem!!.type!!.contains(Co_Debtor_Social_Security_Card) || documentsListItem!!.type!!.contains(
+//                        Social_Security_Card
+//                    )
+//                ) {
+//                    editSSN("")
+//                    type = "ssn"
+//                }
+//
+//                BkOcrLogics().mlkitReader(outputFileUri!!, this, type)
+//
+//                activityClickDocumentPhotoBinding.profileImage.setImageURI(null)
+//                activityClickDocumentPhotoBinding.profileImage.setImageURI(outputFileUri)
+//                imageAdded()
+//            } else {
+//                Toast.makeText(this, "Failed to load Image", Toast.LENGTH_SHORT).show()
+//            }
+//        }
 
     private fun permissionsSetup() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
