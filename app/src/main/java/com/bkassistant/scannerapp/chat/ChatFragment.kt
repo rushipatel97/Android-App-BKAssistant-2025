@@ -399,7 +399,7 @@ class ChatFragment : BaseFragment(), ConversionUtil.PdfReady {
         }
     }
 
-    override fun onReady(path: String?, which: Int) {
+    override fun onReady(path: String?, which: Int,docName:String) {
         AndroidNetworking.upload(UPLOAD_FILE)
             .addMultipartFile("attachment", File(path))
             .addMultipartParameter("to_user_id", "613")

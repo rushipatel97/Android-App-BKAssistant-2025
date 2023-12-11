@@ -88,10 +88,10 @@
             android:name=".scanner.CameraScanner"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.NoActionBar" />
-        <activity
-            android:name=".AppScanActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat.NoActionBar" />
+<!--        <activity-->
+<!--            android:name=".AppScanActivity"-->
+<!--            android:screenOrientation="portrait"-->
+<!--            android:theme="@style/Theme.AppCompat.NoActionBar" />-->
         <activity
             android:name=".login.LoginActivity"
             android:screenOrientation="portrait"

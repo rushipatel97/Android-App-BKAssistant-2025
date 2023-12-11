@@ -424,7 +424,7 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
         }
     }
 
-    override fun onReady(path: String?, which: Int) {
+    override fun onReady(path: String?, which: Int,docName:String?) {
         AndroidNetworking.upload(UPDATE_DOCUMENT)
             .addMultipartFile("front_image", File(path))
             .addMultipartParameter("document_type", documentsListItem?.type ?: "")

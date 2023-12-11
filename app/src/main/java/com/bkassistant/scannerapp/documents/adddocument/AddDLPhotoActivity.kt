@@ -21,7 +21,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup
-import com.bkassistant.scannerapp.AppScanActivity
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.barcode.BarcodePreviewActivity
 import com.bkassistant.scannerapp.base.BaseActivity

@@ -28,7 +28,6 @@ import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
 import com.androidnetworking.error.ANError
 import com.androidnetworking.interfaces.ParsedRequestListener
-import com.bkassistant.scannerapp.AppScanActivity
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.ScannerApplication
 import com.bkassistant.scannerapp.base.BaseActivity
@@ -533,83 +532,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         }
 
         activityClickDocumentPhotoBinding.submitDetails.setOnClickListener {
-            if (isNetworkConnected(this)) {
-                val editedSSN = activityClickDocumentPhotoBinding.editSsn.text.toString()
-                val edited_loan_company =
-                    activityClickDocumentPhotoBinding.editLoanCompanyName.text.toString()
-                val edited_amount_own =
-                    activityClickDocumentPhotoBinding.editLoanAmount.text.toString()
-                val edited_account_number =
-                    activityClickDocumentPhotoBinding.editLoanAccNo.text.toString()
-                val edited_date =
-                    activityClickDocumentPhotoBinding.editStatementDate.text.toString()
-                val edited_monthly_payment =
-                    activityClickDocumentPhotoBinding.editLoanMonthlyPayment.text.toString()
-                val edited_address =
-                    activityClickDocumentPhotoBinding.editLoanAddress.text.toString()
-                val edited_city = activityClickDocumentPhotoBinding.editLoanCity.text.toString()
-                val edited_state = activityClickDocumentPhotoBinding.editLoanState.text.toString()
-                val edited_zip = activityClickDocumentPhotoBinding.editLoanZip.text.toString()
-                val edited_past_due_amount =
-                    activityClickDocumentPhotoBinding.editLoanPastDueAmount.text.toString()
-                val edited_vin_number =
-                    activityClickDocumentPhotoBinding.editLoanVinNumber.text.toString()
-                val edited_interest_rate =
-                    activityClickDocumentPhotoBinding.editInterestRate.text.toString()
-
-                if (documentsListItem?.type == Social_Security_Card) {
-                    readTextAPIforSSN(
-                        documentsListItem?.type, editedSSN, selectedIdentificationNo
-                    )
-                }
-                if (documentsListItem?.type == Co_Debtor_Social_Security_Card) {
-                    readTextAPIforSSN(
-                        documentsListItem?.type, editedSSN, selectedIdentificationNo
-                    )
-                }
-                if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains(
-                        "Other_Loan"
-                    )
-                ) {
-                    readTextAPIforAutoLoanDataUpload(
-                        documentsListItem?.type,
-                        edited_loan_company,
-                        edited_amount_own,
-                        edited_account_number,
-                        edited_monthly_payment,
-                        edited_address,
-                        edited_city,
-                        edited_state,
-                        edited_zip,
-                        edited_past_due_amount,
-                        ""
-                    )
-                }
-
-                if (documentsListItem?.type!!.contains("Mortgage_Statement")) {
-                    readTextAPIforAutoLoanDataUpload(
-                        documentsListItem?.type,
-                        edited_loan_company,
-                        edited_amount_own,
-                        edited_account_number,
-                        edited_monthly_payment,
-                        edited_address,
-                        edited_city,
-                        edited_state,
-                        edited_zip,
-                        edited_past_due_amount,
-                        edited_interest_rate
-                    )
-                }
-                //submitDocumentPopup(resources.getString(R.string.are_you_sure), editedSSN)
-                if (isNetworkConnected(this)) {
-                    uploadDetailsWS(editedSSN)
-                } else {
-                    showToast(resources.getString(R.string.internet_not_available))
-                }
-            } else {
-                showToast(resources.getString(R.string.internet_not_available))
-            }
+            startSubmitUploadTask()
         }
         activityClickDocumentPhotoBinding.editLoanState.setOnClickListener {
             showSelectStateDialog()
@@ -677,6 +600,87 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
             getVehicles()
         }
         photoFile = File(getExternalFilesDir("img"), "scan.jpg")
+    }
+
+
+    private fun startSubmitUploadTask(docName:String ?= null){
+        if (isNetworkConnected(this)) {
+            val editedSSN = activityClickDocumentPhotoBinding.editSsn.text.toString()
+            val edited_loan_company =
+                activityClickDocumentPhotoBinding.editLoanCompanyName.text.toString()
+            val edited_amount_own =
+                activityClickDocumentPhotoBinding.editLoanAmount.text.toString()
+            val edited_account_number =
+                activityClickDocumentPhotoBinding.editLoanAccNo.text.toString()
+            val edited_date =
+                activityClickDocumentPhotoBinding.editStatementDate.text.toString()
+            val edited_monthly_payment =
+                activityClickDocumentPhotoBinding.editLoanMonthlyPayment.text.toString()
+            val edited_address =
+                activityClickDocumentPhotoBinding.editLoanAddress.text.toString()
+            val edited_city = activityClickDocumentPhotoBinding.editLoanCity.text.toString()
+            val edited_state = activityClickDocumentPhotoBinding.editLoanState.text.toString()
+            val edited_zip = activityClickDocumentPhotoBinding.editLoanZip.text.toString()
+            val edited_past_due_amount =
+                activityClickDocumentPhotoBinding.editLoanPastDueAmount.text.toString()
+            val edited_vin_number =
+                activityClickDocumentPhotoBinding.editLoanVinNumber.text.toString()
+            val edited_interest_rate =
+                activityClickDocumentPhotoBinding.editInterestRate.text.toString()
+
+            if (documentsListItem?.type == Social_Security_Card) {
+                readTextAPIforSSN(
+                        documentsListItem?.type, editedSSN, selectedIdentificationNo
+                )
+            }
+            if (documentsListItem?.type == Co_Debtor_Social_Security_Card) {
+                readTextAPIforSSN(
+                        documentsListItem?.type, editedSSN, selectedIdentificationNo
+                )
+            }
+            if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains(
+                        "Other_Loan"
+                )
+            ) {
+                readTextAPIforAutoLoanDataUpload(
+                        documentsListItem?.type,
+                        edited_loan_company,
+                        edited_amount_own,
+                        edited_account_number,
+                        edited_monthly_payment,
+                        edited_address,
+                        edited_city,
+                        edited_state,
+                        edited_zip,
+                        edited_past_due_amount,
+                        ""
+                )
+            }
+
+            if (documentsListItem?.type!!.contains("Mortgage_Statement")) {
+                readTextAPIforAutoLoanDataUpload(
+                        documentsListItem?.type,
+                        edited_loan_company,
+                        edited_amount_own,
+                        edited_account_number,
+                        edited_monthly_payment,
+                        edited_address,
+                        edited_city,
+                        edited_state,
+                        edited_zip,
+                        edited_past_due_amount,
+                        edited_interest_rate
+                )
+            }
+            //submitDocumentPopup(resources.getString(R.string.are_you_sure), editedSSN)
+            if (isNetworkConnected(this)) {
+                uploadDetailsWS(editedSSN,docName)
+            } else {
+                showToast(resources.getString(R.string.internet_not_available))
+            }
+        } else {
+            showToast(resources.getString(R.string.internet_not_available))
+        }
     }
 
     private fun submitDocumentPopup(string: String, editedSSN: String) {
@@ -919,6 +923,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
             } else {
                 val viewIntent = Intent(this@AddDocumentPhotoActivity, ViewerActivity::class.java)
                 viewIntent.putExtra("fileUri", savedUri.toString())
+                viewIntent.putExtra(ViewerActivity.EXTRA_KEY_OPEN_FORM, ViewerActivity.OPEN_FROM_DOCUMENT_SCAN);
                 viewResult.launch(viewIntent)
             }
 
@@ -930,8 +935,10 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
     private val viewResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
         if (result.resultCode == Activity.RESULT_OK) {
             val path = result.data?.getStringExtra("filepath")
+            val docName = result.data?.getStringExtra(ViewerActivity.EXTRA_KEY_DOC_NAME)
             if (path.isNullOrBlank().not()) {
-                handleScanResult(path!!)
+                handleScanResult(filePath = path!!, isUploadScreenRequired = false)
+                startSubmitUploadTask(docName)
                 return@registerForActivityResult
             }
         }
@@ -939,7 +946,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
     }
 
 
-    private fun handleScanResult(filePath: String) {
+    private fun handleScanResult(filePath: String,isUploadScreenRequired:Boolean = true) {
         //outputFileUri = Uri.parse(extras?.getString("filepath"))
         if (ConstantUtils.isLicenseSSN){
             outputFileUri = Uri.parse(filePath)
@@ -977,63 +984,10 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
 
         activityClickDocumentPhotoBinding.profileImage.setImageURI(null)
         activityClickDocumentPhotoBinding.profileImage.setImageURI(outputFileUri)
-        imageAdded()
+        if(isUploadScreenRequired){
+            imageAdded()
+        }
     }
-
-
-
-
-
-
-
-
-//    private val startForResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
-//            if (result.resultCode == Activity.RESULT_OK) {
-//                val intent = result.data
-//                val extras = intent?.extras
-//
-//                //outputFileUri = Uri.parse(extras?.getString("filepath"))
-//                if (ConstantUtils.isLicenseSSN){
-//                    outputFileUri = Uri.parse(extras?.getString("filepath"))
-//                }else{
-//                    outputFileUri = Uri.fromFile(File(extras?.getString("filepath")))
-//                }
-//                ConstantUtils.isLicenseSSN = false
-//
-//                var type = ""
-//                if (documentsListItem!!.type!!.contains("Mortgage_Statement")) {
-//                    type = "mortgage"
-//                } else if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains(
-//                        "Other_Loan"
-//                    )
-//                ) {
-//                    type = "loan"
-//                } else if (documentsListItem!!.type!!.contains(Prior_Year_Tax_Returns)) {
-//                    type = "tax"
-//                } else if (documentsListItem!!.type!!.contains(Prior_Year_Tax_Returns)) {
-//                    type = "tax2"
-//                } else if (documentsListItem!!.type!!.contains(W2_Last_Year) || documentsListItem!!.type!!.contains(
-//                        W2_Year_Before
-//                    )
-//                ) {
-//                    type = "w2Statements"
-//                } else if (documentsListItem!!.type!!.contains(Co_Debtor_Social_Security_Card) || documentsListItem!!.type!!.contains(
-//                        Social_Security_Card
-//                    )
-//                ) {
-//                    editSSN("")
-//                    type = "ssn"
-//                }
-//
-//                BkOcrLogics().mlkitReader(outputFileUri!!, this, type)
-//
-//                activityClickDocumentPhotoBinding.profileImage.setImageURI(null)
-//                activityClickDocumentPhotoBinding.profileImage.setImageURI(outputFileUri)
-//                imageAdded()
-//            } else {
-//                Toast.makeText(this, "Failed to load Image", Toast.LENGTH_SHORT).show()
-//            }
-//        }
 
     private fun permissionsSetup() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -1375,18 +1329,18 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         }
     }
 
-    private fun uploadDetailsWS(editedSSN: String) {
+    private fun uploadDetailsWS(editedSSN: String,docName:String ?= null) {
         showLoading()
         val fileRealPath = outputFileUri?.let { getRealPathFromURI(it) } ?: ""
         if (editedSSN.length == 9) {
-            convertImageToPdf(this, Uri.parse(fileRealPath), 1)
+            convertImageToPdf(this, Uri.parse(fileRealPath), 1,docName)
         } else if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains(
                 "Other_Loan"
             )
         ) {
-            convertImageToPdf(this, Uri.parse(fileRealPath), 2)
+            convertImageToPdf(this, Uri.parse(fileRealPath), 2,docName)
         } else {
-            convertImageToPdf(this, Uri.parse(fileRealPath), 3)
+            convertImageToPdf(this, Uri.parse(fileRealPath), 3,docName)
         }
     }
 
@@ -1453,7 +1407,9 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         activityClickDocumentPhotoBinding.editSsn.setText(str)
     }
 
-    override fun onReady(path: String?, which: Int) {
+    override fun onReady(path: String?, which: Int, docName:String?) {
+
+
         if (which == 1) {
             AndroidNetworking.upload(UPDATE_DOCUMENT).addMultipartFile("image", File(path!!))
                 .addMultipartParameter("document_type", documentsListItem?.type ?: "").addHeaders(

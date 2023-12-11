@@ -491,7 +491,7 @@ class BottomSheetFragment(
         }
     }
 
-    override fun onReady(path: String?, which : Int) {
+    override fun onReady(path: String?, which : Int,docName:String?) {
         if (which == 1) {
             AndroidNetworking.upload(SIGNED_DOCUMENT)
                 .addMultipartFile("signed_document", File(path))

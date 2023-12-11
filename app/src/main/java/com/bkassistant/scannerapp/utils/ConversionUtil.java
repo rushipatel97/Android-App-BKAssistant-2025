@@ -19,19 +19,15 @@ import java.util.Calendar;
 public class ConversionUtil {
 
     public interface PdfReady {
-        void onReady(String path, int which);
+        void onReady(String path, int which,String docName);
     }
-
-    public static String convertImageToPdf(final Context context, final Uri uri, int which) {
-//        PdfReady a = (PdfReady) context;
-//        a.onReady(uri.getPath(), which);
-//        return "";
-//
-//
-
+    public static String convertImageToPdf(final Context context, final Uri uri, int which){
+       return convertImageToPdf(context,uri,which,null);
+    }
+    public static String convertImageToPdf(final Context context, final Uri uri, int which, String docName) {
         if (uri != null && uri.getPath() != null && uri.getPath().contains(".pdf")) {
             PdfReady pdfReady = (PdfReady) context;
-            pdfReady.onReady(uri.getPath(), which);
+            pdfReady.onReady(uri.getPath(), which,docName);
             return "";
         }
 
@@ -61,7 +57,7 @@ public class ConversionUtil {
                     @Override
                     public void onFinish(String path) {
                         PdfReady pdfReady = (PdfReady) context;
-                        pdfReady.onReady(path, which);
+                        pdfReady.onReady(path, which,docName);
                     }
 
                     @Override

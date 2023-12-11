@@ -39,6 +39,8 @@ import com.dynamsoft.core.Quadrilateral;
 import com.dynamsoft.ddn.DocumentNormalizer;
 import com.dynamsoft.ddn.DocumentNormalizerException;
 import com.dynamsoft.ddn.NormalizedImageResult;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 import com.jsibbold.zoomage.ZoomageView;
 
 import net.alhazmy13.imagefilter.ImageFilter;
@@ -53,8 +55,14 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
+import java.util.Objects;
 
 public class ViewerActivity extends AppCompatActivity {
+    public static String EXTRA_KEY_OPEN_FORM = "open.from.screen";
+    public static String OPEN_FROM_DOCUMENT_SCAN  = "document.scan";
+    public static String OPEN_FROM_DL_SCAN  = "dl.scan";
+
+    public static String EXTRA_KEY_DOC_NAME = "key.doc.name";
 
     private ZoomageView normalizedImageView;
     private Point[] points;
@@ -70,7 +78,10 @@ public class ViewerActivity extends AppCompatActivity {
     TextView g1, g2, g3, g4;
     Bitmap gb1;
     ImageView imageView;
+    TextInputEditText docNameEditText;
     private boolean isFiltered = false;
+
+    private boolean isDocumentNameRequired = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -81,6 +92,7 @@ public class ViewerActivity extends AppCompatActivity {
         g2 = findViewById(R.id.g2);
         g3 = findViewById(R.id.g3);
         g4 = findViewById(R.id.g4);
+        docNameEditText = findViewById(R.id.docNameEditText);
         imageView = findViewById(R.id.image);
         TextView doneTextView = findViewById(R.id.doneTextView);
         TextView filterTextView = findViewById(R.id.filterTextView);
@@ -92,6 +104,14 @@ public class ViewerActivity extends AppCompatActivity {
         });
 
         documentFilter = new DocumentFilter();
+
+        if(getIntent().hasExtra(EXTRA_KEY_OPEN_FORM)){
+            if(Objects.equals(getIntent().getStringExtra(EXTRA_KEY_OPEN_FORM), OPEN_FROM_DOCUMENT_SCAN)){
+                isDocumentNameRequired = true;
+                ((TextInputLayout)findViewById(R.id.docNameEditTextContainer)).setVisibility(View.VISIBLE);
+            }
+        }
+
 
         Uri fileUri = Uri.parse(getIntent().getStringExtra("fileUri"));
         gb1 = getBitmapFromUri(this, fileUri);
@@ -127,6 +147,11 @@ public class ViewerActivity extends AppCompatActivity {
         //g5.setOnClickListener(v -> documentFilter.getShadowRemoval(gb1, bitmap -> imageView.setImageBitmap(bitmap)));
 
         doneTextView.setOnClickListener(v -> {
+            if(docNameEditText.getText().toString().trim().isEmpty() && isDocumentNameRequired){
+                Toast.makeText(this, "Please add document name.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
             if (hasStoragePermission()) {
                 if (isFiltered) {
                     saveImage(normalized);
@@ -328,6 +353,7 @@ public class ViewerActivity extends AppCompatActivity {
 
             Intent returnIntent = new Intent();
             returnIntent.putExtra("filepath", file.getAbsolutePath());
+            returnIntent.putExtra(EXTRA_KEY_DOC_NAME,docNameEditText.getText().toString());
             setResult(RESULT_OK, returnIntent);
             finish();
         } catch (IOException e) {

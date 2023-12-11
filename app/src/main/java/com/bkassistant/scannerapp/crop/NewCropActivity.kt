@@ -42,6 +42,7 @@ class NewCropActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
         ivCrop = findViewById<View>(R.id.iv_crop) as CropImageView
         btnCancel = findViewById<View>(R.id.btn_cancel) as Button
         btnOk = findViewById<View>(R.id.btn_ok) as Button
+        supportActionBar?.title = "Crop Image"
         btnCancel!!.setOnClickListener {
             setResult(RESULT_CANCELED)
             finish()
