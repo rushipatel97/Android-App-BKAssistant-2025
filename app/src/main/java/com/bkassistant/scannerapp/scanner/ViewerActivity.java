@@ -147,10 +147,16 @@ public class ViewerActivity extends AppCompatActivity {
         //g5.setOnClickListener(v -> documentFilter.getShadowRemoval(gb1, bitmap -> imageView.setImageBitmap(bitmap)));
 
         doneTextView.setOnClickListener(v -> {
-            if(docNameEditText.getText().toString().trim().isEmpty() && isDocumentNameRequired){
+            String docName = docNameEditText.getText().toString();
+            if(docName.trim().isEmpty() && isDocumentNameRequired){
                 Toast.makeText(this, "Please add document name.", Toast.LENGTH_SHORT).show();
                 return;
             }
+            if(isDocumentNameRequired && docName.length() < 3){
+                Toast.makeText(this, "Minimum 3 characters required.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
 
             if (hasStoragePermission()) {
                 if (isFiltered) {

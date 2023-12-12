@@ -1,7 +1,6 @@
 package com.bkassistant.scannerapp.crop
 
 import android.Manifest
-import android.R.attr.bitmap
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -17,10 +16,13 @@ import android.view.MotionEvent
 import android.view.View
 import android.widget.Button
 import android.widget.Toast
+import androidx.activity.result.ActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
 import androidx.exifinterface.media.ExifInterface
 import com.bkassistant.scannerapp.R
+import com.bkassistant.scannerapp.acamera.ACameraActivity
 import me.pqpo.smartcropperlib.view.CropImageView
 import pub.devrel.easypermissions.EasyPermissions
 import java.io.File
@@ -52,7 +54,7 @@ class NewCropActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
                 val crop = ivCrop!!.crop()
                 if (crop != null) {
                     saveImage(crop, mCroppedFile)
-                   // setResult(RESULT_OK)
+                    // setResult(RESULT_OK)
                     val returnIntent = Intent()
                     returnIntent.putExtra("filepath", mCroppedFile?.absolutePath)
                     setResult(RESULT_OK, returnIntent)
@@ -81,6 +83,7 @@ class NewCropActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
         EasyPermissions.requestPermissions(this@NewCropActivity, "", 0, *requiredPermissionsArray.toTypedArray())
     }
 
+
     private val requiredPermissionsArray: ArrayList<String>
         private get() {
             val requiredPermissionList = ArrayList<String>()
@@ -107,7 +110,6 @@ class NewCropActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
     }
 
 
-
     override fun onPermissionsGranted(requestCode: Int, perms: MutableList<String>) {
         // Some permissions have been granted
         // ...
@@ -127,15 +129,42 @@ class NewCropActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
                 startActivityForResult(selectIntent, REQUEST_CODE_SELECT_ALBUM)
             }
         } else {
-            val startCameraIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
-            val uri: Uri
-            uri = FileProvider.getUriForFile(this, "com.bkassistant.scannerapp.FileProvider", tempFile!!)
-            startCameraIntent.putExtra(MediaStore.EXTRA_OUTPUT, uri)
-            if (startCameraIntent.resolveActivity(packageManager) != null) {
-                startActivityForResult(startCameraIntent, REQUEST_CODE_TAKE_PHOTO)
-            }
+//            val startCameraIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+//            val uri: Uri
+//            uri = FileProvider.getUriForFile(this, "com.bkassistant.scannerapp.FileProvider", tempFile!!)
+//            startCameraIntent.putExtra(MediaStore.EXTRA_OUTPUT, uri)
+//            if (startCameraIntent.resolveActivity(packageManager) != null) {
+//                startActivityForResult(startCameraIntent, REQUEST_CODE_TAKE_PHOTO)
+//            }
+            customCameraLauncher.launch(ACameraActivity.getIntent(this,mCroppedFile))
         }
     }
+
+
+    private val customCameraLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
+        if (result.resultCode != RESULT_OK) {
+            setResult(RESULT_CANCELED)
+            finish()
+        }
+        if ( result.data?.getStringExtra(ACameraActivity.EXTRA_KEY_CAPTURE_STATUS) == ACameraActivity.RESULT_CAPTURE_ERROR) {
+            setResult(RESULT_CANCELED)
+            finish()
+        }
+
+        val incomingFile = result.data?.getSerializableExtra(ACameraActivity.EXTRA_KEY_CAPTURE_FILE_PATH) as File?
+        var selectedBitmap: Bitmap? = null
+            val options = BitmapFactory.Options()
+            options.inJustDecodeBounds = true
+            BitmapFactory.decodeFile(incomingFile!!.path, options)
+            options.inJustDecodeBounds = false
+            options.inSampleSize = calculateSampleSize(options)
+            selectedBitmap = BitmapFactory.decodeFile(incomingFile!!.path, options)
+        if (selectedBitmap != null) {
+            selectedBitmap = rotate(incomingFile.path, selectedBitmap)
+            ivCrop!!.setImageToCrop(selectedBitmap)
+        }
+    }
+
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
         return super.onTouchEvent(event)
@@ -171,7 +200,7 @@ class NewCropActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
             }
         }
         if (selectedBitmap != null) {
-            selectedBitmap = rotate(tempFile!!.path,selectedBitmap)
+            selectedBitmap = rotate(tempFile!!.path, selectedBitmap)
             ivCrop!!.setImageToCrop(selectedBitmap)
         }
     }
@@ -221,7 +250,7 @@ class NewCropActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
     }
 
 
-    private fun rotate(photoPath:String,bitmap: Bitmap) : Bitmap{
+    private fun rotate(photoPath: String, bitmap: Bitmap): Bitmap {
         val ei = ExifInterface(photoPath)
         val orientation: Int = ei.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
 
