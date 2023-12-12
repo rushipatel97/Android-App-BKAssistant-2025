@@ -1,12 +1,15 @@
 package com.bkassistant.scannerapp.acamera
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
+import android.view.MotionEvent
+import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -16,6 +19,7 @@ import androidx.camera.core.CameraControl
 import androidx.camera.core.CameraInfo
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.CameraState
+import androidx.camera.core.FocusMeteringAction
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
@@ -48,6 +52,7 @@ class ACameraActivity : AppCompatActivity() {
     private lateinit var cameraExecutor: ExecutorService
     private var camera: Camera? = null
 
+    private var preview :Preview? = null
 
     private val activityResultLauncher = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { permissions ->
         // Handle Permission granted/rejected
@@ -66,6 +71,7 @@ class ACameraActivity : AppCompatActivity() {
 
 
     private lateinit var mCroppedFile: File
+    @SuppressLint("ClickableViewAccessibility")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = CameraActivityBinding.inflate(layoutInflater)
@@ -85,8 +91,35 @@ class ACameraActivity : AppCompatActivity() {
             toggleFlashState()
         }
         cameraExecutor = Executors.newSingleThreadExecutor()
+
+        binding.viewFinder.setOnTouchListener(cameraPreviewOnTouchListener)
     }
 
+
+    @SuppressLint("ClickableViewAccessibility")
+    private val cameraPreviewOnTouchListener = View.OnTouchListener { view: View, motionEvent: MotionEvent ->
+        when (motionEvent.action) {
+            MotionEvent.ACTION_DOWN -> return@OnTouchListener true
+            MotionEvent.ACTION_UP -> {
+                // Get the MeteringPointFactory from PreviewView
+                val factory = binding.viewFinder.meteringPointFactory
+
+                // Create a MeteringPoint from the tap coordinates
+                val point = factory.createPoint(motionEvent.x, motionEvent.y)
+
+                // Create a MeteringAction from the MeteringPoint, you can configure it to specify the metering mode
+                val action = FocusMeteringAction.Builder(point).build()
+
+                // Trigger the focus and metering. The method returns a ListenableFuture since the operation
+                // is asynchronous. You can use it get notified when the focus is successful or if it fails.
+                camera?.cameraControl?.startFocusAndMetering(action)
+
+                return@OnTouchListener true
+            }
+
+            else -> return@OnTouchListener false
+        }
+    }
 
     private fun toggleFlashState(){
         flashState  = flashState.not()
@@ -180,7 +213,7 @@ class ACameraActivity : AppCompatActivity() {
             val cameraProvider: ProcessCameraProvider = cameraProviderFuture.get()
 
             // Preview
-            val preview = Preview.Builder()
+             preview = Preview.Builder()
                 // We request aspect ratio but no resolution
                 .setTargetAspectRatio(screenAspectRatio)
                 // Set initial target rotation
