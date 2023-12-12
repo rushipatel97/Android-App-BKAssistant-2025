@@ -1,21 +1,18 @@
 package com.bkassistant.scannerapp.acamera
 
 import android.Manifest
-import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.provider.MediaStore
 import android.util.Log
-import android.view.View
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.camera.core.AspectRatio
 import androidx.camera.core.Camera
+import androidx.camera.core.CameraControl
 import androidx.camera.core.CameraInfo
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.CameraState
@@ -25,7 +22,11 @@ import androidx.camera.core.ImageCaptureException
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.lifecycleScope
+import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.databinding.CameraActivityBinding
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.io.File
 import java.net.URI
 import java.text.SimpleDateFormat
@@ -47,6 +48,7 @@ class ACameraActivity : AppCompatActivity() {
     private lateinit var cameraExecutor: ExecutorService
     private var camera: Camera? = null
 
+
     private val activityResultLauncher = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { permissions ->
         // Handle Permission granted/rejected
         var permissionGranted = true
@@ -59,6 +61,8 @@ class ACameraActivity : AppCompatActivity() {
             startCamera()
         }
     }
+
+    private var flashState = false
 
 
     private lateinit var mCroppedFile: File
@@ -78,10 +82,21 @@ class ACameraActivity : AppCompatActivity() {
         // Set up the listeners for take photo and video capture buttons
         binding.captureImage.setOnClickListener { takePhoto() }
         binding.flashOnOff.setOnClickListener {
-
+            toggleFlashState()
         }
-
         cameraExecutor = Executors.newSingleThreadExecutor()
+    }
+
+
+    private fun toggleFlashState(){
+        flashState  = flashState.not()
+        if(flashState){
+            imageCapture?.flashMode = ImageCapture.FLASH_MODE_ON
+            binding.flashOnOff.setImageResource(R.drawable.ic_flash_on)
+        }else{
+            imageCapture?.flashMode = ImageCapture.FLASH_MODE_OFF
+            binding.flashOnOff.setImageResource(R.drawable.ic_flash_off)
+        }
     }
 
     private val requiredPermissionsArray: ArrayList<String>
@@ -180,6 +195,8 @@ class ACameraActivity : AppCompatActivity() {
                 .setTargetAspectRatio(screenAspectRatio)
                 // during the lifecycle of this use case
             //    .setTargetRotation(rotation)
+
+           //     .setFlashMode( ImageCapture.FLASH_MODE_ON)
                 .build()
 
 
@@ -218,6 +235,14 @@ class ACameraActivity : AppCompatActivity() {
 
                 // Bind use cases to camera
                camera =  cameraProvider.bindToLifecycle(this, cameraSelector, preview, imageCapture,imageAnalyzer)
+
+               // camera?.cameraControl?.enableTorch(true)
+                lifecycleScope.launch {
+                    delay(300)
+                   // camera?.cameraControl?.enableTorch(true)
+
+                }
+
                 // Attach the viewfinder's surface provider to preview use case
                 preview?.setSurfaceProvider(binding.viewFinder.surfaceProvider)
                 observeCameraState(camera?.cameraInfo!!)
@@ -251,33 +276,18 @@ class ACameraActivity : AppCompatActivity() {
                 when (cameraState.type) {
                     CameraState.Type.PENDING_OPEN -> {
                         // Ask the user to close other camera apps
-                        Toast.makeText(this@ACameraActivity,
-                                "CameraState: Pending Open",
-                                Toast.LENGTH_SHORT).show()
                     }
                     CameraState.Type.OPENING -> {
                         // Show the Camera UI
-                        Toast.makeText(this@ACameraActivity,
-                                "CameraState: Opening",
-                                Toast.LENGTH_SHORT).show()
                     }
                     CameraState.Type.OPEN -> {
                         // Setup Camera resources and begin processing
-                        Toast.makeText(this@ACameraActivity,
-                                "CameraState: Open",
-                                Toast.LENGTH_SHORT).show()
                     }
                     CameraState.Type.CLOSING -> {
                         // Close camera UI
-                        Toast.makeText(this@ACameraActivity,
-                                "CameraState: Closing",
-                                Toast.LENGTH_SHORT).show()
                     }
                     CameraState.Type.CLOSED -> {
                         // Free camera resources
-                        Toast.makeText(this@ACameraActivity,
-                                "CameraState: Closed",
-                                Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -287,49 +297,28 @@ class ACameraActivity : AppCompatActivity() {
                     // Open errors
                     CameraState.ERROR_STREAM_CONFIG -> {
                         // Make sure to setup the use cases properly
-                        Toast.makeText(this,
-                                "Stream config error",
-                                Toast.LENGTH_SHORT).show()
                     }
                     // Opening errors
                     CameraState.ERROR_CAMERA_IN_USE -> {
                         // Close the camera or ask user to close another camera app that's using the
                         // camera
-                        Toast.makeText(this,
-                                "Camera in use",
-                                Toast.LENGTH_SHORT).show()
                     }
                     CameraState.ERROR_MAX_CAMERAS_IN_USE -> {
                         // Close another open camera in the app, or ask the user to close another
                         // camera app that's using the camera
-                        Toast.makeText(this,
-                                "Max cameras in use",
-                                Toast.LENGTH_SHORT).show()
                     }
                     CameraState.ERROR_OTHER_RECOVERABLE_ERROR -> {
-                        Toast.makeText(this,
-                                "Other recoverable error",
-                                Toast.LENGTH_SHORT).show()
                     }
                     // Closing errors
                     CameraState.ERROR_CAMERA_DISABLED -> {
                         // Ask the user to enable the device's cameras
-                        Toast.makeText(this,
-                                "Camera disabled",
-                                Toast.LENGTH_SHORT).show()
                     }
                     CameraState.ERROR_CAMERA_FATAL_ERROR -> {
                         // Ask the user to reboot the device to restore camera function
-                        Toast.makeText(this,
-                                "Fatal error",
-                                Toast.LENGTH_SHORT).show()
                     }
                     // Closed errors
                     CameraState.ERROR_DO_NOT_DISTURB_MODE_ENABLED -> {
                         // Ask the user to disable the "Do Not Disturb" mode, then reopen the camera
-                        Toast.makeText(this,
-                                "Do not disturb mode enabled",
-                                Toast.LENGTH_SHORT).show()
                     }
                 }
             }

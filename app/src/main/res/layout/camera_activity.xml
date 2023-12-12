@@ -27,13 +27,13 @@
         android:id="@+id/flashOnOff"
         android:layout_width="@dimen/_44sdp"
         android:layout_height="@dimen/_44sdp"
-        android:visibility="gone"
+        android:visibility="visible"
+        android:clickable="true"
+        android:focusable="true"
         app:layout_constraintTop_toTopOf="@id/captureImage"
         android:padding="@dimen/_8sdp"
         android:src="@drawable/ic_flash_off"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
-
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>
