@@ -10,7 +10,6 @@ import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
-import android.graphics.Matrix;
 import android.graphics.Point;
 import android.net.Uri;
 import android.os.Build;
@@ -19,7 +18,6 @@ import android.os.Environment;
 import android.os.Parcelable;
 import android.provider.MediaStore;
 import android.view.View;
-import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -43,12 +41,6 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.jsibbold.zoomage.ZoomageView;
 
-import net.alhazmy13.imagefilter.ImageFilter;
-
-import org.opencv.android.Utils;
-import org.opencv.core.Mat;
-import org.opencv.imgproc.Imgproc;
-
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -59,7 +51,7 @@ import java.util.Objects;
 
 public class ViewerActivity extends AppCompatActivity {
     public static String EXTRA_KEY_OPEN_FORM = "open.from.screen";
-    public static String OPEN_FROM_DOCUMENT_SCAN  = "document.scan";
+    public static String OTHER_MISC_DOCUMENT_SCAN  = "other.document.scan";
     public static String OPEN_FROM_DL_SCAN  = "dl.scan";
 
     public static String EXTRA_KEY_DOC_NAME = "key.doc.name";
@@ -106,7 +98,7 @@ public class ViewerActivity extends AppCompatActivity {
         documentFilter = new DocumentFilter();
 
         if(getIntent().hasExtra(EXTRA_KEY_OPEN_FORM)){
-            if(Objects.equals(getIntent().getStringExtra(EXTRA_KEY_OPEN_FORM), OPEN_FROM_DOCUMENT_SCAN)){
+            if(Objects.equals(getIntent().getStringExtra(EXTRA_KEY_OPEN_FORM), OTHER_MISC_DOCUMENT_SCAN)){
                 isDocumentNameRequired = true;
                 ((TextInputLayout)findViewById(R.id.docNameEditTextContainer)).setVisibility(View.VISIBLE);
             }
@@ -159,6 +151,7 @@ public class ViewerActivity extends AppCompatActivity {
 
 
             if (hasStoragePermission()) {
+
                 if (isFiltered) {
                     saveImage(normalized);
                 } else {

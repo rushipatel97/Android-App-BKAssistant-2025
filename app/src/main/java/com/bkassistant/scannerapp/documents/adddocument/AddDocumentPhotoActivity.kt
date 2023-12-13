@@ -807,7 +807,9 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
             } else {
                 val viewIntent = Intent(this@AddDocumentPhotoActivity, ViewerActivity::class.java)
                 viewIntent.putExtra("fileUri", savedUri.toString())
-                viewIntent.putExtra(ViewerActivity.EXTRA_KEY_OPEN_FORM, ViewerActivity.OPEN_FROM_DOCUMENT_SCAN);
+                if(documentsListItem!!.type!!.contains(Other_Misc_Documents)){
+                    viewIntent.putExtra(ViewerActivity.EXTRA_KEY_OPEN_FORM, ViewerActivity.OTHER_MISC_DOCUMENT_SCAN);
+                }
                 viewResult.launch(viewIntent)
             }
 
@@ -1222,50 +1224,66 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
 
 
         if (which == 1) {
+            Log.i("dsfasdfadsfdsf","request which 1 document_type  ${ documentsListItem?.type }")
             AndroidNetworking.upload(UPDATE_DOCUMENT).addMultipartFile("image", File(path!!))
-                .addMultipartParameter("document_type", documentsListItem?.type ?: "").addMultipartParameter("document_name", docName)
+                .addMultipartParameter("document_type", documentsListItem?.type ?: "")
                 .addHeaders("Authorization", "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)).setPriority(Priority.HIGH)
                 .setTag("UPDATE_DOCUMENT").build().setUploadProgressListener { _: Long, _: Long -> }
                 .getAsObject(UpdateDocumentResponse::class.java, object : ParsedRequestListener<UpdateDocumentResponse?> {
                     override fun onResponse(response: UpdateDocumentResponse?) {
                         hideLoading()
                         Log.e("this call for upload succeeded", "yes")
+                        Log.i("dsfasdfadsfdsf","success which 1 $response")
                         successAPI(response)
                     }
 
                     override fun onError(anError: ANError) {
+                        Log.i("dsfasdfadsfdsf","error which 1 ${anError}")
+
                         hideLoading()
                         anError.message?.let { showToast(it) }
                     }
                 })
         } else if (which == 2) {
             AndroidNetworking.upload(UPDATE_DOCUMENT).addMultipartFile("image", File(path))
-                .addMultipartParameter("document_type", documentsListItem?.type ?: "").addMultipartParameter("document_name", docName)
+                .addMultipartParameter("document_type", documentsListItem?.type ?: "")
                 .addHeaders("Authorization", "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)).setPriority(Priority.HIGH)
                 .setTag("UPDATE_DOCUMENT").build().setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
                 .getAsObject(UpdateDocumentResponse::class.java, object : ParsedRequestListener<UpdateDocumentResponse?> {
                     override fun onResponse(response: UpdateDocumentResponse?) {
+                        Log.i("dsfasdfadsfdsf","success which 2 $response")
+
                         hideLoading()
                         successAPI(response)
                     }
 
                     override fun onError(anError: ANError) {
+                        Log.i("dsfasdfadsfdsf","error which 2 ${anError}")
+
                         hideLoading()
                         anError.message?.let { showToast(it) }
                     }
                 })
         } else if (which == 3) {
-            AndroidNetworking.upload(UPDATE_DOCUMENT).addMultipartFile("image", File(path!!))
-                .addMultipartParameter("document_type", documentsListItem?.type ?: "").addMultipartParameter("document_name", docName)
+           val builder =  AndroidNetworking.upload(UPDATE_DOCUMENT).addMultipartFile("image", File(path!!))
+                .addMultipartParameter("document_type", documentsListItem?.type ?: "")
+                if(docName.isNullOrBlank().not() && documentsListItem!!.type!!.contains(Other_Misc_Documents)){
+                    builder.addMultipartParameter("document_name", docName)
+                }
+                builder
                 .addHeaders("Authorization", "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)).setPriority(Priority.HIGH)
                 .setTag("UPDATE_DOCUMENT").build().setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
                 .getAsObject(UpdateDocumentResponse::class.java, object : ParsedRequestListener<UpdateDocumentResponse?> {
                     override fun onResponse(response: UpdateDocumentResponse?) {
+                        Log.i("dsfasdfadsfdsf","error which 3 $response")
+
                         hideLoading()
                         successAPI(response)
                     }
 
                     override fun onError(anError: ANError) {
+                        Log.i("dsfasdfadsfdsf","error which 3 ${anError}")
+
                         hideLoading()
                         anError.message?.let { showToast(it) }
                     }

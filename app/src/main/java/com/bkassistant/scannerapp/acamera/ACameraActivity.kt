@@ -182,7 +182,7 @@ class ACameraActivity : AppCompatActivity() {
 
             override fun onImageSaved(output: ImageCapture.OutputFileResults) {
                 val msg = "Photo capture succeeded: ${output.savedUri}"
-                Toast.makeText(baseContext, msg, Toast.LENGTH_SHORT).show()
+              //  Toast.makeText(baseContext, msg, Toast.LENGTH_SHORT).show()
                 val returnIntent = Intent()
                 returnIntent.putExtra(EXTRA_KEY_CAPTURE_FILE_PATH, File(URI(output.savedUri.toString())))
                 returnIntent.putExtra(EXTRA_KEY_CAPTURE_STATUS, RESULT_CAPTURE_SUCCESS)
