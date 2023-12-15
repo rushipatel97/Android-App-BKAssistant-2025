@@ -136,7 +136,8 @@ class NewCropActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
 //            if (startCameraIntent.resolveActivity(packageManager) != null) {
 //                startActivityForResult(startCameraIntent, REQUEST_CODE_TAKE_PHOTO)
 //            }
-            customCameraLauncher.launch(ACameraActivity.getIntent(this,mCroppedFile))
+            val isRectangleType = intent.getBooleanExtra(EXTRA_KEY_IS_RECTANGEL,false)
+            customCameraLauncher.launch(ACameraActivity.getIntent(this,mCroppedFile,isRectangleType))
         }
     }
 
@@ -278,10 +279,12 @@ class NewCropActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
         private const val EXTRA_CROPPED_FILE = "extra_cropped_file"
         private const val REQUEST_CODE_TAKE_PHOTO = 100
         private const val REQUEST_CODE_SELECT_ALBUM = 200
-        fun getJumpIntent(context: Context?, fromAlbum: Boolean = false, croppedFile: File?): Intent {
+        private const val EXTRA_KEY_IS_RECTANGEL = "key.is.rectangle"
+        fun getJumpIntent(context: Context?, fromAlbum: Boolean = false, croppedFile: File?, isRectangleDoc:Boolean = false): Intent {
             val intent = Intent(context, NewCropActivity::class.java)
             intent.putExtra(EXTRA_FROM_ALBUM, fromAlbum)
             intent.putExtra(EXTRA_CROPPED_FILE, croppedFile)
+            intent.putExtra(EXTRA_KEY_IS_RECTANGEL,isRectangleDoc)
             return intent
         }
     }

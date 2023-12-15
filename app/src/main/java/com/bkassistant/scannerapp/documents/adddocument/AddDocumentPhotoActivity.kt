@@ -788,7 +788,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
             ActivityCompat.requestPermissions(this, notGrantedPermissions.toTypedArray(), 11)
 
         } else {
-            freeCropResult.launch(NewCropActivity.getJumpIntent(this@AddDocumentPhotoActivity, false, photoFile))
+            freeCropResult.launch(NewCropActivity.getJumpIntent(this@AddDocumentPhotoActivity, false, photoFile, ConstantUtils.isLicenseSSN))
         }
     }
 

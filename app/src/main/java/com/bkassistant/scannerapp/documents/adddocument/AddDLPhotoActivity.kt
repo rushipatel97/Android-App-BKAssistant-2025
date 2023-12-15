@@ -209,7 +209,7 @@ class AddDLPhotoActivity : BaseActivity() {
         if (notGrantedPermissions.isNotEmpty()) {
             ActivityCompat.requestPermissions(this, notGrantedPermissions.toTypedArray(), 11)
         } else {
-            freeCropResult.launch(NewCropActivity.getJumpIntent(this@AddDLPhotoActivity, false, photoFile))
+            freeCropResult.launch(NewCropActivity.getJumpIntent(this@AddDLPhotoActivity, false, photoFile,true))
         }
     }
 

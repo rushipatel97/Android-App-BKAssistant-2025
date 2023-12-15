@@ -8,6 +8,8 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
+import android.view.Menu
+import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.View
 import android.widget.Toast
@@ -15,7 +17,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.camera.core.AspectRatio
 import androidx.camera.core.Camera
-import androidx.camera.core.CameraControl
 import androidx.camera.core.CameraInfo
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.CameraState
@@ -40,6 +41,7 @@ import java.util.concurrent.Executors
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
+
 
 class ACameraActivity : AppCompatActivity() {
 
@@ -76,7 +78,18 @@ class ACameraActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = CameraActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        this.supportActionBar?.setDisplayHomeAsUpEnabled(true)
         mCroppedFile = intent.getSerializableExtra(EXTRA_CROPPED_FILE)!! as File
+        val scanFrameType = intent?.getStringExtra(EXTRA_KEY_SCAN_TYPE) ?: SCAN_TYPE_SQUARE
+        if(scanFrameType == SCAN_TYPE_SQUARE){
+            binding.frameImageView.setImageResource(R.drawable.ic_cam_cap_full_frame)
+        }else{
+            binding.frameImageView.setImageResource(R.drawable.ic_cam_cap_rectangle_frame)
+        }
+
+
+
+
 
         // Request camera permissions
         if (allPermissionsGranted()) {
@@ -90,11 +103,33 @@ class ACameraActivity : AppCompatActivity() {
         binding.flashOnOff.setOnClickListener {
             toggleFlashState()
         }
+
         cameraExecutor = Executors.newSingleThreadExecutor()
 
         binding.viewFinder.setOnTouchListener(cameraPreviewOnTouchListener)
+
+        binding.frameImageView.setOnTouchListener(cameraPreviewOnTouchListener)
+
+        binding
     }
 
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        val inflater = menuInflater
+        inflater.inflate(com.bkassistant.scannerapp.R.menu.cam_cap_toolbar_menu, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        // Handle item selection
+        return when (item.itemId) {
+            com.bkassistant.scannerapp.R.id.cam_cap_close -> {
+                finish()
+                true
+            }
+
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
 
     @SuppressLint("ClickableViewAccessibility")
     private val cameraPreviewOnTouchListener = View.OnTouchListener { view: View, motionEvent: MotionEvent ->
@@ -120,6 +155,9 @@ class ACameraActivity : AppCompatActivity() {
             else -> return@OnTouchListener false
         }
     }
+
+
+
 
     private fun toggleFlashState(){
         flashState  = flashState.not()
@@ -383,9 +421,25 @@ class ACameraActivity : AppCompatActivity() {
         private const val TAG = "CameraXApp"
         private const val FILENAME_FORMAT = "yyyy-MM-dd-HH-mm-ss-SSS"
         const val EXTRA_CROPPED_FILE = "extra.croppeeeeee.fil"
-        fun getIntent(context: Context?, croppedFile: File?): Intent {
+        
+        const val EXTRA_KEY_SCAN_TYPE = "extra.key.scan.type"
+        const val SCAN_TYPE_RECTANGLE = "scan.type.rectangle"
+        const val SCAN_TYPE_SQUARE = "scan.type.square"
+
+        fun getIntent(context: Context?, croppedFile: File?,isRectangleType:Boolean = false): Intent {
+
+            val scanType =  if(isRectangleType){
+                SCAN_TYPE_RECTANGLE
+            }else{
+                SCAN_TYPE_SQUARE
+            }
+
             val intent = Intent(context, ACameraActivity::class.java)
             intent.putExtra(EXTRA_CROPPED_FILE, croppedFile)
+
+
+
+            intent.putExtra(EXTRA_KEY_SCAN_TYPE,scanType)
             return intent
         }
 
