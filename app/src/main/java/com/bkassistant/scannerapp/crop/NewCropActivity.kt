@@ -144,11 +144,11 @@ class NewCropActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
 
     private val customCameraLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
         if (result.resultCode != RESULT_OK) {
-            setResult(RESULT_CANCELED)
+            setResult(RESULT_CANCELED,Intent())
             finish()
         }
         if ( result.data?.getStringExtra(ACameraActivity.EXTRA_KEY_CAPTURE_STATUS) == ACameraActivity.RESULT_CAPTURE_ERROR) {
-            setResult(RESULT_CANCELED)
+            setResult(RESULT_CANCELED,Intent())
             finish()
         }
 

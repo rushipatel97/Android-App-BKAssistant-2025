@@ -13,6 +13,7 @@ import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.View
 import android.widget.Toast
+import androidx.activity.addCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.camera.core.AspectRatio
@@ -82,9 +83,9 @@ class ACameraActivity : AppCompatActivity() {
         mCroppedFile = intent.getSerializableExtra(EXTRA_CROPPED_FILE)!! as File
         val scanFrameType = intent?.getStringExtra(EXTRA_KEY_SCAN_TYPE) ?: SCAN_TYPE_SQUARE
         if(scanFrameType == SCAN_TYPE_SQUARE){
-            binding.frameImageView.setImageResource(R.drawable.ic_cam_cap_full_frame)
+            binding.fullFrameImageView.visibility  = View.VISIBLE
         }else{
-            binding.frameImageView.setImageResource(R.drawable.ic_cam_cap_rectangle_frame)
+            binding.rectangleFrameImageView.visibility  = View.VISIBLE
         }
 
 
@@ -108,28 +109,28 @@ class ACameraActivity : AppCompatActivity() {
 
         binding.viewFinder.setOnTouchListener(cameraPreviewOnTouchListener)
 
-        binding.frameImageView.setOnTouchListener(cameraPreviewOnTouchListener)
+        binding.fullFrameImageView.setOnTouchListener(cameraPreviewOnTouchListener)
+        binding.rectangleFrameImageView.setOnTouchListener(cameraPreviewOnTouchListener)
 
-        binding
+        // This callback is only called when MyFragment is at least started
+        onBackPressedDispatcher.addCallback(this) {
+            cancelResult()
+        }
     }
 
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        val inflater = menuInflater
-        inflater.inflate(com.bkassistant.scannerapp.R.menu.cam_cap_toolbar_menu, menu)
+    override fun onSupportNavigateUp(): Boolean {
+        cancelResult()
         return true
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        // Handle item selection
-        return when (item.itemId) {
-            com.bkassistant.scannerapp.R.id.cam_cap_close -> {
-                finish()
-                true
-            }
 
-            else -> super.onOptionsItemSelected(item)
-        }
+
+    fun cancelResult(){
+        val returnIntent = Intent()
+        setResult(RESULT_CANCELED,returnIntent)
+        finish()
     }
+
 
     @SuppressLint("ClickableViewAccessibility")
     private val cameraPreviewOnTouchListener = View.OnTouchListener { view: View, motionEvent: MotionEvent ->
