@@ -126,7 +126,7 @@
                 android:layout_marginStart="@dimen/_10sdp"
                 android:layout_marginTop="@dimen/_20sdp"
                 android:layout_toEndOf="@+id/firstView1"
-                android:text="This is a list of document you need to scan and upload using the APP scanners to support the information your filling out in the questionnaire.Most if not all of these documents will be sent over to the Trustee in your case.So its important they are excellent quality and complete.For example you need  to upload  every page of any multi page documents."
+                android:text="@string/app_guide_step_1"
                 android:textColor="@color/blue_dark"
                 android:textSize="@dimen/_9sdp" />
 
@@ -205,7 +205,7 @@
                 android:layout_marginStart="@dimen/_10sdp"
                 android:layout_marginTop="@dimen/_20sdp"
                 android:layout_toEndOf="@+id/secondView1"
-                android:text="After complete Step 1 go to Questionnaire Tab below and fill out each page. All tabs need to be 100% complete. Please input any and all data even if its in the documents you uploaded already. The documents are what show what was put into the questionnaire is accurate."
+                android:text="@string/app_guide_step_2"
                 android:textColor="@color/black2"
                 android:textSize="@dimen/_9sdp" />
 
@@ -274,7 +274,7 @@
                 android:layout_height="match_parent"
                 android:layout_below="@+id/stepThreeTextView"
                 android:layout_marginStart="@dimen/_25sdp"
-                android:layout_marginBottom="@dimen/_120sdp"
+                android:layout_marginBottom="@dimen/_110sdp"
                 android:background="@color/green_light" />
 
             <TextView
@@ -285,7 +285,7 @@
                 android:layout_marginStart="@dimen/_10sdp"
                 android:layout_marginTop="@dimen/_15sdp"
                 android:layout_toEndOf="@+id/threeView1"
-                android:text="Contact BK Questionnaire if you need help with: Technical Issues, Help with documents and/or filling out the questionnaire. For legal Advise: Contact your attorney."
+                android:text="@string/app_guide_help_info"
                 android:textColor="@color/green"
                 android:textSize="@dimen/_9sdp" />
 
@@ -294,14 +294,14 @@
                 android:layout_width="@dimen/_173sdp"
                 android:layout_height="@dimen/_1sdp"
                 android:layout_alignParentBottom="true"
-                android:layout_marginBottom="@dimen/_120sdp"
+                android:layout_marginBottom="@dimen/_110sdp"
                 android:layout_toEndOf="@id/threeView1"
                 android:background="@color/green_light" />
 
             <View
                 android:id="@+id/threeView3"
                 android:layout_width="@dimen/_1sdp"
-                android:layout_height="@dimen/_109sdp"
+                android:layout_height="@dimen/_99sdp"
                 android:layout_alignParentBottom="true"
                 android:layout_marginBottom="@dimen/_12sdp"
                 android:layout_toEndOf="@+id/threeView2"

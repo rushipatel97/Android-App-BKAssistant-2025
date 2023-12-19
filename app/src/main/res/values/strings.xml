@@ -195,4 +195,7 @@
     <string name="guide">Guide</string>
     <string name="bk_guide_screen">You can use BK Questionnaire on a Desktop, Laptop, or Tablet at: <font color="#012BB3">www.bkquestionnaire.com</font> with the same username and password or use our app.</string>
     <string name="documents_list_link">Use this link to upload any documents you already have in electronic form: <font color="#012BB3">Document Upload Link</font></string>
+    <string name="app_guide_step_1">Step 1 is to upload your documents. These documents support what your going to fill out in step 2. Its best if you upload your documents first, incase you need any help with filling out the questionnaire we have the information to help you fill out everything.</string>
+    <string name="app_guide_step_2">After complete Step 1 go to Questionnaire Tab below and fill out each page. All tabs need to be 100% complete. Please input any and all data even if its in the documents you uploaded already. The documents are what show what was put into the questionnaire is accurate.</string>
+    <string name="app_guide_help_info">Contact BK Questionnaire for: Technical issue, HELP filling out the questionnaire or uploading documents. Contact your attorney for any legal advise, HOWEVER its best to complete everything first before contacting your attorney.</string>
 </resources>
