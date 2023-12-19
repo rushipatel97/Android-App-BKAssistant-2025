@@ -7,8 +7,8 @@ package com.bkassistant.scannerapp.utils
  */
 
 //const val BASE_URL = "http://bkassistant.net/api/"
-//const val BASE_URL = "https://www.bkquestionnaire.com/api/"
-const val BASE_URL = "http://dev.bkassistant.net/api/"
+const val BASE_URL = "https://www.bkquestionnaire.com/api/"
+//const val BASE_URL = "http://dev.bkassistant.net/api/"
 
 //const val BASE_URL = "http://192.168.3.123/bkassistant_web/api/"
 const val BASE_URL_IMG = "https://www.bkquestionnaire.com/storage/chats_file/"
