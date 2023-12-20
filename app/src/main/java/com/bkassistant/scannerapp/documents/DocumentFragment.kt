@@ -192,6 +192,10 @@ class DocumentFragment : BaseFragment(), DocumentsListItemListener {
                     showToast("Please log-in to the application again to use this feature.")
                     return
                 }
+
+               val weburl =  SharedData.getObject<ConfigurationMainResponse>(Configuration_Object)?.manual_doc_upload_link
+               Log.i("fdsdffasd",weburl.toString())
+
                 val intent = Intent(activity, WebviewActivity::class.java)
                 intent.putExtra("title", "Document Upload")
                 intent.putExtra("url", SharedData.getObject<ConfigurationMainResponse>(Configuration_Object)?.manual_doc_upload_link)
