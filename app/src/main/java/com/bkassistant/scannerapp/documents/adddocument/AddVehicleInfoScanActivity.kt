@@ -11,6 +11,7 @@ import android.os.Bundle
 import android.provider.Settings
 import android.text.InputFilter
 import android.text.InputFilter.AllCaps
+import android.util.Log
 import android.view.View
 import android.webkit.WebSettings
 import android.webkit.WebView
@@ -58,7 +59,7 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
         super.onCreate(savedInstanceState)
         activityVehicleInfoScanBinding = ActivityVehicleInfoScanBinding.inflate(layoutInflater)
         setContentView(activityVehicleInfoScanBinding.root)
-
+        Log.i("sfasfasdfasf","AddVehicleInfoScanActivity")
         val intent = intent
         if (intent.hasExtra("documentsListItem")) {
             documentsListItem =

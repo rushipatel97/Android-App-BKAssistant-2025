@@ -114,7 +114,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
 
         activityClickDocumentPhotoBinding = ActivityClickDocumentPhotoBinding.inflate(layoutInflater)
         setContentView(activityClickDocumentPhotoBinding.root)
-
+        Log.i("sfasfasdfasf","AddDocumentPhotoActivity")
         val intent = intent
         if (intent.hasExtra("documentsListItem")) {
             documentsListItem = intent.getSerializableExtra("documentsListItem") as DocumentListDatum?
@@ -507,7 +507,9 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         }
 
         if (documentsListItem!!.type.equals(Social_Security_Card) || documentsListItem!!.type.equals(Co_Debtor_Social_Security_Card)) {
-            Glide.with(this).load(R.drawable.ssn_scan_v2).into(activityClickDocumentPhotoBinding.sampleDlImg)
+            val height = activityClickDocumentPhotoBinding.sampleDlImg.layoutParams.height
+            activityClickDocumentPhotoBinding.sampleDlImg.layoutParams.height = (height  + (height * 0.3).toInt()).toInt()
+            Glide.with(this).load(R.drawable.ssn_card_video).into(activityClickDocumentPhotoBinding.sampleDlImg)
         } else if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains("Other_Loan")) {
             Glide.with(this).load(R.drawable.auto_statements_v2).into(activityClickDocumentPhotoBinding.sampleDlImg)
         } else if (documentsListItem!!.type!!.contains("Mortgage_Statement")) {
@@ -515,7 +517,9 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         } else if (documentsListItem!!.type!!.contains(Other_Misc_Documents)) {
             Glide.with(this).load(R.drawable.misc_v2).into(activityClickDocumentPhotoBinding.sampleDlImg)
         } else if (documentsListItem!!.type!!.contains(Vehicle_Registration)) {
-            Glide.with(this).load(R.drawable.vehicle_registration_v2).into(activityClickDocumentPhotoBinding.sampleDlImg)
+            val height = activityClickDocumentPhotoBinding.sampleDlImg.layoutParams.height
+            activityClickDocumentPhotoBinding.sampleDlImg.layoutParams.height = (height  + (height * 0.3).toInt()).toInt()
+            Glide.with(this).load(R.drawable.vehicle_registration_video).into(activityClickDocumentPhotoBinding.sampleDlImg)
         } else if (documentsListItem!!.type.equals(W2_Last_Year) || documentsListItem!!.type.equals(W2_Year_Before)) {
             Glide.with(this).load(R.drawable.tax_v2).into(activityClickDocumentPhotoBinding.sampleDlImg)
         } else if (documentsListItem!!.type.equals(Prior_Year_Tax_Returns) || documentsListItem!!.type.equals(Last_Year_Tax_Returns)) {

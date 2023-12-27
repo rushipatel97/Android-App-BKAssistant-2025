@@ -11,6 +11,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
 import android.view.View
 import android.webkit.WebSettings
 import android.webkit.WebView
@@ -69,6 +70,7 @@ class AddDLPhotoActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         activityClickPhotoBinding = ActivityClickDlPhotoBinding.inflate(layoutInflater)
         setContentView(activityClickPhotoBinding.root)
+        Log.i("sfasfasdfasf","AddDLPhotoActivity")
         val intent = intent
         if (intent.hasExtra("documentsListItem")) {
             documentsListItem = intent.getSerializableExtra("documentsListItem") as DocumentListDatum?
@@ -103,7 +105,7 @@ class AddDLPhotoActivity : BaseActivity() {
             }
         }
 
-        Glide.with(this).load(R.drawable.drivers_license_v2).into(activityClickPhotoBinding.sampleDlImg)
+        Glide.with(this).load(R.drawable.driver_liscense_video).into(activityClickPhotoBinding.sampleDlImg)
 
         activityClickPhotoBinding.videoImg.visibility = View.GONE
         activityClickPhotoBinding.videoImg.setOnClickListener {

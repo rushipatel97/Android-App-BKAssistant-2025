@@ -47,21 +47,21 @@
             android:background="@color/zdc_gray" />
     </LinearLayout>
 
-    <ScrollView
+    <LinearLayout
         android:layout_height="match_parent"
         android:layout_above="@+id/bottom_details"
         android:layout_below="@+id/header_layout"
+        android:orientation="vertical"
         android:layout_width="match_parent">
 
     <RelativeLayout
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:layout_width="match_parent"
         android:layout_marginStart="@dimen/margin_5"
         android:layout_gravity="center"
         android:gravity="center"
-        android:layout_marginTop="3dp"
         android:layout_marginEnd="@dimen/margin_5"
-        android:layout_marginBottom="6dp">
+        android:layout_marginBottom="80dp">
 
         <com.github.chrisbanes.photoview.PhotoView
             android:id="@+id/profile_image"
@@ -84,6 +84,7 @@
             android:id="@+id/sample_dl_img"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
             android:layout_margin="@dimen/margin_10" />
 
         <androidx.appcompat.widget.LinearLayoutCompat
@@ -181,7 +182,7 @@
                   app:layout_constraintTop_toTopOf="parent" />-->
 
     </RelativeLayout>
-    </ScrollView>
+    </LinearLayout>
     <ImageView
         android:id="@+id/scan_img"
         android:layout_width="60dp"
