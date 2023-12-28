@@ -70,10 +70,11 @@ class AddDLPhotoActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         activityClickPhotoBinding = ActivityClickDlPhotoBinding.inflate(layoutInflater)
         setContentView(activityClickPhotoBinding.root)
-        Log.i("sfasfasdfasf","AddDLPhotoActivity")
+        Log.i("sfasfasdfasf", "AddDLPhotoActivity")
         val intent = intent
         if (intent.hasExtra("documentsListItem")) {
-            documentsListItem = intent.getSerializableExtra("documentsListItem") as DocumentListDatum?
+            documentsListItem =
+                intent.getSerializableExtra("documentsListItem") as DocumentListDatum?
             documentsListItem.let {
                 activityClickPhotoBinding.titleName.text = documentsListItem!!.title
             }
@@ -105,7 +106,8 @@ class AddDLPhotoActivity : BaseActivity() {
             }
         }
 
-        Glide.with(this).load(R.drawable.driver_liscense_video).into(activityClickPhotoBinding.sampleDlImg)
+        Glide.with(this).load(R.drawable.driver_liscense_video)
+            .into(activityClickPhotoBinding.sampleDlImg)
 
         activityClickPhotoBinding.videoImg.visibility = View.GONE
         activityClickPhotoBinding.videoImg.setOnClickListener {
@@ -206,49 +208,72 @@ class AddDLPhotoActivity : BaseActivity() {
         isLicenseSSN = true
         //startForResult.launch(Intent(this, AppScanActivity::class.java))
         val notGrantedPermissions = requiredPermissionsArray.filter {
-            ContextCompat.checkSelfPermission(applicationContext, it) != PackageManager.PERMISSION_GRANTED
+            ContextCompat.checkSelfPermission(
+                applicationContext,
+                it
+            ) != PackageManager.PERMISSION_GRANTED
         }
         if (notGrantedPermissions.isNotEmpty()) {
             ActivityCompat.requestPermissions(this, notGrantedPermissions.toTypedArray(), 11)
         } else {
-            freeCropResult.launch(NewCropActivity.getJumpIntent(this@AddDLPhotoActivity, false, photoFile,true))
+            freeCropResult.launch(
+                NewCropActivity.getJumpIntent(
+                    this@AddDLPhotoActivity,
+                    false,
+                    photoFile,
+                    true
+                )
+            )
         }
     }
 
 
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 
 
-    private val freeCropResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
-        if (result.resultCode == Activity.RESULT_OK) {
-            val intent = result.data
-            val extras = intent?.extras
-            val savedUri = Uri.fromFile(File(extras?.getString("filepath")))
-            if (ConstantUtils.isLicenseSSN) {
-                handleScanResult(savedUri.toString())
+    private val freeCropResult =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                val intent = result.data
+                val extras = intent?.extras
+                val savedUri = Uri.fromFile(File(extras?.getString("filepath")))
+                if (ConstantUtils.isLicenseSSN) {
+                    handleScanResult(savedUri.toString())
+                } else {
+                    val viewIntent = Intent(this@AddDLPhotoActivity, ViewerActivity::class.java)
+                    viewIntent.putExtra("fileUri", savedUri.toString())
+                    viewResult.launch(viewIntent)
+                }
+
+            } else if (result.resultCode == Activity.RESULT_CANCELED) {
+
             } else {
-                val viewIntent = Intent(this@AddDLPhotoActivity, ViewerActivity::class.java)
-                viewIntent.putExtra("fileUri", savedUri.toString())
-                viewResult.launch(viewIntent)
-            }
-
-        } else {
-            Toast.makeText(this, "Failed to load Image", Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    private val viewResult = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
-        if (result.resultCode == Activity.RESULT_OK) {
-            val path = result.data?.getStringExtra("filepath")
-            if (path.isNullOrBlank().not()) {
-                handleScanResult(path!!)
-                return@registerForActivityResult
+                Toast.makeText(this, "Failed to load Image", Toast.LENGTH_SHORT).show()
             }
         }
-        Toast.makeText(this, "Failed to load Image", Toast.LENGTH_SHORT).show()
-    }
+
+    private val viewResult =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                val path = result.data?.getStringExtra("filepath")
+                if (path.isNullOrBlank().not()) {
+                    handleScanResult(path!!)
+                    return@registerForActivityResult
+                }
+            } else if ((result.resultCode == Activity.RESULT_CANCELED) ||
+                (result.resultCode == Activity.RESULT_FIRST_USER)
+            ) {
+
+            } else {
+                Toast.makeText(this, "Failed to load Image", Toast.LENGTH_SHORT).show()
+            }
+        }
 
 
     private fun handleScanResult(filePath: String) {
@@ -257,7 +282,8 @@ class AddDLPhotoActivity : BaseActivity() {
         outputFileUri = Uri.parse(filePath)
         var type = ""
         if (documentsListItem!!.type!!.contains(ConstantUtils.Drivers_License) || documentsListItem!!.type!!.contains(
-                    ConstantUtils.Co_Debtor_Drivers_License)
+                ConstantUtils.Co_Debtor_Drivers_License
+            )
         ) {
             type = "driverLicense"
         }
@@ -297,38 +323,50 @@ class AddDLPhotoActivity : BaseActivity() {
         }
     }
 
-    private val permissionsResultCallback = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-        val granted = it.entries.all {
-            it.value == true
-        }
-        if (granted) {
-            openActivityForResult()
-        } else {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                if (ActivityCompat.shouldShowRequestPermissionRationale(this,
-                            Manifest.permission.CAMERA) || ActivityCompat.shouldShowRequestPermissionRationale(this,
-                            Manifest.permission.READ_MEDIA_IMAGES)
-                ) {
-                    showDialogCamera(resources.getString(R.string.some_req_permissions))
-                } else {
-                    explainPermission(resources.getString(R.string.open_settings))
-                }
+    private val permissionsResultCallback =
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+            val granted = it.entries.all {
+                it.value == true
+            }
+            if (granted) {
+                openActivityForResult()
             } else {
-                if (ActivityCompat.shouldShowRequestPermissionRationale(this,
-                            Manifest.permission.CAMERA) || ActivityCompat.shouldShowRequestPermissionRationale(this,
-                            Manifest.permission.READ_EXTERNAL_STORAGE) || ActivityCompat.shouldShowRequestPermissionRationale(this,
-                            Manifest.permission.WRITE_EXTERNAL_STORAGE)
-                ) {
-                    showDialogCamera(resources.getString(R.string.some_req_permissions))
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    if (ActivityCompat.shouldShowRequestPermissionRationale(
+                            this,
+                            Manifest.permission.CAMERA
+                        ) || ActivityCompat.shouldShowRequestPermissionRationale(
+                            this,
+                            Manifest.permission.READ_MEDIA_IMAGES
+                        )
+                    ) {
+                        showDialogCamera(resources.getString(R.string.some_req_permissions))
+                    } else {
+                        explainPermission(resources.getString(R.string.open_settings))
+                    }
                 } else {
-                    explainPermission(resources.getString(R.string.open_settings))
+                    if (ActivityCompat.shouldShowRequestPermissionRationale(
+                            this,
+                            Manifest.permission.CAMERA
+                        ) || ActivityCompat.shouldShowRequestPermissionRationale(
+                            this,
+                            Manifest.permission.READ_EXTERNAL_STORAGE
+                        ) || ActivityCompat.shouldShowRequestPermissionRationale(
+                            this,
+                            Manifest.permission.WRITE_EXTERNAL_STORAGE
+                        )
+                    ) {
+                        showDialogCamera(resources.getString(R.string.some_req_permissions))
+                    } else {
+                        explainPermission(resources.getString(R.string.open_settings))
+                    }
                 }
             }
         }
-    }
 
     private fun explainPermission(string: String) {
-        MaterialAlertDialogBuilder(this).setTitle(resources.getString(R.string.missing_permission)).setMessage(string).setCancelable(false)
+        MaterialAlertDialogBuilder(this).setTitle(resources.getString(R.string.missing_permission))
+            .setMessage(string).setCancelable(false)
             .setNeutralButton(resources.getString(R.string.cancel)) { dialog, which ->
                 // Respond to neutral button press
                 dialog.cancel()
@@ -344,7 +382,8 @@ class AddDLPhotoActivity : BaseActivity() {
     }
 
     private fun showDialogCamera(string: String) {
-        MaterialAlertDialogBuilder(this).setTitle(resources.getString(R.string.missing_permission)).setMessage(string).setCancelable(false)
+        MaterialAlertDialogBuilder(this).setTitle(resources.getString(R.string.missing_permission))
+            .setMessage(string).setCancelable(false)
             .setNeutralButton(resources.getString(R.string.cancel)) { dialog, which ->
                 // Respond to neutral button press
                 dialog.cancel()
@@ -394,14 +433,20 @@ class AddDLPhotoActivity : BaseActivity() {
         val scaleFactor = Math.min(photoW / targetW, photoH / targetH)
         bmOptions.inJustDecodeBounds = false
         bmOptions.inSampleSize = scaleFactor
-        return BitmapFactory.decodeStream(ctx.contentResolver.openInputStream(uri), null, bmOptions)!!
+        return BitmapFactory.decodeStream(
+            ctx.contentResolver.openInputStream(uri),
+            null,
+            bmOptions
+        )!!
     }
 
     fun setData(ocrResponses: OCRResponse) {
         ocrResponse = ocrResponses
 
-        readTextAPI(documentsListItem?.type,
-                firstname + " " + lastname + " " + address + " " + city + " " + state + " " + zip + " " + ocrResponse.dob + " " + license)
+        readTextAPI(
+            documentsListItem?.type,
+            firstname + " " + lastname + " " + address + " " + city + " " + state + " " + zip + " " + ocrResponse.dob + " " + license
+        )
         activityClickPhotoBinding.profileImage.setImageURI(outputFileUri)
         imageAdded()
     }

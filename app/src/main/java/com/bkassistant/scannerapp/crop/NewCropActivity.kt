@@ -12,6 +12,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
+import android.util.Log
 import android.view.MotionEvent
 import android.view.View
 import android.widget.Button
@@ -143,26 +144,37 @@ class NewCropActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
 
 
     private val customCameraLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
-        if (result.resultCode != RESULT_OK) {
-            setResult(RESULT_CANCELED,Intent())
-            finish()
-        }
-        if ( result.data?.getStringExtra(ACameraActivity.EXTRA_KEY_CAPTURE_STATUS) == ACameraActivity.RESULT_CAPTURE_ERROR) {
-            setResult(RESULT_CANCELED,Intent())
-            finish()
-        }
+            if (result.resultCode != RESULT_OK) {
+                setResult(RESULT_CANCELED,Intent())
+                finish()
+                Log.i(TAG,"camera capture result not ok")
+                return@registerForActivityResult
+            }
+            if ( result.data?.getStringExtra(ACameraActivity.EXTRA_KEY_CAPTURE_STATUS) == ACameraActivity.RESULT_CAPTURE_ERROR) {
+                setResult(RESULT_CANCELED,Intent())
+                finish()
+                Log.i(TAG,"camera capture result error")
+                return@registerForActivityResult
+            }
 
-        val incomingFile = result.data?.getSerializableExtra(ACameraActivity.EXTRA_KEY_CAPTURE_FILE_PATH) as File?
-        var selectedBitmap: Bitmap? = null
+        try {
+            val incomingFile = result.data?.getSerializableExtra(ACameraActivity.EXTRA_KEY_CAPTURE_FILE_PATH) as File?
+            var selectedBitmap: Bitmap? = null
             val options = BitmapFactory.Options()
             options.inJustDecodeBounds = true
             BitmapFactory.decodeFile(incomingFile!!.path, options)
             options.inJustDecodeBounds = false
             options.inSampleSize = calculateSampleSize(options)
             selectedBitmap = BitmapFactory.decodeFile(incomingFile!!.path, options)
-        if (selectedBitmap != null) {
-            selectedBitmap = rotate(incomingFile.path, selectedBitmap)
-            ivCrop!!.setImageToCrop(selectedBitmap)
+            if (selectedBitmap != null) {
+                selectedBitmap = rotate(incomingFile.path, selectedBitmap)
+                ivCrop!!.setImageToCrop(selectedBitmap)
+            }
+        }catch (e: Exception){
+            setResult(RESULT_CANCELED,Intent())
+            finish()
+            Log.i(TAG,"camera capture file crop error")
+            return@registerForActivityResult
         }
     }
 
@@ -275,6 +287,7 @@ class NewCropActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
 
 
     companion object {
+        private const val TAG = "NewCropActivity"
         private const val EXTRA_FROM_ALBUM = "extra_from_album"
         private const val EXTRA_CROPPED_FILE = "extra_cropped_file"
         private const val REQUEST_CODE_TAKE_PHOTO = 100
