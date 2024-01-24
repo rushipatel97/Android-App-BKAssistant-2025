@@ -3049,6 +3049,19 @@ class BkOcrLogics {
         return parseDLOCRData(resultText, dlNoRegex, nameRegex, dobRegex, expireDateRegex)
     }
 
+    private fun isStateAddress(inputString:String) : Pair<String,String>?{
+        val regexPattern = """\b([A-Z]{2})\s(\d{5})(?:-\d{4})?\b""".toRegex()
+        val matchResult = regexPattern.find(inputString)
+
+        if (matchResult != null) {
+            val stateCode = matchResult.groupValues[1]
+            val zipCode = matchResult.groupValues[2]
+            return Pair(stateCode,zipCode)
+        } else {
+            return null
+        }
+    }
+
     private fun parseDLOCRData(
         resultText: Text,
         dlNoRegex: String,
@@ -3069,6 +3082,15 @@ class BkOcrLogics {
                 if (isAddress(textLine.text)) {
                     ocrResponse.address = textLine.text
                 }
+                val stateLine = isStateAddress(textLine.text)
+                if(stateLine != null){
+                    ocrResponse.address = ocrResponse.address + textLine.text
+                    ocrResponse.postalCode = stateLine.second
+                    ocrResponse.state = stateLine.first
+                    val city =textLine.text
+                    ocrResponse.city = city.replace(stateLine.first, "").replace(stateLine.second,"").replace(","," ").replace("|"," ").trim()
+                }
+
                 if (textLine.text.contains("GIVEN NAMES", true)) {
                     ocrResponse.nameOnLicense = isLikelyName(textLine.text)
                 }
