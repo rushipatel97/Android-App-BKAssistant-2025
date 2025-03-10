@@ -1,5 +1,6 @@
 package com.bkassistant.scannerapp.model.documentslist
 
+import com.bkassistant.scannerapp.model.DebterPayCheckData
 import com.bkassistant.scannerapp.pdf.SignDocument
 import com.google.gson.annotations.Expose
 import com.google.gson.annotations.SerializedName
@@ -24,6 +25,10 @@ class DocumentsList {
     @SerializedName("list")
     @Expose
     var list: List<DocumentListDatum>? = null
+
+    @SerializedName("debtorPayCheckData")
+    @Expose
+    var debtorPayCheckData: List<DebterPayCheckData>? = null
 
     @SerializedName("auto_loan_companies")
     @Expose

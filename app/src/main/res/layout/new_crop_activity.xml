@@ -1,44 +1,169 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/background_dark"
-    android:orientation="vertical">
+    android:background="@android:color/background_dark">
+
+    <RelativeLayout
+        android:id="@+id/infoLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:layout_marginEnd="5dp">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/infoOne"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="Please crop the image before submitting. The Court done not accept pictures with backgrounds."
+            android:textColor="@color/red"
+            android:textSize="@dimen/text_size_14"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/infoTwo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/infoOne"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="Press your finger on bubbles and slide them to move the crop. Outline the document(s) you're uploading first."
+            android:textColor="@color/green"
+            android:textSize="@dimen/text_size_14"
+            android:textStyle="bold" />
+    </RelativeLayout>
 
     <me.pqpo.smartcropperlib.view.CropImageView
         android:id="@+id/iv_crop"
         android:layout_width="match_parent"
-        android:padding="20dp"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        app:civShowEdgeMidPoint="true"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/ll_btn"
+        android:layout_below="@id/infoLayout"
+        android:padding="10dp"
         app:civLineColor="@color/purple_500"
-        app:civMagnifierCrossColor="@color/purple_700"/>
+        app:civMagnifierCrossColor="@color/purple_700"
+        app:civShowEdgeMidPoint="true" />
+
+    <RelativeLayout
+        android:id="@+id/animObjectLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/infoLayout"
+        android:visibility="visible">
+
+        <RelativeLayout
+            android:id="@+id/arrowLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <RelativeLayout
+                android:id="@+id/verticalViewLayout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingBottom="10dp">
+
+                <View
+                    android:id="@+id/verticalLineView"
+                    android:layout_width="2dp"
+                    android:layout_height="50dp"
+                    android:layout_marginStart="30dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@color/purple_500" />
+
+                <ImageView
+                    android:id="@+id/upArrowIv"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:layout_marginStart="26.2dp"
+                    android:src="@drawable/up_arrow"
+                    android:tint="@color/purple_500" />
+
+                <ImageView
+                    android:id="@+id/downArrowIv"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:layout_marginStart="26.2dp"
+                    android:layout_marginTop="50dp"
+                    android:src="@drawable/down_arrow"
+                    android:tint="@color/purple_500" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/horizontalViewLayout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="25dp"
+                android:layout_marginStart="1dp">
+
+                <View
+                    android:id="@+id/horizontalLineView"
+                    android:layout_width="50dp"
+                    android:layout_height="2dp"
+                    android:layout_centerInParent="true"
+                    android:layout_marginStart="15dp"
+                    android:background="@color/purple_500" />
+
+
+                <ImageView
+                    android:id="@+id/rightArrowIv"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="51dp"
+                    android:src="@drawable/right_arrow_2"
+                    android:tint="@color/purple_500" />
+
+                <ImageView
+                    android:id="@+id/leftArrowIv"
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="1dp"
+                    android:src="@drawable/left_arrow"
+                    android:tint="@color/purple_500" />
+            </RelativeLayout>
+
+
+        </RelativeLayout>
+
+        <ImageView
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="30dp"
+            android:layout_marginTop="40dp"
+            android:src="@drawable/move_icon"
+            android:tint="@color/purple_500" />
+    </RelativeLayout>
+
 
     <LinearLayout
         android:id="@+id/ll_btn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
         android:background="@color/purple_500"
-        android:padding="10dp"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:padding="10dp">
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btn_cancel"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="cancel"/>
+            android:text="cancel" />
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btn_ok"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="ok"/>
+            android:text="ok" />
 
     </LinearLayout>
 
-</LinearLayout>
+</RelativeLayout>

@@ -1,35 +1,33 @@
 package com.bkassistant.scannerapp.home
 
-import android.app.Dialog
+
+import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.database.Cursor
 import android.net.Uri
 import android.os.Bundle
+import android.provider.OpenableColumns
 import android.util.Log
-import android.widget.TextView
+import android.view.MenuItem
 import androidx.core.view.isVisible
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
 import androidx.navigation.NavGraph
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
-import com.androidnetworking.AndroidNetworking
-import com.androidnetworking.common.Priority
-import com.androidnetworking.error.ANError
-import com.androidnetworking.interfaces.ParsedRequestListener
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.base.Scope
 import com.bkassistant.scannerapp.databinding.ActivityHomeBinding
-import com.bkassistant.scannerapp.model.uploadDocuments.UploadFileResponse
+import com.bkassistant.scannerapp.login.LoginActivity
 import com.bkassistant.scannerapp.providers.socketio.SocketIO
 import com.bkassistant.scannerapp.toJsonObject
 import com.bkassistant.scannerapp.utils.ConstantUtils
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.SOCKET_TOKEN
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.TUTORIAL
 import com.bkassistant.scannerapp.utils.SharedData
-import com.bkassistant.scannerapp.utils.UPLOAD_FILE
 import com.github.nkzawa.emitter.Emitter
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
 import com.google.android.play.core.install.model.UpdateAvailability
@@ -43,6 +41,8 @@ import net.yslibrary.android.keyboardvisibilityevent.Unregistrar
 import org.json.JSONObject
 import org.koin.android.ext.android.inject
 import java.io.File
+import java.io.FileOutputStream
+import java.io.InputStream
 
 
 /**
@@ -54,6 +54,7 @@ class HomeActivity : BaseActivity(), NavController.OnDestinationChangedListener 
     companion object {
         var currentDestination: Int = 0
         var isPause: Boolean = false
+        var filePathFromShare: String = ""
     }
 
     lateinit var activityHomeBinding: ActivityHomeBinding
@@ -87,7 +88,7 @@ class HomeActivity : BaseActivity(), NavController.OnDestinationChangedListener 
         }*/
 
         PaddleOCRNcnn().copyFiles(this);
-        var PATH:String = getFilesDir()
+        var PATH: String = getFilesDir()
             .getAbsolutePath() + File.separator.toString() + "OCR" + File.separator
         //}
         //}
@@ -107,13 +108,12 @@ class HomeActivity : BaseActivity(), NavController.OnDestinationChangedListener 
 
 // Checks that the platform will allow the specified type of update.
         appUpdateInfoTask.addOnSuccessListener { appUpdateInfo ->
-            if (appUpdateInfo.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE ) {
+            if (appUpdateInfo.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE) {
                 // Request the update.
 //                val message = queryDocumentSnapshots.documents[0].get("Message")
                 //updatePopup("Please update Android app") <-- pedro change
             }
         }
-
 
 
 //        if (getPopup(sharedPreferences)) {
@@ -138,6 +138,90 @@ class HomeActivity : BaseActivity(), NavController.OnDestinationChangedListener 
 //            }
 //            setPopup(sharedPreferences,false)
 //        }
+        if (intent?.action == Intent.ACTION_SEND) {
+            handleSendIntent(intent)
+        }
+
+        if (intent?.action == Intent.ACTION_VIEW) {
+            handleViewIntent(intent)
+        }
+    }
+
+    private fun handleSendIntent(intent: Intent) {
+        val fileUri: Uri? = intent.getParcelableExtra(Intent.EXTRA_STREAM)
+        if (fileUri != null) {
+            val filePath = getFilePathFromUri2(this, fileUri)
+            if (filePath != null && filePath?.isNotEmpty()!!) {
+                filePathFromShare = filePath
+            }
+            Log.e("showFilePath", "send: " + filePath)
+        }
+
+        val isLoggedIn = SharedData.getBool(ConstantUtils.LOGGED_IN)
+        if (!isLoggedIn) {
+            startActivity(Intent(this, LoginActivity::class.java))
+            finishAffinity()
+        }
+
+    }
+
+    private fun handleViewIntent(intent: Intent) {
+        val fileUri: Uri? = intent.data
+        if (fileUri != null) {
+            val filePath = getFilePathFromUri2(this, fileUri)
+            if (filePath != null && filePath?.isNotEmpty()!!) {
+                filePathFromShare = filePath
+            }
+
+            Log.e("showFilePath", "view: " + filePath)
+        }
+
+        val isLoggedIn = SharedData.getBool(ConstantUtils.LOGGED_IN)
+        if (!isLoggedIn) {
+            startActivity(Intent(this, LoginActivity::class.java))
+            finishAffinity()
+        }
+
+    }
+
+    private fun getFilePathFromUri(uri: Uri): String? {
+        var filePath: String? = null
+        if (uri.scheme == "content") {
+            val cursor = contentResolver.query(uri, null, null, null, null)
+            cursor?.use {
+                if (it.moveToFirst()) {
+                    val columnIndex = it.getColumnIndex("_data")
+                    if (columnIndex != -1) {
+                        filePath = it.getString(columnIndex)
+                    }
+                }
+            }
+        } else if (uri.scheme == "file") {
+            filePath = uri.path
+        }
+        return filePath
+    }
+
+    private fun getFilePathFromUri2(context: Context, uri: Uri): String? {
+        val contentResolver: ContentResolver = context.contentResolver
+        val cursor: Cursor? = contentResolver.query(uri, null, null, null, null)
+        cursor?.use {
+            if (it.moveToFirst()) {
+                val displayName = it.getString(it.getColumnIndex(OpenableColumns.DISPLAY_NAME))
+                val tempFile = File(context.cacheDir, displayName)
+                try {
+                    val inputStream: InputStream? = contentResolver.openInputStream(uri)
+                    val outputStream = FileOutputStream(tempFile)
+                    inputStream?.copyTo(outputStream)
+                    inputStream?.close()
+                    outputStream.close()
+                    return tempFile.absolutePath
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            }
+        }
+        return null
     }
 
 
@@ -272,15 +356,19 @@ class HomeActivity : BaseActivity(), NavController.OnDestinationChangedListener 
             0 -> {
                 R.id.tutorialFragment
             }
+
             1 -> {
                 R.id.documentFragment
             }
+
             2 -> {
                 R.id.profileFragment
             }
+
             3 -> {
                 R.id.chatFragment
             }
+
             else -> {
                 R.id.documentFragment
             }
@@ -291,7 +379,95 @@ class HomeActivity : BaseActivity(), NavController.OnDestinationChangedListener 
         navController.addOnDestinationChangedListener(this)
 
         activityHomeBinding.bottomNavigationView.setupWithNavController(navController)
+        activityHomeBinding.bottomNavigationView.setOnNavigationItemSelectedListener { item ->
 
+            when (item.itemId) {
+                R.id.tutorialFragment -> {
+                    navController.navigate(R.id.tutorialFragment)
+                    true
+                }
+
+                R.id.documentFragment -> {
+                    navController.navigate(R.id.documentFragment)
+                    true
+                }
+
+                R.id.profileFragment -> {
+                    navController.navigate(R.id.profileFragment)
+                    true
+                }
+
+                R.id.chatFragment -> {
+                    navController.navigate(R.id.chatFragment)
+                    true
+                }
+
+                else -> false
+            }
+        }
+
+        navController.addOnDestinationChangedListener { controller: NavController?, destination: NavDestination?, arguments: Bundle? ->
+            updateBottomNavigation(destination!!)
+        }
+    }
+
+    private fun updateBottomNavigation(destination: NavDestination) {
+        when (destination.id) {
+            R.id.tutorialFragment -> {
+                activityHomeBinding.bottomNavigationView.getMenu().findItem(R.id.tutorialFragment)
+                    .setIcon(R.drawable.monitor_fill)
+                updateUnselectedIcons(
+                    activityHomeBinding.bottomNavigationView.getMenu()
+                        .findItem(R.id.tutorialFragment)
+                )
+            }
+
+            R.id.documentFragment -> {
+                activityHomeBinding.bottomNavigationView.getMenu().findItem(R.id.documentFragment)
+                    .setIcon(R.drawable.file_fill)
+                updateUnselectedIcons(
+                    activityHomeBinding.bottomNavigationView.getMenu()
+                        .findItem(R.id.documentFragment)
+                )
+            }
+
+            R.id.profileFragment -> {
+                activityHomeBinding.bottomNavigationView.getMenu().findItem(R.id.profileFragment)
+                    .setIcon(R.drawable.seal_question_fill)
+                updateUnselectedIcons(
+                    activityHomeBinding.bottomNavigationView.getMenu()
+                        .findItem(R.id.profileFragment)
+                )
+            }
+
+            R.id.chatFragment -> {
+                activityHomeBinding.bottomNavigationView.getMenu().findItem(R.id.chatFragment)
+                    .setIcon(R.drawable.info_fill)
+                updateUnselectedIcons(
+                    activityHomeBinding.bottomNavigationView.getMenu().findItem(R.id.chatFragment)
+                )
+            }
+        }
+    }
+
+    private fun updateUnselectedIcons(selectedItem: MenuItem) {
+        // Update other tab icons to unselected state
+        for (i in 0 until activityHomeBinding.bottomNavigationView.getMenu().size()) {
+            val menuItem: MenuItem = activityHomeBinding.bottomNavigationView.getMenu().getItem(i)
+            if (menuItem.itemId != selectedItem.itemId) {
+                menuItem.setIcon(getUnselectedIconId(menuItem.itemId))
+            }
+        }
+    }
+
+    private fun getUnselectedIconId(itemId: Int): Int {
+        return when (itemId) {
+            R.id.tutorialFragment -> R.drawable.monitor_img
+            R.id.documentFragment -> R.drawable.file_img
+            R.id.profileFragment -> R.drawable.seal_question
+            R.id.chatFragment -> R.drawable.info
+            else -> 0
+        }
     }
 
     override fun onBackPressed() {
@@ -306,11 +482,18 @@ class HomeActivity : BaseActivity(), NavController.OnDestinationChangedListener 
         currentDestination = destination.id
     }
 
-    override fun onNewIntent(intent: Intent?) {
+    /* override fun onNewIntent(intent: Intent?) {
+         super.onNewIntent(intent)
+         Log.e("OnNewIntent", "OnNewIntent")
+         intent?.let { redirectByNotification(it) }
+     }*/
+
+    override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         Log.e("OnNewIntent", "OnNewIntent")
-        intent?.let { redirectByNotification(it) }
+        intent.let { redirectByNotification(it) }
     }
+
 
 
     private fun redirectByNotification(intent: Intent) {

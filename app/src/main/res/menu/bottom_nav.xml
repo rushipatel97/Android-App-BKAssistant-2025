@@ -3,22 +3,23 @@
 
     <item
         android:id="@+id/tutorialFragment"
-        android:icon="@drawable/ic_tutorial"
+        android:icon="@drawable/monitor_img"
         android:title="@string/guide" />
-
-    <item
-        android:id="@+id/documentFragment"
-        android:icon="@drawable/document"
-        android:title="@string/documents" />
-
     <item
         android:id="@+id/profileFragment"
-        android:icon="@drawable/profile"
+        android:icon="@drawable/seal_question"
         android:title="@string/questionaire" />
 
     <item
+        android:id="@+id/documentFragment"
+        android:icon="@drawable/file_img"
+        android:title="@string/documents" />
+
+
+
+    <item
         android:id="@+id/chatFragment"
-        android:icon="@drawable/chat"
-        android:title="@string/help_contact" />
+        android:icon="@drawable/info"
+        android:title="@string/support" />
 
 </menu>

@@ -53,10 +53,12 @@ class CameraScanner : BaseActivity(), IScanner, View.OnClickListener {
         binding = ActivityScanCamerafunctionsBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        timeHoldStill = intent.getLongExtra(ScanConstants.TIME_HOLD_STILL,
-            ScanSurfaceView.DEFAULT_TIME_POST_PICTURE)
+        timeHoldStill = intent.getLongExtra(
+            ScanConstants.TIME_HOLD_STILL,
+            ScanSurfaceView.DEFAULT_TIME_POST_PICTURE
+        )
 
-        if (ConstantUtils.isLicenseSSN){
+        if (ConstantUtils.isLicenseSSN) {
             binding.frameLayout.visibility = View.GONE
             binding.frameLayout2.visibility = View.VISIBLE
             frameLayoutFinal = binding.containerScan
@@ -77,8 +79,10 @@ class CameraScanner : BaseActivity(), IScanner, View.OnClickListener {
             try {
                 if (imageSurfaceView != null) {
                     imageSurfaceView!!.cancelAutoCapture()
-                    imageSurfaceView!!.camera!!.takePicture(imageSurfaceView!!.mShutterCallBack,
-                        null, imageSurfaceView!!.pictureCallback)
+                    imageSurfaceView!!.camera!!.takePicture(
+                        imageSurfaceView!!.mShutterCallBack,
+                        null, imageSurfaceView!!.pictureCallback
+                    )
                     imageSurfaceView!!.camera!!.setPreviewCallback(null)
                 }
             } catch (e: java.lang.Exception) {
@@ -94,17 +98,27 @@ class CameraScanner : BaseActivity(), IScanner, View.OnClickListener {
     }
 
     private fun checkCameraPermissions() {
-        if (ContextCompat.checkSelfPermission(this,
-                Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+        if (ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.CAMERA
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
             isCameraPermissionGranted = false
-            if (ActivityCompat.shouldShowRequestPermissionRationale(this,
-                    Manifest.permission.CAMERA)) {
-                Toast.makeText(this,
+            if (ActivityCompat.shouldShowRequestPermissionRationale(
+                    this,
+                    Manifest.permission.CAMERA
+                )
+            ) {
+                Toast.makeText(
+                    this,
                     "Enable camera permission from settings",
-                    Toast.LENGTH_SHORT).show()
+                    Toast.LENGTH_SHORT
+                ).show()
             } else {
-                ActivityCompat.requestPermissions(this,
-                    arrayOf(Manifest.permission.CAMERA), PERMISSIONS_REQUEST_CAMERA)
+                ActivityCompat.requestPermissions(
+                    this,
+                    arrayOf(Manifest.permission.CAMERA), PERMISSIONS_REQUEST_CAMERA
+                )
             }
         } else {
             if (isCameraPermissionGranted) {
@@ -112,7 +126,7 @@ class CameraScanner : BaseActivity(), IScanner, View.OnClickListener {
 
                 if (ConstantUtils.isLicenseSSN) {
                     binding.cameraPreview2.addView(imageSurfaceView)
-                }else{
+                } else {
                     binding.cameraPreview.addView(imageSurfaceView)
                 }
             } else {
@@ -122,16 +136,24 @@ class CameraScanner : BaseActivity(), IScanner, View.OnClickListener {
     }
 
     private fun checkExternalStoragePermissions() {
-        if (ContextCompat.checkSelfPermission(this,
-                Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED)
-        {
+        if (ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.WRITE_EXTERNAL_STORAGE
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
             isExternalStorageStatsPermissionGranted = false
-            if (ActivityCompat.shouldShowRequestPermissionRationale(this,
-                    Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
-                Toast.makeText(this, "Enable external storage permission", Toast.LENGTH_SHORT).show()
+            if (ActivityCompat.shouldShowRequestPermissionRationale(
+                    this,
+                    Manifest.permission.WRITE_EXTERNAL_STORAGE
+                )
+            ) {
+                Toast.makeText(this, "Enable external storage permission", Toast.LENGTH_SHORT)
+                    .show()
             } else {
-                ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA),
-                    PERMISSIONS_REQUEST_EXTERNAL_STORAGE)
+                ActivityCompat.requestPermissions(
+                    this, arrayOf(Manifest.permission.CAMERA),
+                    PERMISSIONS_REQUEST_EXTERNAL_STORAGE
+                )
             }
         } else {
             if (!isExternalStorageStatsPermissionGranted) {
@@ -140,7 +162,11 @@ class CameraScanner : BaseActivity(), IScanner, View.OnClickListener {
         }
     }
 
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray
+    ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         when (requestCode) {
             PERMISSIONS_REQUEST_CAMERA -> onRequestCamera(grantResults)
@@ -168,7 +194,8 @@ class CameraScanner : BaseActivity(), IScanner, View.OnClickListener {
 
     private fun onRequestExternalStorage(grantResults: IntArray) {
         if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-            Toast.makeText(this,
+            Toast.makeText(
+                this,
                 getString(R.string.permission_denied_external_storage_toast),
                 Toast.LENGTH_SHORT
             ).show()
@@ -199,8 +226,14 @@ class CameraScanner : BaseActivity(), IScanner, View.OnClickListener {
             ScanConstants.IMAGE_NAME + SimpleDateFormat("-yyyy-MM-dd_HHmmss").format(Date()) + ".png"
         croppedBitmap?.let { bitmap ->
             (this).intent.getStringExtra(ScanConstants.IMAGE_PATH)?.let {
-                path = bitmap.saveToExternalMemory(it, imageName, 100).first } ?: run {
-                path = bitmap.saveToInternalMemory(ScanConstants.INTERNAL_IMAGE_DIR, imageName, this, 100).first
+                path = bitmap.saveToExternalMemory(it, imageName, 100).first
+            } ?: run {
+                path = bitmap.saveToInternalMemory(
+                    ScanConstants.INTERNAL_IMAGE_DIR,
+                    imageName,
+                    this,
+                    100
+                ).first
             }
 
             val filePath = path + File.separator + imageName
@@ -240,7 +273,7 @@ class CameraScanner : BaseActivity(), IScanner, View.OnClickListener {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 
-         if (requestCode == 999) {
+        if (requestCode == 999) {
             finish()
         }
     }
@@ -332,26 +365,31 @@ class CameraScanner : BaseActivity(), IScanner, View.OnClickListener {
                 binding.captureHintLayout.background =
                     ContextCompat.getDrawable(this, R.drawable.hint_red)
             }
+
             ScanHint.MOVE_AWAY -> {
                 binding.captureHintText.text = resources.getString(R.string.move_away)
                 binding.captureHintLayout.background =
                     ContextCompat.getDrawable(this, R.drawable.hint_red)
             }
+
             ScanHint.ADJUST_ANGLE -> {
                 binding.captureHintText.text = resources.getString(R.string.adjust_angle)
                 binding.captureHintLayout.background =
                     ContextCompat.getDrawable(this, R.drawable.hint_red)
             }
+
             ScanHint.FIND_RECT -> {
                 binding.captureHintText.text = resources.getString(R.string.finding_rect)
                 binding.captureHintLayout.background =
                     ContextCompat.getDrawable(this, R.drawable.hint_white)
             }
+
             ScanHint.CAPTURING_IMAGE -> {
                 binding.captureHintText.text = resources.getString(R.string.hold_still)
                 binding.captureHintLayout.background =
                     ContextCompat.getDrawable(this, R.drawable.hint_green)
             }
+
             ScanHint.NO_MESSAGE -> binding.captureHintLayout.visibility = View.GONE
         }
     }

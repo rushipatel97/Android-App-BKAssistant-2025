@@ -154,17 +154,33 @@ public class CropImageView extends ImageView {
      * 设置选区
      * @param cropPoints 选区顶点
      */
-    public void setCropPoints(Point[] cropPoints) {
+    public void setCropPoints(Point[] cropPoints, boolean isRectangleType) {
         if (getDrawable() == null) {
             Log.w(TAG, "should call after set drawable");
             return;
         }
-        if (!checkPoints(cropPoints)) {
+
+        if(isRectangleType){
+            if (!checkPoints(cropPoints)) {
+                setFullImgCrop();
+            } else if (!canRightCrop2(cropPoints)) {
+                setFullImgCrop();
+            } else {
+                this.mCropPoints = cropPoints;
+                invalidate();
+            }
+            return;
+        }
+        setFullImgCrop();
+
+        /*if (!checkPoints(cropPoints)) {
+            setFullImgCrop();
+        } else if (!canRightCrop2(cropPoints)) {
             setFullImgCrop();
         } else {
             this.mCropPoints = cropPoints;
             invalidate();
-        }
+        }*/
     }
 
     public void setEdgeMidPoints(){
@@ -203,9 +219,9 @@ public class CropImageView extends ImageView {
      * 设置待裁剪图片并显示
      * @param bmp 待裁剪图片
      */
-    public void setImageToCrop(Bitmap bmp) {
+    public void setImageToCrop(Bitmap bmp, boolean isRectangleType) {
         setImageBitmap(bmp);
-        setCropPoints(mAutoScanEnable ? SmartCropper.scan(bmp) : null);
+        setCropPoints(mAutoScanEnable ? SmartCropper.scan(bmp) : null, isRectangleType);
     }
 
     /**
@@ -345,6 +361,17 @@ public class CropImageView extends ImageView {
      * 选区是否为凸四边形
      * @return true：凸四边形
      */
+    public boolean canRightCrop2(Point[] cropPoints) {
+        if (!checkPoints(cropPoints)) {
+            return false;
+        }
+        Point lt = cropPoints[0];
+        Point rt = cropPoints[1];
+        Point rb = cropPoints[2];
+        Point lb = cropPoints[3];
+        return (pointSideLine(lt, rb, lb) * pointSideLine(lt, rb, rt) < 0) && (pointSideLine(lb, rt, lt) * pointSideLine(lb, rt, rb) < 0);
+    }
+
     public boolean canRightCrop() {
         if (!checkPoints(mCropPoints)) {
             return false;

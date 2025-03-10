@@ -8,8 +8,6 @@ android {
     defaultConfig {
         minSdkVersion 24
         targetSdkVersion 34
-        versionCode 10
-        versionName "2.1.4"
 
         externalNativeBuild {
             cmake {
@@ -31,7 +29,8 @@ android {
             path "CMakeLists.txt"
         }
     }
-    lintOptions {
+    namespace 'me.pqpo.smartcropperlib'
+    lint {
         abortOnError false
     }
 }

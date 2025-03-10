@@ -17,6 +17,10 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Parcelable;
 import android.provider.MediaStore;
+import android.text.Editable;
+import android.text.InputType;
+import android.text.TextWatcher;
+import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -47,12 +51,13 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
+import java.util.Calendar;
 import java.util.Objects;
 
 public class ViewerActivity extends AppCompatActivity {
     public static String EXTRA_KEY_OPEN_FORM = "open.from.screen";
-    public static String OTHER_MISC_DOCUMENT_SCAN  = "other.document.scan";
-    public static String OPEN_FROM_DL_SCAN  = "dl.scan";
+    public static String OTHER_MISC_DOCUMENT_SCAN = "other.document.scan";
+    public static String OPEN_FROM_DL_SCAN = "dl.scan";
 
     public static String EXTRA_KEY_DOC_NAME = "key.doc.name";
 
@@ -67,11 +72,14 @@ public class ViewerActivity extends AppCompatActivity {
     private static final String[] WRITE_EXTERNAL_STORAGE_PERMISSION2 = new String[]{Manifest.permission.READ_MEDIA_IMAGES};
     private static final int WRITE_EXTERNAL_STORAGE_REQUEST_CODE = 10;
     DocumentFilter documentFilter;
-    TextView g1, g2, g3, g4;
+    TextView g1, g2, g3, g4, infoTextView;
     Bitmap gb1;
     ImageView imageView;
     TextInputEditText docNameEditText;
     private boolean isFiltered = false;
+    private boolean isFromMiscellaneousDocument = false;
+    private boolean isFromPayStub = false;
+    private String empSelectedDate = "";
 
     private boolean isDocumentNameRequired = false;
 
@@ -84,6 +92,7 @@ public class ViewerActivity extends AppCompatActivity {
         g2 = findViewById(R.id.g2);
         g3 = findViewById(R.id.g3);
         g4 = findViewById(R.id.g4);
+        infoTextView = findViewById(R.id.infoTextView);
         docNameEditText = findViewById(R.id.docNameEditText);
         imageView = findViewById(R.id.image);
         TextView doneTextView = findViewById(R.id.doneTextView);
@@ -94,13 +103,96 @@ public class ViewerActivity extends AppCompatActivity {
             setResult(RESULT_FIRST_USER);
             finish();
         });
+        Log.e("checkViewActiity", "onCreate: ");
 
         documentFilter = new DocumentFilter();
 
-        if(getIntent().hasExtra(EXTRA_KEY_OPEN_FORM)){
-            if(Objects.equals(getIntent().getStringExtra(EXTRA_KEY_OPEN_FORM), OTHER_MISC_DOCUMENT_SCAN)){
+        isFromMiscellaneousDocument = getIntent().getBooleanExtra("isFromMiscellaneousDocument", false);
+        isFromPayStub = getIntent().getBooleanExtra("isFromPayStub", false);
+        empSelectedDate = getIntent().getStringExtra("empSelectedDate");
+
+        if (getIntent().hasExtra(EXTRA_KEY_OPEN_FORM)) {
+            if (Objects.equals(getIntent().getStringExtra(EXTRA_KEY_OPEN_FORM), OTHER_MISC_DOCUMENT_SCAN)) {
                 isDocumentNameRequired = true;
-                ((TextInputLayout)findViewById(R.id.docNameEditTextContainer)).setVisibility(View.VISIBLE);
+                ((TextInputLayout) findViewById(R.id.docNameEditTextContainer)).setVisibility(View.VISIBLE);
+            }
+        } else if (isFromMiscellaneousDocument || isFromPayStub) {
+            isDocumentNameRequired = true;
+            ((TextInputLayout) findViewById(R.id.docNameEditTextContainer)).setVisibility(View.VISIBLE);
+
+            if (isFromPayStub) {
+                infoTextView.setVisibility(View.VISIBLE);
+                docNameEditText.setInputType(InputType.TYPE_CLASS_DATETIME);
+                ((TextInputLayout) findViewById(R.id.docNameEditTextContainer)).setHint("");
+                docNameEditText.setEnabled(false);
+                docNameEditText.setText(empSelectedDate);
+
+                //docNameEditText.setHint("MM/DD/YYYY");
+
+               /* docNameEditText.addTextChangedListener(new TextWatcher() {
+                    private String current = "";
+                    private String ddmmyyyy = "MMDDYYYY";
+                    private Calendar cal = Calendar.getInstance();
+
+                    @Override
+                    public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                    }
+
+                    @Override
+                    public void onTextChanged(CharSequence s, int start, int before, int count) {
+                        if (!s.toString().equals(current)) {
+                            String clean = s.toString().replaceAll("[^\\d.]", "");
+                            String cleanC = current.replaceAll("[^\\d.]", "");
+
+                            int cl = clean.length();
+                            int sel = cl;
+                            for (int i = 2; i <= cl && i < 6; i += 2) {
+                                sel++;
+                            }
+                            // Fix for pressing delete next to a forward slash
+                            if (clean.equals(cleanC)) sel--;
+
+                            if (clean.length() < 8) {
+                                clean = clean + ddmmyyyy.substring(clean.length());
+                            } *//*else {
+                                int month = Integer.parseInt(clean.substring(0, 2));
+                                int day = Integer.parseInt(clean.substring(2, 4));
+                                int year = Integer.parseInt(clean.substring(4, 8));
+
+                                month = Math.max(1, Math.min(month, 12));
+                                cal.set(Calendar.MONTH, month - 1);
+                                year = Math.max(1900, Math.min(year, 2100));
+                                cal.set(Calendar.YEAR, year);
+                                day = Math.min(day, cal.getActualMaximum(Calendar.DATE));
+                                clean = String.format("%02d%02d%02d", month, day, year);
+                            }*//*
+
+                            clean = String.format("%s/%s/%s", clean.substring(0, 2),
+                                    clean.substring(2, 4),
+                                    clean.substring(4, 8));
+
+                            sel = Math.max(sel, 0);
+                            current = clean;
+
+                            if (current.equals("MM/DD/YYYY")) {
+                                current = "";
+                            }
+                            docNameEditText.setText(current);
+
+                            if (!current.isEmpty()) {
+                                docNameEditText.setSelection(Math.min(sel, current.length()));
+                            }
+
+                        }
+                    }
+
+                    @Override
+                    public void afterTextChanged(Editable s) {
+                    }
+                });*/
+
+            } else {
+                ((TextInputLayout) findViewById(R.id.docNameEditTextContainer)).setHint("Enter Document Name");
             }
         }
 
@@ -140,18 +232,27 @@ public class ViewerActivity extends AppCompatActivity {
 
         doneTextView.setOnClickListener(v -> {
             String docName = docNameEditText.getText().toString();
-            if(docName.trim().isEmpty() && isDocumentNameRequired){
+            Log.e("getDocName", ": " + docName);
+            if (!isFromPayStub && docName.trim().isEmpty() && isDocumentNameRequired) {
                 Toast.makeText(this, "Please add document name.", Toast.LENGTH_SHORT).show();
                 return;
             }
-            if(isDocumentNameRequired && docName.length() < 3){
+
+            if (isFromPayStub && (docName.trim().isEmpty() || docName.trim().equals("DD/MM/YYYY")) && isDocumentNameRequired) {
+                Toast.makeText(this, "Please Enter Date.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (isDocumentNameRequired && docName.length() < 3) {
                 Toast.makeText(this, "Minimum 3 characters required.", Toast.LENGTH_SHORT).show();
                 return;
             }
+           /* if (isFromPayStub && isDocumentNameRequired && !docName.matches("\\d{2}/\\d{2}/\\d{4}")) {
+                Toast.makeText(this, "Enter Proper Date.", Toast.LENGTH_SHORT).show();
+                return;
+            }*/
 
 
             if (hasStoragePermission()) {
-
                 if (isFiltered) {
                     saveImage(normalized);
                 } else {
@@ -352,7 +453,7 @@ public class ViewerActivity extends AppCompatActivity {
 
             Intent returnIntent = new Intent();
             returnIntent.putExtra("filepath", file.getAbsolutePath());
-            returnIntent.putExtra(EXTRA_KEY_DOC_NAME,docNameEditText.getText().toString());
+            returnIntent.putExtra(EXTRA_KEY_DOC_NAME, docNameEditText.getText().toString());
             setResult(RESULT_OK, returnIntent);
             finish();
         } catch (IOException e) {

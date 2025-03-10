@@ -9,50 +9,50 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
 
-        <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/back"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/margin_20"
-            android:layout_marginTop="@dimen/margin_20"
-            android:layout_marginEnd="@dimen/margin_20"
-            android:layout_marginBottom="@dimen/margin_20"
-            android:background="@drawable/ic_arrow_back_black" />
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/back"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/margin_20"
+                android:layout_marginTop="@dimen/margin_20"
+                android:layout_marginEnd="@dimen/margin_20"
+                android:layout_marginBottom="@dimen/margin_20"
+                android:background="@drawable/ic_arrow_back_black" />
 
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/title_name"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/margin_10"
-            android:layout_toEndOf="@+id/back"
-            android:textColor="@color/black"
-            android:textSize="@dimen/text_size_16"
-            android:textStyle="bold" />
-    </RelativeLayout>
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/title_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/margin_10"
+                android:layout_toEndOf="@+id/back"
+                android:textColor="@color/black"
+                android:textSize="@dimen/text_size_16"
+                android:textStyle="bold" />
+        </RelativeLayout>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/zdc_gray" />
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/zdc_gray" />
     </LinearLayout>
 
     <LinearLayout
-        android:layout_below="@+id/header_layout"
         android:id="@+id/layout"
-        android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_below="@+id/header_layout"
         android:layout_centerHorizontal="true"
         android:layout_margin="12dp"
         android:gravity="center"
         android:orientation="horizontal"
+        android:visibility="gone"
         android:weightSum="4">
 
         <TextView
@@ -122,11 +122,10 @@
         android:layout_above="@+id/linearLayout"
         android:layout_below="@id/layout"
         android:layout_centerHorizontal="true"
-        android:layout_marginVertical="@dimen/margin_15"
-        android:scaleType="fitCenter"
         android:layout_marginHorizontal="@dimen/margin_15"
-        android:contentDescription="@string/app_name" />
-
+        android:layout_marginVertical="@dimen/margin_15"
+        android:contentDescription="@string/app_name"
+        android:scaleType="fitCenter" />
 
 
     <androidx.appcompat.widget.LinearLayoutCompat
@@ -136,66 +135,79 @@
         android:layout_alignParentBottom="true"
         android:orientation="vertical">
 
+        <TextView
+            android:id="@+id/infoTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:fontFamily="@font/outfit_regular"
+            android:gravity="center"
+            android:visibility="gone"
+            android:text="Please enter the pay date of the above scanned in pay stub:"
+            android:textColor="@color/black"
+            android:textSize="14sp" />
+
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/docNameEditTextContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:visibility="gone"
-            android:layout_marginTop="@dimen/margin_5"
             android:layout_marginHorizontal="@dimen/_10sdp"
-            android:hint="Document Name">
+            android:layout_marginTop="@dimen/margin_5"
+            android:hint="Document Name"
+            android:visibility="gone">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/docNameEditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:maxLines="1"
-                android:maxLength="60"
                 android:inputType="text"
+                android:maxLength="60"
+                android:maxLines="1"
                 android:textAlignment="textStart"
                 android:textColor="@color/black"
                 android:textSize="@dimen/text_size_16" />
 
         </com.google.android.material.textfield.TextInputLayout>
-    <androidx.appcompat.widget.LinearLayoutCompat
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_8sdp"
-        android:layout_alignParentBottom="true"
-        android:weightSum="2">
 
-        <TextView
-            android:id="@+id/filterTextView"
-            android:layout_weight="1"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginEnd="10dp"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/selectbackground"
-            android:gravity="center"
-            android:text="APPLY FILTER"
-            android:textColor="@color/white"
-            android:textSize="14sp" />
-
-        <TextView
-            android:id="@+id/doneTextView"
-            android:layout_weight="1"
-            android:layout_width="0dp"
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginEnd="10dp"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/selectbackground"
-            android:gravity="center"
-            android:text="Submit / Upload"
-            android:textColor="@color/white"
-            android:textSize="14sp" />
+            android:layout_marginTop="@dimen/_8sdp"
+            android:weightSum="2">
 
-    </androidx.appcompat.widget.LinearLayoutCompat>
+            <TextView
+                android:id="@+id/filterTextView"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="10dp"
+                android:layout_marginBottom="10dp"
+                android:layout_weight="1"
+                android:background="@drawable/selectbackground"
+                android:gravity="center"
+                android:text="APPLY FILTER"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/doneTextView"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="10dp"
+                android:layout_marginBottom="10dp"
+                android:layout_weight="1"
+                android:background="@drawable/selectbackground"
+                android:gravity="center"
+                android:text="Submit / Upload"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+
+        </androidx.appcompat.widget.LinearLayoutCompat>
     </androidx.appcompat.widget.LinearLayoutCompat>
 
 </RelativeLayout><!--

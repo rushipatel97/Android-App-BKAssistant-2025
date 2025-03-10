@@ -19,6 +19,7 @@ import android.widget.Toast
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
+import androidx.core.view.isVisible
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
@@ -60,6 +61,7 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
     var driverLicense: DriverLicense? = null
     var documentsListItem: DocumentListDatum? = null
     var ocrResponse: OCRResponse? = null
+    var isDataAddViewShow = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -71,15 +73,30 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
         val intent = intent
         if (intent.hasExtra("filepath")) {
             outputFileUri = Uri.parse(intent?.extras?.getString("filepath"))
-            documentsListItem = intent.getSerializableExtra("documentsListItem") as DocumentListDatum?
+            documentsListItem =
+                intent.getSerializableExtra("documentsListItem") as DocumentListDatum?
             ocrResponse = intent.getSerializableExtra("ocrResponse") as OCRResponse
         }
+        Log.e("checkBarcode", "onCreate: ")
 
         if (intent.hasExtra("documentsListItem")) {
             documentsListItem =
                 intent.getSerializableExtra("documentsListItem") as DocumentListDatum?
             documentsListItem.let {
                 activityPreviewBarcodeBinding.titleName.text = documentsListItem!!.title
+            }
+            Log.e("checkBarcode", "documentsListItem: " + documentsListItem!!.type)
+
+            if (documentsListItem!!.type!!.contains(ConstantUtils.Drivers_License) ||
+                documentsListItem!!.type!!.contains(ConstantUtils.Co_Debtor_Drivers_License) ||
+                documentsListItem!!.type!!.contains(ConstantUtils.Social_Security_Card) ||
+                documentsListItem!!.type!!.contains(ConstantUtils.Co_Debtor_Social_Security_Card) ||
+                (documentsListItem!!.type!!.contains("Auto_Loan") ||
+                        documentsListItem!!.type!!.contains(
+                            ConstantUtils.Mortgage_Statement
+                        ))
+            ) {
+                isDataAddViewShow = false
             }
         }
 
@@ -104,7 +121,7 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
             }
         }
 
-        activityPreviewBarcodeBinding.videoImg.setOnClickListener{
+        activityPreviewBarcodeBinding.videoImg.setOnClickListener {
             bottomsheetDilog()
         }
 
@@ -126,13 +143,14 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
         webView?.settings?.layoutAlgorithm = WebSettings.LayoutAlgorithm.SINGLE_COLUMN
         webView?.settings?.loadWithOverviewMode = true
         webView?.settings?.useWideViewPort = true
-        val myYouTubeVideoUrl = "https://www.youtube.com/embed/"+SharedData.getObject<ConfigurationMainResponse>(
-            ConstantUtils.Configuration_Object
-        )?.Derivers_Iic_video_id
+        val myYouTubeVideoUrl =
+            "https://www.youtube.com/embed/" + SharedData.getObject<ConfigurationMainResponse>(
+                ConstantUtils.Configuration_Object
+            )?.Derivers_Iic_video_id
 
         val dataUrl = "<html>" +
                 "<body>" +
-                "<iframe width=\"100%\" height=\"100%\" src=\""+myYouTubeVideoUrl+"\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>"+
+                "<iframe width=\"100%\" height=\"100%\" src=\"" + myYouTubeVideoUrl + "\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>" +
                 "</body>" +
                 "</html>"
         webView?.loadData(dataUrl, "text/html", "utf-8")
@@ -152,30 +170,34 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
 
                 0 -> {
 
-                    val myYouTubeVideoUrl = "https://www.youtube.com/embed/"+SharedData.getObject<ConfigurationMainResponse>(
-                        ConstantUtils.Configuration_Object
-                    )?.Derivers_Iic_video_id
+                    val myYouTubeVideoUrl =
+                        "https://www.youtube.com/embed/" + SharedData.getObject<ConfigurationMainResponse>(
+                            ConstantUtils.Configuration_Object
+                        )?.Derivers_Iic_video_id
 
                     val dataUrl = "<html>" +
                             "<body>" +
-                            "<iframe width=\"100%\" height=\"100%\" src=\""+myYouTubeVideoUrl+"\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>"+
+                            "<iframe width=\"100%\" height=\"100%\" src=\"" + myYouTubeVideoUrl + "\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>" +
                             "</body>" +
                             "</html>"
                     webView?.loadData(dataUrl, "text/html", "utf-8")
 
                 }
+
                 1 -> {
-                    val myYouTubeVideoUrl = "https://www.youtube.com/embed/"+SharedData.getObject<ConfigurationMainResponse>(
-                        ConstantUtils.Configuration_Object
-                    )?.Derivers_Iic_video_id_sp
+                    val myYouTubeVideoUrl =
+                        "https://www.youtube.com/embed/" + SharedData.getObject<ConfigurationMainResponse>(
+                            ConstantUtils.Configuration_Object
+                        )?.Derivers_Iic_video_id_sp
 
                     val dataUrl = "<html>" +
                             "<body>" +
-                            "<iframe width=\"100%\" height=\"100%\" src=\""+myYouTubeVideoUrl+"\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>"+
+                            "<iframe width=\"100%\" height=\"100%\" src=\"" + myYouTubeVideoUrl + "\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe>" +
                             "</body>" +
                             "</html>"
                     webView?.loadData(dataUrl, "text/html", "utf-8")
                 }
+
                 else -> {}
             }
         }
@@ -214,17 +236,16 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
                 textData = extras?.getString("qrcodescanner_result", "") ?: ""
 
                 textData.let {
-                    try{
+                    try {
                         val license = DriverLicense(textData)
                         imageAdded(license)
-                    }catch (e:Exception){
+                    } catch (e: Exception) {
                         e.printStackTrace()
                         //Toast.makeText(this,e.localizedMessage, Toast.LENGTH_SHORT).show()
                     }
                 }
-            }
-            else{
-                Toast.makeText(this,"null data",Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(this, "null data", Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -246,16 +267,33 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
             captureImage()
         } else {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.CAMERA) ||
-                    ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.READ_MEDIA_IMAGES)) {
+                if (ActivityCompat.shouldShowRequestPermissionRationale(
+                        this,
+                        Manifest.permission.CAMERA
+                    ) ||
+                    ActivityCompat.shouldShowRequestPermissionRationale(
+                        this,
+                        Manifest.permission.READ_MEDIA_IMAGES
+                    )
+                ) {
                     showDialogCamera(resources.getString(R.string.some_req_permissions))
                 } else {
                     explainPermission(resources.getString(R.string.open_settings))
                 }
             } else {
-                if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.CAMERA) ||
-                    ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.READ_EXTERNAL_STORAGE) ||
-                    ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+                if (ActivityCompat.shouldShowRequestPermissionRationale(
+                        this,
+                        Manifest.permission.CAMERA
+                    ) ||
+                    ActivityCompat.shouldShowRequestPermissionRationale(
+                        this,
+                        Manifest.permission.READ_EXTERNAL_STORAGE
+                    ) ||
+                    ActivityCompat.shouldShowRequestPermissionRationale(
+                        this,
+                        Manifest.permission.WRITE_EXTERNAL_STORAGE
+                    )
+                ) {
                     showDialogCamera(resources.getString(R.string.some_req_permissions))
                 } else {
                     explainPermission(resources.getString(R.string.open_settings))
@@ -309,7 +347,12 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
     @SuppressLint("SetTextI18n")
     private fun imageAdded(license: DriverLicense) {
         driverLicense = license
-        activityPreviewBarcodeBinding.dataAdded.visibility = View.VISIBLE
+        if (isDataAddViewShow) {
+            activityPreviewBarcodeBinding.dataAdded.visibility = View.VISIBLE
+        } else {
+            activityPreviewBarcodeBinding.dataAdded.visibility = View.GONE
+        }
+
         activityPreviewBarcodeBinding.bottomDetails.visibility = View.VISIBLE
         activityPreviewBarcodeBinding.addImage.visibility = View.GONE
 //        activityPreviewBarcodeBinding.profileImage.visibility = View.VISIBLE
@@ -320,31 +363,32 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
             activityPreviewBarcodeBinding.profileImage.visibility = View.VISIBLE
         }
 
-       /* if(license.driverLicenseNumber.isEmpty() ||
-                license.address.isEmpty()|| license.city.isEmpty()||license.state.isEmpty()||license.zipCode.isEmpty()|| formatDate(license.licenseIssuedDate)!!.isEmpty() ||
-                formatDate(license.licenseExpirationDate)!!.isEmpty()) {
-            Toast.makeText(this,"Please scan the QR code properly", Toast.LENGTH_SHORT).show()
-        }  else {
-            activityPreviewBarcodeBinding.driverName.text =
-                license.firstName + " " + license.middleName + " " + license.lastName
-            activityPreviewBarcodeBinding.tvDateOfBirth.text = formatDate(license.getDOB(ocrResponse))
-            activityPreviewBarcodeBinding.tvDateOfBirth.text = formatDate(license.getDOB(ocrResponse))
-            //activityPreviewBarcodeBinding.tvHeight.text = license.height.toString()
-            activityPreviewBarcodeBinding.tvLicenseNumber.text = license.driverLicenseNumber
-            // activityPreviewBarcodeBinding.tvEyeColor.text = license.eyeColor
-            activityPreviewBarcodeBinding.tvAddress.text = license.address
-            activityPreviewBarcodeBinding.tvCity.text = license.city
-            activityPreviewBarcodeBinding.tvState.text = license.state
-            activityPreviewBarcodeBinding.tvZip.text = license.zipCode
-            activityPreviewBarcodeBinding.tvDateOfIssue.text = formatDate(license.licenseIssuedDate)
-            activityPreviewBarcodeBinding.tvExpiryDate.text =
-                formatDate(license.licenseExpirationDate)
-        }*/
+        /* if(license.driverLicenseNumber.isEmpty() ||
+                 license.address.isEmpty()|| license.city.isEmpty()||license.state.isEmpty()||license.zipCode.isEmpty()|| formatDate(license.licenseIssuedDate)!!.isEmpty() ||
+                 formatDate(license.licenseExpirationDate)!!.isEmpty()) {
+             Toast.makeText(this,"Please scan the QR code properly", Toast.LENGTH_SHORT).show()
+         }  else {
+             activityPreviewBarcodeBinding.driverName.text =
+                 license.firstName + " " + license.middleName + " " + license.lastName
+             activityPreviewBarcodeBinding.tvDateOfBirth.text = formatDate(license.getDOB(ocrResponse))
+             activityPreviewBarcodeBinding.tvDateOfBirth.text = formatDate(license.getDOB(ocrResponse))
+             //activityPreviewBarcodeBinding.tvHeight.text = license.height.toString()
+             activityPreviewBarcodeBinding.tvLicenseNumber.text = license.driverLicenseNumber
+             // activityPreviewBarcodeBinding.tvEyeColor.text = license.eyeColor
+             activityPreviewBarcodeBinding.tvAddress.text = license.address
+             activityPreviewBarcodeBinding.tvCity.text = license.city
+             activityPreviewBarcodeBinding.tvState.text = license.state
+             activityPreviewBarcodeBinding.tvZip.text = license.zipCode
+             activityPreviewBarcodeBinding.tvDateOfIssue.text = formatDate(license.licenseIssuedDate)
+             activityPreviewBarcodeBinding.tvExpiryDate.text =
+                 formatDate(license.licenseExpirationDate)
+         }*/
 
-        val states = SharedData.getObject<ConfigurationMainResponse>(ConstantUtils.Configuration_Object)?.states
-        val statesList : ArrayList<String> = ArrayList()
+        val states =
+            SharedData.getObject<ConfigurationMainResponse>(ConstantUtils.Configuration_Object)?.states
+        val statesList: ArrayList<String> = ArrayList()
         if (states != null) {
-            for (st in states){
+            for (st in states) {
                 if (st.stateName != null) {
                     statesList.add(st.stateName!!)
                 }
@@ -355,22 +399,29 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         activityPreviewBarcodeBinding.stateSpinner.adapter = adapter
 
-        activityPreviewBarcodeBinding.stateSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-                val selectedItem = parent?.getItemAtPosition(position).toString()
-                activityPreviewBarcodeBinding.tvState.setText(selectedItem)
-            }
+        activityPreviewBarcodeBinding.stateSpinner.onItemSelectedListener =
+            object : AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(
+                    parent: AdapterView<*>?,
+                    view: View?,
+                    position: Int,
+                    id: Long
+                ) {
+                    val selectedItem = parent?.getItemAtPosition(position).toString()
+                    activityPreviewBarcodeBinding.tvState.setText(selectedItem)
+                }
 
-            override fun onNothingSelected(parent: AdapterView<*>?) {
-                // Handle when nothing is selected
+                override fun onNothingSelected(parent: AdapterView<*>?) {
+                    // Handle when nothing is selected
+                }
             }
-        }
 
         activityPreviewBarcodeBinding.tvState.setOnClickListener {
             activityPreviewBarcodeBinding.stateSpinner.performClick()
         }
 
-        activityPreviewBarcodeBinding.driverName.text = ocrResponse?.nameOnLicense + " " + ocrResponse?.lastName
+        activityPreviewBarcodeBinding.driverName.text =
+            ocrResponse?.nameOnLicense + " " + ocrResponse?.lastName
         activityPreviewBarcodeBinding.firstNameTextView.setText(ocrResponse?.nameOnLicense)
         activityPreviewBarcodeBinding.lastNameTextView.setText(ocrResponse?.lastName)
         activityPreviewBarcodeBinding.middleNameTextView.setText("")
@@ -386,9 +437,13 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
         activityPreviewBarcodeBinding.tvDateOfIssue.text = ocrResponse?.expireDate
         activityPreviewBarcodeBinding.tvExpiryDate.text = ocrResponse?.expireDate
 
+        if (isDataAddViewShow) {
             activityPreviewBarcodeBinding.dataAdded.visibility = View.VISIBLE
-            activityPreviewBarcodeBinding.bottomDetails.visibility = View.VISIBLE
-            activityPreviewBarcodeBinding.addImage.visibility = View.GONE
+        } else {
+            activityPreviewBarcodeBinding.dataAdded.visibility = View.GONE
+        }
+        activityPreviewBarcodeBinding.bottomDetails.visibility = View.VISIBLE
+        activityPreviewBarcodeBinding.addImage.visibility = View.GONE
     }
 
     fun formatDate(date: Calendar): String? {
@@ -399,7 +454,11 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
     }
 
     private fun imageDeleted() {
-        activityPreviewBarcodeBinding.dataAdded.visibility = View.GONE
+        if (isDataAddViewShow) {
+            activityPreviewBarcodeBinding.dataAdded.visibility = View.VISIBLE
+        } else {
+            activityPreviewBarcodeBinding.dataAdded.visibility = View.GONE
+        }
         activityPreviewBarcodeBinding.bottomDetails.visibility = View.GONE
         activityPreviewBarcodeBinding.addImage.visibility = View.VISIBLE
     }
@@ -424,7 +483,7 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
         }
     }
 
-    override fun onReady(path: String?, which: Int,docName:String?) {
+    override fun onReady(path: String?, which: Int, docName: String?) {
         AndroidNetworking.upload(UPDATE_DOCUMENT)
             .addMultipartFile("front_image", File(path))
             .addMultipartParameter("document_type", documentsListItem?.type ?: "")
@@ -440,17 +499,36 @@ class BarcodePreviewActivity : BaseActivity(), PdfReady {
             .addMultipartParameter("city", driverLicense?.city ?: "")
             .addMultipartParameter("state", driverLicense?.state ?: "")
             .addMultipartParameter("address", driverLicense?.address ?: "")*/
-            .addMultipartParameter("first_name", activityPreviewBarcodeBinding.firstNameTextView.text.toString())
-            .addMultipartParameter("middle_name", activityPreviewBarcodeBinding.middleNameTextView.text.toString())
-            .addMultipartParameter("last_name", activityPreviewBarcodeBinding.lastNameTextView.text.toString())
-            .addMultipartParameter("license_number", activityPreviewBarcodeBinding.tvLicenseNumber.text.toString())
-            .addMultipartParameter("date_of_birth", activityPreviewBarcodeBinding.tvDateOfBirth.text.toString())
             .addMultipartParameter(
-                "license_expiry_date", ocrResponse?.expireDate)
+                "first_name",
+                activityPreviewBarcodeBinding.firstNameTextView.text.toString()
+            )
+            .addMultipartParameter(
+                "middle_name",
+                activityPreviewBarcodeBinding.middleNameTextView.text.toString()
+            )
+            .addMultipartParameter(
+                "last_name",
+                activityPreviewBarcodeBinding.lastNameTextView.text.toString()
+            )
+            .addMultipartParameter(
+                "license_number",
+                activityPreviewBarcodeBinding.tvLicenseNumber.text.toString()
+            )
+            .addMultipartParameter(
+                "date_of_birth",
+                activityPreviewBarcodeBinding.tvDateOfBirth.text.toString()
+            )
+            .addMultipartParameter(
+                "license_expiry_date", ocrResponse?.expireDate
+            )
             .addMultipartParameter("zip", activityPreviewBarcodeBinding.tvZip.text.toString())
             .addMultipartParameter("city", activityPreviewBarcodeBinding.tvCity.text.toString())
             .addMultipartParameter("state", activityPreviewBarcodeBinding.tvState.text.toString())
-            .addMultipartParameter("address", activityPreviewBarcodeBinding.tvAddress.text.toString())
+            .addMultipartParameter(
+                "address",
+                activityPreviewBarcodeBinding.tvAddress.text.toString()
+            )
             .addHeaders(
                 "Authorization",
                 "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)

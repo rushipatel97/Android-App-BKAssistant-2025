@@ -1,6 +1,7 @@
 package com.bkassistant.scannerapp.documents.adapter
 
 import android.content.Context
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
@@ -16,7 +17,8 @@ import com.bkassistant.scannerapp.model.getdocuments.GetDocument
 class FetchDocumentsAdapter(
     private val getDocumentLists: List<GetDocument>,
     private val fetchDocumentsItemListener: FetchDocumentsItemListener,
-    private val context: Context
+    private val context: Context,
+    private val documentType: String
 ) :
     RecyclerView.Adapter<FetchDocumentsViewHolder>() {
 
@@ -27,7 +29,8 @@ class FetchDocumentsAdapter(
     }
 
     override fun onBindViewHolder(holder: FetchDocumentsViewHolder, position: Int) {
-        holder.bind(getDocumentLists[position], fetchDocumentsItemListener, context)
+        Log.e("checkDisplayDate", "onBindViewHolder: "+ getDocumentLists[position].display_date)
+        holder.bind(getDocumentLists[position], fetchDocumentsItemListener, context,documentType)
     }
 
     override fun getItemCount(): Int {

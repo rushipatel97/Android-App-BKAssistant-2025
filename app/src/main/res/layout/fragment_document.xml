@@ -17,26 +17,26 @@
             android:id="@+id/clientId"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="50dp"
+            android:paddingTop="@dimen/margin_15"
             android:text="Client ID: "
             android:textColor="@color/black"
             android:textSize="18dp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="50dp"
-            android:paddingTop="@dimen/margin_15"
             tools:ignore="MissingConstraints" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/clientIdValue"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="50dp"
+            android:paddingTop="@dimen/margin_15"
             android:textColor="@color/main_color"
             android:textSize="18dp"
             android:textStyle="bold"
             app:layout_constraintStart_toEndOf="@+id/clientId"
-            android:layout_marginTop="50dp"
-            android:paddingTop="@dimen/margin_15"
             tools:ignore="MissingConstraints" />
 
         <androidx.appcompat.widget.AppCompatImageView
@@ -51,12 +51,12 @@
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/dropBox"
-            android:src="@drawable/dropbox"
-            android:visibility="gone"
             android:layout_width="@dimen/margin_50"
             android:layout_height="@dimen/margin_50"
             android:layout_marginTop="@dimen/margin_45"
             android:layout_marginEnd="@dimen/margin_15"
+            android:src="@drawable/dropbox"
+            android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -66,11 +66,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
+            android:layout_marginTop="@dimen/margin_20"
             android:text="@string/document_list"
             android:textColor="@color/main_color"
             android:textSize="@dimen/text_size_26"
             android:textStyle="bold"
-            android:layout_marginTop="@dimen/margin_20"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/clientIdValue" />
@@ -123,22 +123,22 @@
                 android:layout_width="25dp"
                 android:layout_height="25dp"
                 android:layout_marginStart="12dp"
-                android:src="@drawable/play_image"
-                android:contentDescription="@string/app_name" />
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/play_image" />
         </LinearLayout>
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/uploadDocs"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/margin_10"
+            android:layout_marginTop="12dp"
             android:gravity="center"
+            android:padding="8dp"
             android:text="@string/documents_list_link"
             android:textColor="@color/black"
             android:textSize="16dp"
-            android:padding="8dp"
             android:textStyle="bold"
-            android:layout_marginHorizontal="@dimen/margin_10"
-            android:layout_marginTop="12dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/ll_stepBystepVideo" />
@@ -147,16 +147,16 @@
             android:id="@+id/tv_document"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/green_bg"
             android:fontFamily="@font/bradley_hand"
             android:gravity="center"
+            android:padding="8dp"
             android:text="Documents to sign"
             android:textColor="@color/black"
             android:textSize="24sp"
-            android:padding="8dp"
-            android:visibility="gone"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/green_bg"
             android:textStyle="bold"
+            android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/uploadDocs" />
@@ -166,6 +166,7 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_marginTop="@dimen/margin_10"
+            android:nestedScrollingEnabled="false"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

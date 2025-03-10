@@ -335,6 +335,7 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
         activityVehicleInfoScanBinding.addImage.visibility = View.GONE
         activityVehicleInfoScanBinding.ivAdd.visibility = View.GONE
         activityVehicleInfoScanBinding.scanTextView.visibility = View.GONE
+        activityVehicleInfoScanBinding.scanDocLayout.visibility = View.GONE
     }
 
     private fun imageDeleted() {
@@ -344,6 +345,7 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
         activityVehicleInfoScanBinding.addImage.visibility = View.VISIBLE
         activityVehicleInfoScanBinding.ivAdd.visibility = View.VISIBLE
         activityVehicleInfoScanBinding.scanTextView.visibility = View.VISIBLE
+        activityVehicleInfoScanBinding.scanDocLayout.visibility = View.VISIBLE
     }
 
     private fun uploadDetailsWS() {

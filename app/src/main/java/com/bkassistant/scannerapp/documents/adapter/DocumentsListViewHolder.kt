@@ -2,6 +2,7 @@ package com.bkassistant.scannerapp.documents.adapter
 
 import android.content.Context
 import android.content.res.ColorStateList
+import android.view.View
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.bkassistant.scannerapp.R
@@ -16,24 +17,36 @@ import com.bkassistant.scannerapp.utils.SharedData
  * Created by Maroof Ahmed Siddique
  * maroofahmedsiddique@gmail.com
  */
-class DocumentsListViewHolder(private val itemBinding: ItemDocumentsListBinding) : RecyclerView.ViewHolder(itemBinding.root) {
+class DocumentsListViewHolder(private val itemBinding: ItemDocumentsListBinding) :
+    RecyclerView.ViewHolder(itemBinding.root) {
 
-    fun bind(documentsListItem: DocumentListDatum, documentsListItemListener: DocumentsListItemListener, context: Context) {
+    fun bind(
+        documentsListItem: DocumentListDatum,
+        documentsListItemListener: DocumentsListItemListener,
+        context: Context
+    ) {
 
         val notowned = SharedData.getString(ConstantUtils.NOOWNED)
         var documentStatus = DocumentStatus.valueOf(documentsListItem.documentStatus)
 
-        if (notowned?.contains(documentsListItem.title!!) == true){
+        if (notowned?.contains(documentsListItem.title!!) == true) {
             documentStatus = DocumentStatus.NOT_OWNED
         }
 
-        itemBinding.documentName.setTextColor(ContextCompat.getColor(context, documentStatus.colorResId))
+        itemBinding.documentName.setTextColor(
+            ContextCompat.getColor(
+                context,
+                documentStatus.colorResId
+            )
+        )
 
-        itemBinding.logo.setBackgroundResource(R.drawable.ic_folder)
-        itemBinding.logo.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(context, documentStatus.colorResId))
+        itemBinding.logo.setBackgroundResource(R.drawable.folder_img)
+        itemBinding.logo.backgroundTintList =
+            ColorStateList.valueOf(ContextCompat.getColor(context, documentStatus.colorResId))
 
-        itemBinding.arrow.setBackgroundResource(R.drawable.ic_arrow)
-        itemBinding.arrow.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(context,documentStatus.colorResId))
+        itemBinding.arrow.setBackgroundResource(R.drawable.right_arrow)
+        itemBinding.arrow.backgroundTintList =
+            ColorStateList.valueOf(ContextCompat.getColor(context, documentStatus.colorResId))
         itemBinding.documentName.text = if (documentStatus == DocumentStatus.DECLINED) {
             context.getString(
                 R.string.document_name_fromat,
@@ -42,6 +55,11 @@ class DocumentsListViewHolder(private val itemBinding: ItemDocumentsListBinding)
             )
         } else {
             documentsListItem.title
+        }
+        if (documentsListItem.type!!.contains(ConstantUtils.Requested_documents)) {
+            itemBinding.warningIv.visibility = View.VISIBLE
+        } else {
+            itemBinding.warningIv.visibility = View.GONE
         }
 
         itemBinding.itemClick.setOnClickListener {

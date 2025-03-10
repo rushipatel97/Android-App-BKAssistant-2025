@@ -1,5 +1,4 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name_before">BK-Assistant</string>
     <string name="app_name">BK Questionnaire</string>
     <string name="email">Email</string>
     <string name="password">Password</string>
@@ -15,19 +14,12 @@
     <string name="some_req_permissions">Some permissions are mandatory required for this application.</string>
     <string name="open_settings">You need to give some mandatory permissions to continue. Do you want to go to app settings?</string>
     <string name="document_name">Document name</string>
-    <string name="scan_qr">Scan QR/Barcode</string>
-    <string name="qr_code_camera_not_found">Could not detect camera</string>
     <string name="internet_not_available">Please check internet connection!</string>
     <string name="next">Next</string>
     <string name="upload_photo">Please upload photo</string>
     <string name="submit">Submit</string>
-    <string name="retake">Retake</string>
-    <string name="click_front_side_photo">Click to Scan Front Side of Drivers Lic./Gov. ID</string>
-    <string name="click_document_photo">Click to scan document</string>
-    <string name="please_upload_this_image_first">Please upload this image first</string>
     <string name="please_upload_this_document_shown_above_first">Please upload the document shown above first in  order for the system to read your taxes</string>
     <string name="scan_back_side_photo">Scan barcode on back of drivers license/Gov. ID</string>
-    <string name="scan_vehicle_information">Scan vehicle information\nBarcode or QR-code</string>
     <string name="scan_again">Scan Again</string>
     <string name="date_of_birth">Date of birth</string>
     <string name="height">Height</string>
@@ -38,31 +30,24 @@
     <string name="expiry_date">Expiry date</string>
     <string name="date_of_issue">Date of issue</string>
     <string name="barcode_scanner">Barcode Scanner</string>
-    <string name="profile">Profile</string>
     <string name="documents">Documents</string>
-    <string name="chat">Chat</string>
     <string name="document_list">Documents List</string>
     <string name="license_number">License number</string>
     <string name="delete">Delete</string>
     <string name="delete_document">Delete document</string>
     <string name="delete_document_text">Are you sure want to delete this document?</string>
     <string name="add_document">Add document</string>
-    <string name="add_additional_loans">Add Additional Loans</string>
     <string name="add_additional_document">Add Additional Document</string>
     <string name="logout">Logout</string>
     <string name="update">App Update Available</string>
-    <string name="update_message">Update latest version</string>
     <string name="logout_text">Are you sure you want to logout?</string>
     <string name="upload">Upload</string>
     <string name="scanner_error">Scanner error: %s</string>
-    <string name="debtor_basic_information">Debtor\'s Basic Information</string>
-    <string name="powered_by_bk_assistant">powered by BK Assistant, Inc.</string>
     <string name="failed_to_load_questionnaire">Failed to load questionnaire</string>
 
     <string name="first_name">First Name</string>
     <string name="last_name">Last Name</string>
     <string name="middle_name">Middle Name</string>
-    <string name="prefix">Prefix</string>
     <string name="radio_btn_desc">Have you used any other names in the past eight years?</string>
     <string name="yes">Yes</string>
     <string name="no">No</string>
@@ -80,20 +65,10 @@
     <string name="zip">Zip</string>
     <string name="have_you_lived_address">Have you lived at this address for at least 180 days?</string>
     <string name="marital_status">Marital Status:</string>
-    <string name="single_divorced_widowed">Single, Divorced or Widowed</string>
-    <string name="married_together">Married &amp; living together</string>
-    <string name="married_seperate">Married &amp; living in separate households</string>
-    <string name="select_state">Select State</string>
     <string name="you_can_insert_only_3_properties">You can only insert 3 properties</string>
     <string name="minimum_one_entry">You can\'t delete because minimum 1 entries require</string>
     <string name="add_more">+ Add More</string>
-    <string name="sr">Sr.</string>
-    <string name="jr">Jr.</string>
-    <string name="ii">II</string>
-    <string name="iii">III</string>
-    <string name="ssn_no">SSN:</string>
     <string name="loan_company_name">Loan Company:</string>
-    <string name="are_you_sure">Are you sure Information you entering is correct</string>
     <string name="loan_statement_date">Statement Date:</string>
     <string name="loan_acc_no">Account No:</string>
     <string name="loan_monthly_payment">Monthly Payment:</string>
@@ -109,9 +84,7 @@
     <string name="loan_zip">Zip:</string>
     <string name="select_company">Select Company:</string>
     <string name="select_identification_type">Select Identification Type:</string>
-    <string name="identification_type">Identification Type:</string>
     <string name="questionaire">Questionnaire</string>
-    <string name="tutorial">Tutorial</string>
     <string name="tutorial_text">Please watch video tutorial before using the app.</string>
     <string name="please_select_suffix">Please select suffix</string>
     <string name="please_enter_first_name">Please enter first name</string>
@@ -130,8 +103,6 @@
     <string name="please_enter_state">Please select state</string>
     <string name="please_enter_zipcode">Please select zipcode</string>
     <string name="please_enter_marital_status">Please select marital status</string>
-    <string name="coming_soon">Coming soon</string>
-    <string name="time_1_20">01:20 PM</string>
     <string name="channel_id">bk_assist_channel_id</string>
     <string name="new_channel_name">assist_channel</string>
     <string name="new_channel_description">assist_description</string>
@@ -143,9 +114,7 @@
     <string name="status_accepted">Accepted</string>
     <string name="status_declined">Declined</string>
     <string name="not_owned">Not Owned</string>
-    <string name="watch_video">Click for Step by Step Tutorial</string>
     <string name="ira_distributions">IRA\nDistributions:</string>
-    <string name="step_by_step">Step-by-step Document Tutorial  </string>
     <string name="vin_number">VIN Number:</string>
     <string name="see_tutorial">For <font color="#012BB3">tutorial</font> on <font color="#012BB3">how</font> to <font color="#012BB3">use</font> this <font color="#012BB3">scanner</font> see <font color="#012BB3">document</font> screen <font color="#012BB3">overview</font> video</string>
     <string name="click_for_step_by_step_tutorial">Click for step by step tutorial</string>
@@ -156,7 +125,7 @@
     <string name="bank_assistance_login">Log into your bank assistant to upload your bank statements.</string>
     <string name="select_icon">Select icon to upload image from a file on your device</string>
     <string name="forgot_password">Forgot Password?</string>
-    <string name="see_login">If you need any technical support\nCall: <font color="#012BB3">1-888-356-5777</font>\nor\nText: <font color="#012BB3">(949) 994-4190</font></string>
+    <string name="select_change_reset_password">Select to change/reset password</string>
 
     <string-array name="select_company_array">
         <item>a</item>
@@ -191,11 +160,21 @@
     <string name="dl_license">DL License #</string>
     <string name="street_address">Street Address</string>
     <string name="zip_code">Zip Code</string>
-    <string name="help_contact">Help/Contact</string>
+    <string name="support">Support</string>
     <string name="guide">Guide</string>
     <string name="bk_guide_screen">You can use BK Questionnaire on a Desktop, Laptop, or Tablet at: <font color="#012BB3">www.bkquestionnaire.com</font> with the same username and password or use our app.</string>
     <string name="documents_list_link">Use this link to upload any documents you already have in electronic form: <font color="#012BB3">Document Upload Link</font></string>
     <string name="app_guide_step_1">Step 1 is to upload your documents. These documents support what your going to fill out in step 2. Its best if you upload your documents first, incase you need any help with filling out the questionnaire we have the information to help you fill out everything.</string>
     <string name="app_guide_step_2">After complete Step 1 go to Questionnaire Tab below and fill out each page. All tabs need to be 100% complete. Please input any and all data even if its in the documents you uploaded already. The documents are what show what was put into the questionnaire is accurate.</string>
     <string name="app_guide_help_info">Contact BK Questionnaire for: Technical issue, HELP filling out the questionnaire or uploading documents. Contact your attorney for any legal advise, HOWEVER its best to complete everything first before contacting your attorney.</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="select_emp_text">Please select an employer from\nthe dropdown above!</string>
+    <string name="tax_text">Please upload <u>ALL</u> pages of your <u>Tax Returns.</u>\nThese have to be sent to the Court. ALL pages must be included, to show your filed each year.</string>
+    <string name="the_court_does_not_accept">The Court does not accept screenshots or photos of documents in most cases. To ensure your submissions are accepted: \n\n1. Do not upload screenshots or phone pictures of documents</string>
+    <string name="click_to_scan_document_s">Click to Scan Document(s)</string>
+    <string name="if_you_do_not_have_">2. If you do not have access to a scanner, use the app scanners for each document(s) by selecting Click to Scan Document(s) in each docs upload.</string>
+    <string name="photos_of_doc_s_with">Photos of doc(s) with visible items (e.g., TVs or other objects) or hands holding the doc(s) will be rejected. Because your attorney cannot submit photos of documents; they must provide properly scanned copies.</string>
+    <string name="remember_these_doc">Remember, these doc(s) are being submitted to the Court and must meet their standards for acceptance.</string>
+    <string name="i_understand">I, Understand</string>
 </resources>

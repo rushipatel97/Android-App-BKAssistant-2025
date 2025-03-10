@@ -14,15 +14,19 @@
         <item name="bottomSheetDialogTheme">@style/Theme.MyApp.BottomSheetDialog</item>
         <!-- Customize your theme here. -->
     </style>
+
     <style name="Theme.MyApp.BottomSheetDialog" parent="Theme.Design.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/Widget.MyApp.BottomSheet.Modal</item>
     </style>
+
     <style name="Widget.MyApp.BottomSheet.Modal" parent="Widget.MaterialComponents.BottomSheet.Modal">
         <item name="behavior_skipCollapsed">true</item>
         <item name="behavior_fitToContents">true</item>
-        <item name="behavior_peekHeight">1000dp</item> // yep, that helped to skip collapsed state at initial
+        <item name="behavior_peekHeight">1000dp</item>
+        // yep, that helped to skip collapsed state at initial
         <item name="behavior_hideable">true</item>
     </style>
+
     <style name="BottomSheetStyle" parent="Theme.MaterialComponents.DayNight.Dialog">
         <item name="android:windowCloseOnTouchOutside">false</item>
         <item name="android:windowIsTranslucent">false</item>
@@ -38,6 +42,7 @@
         <item name="android:windowFrame">@null</item>
         <item name="android:windowIsFloating">false</item>
     </style>
+
     <style name="AppTheme.NoActionBar" parent="Theme.MaterialComponents.Light.DarkActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
@@ -48,15 +53,11 @@
     </style>
 
     <style name="BottomNavigation.ActiveItemTextAppearance" parent="TextAppearance.AppCompat">
-        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/outfit_medium</item>
     </style>
 
-    <style name="TransparentCompat" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="android:windowNoTitle">true</item>
-        <item name="android:windowBackground">@android:color/transparent</item>
-        <item name="android:colorBackgroundCacheHint">@null</item>
-        <item name="android:windowIsTranslucent">true</item>
-        <item name="android:windowAnimationStyle">@android:style/Animation</item>
+    <style name="BottomNavigation.InActiveItemTextAppearance" parent="TextAppearance.AppCompat">
+        <item name="android:fontFamily">@font/outfit_regular</item>
     </style>
 
     <style name="CustomBottomSheetDialogTheme" parent="Theme.Design.Light.BottomSheetDialog">
@@ -68,17 +69,20 @@
     </style>
 
     <style name="MyThemeOverlay.MaterialComponents.MaterialAlertDialog" parent="@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog">
-        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.MyApp.Dialog.Rounded</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.MyApp.Dialog.Rounded
+        </item>
     </style>
 
     <style name="ShapeAppearanceOverlay.MyApp.Dialog.Rounded" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">15dp</item>
     </style>
+
     <style name="TextShadow">
         <item name="android:shadowColor">@color/colorBlackFortyPercentAlpha</item>
         <item name="android:shadowDx">2</item>
         <item name="android:shadowDy">2</item>
         <item name="android:shadowRadius">5</item>
     </style>
+
 </resources>

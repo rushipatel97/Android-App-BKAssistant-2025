@@ -148,8 +148,6 @@ class GuideFragment : BaseFragment() {
                 })*/
     }
 
-
-
     private fun getProfileSetupWS() {
         showLoading()
         AndroidNetworking.get(CONFIGURATION)

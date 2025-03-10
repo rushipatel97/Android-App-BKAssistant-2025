@@ -85,7 +85,39 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:adjustViewBounds="true"
+            android:visibility="gone"
             android:layout_margin="@dimen/margin_10" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/sample_dl_img2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/margin_20"
+            android:background="@color/receiver_layout_bg">
+
+            <View
+                android:id="@+id/viewforVideo"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="invisible"
+                android:background="@color/black"
+                app:layout_constraintDimensionRatio="W,1:1"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <VideoView
+                android:id="@+id/videoView"
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:visibility="invisible"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.appcompat.widget.LinearLayoutCompat
             android:id="@+id/add_image"
@@ -183,7 +215,7 @@
 
     </RelativeLayout>
     </LinearLayout>
-    <ImageView
+    <!--<ImageView
         android:id="@+id/scan_img"
         android:layout_width="60dp"
         android:layout_height="60dp"
@@ -207,7 +239,41 @@
         android:layout_marginEnd="15dp"
         android:layout_marginBottom="15dp"
         android:textSize="@dimen/text_size_16"
-        android:textStyle="bold" />
+        android:textStyle="bold" />-->
+
+    <LinearLayout
+        android:id="@+id/scanDocLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="20dp"
+        android:layout_alignParentBottom="true"
+        android:background="@drawable/capsule_button_bg"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:padding="11dp"
+        android:visibility="visible">
+
+        <ImageView
+            android:id="@+id/scan_img"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:padding="1dp"
+            android:src="@drawable/scanner_img" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/scanTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:fontFamily="@font/outfit_regular"
+            android:text="Click to Scan Document(s)"
+            android:textColor="@color/white"
+            android:textSize="15dp" />
+
+    </LinearLayout>
 
     <androidx.appcompat.widget.LinearLayoutCompat
         android:id="@+id/bottom_details"

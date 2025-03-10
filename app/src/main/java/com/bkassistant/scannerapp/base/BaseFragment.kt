@@ -135,6 +135,16 @@ abstract class BaseFragment : Fragment() {
             }
         }
 
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val readImages = ContextCompat.checkSelfPermission(
+                packageContext,
+                Manifest.permission.MANAGE_EXTERNAL_STORAGE
+            )
+            if (readImages != PackageManager.PERMISSION_GRANTED) {
+                listPermissionsNeeded.add(Manifest.permission.MANAGE_EXTERNAL_STORAGE)
+            }
+        }
+
         return listPermissionsNeeded.isEmpty()
     }
 

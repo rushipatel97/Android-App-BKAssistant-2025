@@ -28,6 +28,7 @@ public class ConversionUtil {
         if (uri != null && uri.getPath() != null && uri.getPath().contains(".pdf")) {
             PdfReady pdfReady = (PdfReady) context;
             pdfReady.onReady(uri.getPath(), which,docName);
+            Log.e("checkFile", "uri: "+uri.getPath() );
             return "";
         }
 

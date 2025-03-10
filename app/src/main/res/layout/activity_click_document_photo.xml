@@ -55,21 +55,21 @@
             android:layout_marginHorizontal="@dimen/margin_15"
             android:layout_marginTop="10dp"
             android:buttonTint="@color/main_color"
-            android:fontFamily="@font/bradley_hand"
+            android:fontFamily="@font/outfit_regular"
             android:gravity="center"
             android:text="I do not have any vehicles"
-            android:textSize="18dp"
+            android:textSize="16dp"
             android:visibility="gone" />
 
     </LinearLayout>
 
     <RelativeLayout
-        android:visibility="gone"
         android:id="@+id/payStubsView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@+id/header_layout"
-        android:layout_marginHorizontal="25dp">
+        android:layout_marginHorizontal="25dp"
+        android:visibility="gone">
 
         <TextView
             android:id="@+id/textViewPayroll"
@@ -78,10 +78,10 @@
             android:layout_centerHorizontal="true"
             android:layout_marginTop="15dp"
             android:gravity="center"
-            android:textStyle="bold"
             android:text="Payroll Assistant"
             android:textColor="@color/main_text_color"
-            android:textSize="24dp" />
+            android:textSize="24dp"
+            android:textStyle="bold" />
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/videoImageView"
@@ -104,14 +104,14 @@
 
         <TextView
             android:id="@+id/textView4"
-            android:visibility="gone"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_below="@+id/videoImageView"
             android:layout_centerHorizontal="true"
             android:text="@string/bank_assistance"
             android:textColor="@color/black"
-            android:textSize="24dp" />
+            android:textSize="24dp"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/textView3"
@@ -1048,6 +1048,51 @@
                 android:gravity="center"
                 android:orientation="vertical">
 
+                <RelativeLayout
+                    android:id="@+id/spinnerLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/autoLoansCheckBox"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/gray_border_button"
+                    android:visibility="gone">
+
+                    <Spinner
+                        android:id="@+id/employeeSpinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@null"
+                        android:padding="11dp" />
+
+                    <ImageView
+                        android:id="@+id/spinnerItemIcon"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="10dp"
+                        android:src="@drawable/bottom_arrow" />
+                </RelativeLayout>
+
+                <ScrollView
+                    android:id="@+id/empDateScroll"
+                    android:layout_width="match_parent"
+                    android:layout_height="250dp"
+                    android:nestedScrollingEnabled="false"
+                    android:visibility="gone"
+                    android:overScrollMode="never">
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/chipGroup"
+                        android:layout_width="match_parent"
+                        android:layout_height="250dp"
+                        android:padding="8dp"
+                        app:chipSpacingHorizontal="8dp"
+                        app:chipSpacingVertical="8dp"
+                        app:singleSelection="true" />
+                </ScrollView>
 
                 <!--select company-->
                 <androidx.appcompat.widget.LinearLayoutCompat
@@ -1067,8 +1112,8 @@
                         android:layout_gravity="center"
                         android:layout_marginStart="25dp"
                         android:layout_marginEnd="25dp"
-                        android:background="@drawable/boxlines"
-                        android:drawableRight="@drawable/ic_drop_down"
+                        android:background="@drawable/gray_border_button"
+                        android:drawableRight="@drawable/bottom_arrow"
                         android:gravity="center"
                         android:padding="@dimen/margin_10"
                         android:text="@string/select_company"
@@ -1081,12 +1126,73 @@
                     </androidx.appcompat.widget.AppCompatTextView>
                 </androidx.appcompat.widget.LinearLayoutCompat>
 
+                <TextView
+                    android:id="@+id/selectEmpTextView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginHorizontal="12dp"
+                    android:layout_marginTop="50dp"
+                    android:fontFamily="@font/outfit_bold"
+                    android:gravity="center"
+                    android:text="@string/select_emp_text"
+                    android:textColor="@color/dark_grey_text_color"
+                    android:textSize="13dp"
+                    android:visibility="gone" />
+
                 <androidx.appcompat.widget.AppCompatImageView
                     android:id="@+id/sample_dl_img"
                     android:layout_width="match_parent"
                     android:layout_height="340dp"
                     android:layout_below="@+id/select_auto_loan_company_layout"
-                    android:layout_margin="@dimen/margin_10" />
+                    android:layout_margin="@dimen/margin_10"
+                    android:visibility="gone" />
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/sample_dl_img2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/select_auto_loan_company_layout"
+                    android:layout_margin="@dimen/margin_20"
+                    android:background="@color/receiver_layout_bg">
+
+                    <View
+                        android:id="@+id/viewforVideo"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:background="@color/black"
+                        android:visibility="invisible"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintDimensionRatio="W,1:1"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <VideoView
+                        android:id="@+id/videoView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="0dp"
+                        android:visibility="invisible"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                <TextView
+                    android:id="@+id/taxTextView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/sample_dl_img2"
+                    android:layout_marginHorizontal="12dp"
+                    android:fontFamily="@font/outfit_bold"
+                    android:gravity="center"
+                    android:text="@string/tax_text"
+                    android:textColor="@color/black"
+                    android:textSize="13dp"
+                    android:visibility="gone" />
 
                 <!--select company dropdown-->
                 <!--        <com.google.android.material.textfield.TextInputLayout-->
@@ -1279,65 +1385,102 @@
                                 android:textColor="@color/black"
                                 android:textSize="@dimen/text_size_18"
                                 android:textStyle="bold" />
-
                         </LinearLayout>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/document_picker"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/margin_25"
-                        android:orientation="vertical"
-                        android:visibility="gone">
-
-                        <ImageView
-                            android:id="@+id/ivDocIcon"
-                            android:layout_width="@dimen/margin_50"
-                            android:layout_height="@dimen/margin_50"
-                            android:layout_gravity="center"
-                            android:layout_marginTop="10dp"
-                            android:src="@drawable/gallerynew"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/linearTutorialTextDoc"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginHorizontal="20dp"
-                        android:layout_marginTop="5dp"
-                        android:layout_marginBottom="20dp"
-                        android:orientation="horizontal"
-                        android:visibility="gone">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:text="@string/select_icon"
-                            android:textColor="@color/black"
-                            android:textSize="18dp" />
                     </LinearLayout>
                 </LinearLayout>
 
             </androidx.appcompat.widget.LinearLayoutCompat>
+
         </RelativeLayout>
     </ScrollView>
 
-    <RelativeLayout
-        android:id="@+id/scan_img"
+    <LinearLayout
+        android:id="@+id/document_picker"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/linearTutorialTextDoc"
+        android:layout_marginTop="@dimen/margin_25"
+        android:orientation="vertical"
+        android:visibility="gone">
+        <!--
+
+                                <ImageView
+                                    android:id="@+id/ivDocIcon"
+                                    android:layout_width="@dimen/margin_50"
+                                    android:layout_height="@dimen/margin_50"
+                                    android:layout_gravity="center"
+                                    android:layout_marginTop="10dp"
+                                    android:src="@drawable/gallerynew"
+                                    app:layout_constraintEnd_toEndOf="parent"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent" />
+        -->
+        <ImageView
+            android:id="@+id/ivDocIcon"
+            android:layout_width="wrap_content"
+            android:layout_height="80dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="10dp"
+            android:src="@drawable/foldericon" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/taxTextView2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/linearTutorialTextDoc"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="80dp"
+        android:fontFamily="@font/outfit_bold"
+        android:gravity="left"
+        android:text="@string/tax_text"
+        android:textColor="@color/black"
+        android:textSize="13dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/linearTutorialTextDoc"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentEnd="true"
+        android:layout_above="@+id/scan_img"
+        android:layout_centerHorizontal="true"
+        android:layout_gravity="center"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="-5dp"
+        android:layout_marginBottom="30dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:src="@drawable/galery_img"
+            android:text="Click above icon to upload a file from share button"
+            android:textColor="@color/black"
+            android:textSize="15dp" />
+        <!-- <TextView
+             android:layout_width="wrap_content"
+             android:layout_height="wrap_content"
+             android:gravity="center"
+             android:text="@string/select_icon"
+             android:textColor="@color/black"
+             android:textSize="18dp" />-->
+    </LinearLayout>
+
+    <RelativeLayout
+        android:id="@+id/scan_img"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:layout_marginTop="@dimen/margin_10"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="15dp"
         android:layout_marginEnd="20dp"
-        android:layout_marginBottom="20dp">
+        android:layout_marginBottom="25dp"
+        android:background="@drawable/capsule_button_bg"
+        android:gravity="center"
+        android:padding="11dp">
 
         <!-- <androidx.appcompat.widget.AppCompatImageView
              android:layout_width="wrap_content"
@@ -1357,6 +1500,26 @@
 
         <ImageView
             android:id="@+id/imageViewAdd"
+            android:layout_width="25dp"
+            android:layout_height="25dp"
+            android:layout_centerVertical="true"
+            android:padding="1dp"
+            android:src="@drawable/scanner_img" />
+
+        <TextView
+            android:id="@+id/scanTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="6dp"
+            android:layout_toEndOf="@+id/imageViewAdd"
+            android:fontFamily="@font/outfit_regular"
+            android:text="Click to Scan Document(s)"
+            android:textColor="@color/white"
+            android:textSize="15dp" />
+
+        <!--<ImageView
+            android:id="@+id/imageViewAdd"
             android:layout_width="60dp"
             android:layout_height="60dp"
             android:src="@drawable/ic_add_circle"
@@ -1374,7 +1537,7 @@
             android:fontFamily="@font/bradley_hand"
             android:textColor="@color/black"
             android:textSize="@dimen/text_size_16"
-            android:textStyle="bold" />
+            android:textStyle="bold" />-->
     </RelativeLayout>
 
     <androidx.appcompat.widget.LinearLayoutCompat

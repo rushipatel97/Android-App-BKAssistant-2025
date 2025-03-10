@@ -1,24 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/item_click"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/margin_250"
+    android:layout_height="@dimen/_270sdp"
     android:background="@color/white">
 
     <androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/document_image"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:scaleType="centerCrop"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_height="@dimen/_250sdp"
+        android:scaleType="centerCrop" />
+
+    <TextView
+        android:id="@+id/empDateTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginBottom="5dp"
+        android:fontFamily="@font/outfit_semibold"
+        android:gravity="center"
+        android:text="21Sept"
+        android:textColor="@color/black"
+        android:textSize="13dp"
+        android:visibility="gone" />
 
     <com.github.barteksc.pdfviewer.PDFView
         android:id="@+id/pdfView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        android:layout_height="@dimen/_250sdp" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</RelativeLayout>

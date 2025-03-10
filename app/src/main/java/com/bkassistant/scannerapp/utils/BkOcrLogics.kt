@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.util.Log
+import com.bkassistant.scannerapp.documents.UploadDocumentActivity
 import com.bkassistant.scannerapp.documents.adddocument.AddDLPhotoActivity
 import com.bkassistant.scannerapp.documents.adddocument.AddDocumentPhotoActivity
 import com.bkassistant.scannerapp.model.OCRRectValueResponse
@@ -445,6 +446,9 @@ class BkOcrLogics {
     fun mlkitReader(imageUri: Uri, context: Context, type: String) {
         val TAG = "MLKITRESULTLOGS"
 
+        /*if (type == "ssn" || type == "mortgage" || type == "loan" || type == "driverLicense") {
+            return
+        }*/
         val uri = imageUri
         val image = InputImage.fromFilePath(context, uri)
         var ocrResponse = OCRResponse()
@@ -452,6 +456,7 @@ class BkOcrLogics {
         imageWidth = image.width
         imageHeight = image.height
         //getDropboxIMGSize(imageUri)
+
 
         val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
         /*val result = */recognizer.process(image)
@@ -466,11 +471,20 @@ class BkOcrLogics {
                 } else if (type == "mortgage") {
                     ocrResponse = parseOCRStatement(visionText)
                     ocrResponse.serviceName = serviceName
-                    (context as AddDocumentPhotoActivity).setData(ocrResponse)
+                    if (context is UploadDocumentActivity) {
+                        (context as UploadDocumentActivity).setData(ocrResponse)
+                    } else {
+                        (context as AddDocumentPhotoActivity).setData(ocrResponse)
+                    }
                 } else if (type == "loan") {
                     ocrResponse = parseAutoLoanOCRStatement(visionText)
                     ocrResponse.serviceName = serviceName
-                    (context as AddDocumentPhotoActivity).setData(ocrResponse)
+                    if (context is UploadDocumentActivity) {
+                        (context as UploadDocumentActivity).setData(ocrResponse)
+                    } else {
+                        (context as AddDocumentPhotoActivity).setData(ocrResponse)
+                    }
+
                 } else if (type == "driverLicense") {
                     ocrResponse = parseDLOCRStatement(visionText)
                     ocrResponse.serviceName = serviceName
@@ -3049,14 +3063,14 @@ class BkOcrLogics {
         return parseDLOCRData(resultText, dlNoRegex, nameRegex, dobRegex, expireDateRegex)
     }
 
-    private fun isStateAddress(inputString:String) : Pair<String,String>?{
+    private fun isStateAddress(inputString: String): Pair<String, String>? {
         val regexPattern = """\b([A-Z]{2})\s(\d{5})(?:-\d{4})?\b""".toRegex()
         val matchResult = regexPattern.find(inputString)
 
         if (matchResult != null) {
             val stateCode = matchResult.groupValues[1]
             val zipCode = matchResult.groupValues[2]
-            return Pair(stateCode,zipCode)
+            return Pair(stateCode, zipCode)
         } else {
             return null
         }
@@ -3083,12 +3097,14 @@ class BkOcrLogics {
                     ocrResponse.address = textLine.text
                 }
                 val stateLine = isStateAddress(textLine.text)
-                if(stateLine != null){
+                if (stateLine != null) {
                     ocrResponse.address = ocrResponse.address + textLine.text
                     ocrResponse.postalCode = stateLine.second
                     ocrResponse.state = stateLine.first
-                    val city =textLine.text
-                    ocrResponse.city = city.replace(stateLine.first, "").replace(stateLine.second,"").replace(","," ").replace("|"," ").trim()
+                    val city = textLine.text
+                    ocrResponse.city =
+                        city.replace(stateLine.first, "").replace(stateLine.second, "")
+                            .replace(",", " ").replace("|", " ").trim()
                 }
 
                 if (textLine.text.contains("GIVEN NAMES", true)) {
@@ -3115,7 +3131,7 @@ class BkOcrLogics {
 
                         if (isPostalCode(ocrResponse.address)) {
                             ocrResponse.postalCode = ocrResponse.address
-                        }else{
+                        } else {
                             ocrResponse.postalCode = ""
                             ocrResponse.city = ""
                             ocrResponse.state = ""

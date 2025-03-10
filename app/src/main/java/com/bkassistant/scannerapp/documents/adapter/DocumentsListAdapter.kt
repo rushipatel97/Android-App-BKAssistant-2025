@@ -1,6 +1,7 @@
 package com.bkassistant.scannerapp.documents.adapter
 
 import android.content.Context
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
@@ -13,11 +14,8 @@ import com.bkassistant.scannerapp.utils.ConstantUtils
  * Created by Maroof Ahmed Siddique
  * maroofahmedsiddique@gmail.com
  */
-class DocumentsListAdapter(
-    private val documentsLists: List<DocumentListDatum>,
-    private val documentsListItemListener: DocumentsListItemListener,
-    private val context: Context
-) :
+class DocumentsListAdapter(private val documentsLists: List<DocumentListDatum>,
+    private val documentsListItemListener: DocumentsListItemListener, private val context: Context) :
     RecyclerView.Adapter<DocumentsListViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DocumentsListViewHolder {
@@ -46,6 +44,8 @@ class DocumentsListAdapter(
                 }
             }
         }
+
+        Log.e("checkDocumentType", "title: "+documentsLists[position].title+" type "+documentsLists[position].type )
 
         holder.bind(documentsLists[position], documentsListItemListener, context)
     }

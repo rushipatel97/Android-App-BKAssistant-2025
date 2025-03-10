@@ -79,4 +79,20 @@ class ConfigurationMainResponse {
     @SerializedName("manual_doc_upload_link")
     @Expose
     var manual_doc_upload_link: String = ""
+
+    @SerializedName("android_tutorial_video")
+    @Expose
+    var android_tutorial_video: String = ""
+
+    @SerializedName("android_share_video")
+    @Expose
+    var android_share_video: String = ""
+
+    @SerializedName("ios_tutorial_video")
+    @Expose
+    var ios_tutorial_video: String = ""
+
+    @SerializedName("attorney_welcome_mobile_video_url")
+    @Expose
+    var attorney_welcome_mobile_video_url: String = ""
 }

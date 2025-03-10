@@ -21,4 +21,8 @@ class GetDocument : Serializable {
     @SerializedName("vinNumber")
     @Expose
     var vinNumber: String? = null
+
+    @SerializedName("display_date")
+    @Expose
+    var display_date: String? = null
 }

@@ -26,6 +26,7 @@
         android:paddingTop="@dimen/margin_5"
         android:paddingBottom="@dimen/margin_5"
         app:itemTextAppearanceActive="@style/BottomNavigation.ActiveItemTextAppearance"
+        app:itemTextAppearanceInactive="@style/BottomNavigation.InActiveItemTextAppearance"
         app:labelVisibilityMode="labeled"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

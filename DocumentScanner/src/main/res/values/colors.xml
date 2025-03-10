@@ -29,4 +29,5 @@
     <color name="blue_dark">#FC08389C</color>
     <color name="green">#4CAF50</color>
     <color name="green_light">#61D566</color>
+    <color name="green_light2">#00FF01</color>
 </resources>

@@ -88,7 +88,7 @@
 
                 <androidx.appcompat.widget.AppCompatImageView
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="340dp"
                     android:src="@drawable/img_where_is_vin" />
 
                 <CheckBox
@@ -99,7 +99,8 @@
                     android:layout_marginHorizontal="@dimen/margin_15"
                     android:text="I don't have any vehicles"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"/>
 
                 <androidx.appcompat.widget.LinearLayoutCompat
                     android:id="@+id/select_security_number_layout"
@@ -301,8 +302,41 @@
                         android:textSize="18dp" />
                 </LinearLayout>
 
+                <LinearLayout
+                    android:id="@+id/scanDocLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:layout_marginBottom="20dp"
+                    android:layout_below="@+id/video_img"
+                    android:layout_alignParentBottom="true"
+                    android:background="@drawable/capsule_button_bg"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:padding="11dp"
+                    android:visibility="visible">
 
+                    <ImageView
+                        android:id="@+id/ivAdd"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:padding="1dp"
+                        android:src="@drawable/scanner_img" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/scanTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:fontFamily="@font/outfit_regular"
+                        android:text="Click to Scan Document(s)"
+                        android:textColor="@color/white"
+                        android:textSize="15dp" />
+
+                </LinearLayout>
             </androidx.appcompat.widget.LinearLayoutCompat>
+
 
         </RelativeLayout>
     </ScrollView>
@@ -321,7 +355,7 @@
         android:src="@drawable/baseline_add_24"
         android:contentDescription="@string/app_name" />-->
 
-    <ImageView
+    <!--<ImageView
         android:id="@+id/ivAdd"
         android:layout_width="60dp"
         android:layout_height="60dp"
@@ -344,7 +378,9 @@
         android:layout_marginEnd="15dp"
         android:textColor="@color/black"
         android:textSize="@dimen/text_size_16"
-        android:textStyle="bold" />
+        android:textStyle="bold" />-->
+
+
 
     <!--<androidx.appcompat.widget.AppCompatImageView
         android:id="@+id/ivAdd"

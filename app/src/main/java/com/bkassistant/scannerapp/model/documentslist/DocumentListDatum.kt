@@ -54,4 +54,8 @@ class DocumentListDatum : Serializable {
     @Expose
     var ocrNeeded: Boolean? = null
 
+    @SerializedName("is_attorney_doc")
+    @Expose
+    var is_attorney_doc: Int = 0
+
 }

@@ -8,11 +8,13 @@ import androidx.recyclerview.widget.GridLayoutManager
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
 import com.androidnetworking.error.ANError
+import com.androidnetworking.interfaces.JSONObjectRequestListener
 import com.androidnetworking.interfaces.ParsedRequestListener
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.callback.FetchDocumentsItemListener
 import com.bkassistant.scannerapp.databinding.ActivityGetDocumentsBinding
+import com.bkassistant.scannerapp.documents.UploadDocumentActivity
 import com.bkassistant.scannerapp.documents.adapter.FetchDocumentsAdapter
 import com.bkassistant.scannerapp.documents.adddocument.AddDocumentPhotoActivity
 import com.bkassistant.scannerapp.documents.viewdocument.ViewDocumentActivity
@@ -22,6 +24,8 @@ import com.bkassistant.scannerapp.model.documentslist.DocumentsMainResponse
 import com.bkassistant.scannerapp.model.getdocuments.GetDocument
 import com.bkassistant.scannerapp.model.getdocuments.GetDocumentResponse
 import com.bkassistant.scannerapp.utils.*
+import org.json.JSONObject
+import java.util.Collections
 
 
 /**
@@ -32,10 +36,10 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
 
     lateinit var activityGetDocumentsBinding: ActivityGetDocumentsBinding
     private lateinit var fetchDocumentsAdapter: FetchDocumentsAdapter
-    var documentSize: Int = 0
+    private var documentSize: Int = 0
     var documentsListItem: DocumentListDatum? = null
-    var spanCount = 2
-    var spacing = 5
+    private var spanCount = 2
+    private var spacing = 5
     var includeEdge = false
     var autoLoan_documents_temp_list: ArrayList<DocumentListDatum>? = ArrayList()
 
@@ -79,6 +83,7 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
             }
 
         }
+        Log.i("sfasfasdfasf", "GetDocumentsActivity " + documentsListItem!!.type!!)
 
         if (intent.hasExtra("autoLoan_documents_temp_list")) {
             autoLoan_documents_temp_list =
@@ -222,11 +227,24 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
                 "GoToNext :  " + documentsListItem!!.type
             )*/
 
+            if (documentsListItem!!.type!!.contains("Auto_Loan") || documentsListItem!!.type!!.contains(
+                    ConstantUtils.Mortgage_Statement
+                )
+            ) {
+                val intent = Intent(this, UploadDocumentActivity::class.java)
+                intent.putExtra("documentsListItem", documentsListItem)
+                startActivity(intent)
+            } else {
+                val intentAdd = Intent(this, AddDocumentPhotoActivity::class.java)
+                intentAdd.putExtra("documentsListItem", documentsListItem)
+                intentAdd.putExtra("isFromGetDocument", true)
+                startActivity(intentAdd)
+            }
 
-            val intentAdd = Intent(this, AddDocumentPhotoActivity::class.java)
-            intentAdd.putExtra("documentsListItem", documentsListItem)
-            intentAdd.putExtra("isFromGetDocument", true)
-            startActivity(intentAdd)
+            /* val intentAdd = Intent(this, AddDocumentPhotoActivity::class.java)
+             intentAdd.putExtra("documentsListItem", documentsListItem)
+             intentAdd.putExtra("isFromGetDocument", true)
+             startActivity(intentAdd) */
         }
 
         if (isNetworkConnected(this)) {
@@ -260,6 +278,7 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
                     override fun onResponse(response: GetDocumentResponse?) {
                         println("===== getDocumentDetailsWS : " + response!!.status)
                         //hideLoading()
+                        Log.e("checkResponse", "onResponse: " + response)
                         successAPI(response)
                         getDocumentsListWS()
                     }
@@ -267,7 +286,7 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
                     override fun onError(anError: ANError) {
                         //hideLoading()
                         getDocumentsListWS()
-                        anError.message?.let { showToast(it) }
+                        //anError.message?.let { showToast(it) }
                     }
                 })
     }
@@ -279,6 +298,9 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
                 if (response.data?.documents != null && response.data!!.documents!!.isNotEmpty()) {
                     println("===== getDocumentDetailsWS : " + response.data!!.documents!!.get(0).id)
                     Log.d("====response list how many images back", "${response.data!!.documents}")
+                    Log.e("checkResponse", "data: " + response.data?.documents!!.size)
+
+
                     imageAdded(response.data?.documents!!)
                 }
             } else {
@@ -301,6 +323,7 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
                 object : ParsedRequestListener<DocumentsMainResponse?> {
                     override fun onResponse(response: DocumentsMainResponse?) {
                         hideLoading()
+                        Log.e("checkResponse", "getDocumentsListWS: " + response)
                         successDocumentsListAPI(response)
                     }
 
@@ -314,8 +337,10 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
     private fun successDocumentsListAPI(response: DocumentsMainResponse?) {
         response?.let {
             if (response.status) {
-                autoLoan_documents_temp_list= ArrayList()
+                autoLoan_documents_temp_list = ArrayList()
                 autoLoan_documents_temp_list!!.addAll(response.data!!.documents!!.list!!)
+
+                Log.e("checkResponse", "size: " + autoLoan_documents_temp_list!!.size)
             } else {
                 //showToast(response.message)
             }
@@ -325,9 +350,15 @@ class GetDocumentsActivity : BaseActivity(), FetchDocumentsItemListener {
 
     private fun imageAdded(getDocument: List<GetDocument>) {
         documentSize = getDocument.size
+
+        if (documentsListItem!!.title?.contains("Tax Return") == true) {
+            Collections.reverse(getDocument)
+        }
+
         fetchDocumentsAdapter = FetchDocumentsAdapter(
-            getDocument, this, this
+            getDocument, this, this, documentsListItem!!.type!!
         )
+
         activityGetDocumentsBinding.rvDocumentsList.layoutManager =
             GridLayoutManager(this, spanCount)
         activityGetDocumentsBinding.rvDocumentsList.addItemDecoration(

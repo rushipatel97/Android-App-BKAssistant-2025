@@ -143,7 +143,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:layout_marginTop="@dimen/margin_20"
-            android:text="@string/forgot_password"
+            android:text="@string/select_change_reset_password"
             android:textColor="@color/black"
             android:textSize="@dimen/text_size_18"
             android:textStyle="bold"

@@ -65,9 +65,11 @@ class ConstantUtils {
         val BK_Questionnaire_edited = "BK Questionnaire edited"
         val Just_Added_this_Document_Scanner = "Just Added this Document Scanner"
         val Mortgage_Statement = "Mortgage_Statement"
+        val Requested_documents = "requested_documents"
 
         val Android_test_1 = "Android Test 1"
         val Android_test_2 = "Android Test 2"
+        val VIDEO_LOAD = "videoLoad"
 
 
         var PERMISSIONS = arrayOf(

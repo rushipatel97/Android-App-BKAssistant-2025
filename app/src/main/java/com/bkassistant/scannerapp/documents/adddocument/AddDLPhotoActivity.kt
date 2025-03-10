@@ -10,23 +10,28 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.util.Log
 import android.view.View
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.widget.ImageView
+import android.widget.MediaController
 import android.widget.Toast
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.barcode.BarcodePreviewActivity
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.crop.NewCropActivity
 import com.bkassistant.scannerapp.databinding.ActivityClickDlPhotoBinding
+import com.bkassistant.scannerapp.home.HomeActivity
 import com.bkassistant.scannerapp.model.OCRResponse
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
 import com.bkassistant.scannerapp.scanner.ViewerActivity
@@ -80,7 +85,7 @@ class AddDLPhotoActivity : BaseActivity() {
             }
         }
 
-        imageDeleted()
+
         activityClickPhotoBinding.scanImg.setOnClickListener {
             captureImage()
         }
@@ -105,9 +110,35 @@ class AddDLPhotoActivity : BaseActivity() {
                 startActivityForResult(previewIntent, 121)
             }
         }
+        photoFile = File(getExternalFilesDir("img"), "scan.jpg")
 
+        if (intent.hasExtra("filePathFromShare")) {
+            var filePathFromShare = intent.getStringExtra("filePathFromShare")
+
+            if (filePathFromShare != null && filePathFromShare.isNotEmpty()) {
+                Log.e("loadPdfFile", "filePathFromShare: " + filePathFromShare)
+                handleScanResult(filePathFromShare)
+                HomeActivity.filePathFromShare = ""
+                return
+            }
+        }
+
+        imageDeleted()
         Glide.with(this).load(R.drawable.driver_liscense_video)
             .into(activityClickPhotoBinding.sampleDlImg)
+
+        activityClickPhotoBinding.videoView.setMediaController(MediaController(this))
+        val video = Uri.parse("android.resource://" + packageName + "/" + R.raw.driverlicense)
+        activityClickPhotoBinding.videoView.setVideoURI(video);
+        activityClickPhotoBinding.videoView.visibility = View.VISIBLE
+        activityClickPhotoBinding.viewforVideo.visibility = View.VISIBLE
+
+        Handler(Looper.getMainLooper()).postDelayed(
+            {
+                activityClickPhotoBinding.videoView.start();
+            }, 300
+        )
+
 
         activityClickPhotoBinding.videoImg.visibility = View.GONE
         activityClickPhotoBinding.videoImg.setOnClickListener {
@@ -118,7 +149,8 @@ class AddDLPhotoActivity : BaseActivity() {
                 showToast(resources.getString(R.string.internet_not_available))
             }
         }
-        photoFile = File(getExternalFilesDir("img"), "scan.jpg")
+
+
     }
 
 
@@ -244,8 +276,10 @@ class AddDLPhotoActivity : BaseActivity() {
                 val extras = intent?.extras
                 val savedUri = Uri.fromFile(File(extras?.getString("filepath")))
                 if (ConstantUtils.isLicenseSSN) {
+                    Log.e("checkViewActiity", "AddDl If: ")
                     handleScanResult(savedUri.toString())
                 } else {
+                    Log.e("checkViewActiity", "AddDl: ")
                     val viewIntent = Intent(this@AddDLPhotoActivity, ViewerActivity::class.java)
                     viewIntent.putExtra("fileUri", savedUri.toString())
                     viewResult.launch(viewIntent)
@@ -279,7 +313,14 @@ class AddDLPhotoActivity : BaseActivity() {
     private fun handleScanResult(filePath: String) {
         isLicenseSSN = false
         //outputFileUri = Uri.fromFile(File(extras?.getString("filepath")))
-        outputFileUri = Uri.parse(filePath)
+        //outputFileUri = Uri.parse(filePath)
+
+        if (HomeActivity.filePathFromShare.isNotEmpty()) {
+            outputFileUri = File(filePath).toUri()
+        } else {
+            outputFileUri = Uri.parse(filePath)
+        }
+
         var type = ""
         if (documentsListItem!!.type!!.contains(ConstantUtils.Drivers_License) || documentsListItem!!.type!!.contains(
                 ConstantUtils.Co_Debtor_Drivers_License
@@ -287,9 +328,39 @@ class AddDLPhotoActivity : BaseActivity() {
         ) {
             type = "driverLicense"
         }
-        activityClickPhotoBinding.profileImage.setImageURI(null)
-        activityClickPhotoBinding.profileImage.setImageURI(outputFileUri)
-        BkOcrLogics().mlkitReader(outputFileUri!!, this@AddDLPhotoActivity, type)
+
+        if (filePath.contains(".pdf")) {
+
+            if (outputFileUri!!.path.equals("http")) {
+                activityClickPhotoBinding.pdfView.fromUri(outputFileUri).load()
+            } else {
+                val file = File(filePath)
+                if (file.exists()) {
+                    activityClickPhotoBinding.pdfView.fromFile(file).load()
+                    Log.e("loadPdfFile", "setPdfRelatedData: ")
+                    setData(OCRResponse())
+                }
+
+            }
+
+        } else {
+            if (type.equals("driverLicense")) {
+                ocrResponse = OCRResponse()
+                activityClickPhotoBinding.submitDetails.performClick()
+            } else {
+                activityClickPhotoBinding.profileImage.setImageURI(null)
+                activityClickPhotoBinding.profileImage.setImageURI(outputFileUri)
+                BkOcrLogics().mlkitReader(outputFileUri!!, this@AddDLPhotoActivity, type)
+            }
+
+
+            /* activityClickPhotoBinding.profileImage.setImageURI(null)
+             activityClickPhotoBinding.profileImage.setImageURI(outputFileUri)*/
+
+
+            // BkOcrLogics().mlkitReader(outputFileUri!!, this@AddDLPhotoActivity, type)
+        }
+
     }
 
 
@@ -407,6 +478,9 @@ class AddDLPhotoActivity : BaseActivity() {
         activityClickPhotoBinding.bottomDetails.visibility = View.VISIBLE
         activityClickPhotoBinding.addImage.visibility = View.GONE
         activityClickPhotoBinding.sampleDlImg.visibility = View.GONE
+        activityClickPhotoBinding.videoView.stopPlayback()
+        activityClickPhotoBinding.sampleDlImg2.visibility = View.GONE
+        activityClickPhotoBinding.viewforVideo.visibility = View.INVISIBLE
         activityClickPhotoBinding.scanImg.visibility = View.GONE
         activityClickPhotoBinding.scanTextView.visibility = View.GONE
     }
@@ -416,7 +490,8 @@ class AddDLPhotoActivity : BaseActivity() {
         activityClickPhotoBinding.profileImage.visibility = View.GONE
         activityClickPhotoBinding.bottomDetails.visibility = View.GONE
         activityClickPhotoBinding.addImage.visibility = View.VISIBLE
-        activityClickPhotoBinding.sampleDlImg.visibility = View.VISIBLE
+        //activityClickPhotoBinding.sampleDlImg.visibility = View.VISIBLE
+        activityClickPhotoBinding.sampleDlImg2.visibility = View.VISIBLE
         activityClickPhotoBinding.scanImg.visibility = View.VISIBLE
         activityClickPhotoBinding.scanTextView.visibility = View.VISIBLE
     }
@@ -443,11 +518,13 @@ class AddDLPhotoActivity : BaseActivity() {
     fun setData(ocrResponses: OCRResponse) {
         ocrResponse = ocrResponses
 
-        readTextAPI(
+        // comment OCR
+        /*readTextAPI(
             documentsListItem?.type,
             firstname + " " + lastname + " " + address + " " + city + " " + state + " " + zip + " " + ocrResponse.dob + " " + license
-        )
+        )*/
         activityClickPhotoBinding.profileImage.setImageURI(outputFileUri)
+        Log.e("loadPdfFile", "setData:AddDlPhoto ")
         imageAdded()
     }
 

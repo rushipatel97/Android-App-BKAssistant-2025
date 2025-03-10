@@ -46,16 +46,17 @@ class LoginActivity : BaseActivity() {
             }
         }
 
-        activityLoginBinding.forgotPasswordTextView.setOnClickListener{
-            if (forogot_password_page != ""){
+        activityLoginBinding.forgotPasswordTextView.setOnClickListener {
+            if (forogot_password_page != "") {
                 val intent = Intent(this@LoginActivity, WebviewActivity::class.java)
-                intent.putExtra("title", "Forgot Password")
+                intent.putExtra("title", resources.getString(R.string.select_change_reset_password))
                 intent.putExtra("url", forogot_password_page)
                 startActivity(intent)
             }
         }
 
-        val ss = SpannableString("If you need any technical support\nCall: 1-888-356-5777\nor\nText: (949) 994-4190")
+        val ss =
+            SpannableString("If you need any technical support\nCall: 1-888-356-5777\nor\nText: (949) 994-4190")
         val clickableSpan: ClickableSpan = object : ClickableSpan() {
             override fun onClick(textView: View) {
                 val intent = Intent(Intent.ACTION_DIAL)

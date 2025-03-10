@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -18,8 +19,10 @@ import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.callback.DocumentsListItemListener
 import com.bkassistant.scannerapp.databinding.ActivitySubDocumentsBinding
 import com.bkassistant.scannerapp.documents.adapter.DocumentsListAdapter
+import com.bkassistant.scannerapp.documents.adddocument.AddDLPhotoActivity
 import com.bkassistant.scannerapp.documents.adddocument.AddDocumentPhotoActivity
 import com.bkassistant.scannerapp.documents.getdocument.GetDocumentsActivity
+import com.bkassistant.scannerapp.home.HomeActivity
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
 import com.bkassistant.scannerapp.model.documentslist.DocumentsMainResponse
 import com.bkassistant.scannerapp.utils.ConstantUtils
@@ -38,6 +41,7 @@ class SubDocumentsActivity : BaseActivity(), DocumentsListItemListener {
     lateinit var activitySubDocumentsBinding: ActivitySubDocumentsBinding
     var documentsListItem: DocumentListDatum? = null
     private lateinit var documentsListAdapter: DocumentsListAdapter
+    private var documentType = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -56,6 +60,7 @@ class SubDocumentsActivity : BaseActivity(), DocumentsListItemListener {
             documentsListItem.let {
                 activitySubDocumentsBinding.titleName.text = documentsListItem!!.title
             }
+            documentType = documentsListItem!!.type.toString();
         }
 
         if (isNetworkConnected(this)) {
@@ -78,12 +83,22 @@ class SubDocumentsActivity : BaseActivity(), DocumentsListItemListener {
     }
 
     private fun openNextActivity() {
+        if (HomeActivity.filePathFromShare.isNotEmpty() && documentType.equals("requested_documents")) {
+            val intent = Intent(this, UploadDocumentActivity::class.java)
+            intent.putExtra("documentsListItem", documentsListItem)
+            intent.putExtra("filePathFromShare", HomeActivity.filePathFromShare)
+            startActivity(intent)
+            return
+        }
+
         if (documentsListItem?.isUploaded == false) {
+            Log.i("sfasfasdfasf", "falseClikc " + documentsListItem!!.type!!)
             println("===== openNextActivity :: isUploaded :: false")
             val intent = Intent(this, AddDocumentPhotoActivity::class.java)
             intent.putExtra("documentsListItem", documentsListItem)
             startActivity(intent)
         } else {
+            Log.i("sfasfasdfasf", "trueClick " + documentsListItem!!.type!!)
             println("===== openNextActivity :: isUploaded :: true")
             val intent = Intent(this, GetDocumentsActivity::class.java)
             intent.putExtra("documentsListItem", documentsListItem)
@@ -109,16 +124,33 @@ class SubDocumentsActivity : BaseActivity(), DocumentsListItemListener {
             openNextActivity()
         } else {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.CAMERA) ||
-                    ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.READ_MEDIA_IMAGES)) {
+                if (ActivityCompat.shouldShowRequestPermissionRationale(
+                        this,
+                        Manifest.permission.CAMERA
+                    ) ||
+                    ActivityCompat.shouldShowRequestPermissionRationale(
+                        this,
+                        Manifest.permission.READ_MEDIA_IMAGES
+                    )
+                ) {
                     showDialogCamera(resources.getString(R.string.some_req_permissions))
                 } else {
                     explainPermission(resources.getString(R.string.open_settings))
                 }
             } else {
-                if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.CAMERA) ||
-                    ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.READ_EXTERNAL_STORAGE) ||
-                    ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+                if (ActivityCompat.shouldShowRequestPermissionRationale(
+                        this,
+                        Manifest.permission.CAMERA
+                    ) ||
+                    ActivityCompat.shouldShowRequestPermissionRationale(
+                        this,
+                        Manifest.permission.READ_EXTERNAL_STORAGE
+                    ) ||
+                    ActivityCompat.shouldShowRequestPermissionRationale(
+                        this,
+                        Manifest.permission.WRITE_EXTERNAL_STORAGE
+                    )
+                ) {
                     showDialogCamera(resources.getString(R.string.some_req_permissions))
                 } else {
                     explainPermission(resources.getString(R.string.open_settings))
@@ -207,7 +239,8 @@ class SubDocumentsActivity : BaseActivity(), DocumentsListItemListener {
                         }
                     }
                     documentsListAdapter = DocumentsListAdapter(list, this, this)
-                    activitySubDocumentsBinding.rvDocumentsList.layoutManager = LinearLayoutManager(this)
+                    activitySubDocumentsBinding.rvDocumentsList.layoutManager =
+                        LinearLayoutManager(this)
                     activitySubDocumentsBinding.rvDocumentsList.setDivider(R.drawable.recycler_view_divider)
 
                     activitySubDocumentsBinding.rvDocumentsList.adapter = documentsListAdapter

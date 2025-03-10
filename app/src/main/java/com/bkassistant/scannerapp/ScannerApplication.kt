@@ -8,6 +8,7 @@ import androidx.multidex.MultiDex
 import com.androidnetworking.AndroidNetworking
 import com.bkassistant.scannerapp.base.dataSourceModule
 import com.bkassistant.scannerapp.utils.SharedData
+import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.zynksoftware.documentscanner.ui.DocumentScanner
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
@@ -37,14 +38,17 @@ class ScannerApplication : Application() {
         instance = this
         MultiDex.install(this)
         SharedData.with(this)
-        val configuration = DocumentScanner.Configuration()
-        configuration.imageQuality = 100
-        configuration.imageSize = 3000000 // 1 MB
-        configuration.imageType = Bitmap.CompressFormat.JPEG
-        DocumentScanner.init(this, configuration) // or simply DocumentScanner.init(this)
+        /*  val configuration = DocumentScanner.Configuration()
+          configuration.imageQuality = 100
+          configuration.imageSize = 3000000 // 1 MB
+          configuration.imageType = Bitmap.CompressFormat.JPEG
+          DocumentScanner.init(this, configuration) */// or simply DocumentScanner.init(this)
 
         setUpModule()
         AndroidNetworking.initialize(applicationContext)
+
+        FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(!BuildConfig.DEBUG)
+
 //        AndroidNetworking.enableLogging(HttpLoggingInterceptor.Level.BODY);
     }
 
@@ -52,9 +56,8 @@ class ScannerApplication : Application() {
         startKoin {
             androidContext(this@ScannerApplication)
             modules(
-                dataSourceModule,
-
-                )
+                dataSourceModule
+            )
         }
     }
 }

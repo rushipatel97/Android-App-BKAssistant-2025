@@ -5,6 +5,7 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebView
@@ -26,6 +27,7 @@ class WebviewActivity : BaseActivity() {
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
             if (result.resultCode == Activity.RESULT_OK) {
                 val results = result.data?.let { WebChromeClient.FileChooserParams.parseResult(result.resultCode, it) }
+                Log.e("checkResult", ": "+results )
                 fileUploadCallback?.onReceiveValue(results)
             }
             else{
@@ -63,7 +65,7 @@ class WebviewActivity : BaseActivity() {
             ): Boolean {
                 fileUploadCallback = filePathCallback ?: return false
                 val intent = fileChooserParams?.createIntent()
-                filePickerLauncher.launch(intent)
+                filePickerLauncher.launch(intent!!)
                 return true
             }
         }
