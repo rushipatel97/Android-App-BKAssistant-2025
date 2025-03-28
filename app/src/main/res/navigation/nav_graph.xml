@@ -19,9 +19,9 @@
 
     <fragment
         android:id="@+id/documentFragment"
-        android:name="com.bkassistant.scannerapp.documents.DocumentFragmentNew"
+        android:name="com.bkassistant.scannerapp.documents.DocumentNewDesignFragment"
         android:label="fragment_document"
-        tools:layout="@layout/fragment_document_new" />
+        tools:layout="@layout/fragment_document_new_design" />
 
     <fragment
         android:id="@+id/profileFragment"

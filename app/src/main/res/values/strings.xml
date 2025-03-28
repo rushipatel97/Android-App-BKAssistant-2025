@@ -177,4 +177,15 @@
     <string name="photos_of_doc_s_with">Photos of doc(s) with visible items (e.g., TVs or other objects) or hands holding the doc(s) will be rejected. Because your attorney cannot submit photos of documents; they must provide properly scanned copies.</string>
     <string name="remember_these_doc">Remember, these doc(s) are being submitted to the Court and must meet their standards for acceptance.</string>
     <string name="i_understand">I, Understand</string>
+    <string name="how_to_share">How to share or upload documents <b><u>See video</u></b></string>
+    <string name="click_here_to_upload">Click here to upload</string>
+    <string name="if_you_already_have_in_this_device">If you already have in this device</string>
+    <string name="my_documents">My Documents</string>
+    <string name="tap_here_to_view">Tap here to view</string>
+    <string name="tap_here_to_upload">Tap here to upload</string>
+    <string name="i_don_t_have_this_document">I don\'t have this document</string>
+    <string name="lbl_additional_attorney">Additional Attorney Docs</string>
+    <string name="lbl_tax_returns">Tax Returns</string>
+    <string name="lbl_misc_doc">Misc.Doc(s)/Requested Documents</string>
+
 </resources>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/btn_bg_white"
+    android:orientation="vertical"
+    android:padding="@dimen/_15sdp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Info Icon -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <ImageView
+                android:layout_width="@dimen/_38sdp"
+                android:layout_height="@dimen/_38sdp"
+                android:src="@android:drawable/ic_dialog_info"
+                android:adjustViewBounds="true"
+                app:tint="@color/blue_dark" />
+            <ImageView
+                android:id="@+id/imgCancel"
+                android:layout_width="@dimen/_25sdp"
+                android:layout_height="25dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerInParent="true"
+                android:src="@drawable/iv_close"
+                app:tint="@color/blue_dark" />
+        </RelativeLayout>
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="How to see the status of uploaded and verified Documents?"
+            android:fontFamily="@font/redhatdisplay_bold"
+            android:gravity="center_vertical"
+            android:lineSpacingExtra="0dp"
+            android:textColor="@color/blue_dark"
+            android:textSize="@dimen/_14ssp"
+            android:layout_marginTop="@dimen/_10sdp" />
+
+        <!-- Status List -->
+        <TextView
+            android:id="@+id/lbl_lightblue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="• The documents you haven't uploaded will start out as: LIGHT BLUE"
+            android:fontFamily="@font/redhatdisplay_regular"
+            android:gravity="center_vertical"
+            android:lineSpacingExtra="0dp"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_12ssp"
+            android:layout_marginTop="@dimen/_10sdp"/>
+
+        <TextView
+            android:id="@+id/lbl_darkblue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="• When you upload a document it will turn DARK BLUE"
+            android:fontFamily="@font/redhatdisplay_regular"
+            android:gravity="center_vertical"
+            android:lineSpacingExtra="0dp"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_12ssp"
+            android:layout_marginTop="@dimen/_10sdp" />
+
+        <TextView
+            android:id="@+id/lbl_green"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="• When the document is accepted by the law firm it will turn GREEN"
+            android:fontFamily="@font/redhatdisplay_regular"
+            android:gravity="center_vertical"
+            android:lineSpacingExtra="0dp"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_12ssp"
+            android:layout_marginTop="@dimen/_10sdp"/>
+
+        <TextView
+            android:id="@+id/lbl_red"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="• If it’s rejected by the law firm it will turn RED."
+            android:fontFamily="@font/redhatdisplay_regular"
+            android:gravity="center_vertical"
+            android:lineSpacingExtra="0dp"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_12ssp"
+            android:layout_marginTop="@dimen/_10sdp" />
+
+        <!-- OK Button -->
+        <TextView
+            android:id="@+id/btnOK"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/_18sdp"
+            android:layout_marginBottom="@dimen/_8sdp"
+            android:background="@drawable/btn_bg_orange"
+            android:backgroundTint="@color/blue_dark"
+            android:fontFamily="@font/redhatdisplay_bold"
+            android:gravity="center"
+            android:lineSpacingExtra="0dp"
+            android:paddingStart="@dimen/_12sdp"
+            android:paddingTop="@dimen/_8sdp"
+            android:paddingEnd="@dimen/_12sdp"
+            android:paddingBottom="@dimen/_8sdp"
+            android:text="Ok, Got It"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_14ssp" />
+
+    </LinearLayout>
+</LinearLayout>

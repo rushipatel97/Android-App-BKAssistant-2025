@@ -4,15 +4,20 @@
     <color name="purple_700">#012BB3</color>
     <color name="teal_200">#FF03DAC5</color>
     <color name="teal_700">#FF018786</color>
+    <color name="black1">#111111</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="white1">#80FFFFFF</color>
+    <color name="gray1">#999999</color>
     <color name="main_color">#012BB3</color>
     <color name="transparent">#00000000</color>
     <color name="gray">#AFADAE</color>
     <color name="red">#A30315</color>
     <color name="red_light">#FF0000</color>
+    <color name="red1">#C9252D</color>
     <color name="yellow">#FFEB3B</color>
     <color name="green">#4CAF50</color>
+    <color name="green1">#008069</color>
     <color name="green_light_2">#00FF01</color>
     <color name="gray_scan_again">#818589</color>
 
@@ -37,5 +42,7 @@
     <color name="blacknew">#010101</color>
     <color name="blacklight">#545454</color>
     <color name="greynew">#F3F3F3</color>
+    <color name="sky">#008DC0</color>
+    <color name="purple1">#012CAE</color>
 
 </resources>
