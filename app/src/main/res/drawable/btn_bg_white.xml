@@ -4,7 +4,7 @@
 
 
 
-    <solid android:color="@android:color/white" />
+    <solid android:color="@color/white" />
 
-    <corners android:radius="@dimen/_14sdp"/>
+    <corners android:radius="@dimen/_10sdp"/>
 </shape>

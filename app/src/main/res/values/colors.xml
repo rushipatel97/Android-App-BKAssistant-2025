@@ -9,6 +9,7 @@
     <color name="white">#FFFFFFFF</color>
     <color name="white1">#80FFFFFF</color>
     <color name="gray1">#999999</color>
+    <color name="gray2">#e2e2e2</color>
     <color name="main_color">#012BB3</color>
     <color name="transparent">#00000000</color>
     <color name="gray">#AFADAE</color>
@@ -44,5 +45,8 @@
     <color name="greynew">#F3F3F3</color>
     <color name="sky">#008DC0</color>
     <color name="purple1">#012CAE</color>
+    <color name="blue_dark">#FC08389C</color>
+    <color name="blue">#2247b8</color>
+    <color name="red2">#cc0000</color>
 
 </resources>

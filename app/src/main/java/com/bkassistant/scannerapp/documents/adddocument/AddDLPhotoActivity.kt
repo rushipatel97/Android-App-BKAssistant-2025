@@ -2,6 +2,8 @@ package com.bkassistant.scannerapp.documents.adddocument
 
 import android.Manifest
 import android.app.Activity
+import android.app.AlertDialog
+import android.app.Dialog
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -13,8 +15,11 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.text.Html
 import android.util.Log
+import android.view.LayoutInflater
 import android.view.View
+import android.view.Window
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.widget.ImageView
@@ -25,22 +30,29 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
+import coil.load
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.barcode.BarcodePreviewActivity
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.crop.NewCropActivity
 import com.bkassistant.scannerapp.databinding.ActivityClickDlPhotoBinding
+import com.bkassistant.scannerapp.databinding.GuidenewdialogBinding
+import com.bkassistant.scannerapp.databinding.OpenInformationBinding
+import com.bkassistant.scannerapp.documents.WebviewActivity
 import com.bkassistant.scannerapp.home.HomeActivity
 import com.bkassistant.scannerapp.model.OCRResponse
+import com.bkassistant.scannerapp.model.configuration.ConfigurationMainResponse
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
 import com.bkassistant.scannerapp.scanner.ViewerActivity
 import com.bkassistant.scannerapp.utils.BkOcrLogics
 import com.bkassistant.scannerapp.utils.ConstantUtils
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.isLicenseSSN
+import com.bkassistant.scannerapp.utils.SharedData
 import com.bumptech.glide.Glide
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.livinglifetechway.quickpermissions_kotlin.runWithPermissions
 import java.io.File
 import java.io.FileNotFoundException
 
@@ -67,6 +79,7 @@ class AddDLPhotoActivity : BaseActivity() {
     var zip: String? = ""
     var license: String? = ""
     var dob: String? = ""
+    var configurationImage: String? = ""
     lateinit var ocrResponse: OCRResponse
 
     var photoFile: File? = null
@@ -83,8 +96,44 @@ class AddDLPhotoActivity : BaseActivity() {
             documentsListItem.let {
                 activityClickPhotoBinding.titleName.text = documentsListItem!!.title
             }
+            if (documentsListItem!!.type!!.contains("pre-filling bankruptcy",true)){
+                activityClickPhotoBinding.instructionLayout.visibility = View.VISIBLE
+            }
+            activityClickPhotoBinding.btnSeeHow.visibility = View.VISIBLE
+            val config = SharedData.getObject<ConfigurationMainResponse>(ConstantUtils.Configuration_Object)
+            if (!config?.scanner_guide_images.isNullOrEmpty()) {
+                val matchingItem = config?.scanner_guide_images?.find { it.type == documentsListItem!!.type }
+                if (matchingItem != null) {
+                    // If a match is found, get the corresponding URL
+                    configurationImage = matchingItem.image?.ifEmpty { "No available" }
+                    println("Found matching type '${documentsListItem!!.type}'. URL: $configurationImage")
+                } else {
+                    println("No match found for type '${documentsListItem!!.type}'.")
+                }
+            }
         }
 
+        activityClickPhotoBinding.documentPicker.visibility = View.VISIBLE
+        activityClickPhotoBinding.documentPicker.setOnClickListener {
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                runWithPermissions(
+                    Manifest.permission.CAMERA, Manifest.permission.READ_MEDIA_IMAGES
+                ) {
+                    //showDialogForGallery()
+                    openUploadDocWebView()
+                }
+            } else {
+                runWithPermissions(
+                    Manifest.permission.CAMERA,
+                    Manifest.permission.READ_EXTERNAL_STORAGE,
+                    Manifest.permission.WRITE_EXTERNAL_STORAGE
+                ) {
+                    //showDialogForGallery()
+                    openUploadDocWebView()
+                }
+            }
+        }
 
         activityClickPhotoBinding.scanImg.setOnClickListener {
             captureImage()
@@ -148,6 +197,9 @@ class AddDLPhotoActivity : BaseActivity() {
             } else {
                 showToast(resources.getString(R.string.internet_not_available))
             }
+        }
+        activityClickPhotoBinding.btnSeeHow.setOnClickListener{
+            guideDialog()
         }
 
 
@@ -535,4 +587,61 @@ class AddDLPhotoActivity : BaseActivity() {
             captureImage()
         }
     }
+
+    private fun guideDialog() {
+        val dialog = Dialog(this)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+
+        // Use ViewBinding to inflate layout
+        val binding = OpenInformationBinding.inflate(LayoutInflater.from(this))
+        dialog.setContentView(binding.root)
+        dialog.setCancelable(false) // Prevent dismissing by clicking outside
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        binding.imgCertification.load(configurationImage) {
+            // Set up your image loader without using placeholder or error images
+            listener(
+                onStart = {
+                    // Show progress bar when loading starts
+                    binding.progressLayout.visibility = View.VISIBLE
+                },
+                onSuccess = { _, _ ->
+                    // Hide progress bar when image is successfully loaded
+                    binding. progressLayout.visibility = View.GONE
+                },
+                onError = { _, _ ->
+                    // Hide progress bar if loading fails
+                    binding.progressLayout.visibility = View.GONE
+                })
+        }
+        // Handle the button click inside the dialog
+        binding.imgCancel.setOnClickListener {
+            dialog.dismiss() // Close the dialog
+        }
+        // Show the dialog
+        dialog.show()
+    }
+
+    private fun openUploadDocWebView() {
+        if (SharedData.getObject<ConfigurationMainResponse>(ConstantUtils.Configuration_Object)?.manual_doc_upload_link == null || SharedData.getObject<ConfigurationMainResponse>(
+                ConstantUtils.Configuration_Object
+            )?.manual_doc_upload_link == ""
+        ) {
+            showToast("Please log-in to the application again to use this feature.")
+            return
+        }
+        val loadURL =
+            "${SharedData.getObject<ConfigurationMainResponse>(ConstantUtils.Configuration_Object)?.manual_doc_upload_link}?document_type=${documentsListItem?.type}"
+        println("URL==>$loadURL")
+        val intent = Intent(this, WebviewActivity::class.java)
+        intent.putExtra("title", "Document Upload")
+        intent.putExtra("url", loadURL)
+        startActivity(intent)/*val intent = Intent(this, WebviewActivity::class.java)
+        intent.putExtra("title", "Document Upload")
+        intent.putExtra(
+            "url",
+            SharedData.getObject<ConfigurationMainResponse>(ConstantUtils.Configuration_Object)?.manual_doc_upload_link
+        )
+        startActivity(intent)*/
+    }
+
 }

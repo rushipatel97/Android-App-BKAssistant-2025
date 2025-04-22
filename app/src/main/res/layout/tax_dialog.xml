@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent">
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/btnClose"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:adjustViewBounds="true"
+            android:padding="@dimen/_4sdp"
+            android:src="@drawable/iv_close"
+            app:tint="@color/white" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/btnClose"
+            android:background="@drawable/btn_bg_white"
+            android:orientation="vertical"
+            android:padding="@dimen/_18sdp">
+
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="How to get Tax Returns quick and easy:"
+            android:fontFamily="@font/redhatdisplay_bold"
+            android:textColor="@color/blue"
+            android:textSize="18sp"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Note -->
+        <TextView
+            android:id="@+id/note"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Note: It’s faster and easier to request digital copies from your tax preparer, even if you have paper copies on hand. Avoid the hassle of printing and scanning each page. If you already have digital copies in your email or stored on a computer, you can quickly upload them directly into the system."
+            android:fontFamily="@font/redhatdisplay_semibold"
+            android:textColor="@color/red2"
+            android:textSize="13sp"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Online Access -->
+        <TextView
+            android:id="@+id/online_access"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/black"
+            android:fontFamily="@font/redhatdisplay_semibold"
+            android:autoLink="web"
+            android:textSize="15sp"
+            android:layout_marginBottom="6dp" />
+
+            <TextView
+                android:id="@+id/step_one"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1. Go to the filing year’s dashboard."
+                android:fontFamily="@font/redhatdisplay_semibold"
+                android:textColor="@color/black"
+                android:textSize="14sp"
+                android:layout_marginBottom="6dp" />
+
+            <TextView
+                android:id="@+id/step_two"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2. Download the return as a PDF. This is usually the fastest way if you used software to file."
+                android:textColor="@color/black"
+                android:textSize="14sp"
+                android:fontFamily="@font/redhatdisplay_semibold"
+                android:layout_marginBottom="12dp" />
+        <!-- Tax Preparer -->
+        <TextView
+            android:id="@+id/tax_preparer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/redhatdisplay_semibold"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            android:layout_marginBottom="12dp" />
+
+        <!-- IRS Website -->
+        <TextView
+            android:id="@+id/irs_website"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/redhatdisplay_semibold"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/irs_online_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Online:"
+                android:fontFamily="@font/redhatdisplay_semibold"
+                android:textSize="14sp"
+                android:textColor="@color/black"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:id="@+id/irs_online_description"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/redhatdisplay_semibold"
+                android:textColor="@color/black"
+                android:textSize="14sp"
+                android:layout_marginBottom="6dp" />
+
+            <TextView
+                android:id="@+id/irs_online_step1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/black"
+                android:fontFamily="@font/redhatdisplay_semibold"
+                android:text="1. Log in or create an account."
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp" />
+
+            <TextView
+                android:id="@+id/irs_online_step2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/redhatdisplay_semibold"
+                android:textColor="@color/black"
+                android:text="2. Download your transcript instantly."
+                android:textSize="14sp"
+                android:layout_marginBottom="12dp" />
+    </LinearLayout>
+    </RelativeLayout>
+</FrameLayout>

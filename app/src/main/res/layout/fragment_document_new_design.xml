@@ -32,8 +32,8 @@
 
     </RelativeLayout>
     <ScrollView
-        android:id="@+id/lymain"
-        android:visibility="gone"
+      android:id="@+id/lymain"
+      android:visibility="gone"
       android:layout_below="@+id/lyWelcome"
       android:layout_width="match_parent"
       android:layout_height="match_parent">
@@ -72,6 +72,7 @@
 
           <LinearLayout
               android:id="@+id/uploadDocumentLayout"
+              android:visibility="gone"
               android:layout_width="match_parent"
               android:layout_height="wrap_content"
               android:layout_below="@+id/instructionLayout"
@@ -119,115 +120,15 @@
 
           </LinearLayout>
 
-          <TextView
-              android:id="@+id/lblDocuments"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:layout_below="@+id/uploadDocumentLayout"
-              android:layout_marginStart="@dimen/_14sdp"
-              android:layout_marginTop="@dimen/_14sdp"
-              android:layout_marginEnd="@dimen/_14sdp"
-              android:textSize="@dimen/_16ssp"
-              android:textColor="@color/black1"
-              android:text="@string/my_documents"
-              android:fontFamily="@font/redhatdisplay_bold"
-              android:includeFontPadding="false"/>
-
           <androidx.recyclerview.widget.RecyclerView
-              android:id="@+id/rv_documents_list"
-              android:layout_below="@+id/lblDocuments"
+              android:id="@+id/rvDocumentListName"
+              android:layout_below="@+id/instructionLayout"
               android:layout_width="match_parent"
               android:layout_height="match_parent"
               android:layout_marginStart="@dimen/_14sdp"
-              android:layout_marginTop="@dimen/_14sdp"
               android:layout_marginEnd="@dimen/_14sdp"
               android:layout_marginBottom="@dimen/_14sdp"
-              tools:listitem="@layout/item_newdocuments_list"
-              tools:itemCount="1"
-              android:orientation="vertical"
-              app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-              android:nestedScrollingEnabled="false"
-              android:overScrollMode="never"/>
-
-          <TextView
-              android:id="@+id/lblAdditionalDocuments"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:layout_below="@+id/rv_documents_list"
-              android:layout_marginStart="@dimen/_14sdp"
-              android:layout_marginTop="@dimen/_14sdp"
-              android:layout_marginEnd="@dimen/_14sdp"
-              android:textSize="@dimen/_16ssp"
-              android:textColor="@color/black1"
-              android:text="@string/lbl_additional_attorney"
-              android:fontFamily="@font/redhatdisplay_bold"
-              android:includeFontPadding="false"/>
-          <androidx.recyclerview.widget.RecyclerView
-              android:id="@+id/rv_additional_list"
-              android:layout_below="@+id/lblAdditionalDocuments"
-              android:layout_width="match_parent"
-              android:layout_height="match_parent"
-              android:layout_marginStart="@dimen/_14sdp"
-              android:layout_marginTop="@dimen/_14sdp"
-              android:layout_marginEnd="@dimen/_14sdp"
-              android:layout_marginBottom="@dimen/_14sdp"
-              tools:listitem="@layout/item_newdocuments_list"
-              tools:itemCount="1"
-              android:orientation="vertical"
-              app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-              android:nestedScrollingEnabled="false"
-              android:overScrollMode="never"/>
-          <TextView
-              android:id="@+id/lblTaxReturns"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:layout_below="@+id/rv_additional_list"
-              android:layout_marginStart="@dimen/_14sdp"
-              android:layout_marginTop="@dimen/_14sdp"
-              android:layout_marginEnd="@dimen/_14sdp"
-              android:textSize="@dimen/_16ssp"
-              android:textColor="@color/black1"
-              android:text="@string/lbl_tax_returns"
-              android:fontFamily="@font/redhatdisplay_bold"
-              android:includeFontPadding="false"/>
-          <androidx.recyclerview.widget.RecyclerView
-              android:id="@+id/rv_taxReturns"
-              android:layout_below="@+id/lblTaxReturns"
-              android:layout_width="match_parent"
-              android:layout_height="match_parent"
-              android:layout_marginStart="@dimen/_14sdp"
-              android:layout_marginTop="@dimen/_14sdp"
-              android:layout_marginEnd="@dimen/_14sdp"
-              android:layout_marginBottom="@dimen/_14sdp"
-              tools:listitem="@layout/item_newdocuments_list"
-              tools:itemCount="1"
-              android:orientation="vertical"
-              app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-              android:nestedScrollingEnabled="false"
-              android:overScrollMode="never"/>
-          <TextView
-              android:id="@+id/lblMisc"
-              android:layout_width="match_parent"
-              android:layout_height="wrap_content"
-              android:layout_below="@+id/rv_taxReturns"
-              android:layout_marginStart="@dimen/_14sdp"
-              android:layout_marginTop="@dimen/_14sdp"
-              android:layout_marginEnd="@dimen/_14sdp"
-              android:textSize="@dimen/_16ssp"
-              android:textColor="@color/black1"
-              android:text="@string/lbl_misc_doc"
-              android:fontFamily="@font/redhatdisplay_bold"
-              android:includeFontPadding="false"/>
-          <androidx.recyclerview.widget.RecyclerView
-              android:id="@+id/rv_MiscDocs"
-              android:layout_below="@+id/lblMisc"
-              android:layout_width="match_parent"
-              android:layout_height="match_parent"
-              android:layout_marginStart="@dimen/_14sdp"
-              android:layout_marginTop="@dimen/_14sdp"
-              android:layout_marginEnd="@dimen/_14sdp"
-              android:layout_marginBottom="@dimen/_14sdp"
-              tools:listitem="@layout/item_newdocuments_list"
+              tools:listitem="@layout/item_document_list_name"
               tools:itemCount="1"
               android:orientation="vertical"
               app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"

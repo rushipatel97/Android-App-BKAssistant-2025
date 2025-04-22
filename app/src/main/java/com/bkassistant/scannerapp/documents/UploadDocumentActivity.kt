@@ -3,6 +3,7 @@ package com.bkassistant.scannerapp.documents
 
 import android.Manifest
 import android.app.Activity
+import android.app.Dialog
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -12,7 +13,9 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.util.Log
+import android.view.LayoutInflater
 import android.view.View
+import android.view.Window
 import android.widget.AdapterView
 import android.widget.MediaController
 import android.widget.Toast
@@ -22,6 +25,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
+import coil.load
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
 import com.androidnetworking.error.ANError
@@ -32,6 +36,7 @@ import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.crop.CropScreen
 import com.bkassistant.scannerapp.crop.NewCropActivity
 import com.bkassistant.scannerapp.databinding.ActivityUploadDocumentBinding
+import com.bkassistant.scannerapp.databinding.OpenInformationBinding
 import com.bkassistant.scannerapp.documents.getdocument.GetDocumentsActivity
 import com.bkassistant.scannerapp.home.HomeActivity
 import com.bkassistant.scannerapp.model.OCRResponse
@@ -83,6 +88,8 @@ class UploadDocumentActivity : BaseActivity(), ConversionUtil.PdfReady {
     private var isFromGetDocument: Boolean = false
     private var outputFileUri: Uri? = null
     var photoFile: File? = null
+    var configurationImage: String? = ""
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         uploadDocumentBinding = ActivityUploadDocumentBinding.inflate(layoutInflater)
@@ -102,8 +109,24 @@ class UploadDocumentActivity : BaseActivity(), ConversionUtil.PdfReady {
             setScanDocument()
             Glide.with(this).load(R.drawable.auto_statements_v2)
                 .into(uploadDocumentBinding.sampleDlImg)
+            if (documentsListItem!!.type!!.contains("pre-filling bankruptcy",true)){
+                uploadDocumentBinding.instructionLayout.visibility = View.VISIBLE
+            }
+            val config = SharedData.getObject<ConfigurationMainResponse>(ConstantUtils.Configuration_Object)
+            if (!config?.scanner_guide_images.isNullOrEmpty()) {
+                val matchingItem = config?.scanner_guide_images?.find { it.type == documentsListItem!!.type }
+                if (matchingItem != null) {
+                    // If a match is found, get the corresponding URL
+                    uploadDocumentBinding.btnSeeHow.visibility = View.VISIBLE
+                    configurationImage = matchingItem.image?.ifEmpty { "No available" }
+                    println("Found matching type '${documentsListItem!!.type}'. URL: $configurationImage")
+                } else {
+                    println("No match found for type '${documentsListItem!!.type}'.")
+                }
+            }  }
+        uploadDocumentBinding.btnSeeHow.setOnClickListener{
+            guideDialog()
         }
-
         uploadDocumentBinding.cancelDetails.setOnClickListener {
             captureImage()
         }
@@ -131,7 +154,7 @@ class UploadDocumentActivity : BaseActivity(), ConversionUtil.PdfReady {
         uploadDocumentBinding.autoLoansCheckBox.visibility = View.VISIBLE
         //uploadDocumentBinding.sampleDlImg.visibility = View.VISIBLE
         uploadDocumentBinding.documentPicker.visibility = View.VISIBLE
-        uploadDocumentBinding.documentpickerTextView.visibility = View.VISIBLE
+
 
         uploadDocumentBinding.bottomDetails.visibility = View.GONE
         uploadDocumentBinding.editAutoLoanCompanyNameLayout.visibility =
@@ -633,9 +656,6 @@ class UploadDocumentActivity : BaseActivity(), ConversionUtil.PdfReady {
             }
         }
 
-        uploadDocumentBinding.documentpickerTextView.setOnClickListener {
-            uploadDocumentBinding.documentPicker.performClick()
-        }
 
         /*uploadDocumentBinding.clicktoaddRelative.setOnClickListener {
             uploadDocumentBinding.documentPicker.performClick()
@@ -779,7 +799,6 @@ class UploadDocumentActivity : BaseActivity(), ConversionUtil.PdfReady {
         //uploadDocumentBinding.icon.visibility = View.GONE
         uploadDocumentBinding.autoLoansCheckBox.visibility = View.GONE
         uploadDocumentBinding.documentPicker.visibility = View.GONE
-        uploadDocumentBinding.documentpickerTextView.visibility = View.GONE
         uploadDocumentBinding.sampleDlImg.visibility = View.GONE
         uploadDocumentBinding.sampleDlImg2.visibility = View.GONE
 
@@ -1302,14 +1321,19 @@ class UploadDocumentActivity : BaseActivity(), ConversionUtil.PdfReady {
             showToast("Please log-in to the application again to use this feature.")
             return
         }
-
+        val loadURL= "${SharedData.getObject<ConfigurationMainResponse>(ConstantUtils.Configuration_Object)?.manual_doc_upload_link}?document_type=${documentsListItem?.type}"
+        println("URL==>$loadURL")
         val intent = Intent(this, WebviewActivity::class.java)
+        intent.putExtra("title", "Document Upload")
+        intent.putExtra("url", loadURL)
+        startActivity(intent)
+       /* val intent = Intent(this, WebviewActivity::class.java)
         intent.putExtra("title", "Document Upload")
         intent.putExtra(
             "url",
             SharedData.getObject<ConfigurationMainResponse>(ConstantUtils.Configuration_Object)?.manual_doc_upload_link
         )
-        startActivity(intent)
+        startActivity(intent)*/
     }
 
     private fun startVideo(videoRaw: Int) {
@@ -1332,5 +1356,37 @@ class UploadDocumentActivity : BaseActivity(), ConversionUtil.PdfReady {
                 uploadDocumentBinding.videoView.start();
             }, 300
         )
+    }
+
+    private fun guideDialog() {
+        val dialog = Dialog(this)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+
+        // Use ViewBinding to inflate layout
+        val binding = OpenInformationBinding.inflate(LayoutInflater.from(this))
+        dialog.setContentView(binding.root)
+        dialog.setCancelable(false) // Prevent dismissing by clicking outside
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        binding.imgCertification.load(configurationImage) {
+            listener(
+                onStart = {
+                    // Show progress bar when loading starts
+                    binding.progressLayout.visibility = View.VISIBLE
+                },
+                onSuccess = { _, _ ->
+                    // Hide progress bar when image is successfully loaded
+                    binding. progressLayout.visibility = View.GONE
+                },
+                onError = { _, _ ->
+                    // Hide progress bar if loading fails
+                    binding.progressLayout.visibility = View.GONE
+                })
+        }
+        // Handle the button click inside the dialog
+        binding.imgCancel.setOnClickListener {
+            dialog.dismiss() // Close the dialog
+        }
+        // Show the dialog
+        dialog.show()
     }
 }

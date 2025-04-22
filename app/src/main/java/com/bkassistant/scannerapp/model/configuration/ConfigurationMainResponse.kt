@@ -8,6 +8,10 @@ import com.google.gson.annotations.SerializedName
  * maroofahmedsiddique@gmail.com
  */
 class ConfigurationMainResponse {
+    @SerializedName("scanner_guide_images")
+    @Expose
+    var scanner_guide_images: List<ScannerGuideImage>? = null
+
     @SerializedName("states")
     @Expose
     var states: List<ConfigurationState>? = null

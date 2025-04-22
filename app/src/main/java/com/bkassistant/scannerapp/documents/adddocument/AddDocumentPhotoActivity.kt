@@ -1,5 +1,6 @@
 package com.bkassistant.scannerapp.documents.adddocument
 
+//import droidninja.filepicker.FilePickerConst
 import android.Manifest
 import android.app.Activity
 import android.app.Dialog
@@ -11,12 +12,14 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.text.Html
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
 import android.text.style.UnderlineSpan
 import android.util.Log
 import android.view.Gravity
+import android.view.LayoutInflater
 import android.view.View
 import android.view.Window
 import android.webkit.WebSettings
@@ -30,26 +33,26 @@ import android.widget.Toast
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
-import androidx.compose.ui.graphics.Color
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.net.toUri
-import androidx.recyclerview.widget.GridLayoutManager
+import coil.load
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
 import com.androidnetworking.error.ANError
-import com.androidnetworking.interfaces.JSONObjectRequestListener
 import com.androidnetworking.interfaces.ParsedRequestListener
 import com.bkassistant.scannerapp.CustomSpinnerForEmpAdapter
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.ScannerApplication
-import com.bkassistant.scannerapp.adapter.EmpDateAdapter
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.crop.CropScreen
 import com.bkassistant.scannerapp.crop.NewCropActivity
 import com.bkassistant.scannerapp.databinding.ActivityClickDocumentPhotoBinding
+import com.bkassistant.scannerapp.databinding.GuideDialogBinding
+import com.bkassistant.scannerapp.databinding.OpenInformationBinding
+import com.bkassistant.scannerapp.databinding.TaxDialogBinding
 import com.bkassistant.scannerapp.documents.WebviewActivity
 import com.bkassistant.scannerapp.documents.adapter.AutoLoanCompanyAdapter
 import com.bkassistant.scannerapp.documents.adapter.MortgageLoanCompanyAdapter
@@ -60,6 +63,7 @@ import com.bkassistant.scannerapp.model.OCRResponse
 import com.bkassistant.scannerapp.model.PayDates
 import com.bkassistant.scannerapp.model.configuration.ConfigurationMainResponse
 import com.bkassistant.scannerapp.model.configuration.ConfigurationState
+import com.bkassistant.scannerapp.model.configuration.ScannerGuideImage
 import com.bkassistant.scannerapp.model.documentslist.AutoLoanCompanyListData
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
 import com.bkassistant.scannerapp.model.documentslist.DocumentsMainResponse
@@ -83,6 +87,7 @@ import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Debtor_Pay_Stubs
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Insurance_Documents
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Just_Added_this_Document_Scanner
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Last_Year_Tax_Returns
+import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Last_Year_Two_Tax_Returns
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Miscellaneous_Doucments
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Other_Misc_Documents
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.Prior_Year_Tax_Returns
@@ -92,7 +97,6 @@ import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.W2_Last_Year
 import com.bkassistant.scannerapp.utils.ConstantUtils.Companion.W2_Year_Before
 import com.bkassistant.scannerapp.utils.ConversionUtil.PdfReady
 import com.bkassistant.scannerapp.utils.ConversionUtil.convertImageToPdf
-import com.bkassistant.scannerapp.utils.CustomSpinnerAdapter
 import com.bkassistant.scannerapp.utils.DOCUMENTS_LIST
 import com.bkassistant.scannerapp.utils.FileHelper
 import com.bkassistant.scannerapp.utils.SharedData
@@ -104,8 +108,6 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.chip.Chip
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.livinglifetechway.quickpermissions_kotlin.runWithPermissions
-import org.json.JSONObject
-//import droidninja.filepicker.FilePickerConst
 import java.io.File
 
 
@@ -135,6 +137,8 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
     private var empSelectedDate = ""
     private var empPayStubSelectedDate = ""
     private lateinit var debtorPayCheckDataList: List<DebterPayCheckData>
+    var configurationImage: String? = ""
+    var taxReturnStr: Boolean = false
 
     var photoFile: File? = null
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -149,6 +153,13 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
             documentsListItem =
                 intent.getSerializableExtra("documentsListItem") as DocumentListDatum?
             documentsListItem.let {
+
+                if (documentsListItem!!.type!!.contains(
+                        "Pre_Filing_Bankruptcy_Certificate_CCC", true
+                    )
+                ) {
+                    activityClickDocumentPhotoBinding.instructionLayout.visibility = View.VISIBLE
+                }
                 //activityClickDocumentPhotoBinding.titleName.text = documentsListItem!!.title
                 if (documentsListItem!!.type?.equals(Debtor_Pay_Stubs) == true || documentsListItem!!.type?.equals(
                         Co_Debtor_Pay_Stubs
@@ -160,10 +171,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
 
                     // Apply the underline span
                     spannableString.setSpan(
-                        UnderlineSpan(),
-                        startIndex,
-                        endIndex,
-                        Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+                        UnderlineSpan(), startIndex, endIndex, Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
                     )
                     activityClickDocumentPhotoBinding.titleName.text = spannableString
                 } else {
@@ -184,11 +192,9 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                 ) {
                     if (documentsListItem!!.type!!.contains("Mortgage_Statement")) {
                         val temp = documentsListItem!!.type.toString().replace("_", " ")
-                        activityClickDocumentPhotoBinding.titleName.text =
-                            temp.substring(
-                                0,
-                                temp.length - 1
-                            ) + "of " + temp.substring(temp.length - 1)
+                        activityClickDocumentPhotoBinding.titleName.text = temp.substring(
+                            0, temp.length - 1
+                        ) + "of " + temp.substring(temp.length - 1)
                     } else {
                         activityClickDocumentPhotoBinding.titleName.text =
                             documentsListItem!!.type.toString().replace("_", " ")
@@ -207,9 +213,11 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                 activityClickDocumentPhotoBinding.checkbox.visibility = View.VISIBLE
 
                 activityClickDocumentPhotoBinding.documentPicker.visibility = View.VISIBLE
-                activityClickDocumentPhotoBinding.linearTutorialTextDoc.visibility = View.VISIBLE
-            } else if (documentsListItem!!.type!!.contains(Debtor_Pay_Stubs) ||
-                documentsListItem!!.type!!.contains(Co_Debtor_Pay_Stubs)
+
+            }
+            else if (documentsListItem!!.type!!.contains(Debtor_Pay_Stubs) || documentsListItem!!.type!!.contains(
+                    Co_Debtor_Pay_Stubs
+                )
             ) {
                 activityClickDocumentPhotoBinding.checkbox.gravity = Gravity.START
                 activityClickDocumentPhotoBinding.checkbox.visibility = View.GONE
@@ -219,7 +227,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                 activityClickDocumentPhotoBinding.checkbox.gravity = Gravity.CENTER_VERTICAL
 
                 activityClickDocumentPhotoBinding.documentPicker.visibility = View.VISIBLE
-                activityClickDocumentPhotoBinding.linearTutorialTextDoc.visibility = View.VISIBLE
+
 
                 if (documentsListItem!!.type!!.contains(Debtor_Pay_Stubs)) {
                     documentType = BkUtils.Companion.DocumentType.Debtor_Pay_Stubs.name
@@ -228,56 +236,66 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                 }
 
                 Log.i("sfasfasdfasf", "payStub " + documentsListItem!!.type!!)
-            } else if (documentsListItem!!.type!!.contains(Vehicle_Registration)) {
+            }
+            else if (documentsListItem!!.type!!.contains(Vehicle_Registration)) {
                 activityClickDocumentPhotoBinding.checkbox.visibility = View.GONE
                 activityClickDocumentPhotoBinding.checkbox.text = "I don't have any vehicles"
 
                 activityClickDocumentPhotoBinding.documentPicker.visibility = View.VISIBLE
-                activityClickDocumentPhotoBinding.linearTutorialTextDoc.visibility = View.VISIBLE
+
                 documentType = BkUtils.Companion.DocumentType.Vehicle_Registration.name
-            } else if (documentsListItem!!.type!!.contains(W2_Last_Year)) {
+            }
+            else if (documentsListItem!!.type!!.contains(W2_Last_Year)) {
                 activityClickDocumentPhotoBinding.checkbox.visibility = View.GONE
                 activityClickDocumentPhotoBinding.checkbox.text =
                     "I don't have any W-2 last year documents"
 
                 activityClickDocumentPhotoBinding.documentPicker.visibility = View.VISIBLE
-                activityClickDocumentPhotoBinding.linearTutorialTextDoc.visibility = View.VISIBLE
+                activityClickDocumentPhotoBinding.taxesPicker.visibility = View.VISIBLE
                 documentType = BkUtils.Companion.DocumentType.W2_Last_Year.name
-            } else if (documentsListItem!!.type!!.contains(W2_Year_Before)) {
+            }
+            else if (documentsListItem!!.type!!.contains(W2_Year_Before)) {
                 activityClickDocumentPhotoBinding.checkbox.visibility = View.GONE
                 activityClickDocumentPhotoBinding.checkbox.text =
                     "I don't have any W-2 year before documents"
 
                 activityClickDocumentPhotoBinding.documentPicker.visibility = View.VISIBLE
-                activityClickDocumentPhotoBinding.linearTutorialTextDoc.visibility = View.VISIBLE
+                activityClickDocumentPhotoBinding.taxesPicker.visibility = View.VISIBLE
+
                 documentType = BkUtils.Companion.DocumentType.W2_Year_Before.name
-            } else if (documentsListItem!!.type!!.contains(Insurance_Documents)) {
+            }
+            else if (documentsListItem!!.type!!.contains(Insurance_Documents)) {
                 activityClickDocumentPhotoBinding.checkbox.visibility = View.GONE
                 activityClickDocumentPhotoBinding.checkbox.text =
                     "I don't have any insurance documents"
 
                 activityClickDocumentPhotoBinding.documentPicker.visibility = View.VISIBLE
-                activityClickDocumentPhotoBinding.linearTutorialTextDoc.visibility = View.VISIBLE
+
                 documentType = BkUtils.Companion.DocumentType.Insurance_Documents.name
 
                 startVideo(R.raw.misc)
-            } else if (documentsListItem!!.type!!.contains(Last_Year_Tax_Returns)) {
+            }
+            else if (documentsListItem!!.type!!.contains(Last_Year_Tax_Returns)) {
                 activityClickDocumentPhotoBinding.checkbox.visibility = View.GONE
                 activityClickDocumentPhotoBinding.checkbox.text =
                     "I don't have any last year tax returns"
 
                 activityClickDocumentPhotoBinding.documentPicker.visibility = View.VISIBLE
-                activityClickDocumentPhotoBinding.linearTutorialTextDoc.visibility = View.VISIBLE
+                activityClickDocumentPhotoBinding.taxesPicker.visibility = View.VISIBLE
+
                 documentType = BkUtils.Companion.DocumentType.W2_Last_Year.name
-            } else if (documentsListItem!!.type!!.contains(Prior_Year_Tax_Returns)) {
+            }
+            else if (documentsListItem!!.type!!.contains(Prior_Year_Tax_Returns) || documentsListItem!!.type!!.contains(ConstantUtils.Prior_Year_Three_Tax_Returns)) {
                 activityClickDocumentPhotoBinding.checkbox.visibility = View.GONE
                 activityClickDocumentPhotoBinding.checkbox.text =
                     "I don't have any prior year tax returns"
 
                 activityClickDocumentPhotoBinding.documentPicker.visibility = View.VISIBLE
-                activityClickDocumentPhotoBinding.linearTutorialTextDoc.visibility = View.VISIBLE
+                activityClickDocumentPhotoBinding.taxesPicker.visibility = View.VISIBLE
+
                 documentType = BkUtils.Companion.DocumentType.W2_Year_Before.name
-            } else if ((documentsListItem!!.type!!.contains(Debtor_Pay_Stubs)) || (documentsListItem!!.type!!.contains(
+            }
+            else if ((documentsListItem!!.type!!.contains(Debtor_Pay_Stubs)) || (documentsListItem!!.type!!.contains(
                     Co_Debtor_Pay_Stubs
                 )) || (documentsListItem!!.type!!.contains(
                     Debtor_Bank_Assistance
@@ -327,24 +345,52 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                     finish()
                 }
 
-            } else if ((documentsListItem!!.type!!.contains(Social_Security_Card)) || documentsListItem!!.type!!.contains(
+            }
+            else if ((documentsListItem!!.type!!.contains(Social_Security_Card)) || documentsListItem!!.type!!.contains(
                     Co_Debtor_Social_Security_Card
                 )
             ) {
                 startVideo(R.raw.ssn)
-            } else if (!(documentsListItem!!.type!!.contains(Social_Security_Card)) && !documentsListItem!!.type!!.contains(
+                activityClickDocumentPhotoBinding.documentPicker.visibility = View.VISIBLE
+            }
+            else if (!(documentsListItem!!.type!!.contains(Social_Security_Card)) && !documentsListItem!!.type!!.contains(
                     Co_Debtor_Social_Security_Card
                 )
             ) {
 
                 activityClickDocumentPhotoBinding.documentPicker.visibility = View.VISIBLE
-                activityClickDocumentPhotoBinding.linearTutorialTextDoc.visibility = View.VISIBLE
+
                 documentType = BkUtils.Companion.DocumentType.PayStubs.name
 
                 if (documentsListItem!!.is_attorney_doc == 1) {
                     startVideo(0)
                 } else {
                     startVideo(R.raw.misc)
+                }
+            }
+            val config = SharedData.getObject<ConfigurationMainResponse>(ConstantUtils.Configuration_Object)
+            if (!config?.scanner_guide_images.isNullOrEmpty()) {
+                val matchingItem = config?.scanner_guide_images?.find { it.type == documentsListItem!!.type }
+                 taxReturnStr = documentsListItem?.type?.let { type ->
+                    type.contains(W2_Last_Year) ||
+                            type.contains(W2_Year_Before) ||
+                            type.contains(Last_Year_Tax_Returns) ||
+                            type.contains(Prior_Year_Tax_Returns) ||
+                            type.contains(Last_Year_Two_Tax_Returns) ||
+                            type.contains(ConstantUtils.Prior_Year_Three_Tax_Returns)
+                } ?: false
+
+                if (taxReturnStr) {
+                    activityClickDocumentPhotoBinding.btnSeeHow.visibility = View.GONE
+                } else {
+                    activityClickDocumentPhotoBinding.btnSeeHow.visibility = View.VISIBLE
+                }
+                if (matchingItem != null) {
+                    // If a match is found, get the corresponding URL
+                    configurationImage = matchingItem.image?.ifEmpty { "No available" }
+                    println("Found matching type '${documentsListItem!!.type}'. URL: $configurationImage")
+                } else {
+                    println("No match found for type '${documentsListItem!!.type}'.")
                 }
             }
         }
@@ -374,8 +420,9 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                     message = "Are you sure you don't have auto loans?"
                 } else if (documentsListItem!!.type!!.contains(Vehicle_Registration)) {
                     message = "Are you sure you don't have any vehicles?"
-                } else if (documentsListItem!!.type!!.contains(Debtor_Pay_Stubs) ||
-                    documentsListItem!!.type!!.contains(Co_Debtor_Pay_Stubs)
+                } else if (documentsListItem!!.type!!.contains(Debtor_Pay_Stubs) || documentsListItem!!.type!!.contains(
+                        Co_Debtor_Pay_Stubs
+                    )
                 ) {
                     message = "Are you sure you don't receive any employment income?"
                 } else if (documentsListItem!!.type!!.contains(W2_Last_Year)) {
@@ -396,8 +443,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
             }
 
             AlertDialog.Builder(this).setTitle("Confirmation").setMessage(message)
-                .setCancelable(false)
-                .setPositiveButton("Confirm") { dialog, which ->
+                .setCancelable(false).setPositiveButton("Confirm") { dialog, which ->
                     noLoanVehichle()
                     if (propertyInt == 0) {
                         showToast("You have successfully deselected \"" + activityClickDocumentPhotoBinding.checkbox.text + "\"")
@@ -432,15 +478,15 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 runWithPermissions(
-                    Manifest.permission.CAMERA,
-                    Manifest.permission.READ_MEDIA_IMAGES
+                    Manifest.permission.CAMERA, Manifest.permission.READ_MEDIA_IMAGES
                 ) {
                     //showDialogForGallery()
                     openUploadDocWebView()
                 }
             } else {
                 runWithPermissions(
-                    Manifest.permission.CAMERA, Manifest.permission.READ_EXTERNAL_STORAGE,
+                    Manifest.permission.CAMERA,
+                    Manifest.permission.READ_EXTERNAL_STORAGE,
                     Manifest.permission.WRITE_EXTERNAL_STORAGE
                 ) {
                     //showDialogForGallery()
@@ -448,14 +494,21 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                 }
             }
         }
-
+        activityClickDocumentPhotoBinding.taxesPicker.setOnClickListener{
+            if (taxReturnStr) {
+                guideDialog()
+            } else {
+                taxDialog()
+            }
+        }
         isFromGetDocument = false
         if (intent.hasExtra("isFromGetDocument")) {
             isFromGetDocument = intent.getBooleanExtra("isFromGetDocument", false)
 
             if (isFromGetDocument!!) {
-                if (!documentsListItem!!.type!!.contains(Debtor_Pay_Stubs) &&
-                    !documentsListItem!!.type!!.contains(Co_Debtor_Pay_Stubs)
+                if (!documentsListItem!!.type!!.contains(Debtor_Pay_Stubs) && !documentsListItem!!.type!!.contains(
+                        Co_Debtor_Pay_Stubs
+                    )
                 ) {
                     activityClickDocumentPhotoBinding.checkbox.visibility = View.GONE
                 }
@@ -502,8 +555,9 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                 startVideo(R.raw.taxreturns)
             }
 
-            documentsListItem!!.type.equals("Prior_Year_Two_Tax_Returns", true) ||
-                    documentsListItem!!.type.equals("Prior_Year_Three_Tax_Returns", true) -> {
+            documentsListItem!!.type.equals(
+                "Prior_Year_Two_Tax_Returns", true
+            ) || documentsListItem!!.type.equals("Prior_Year_Three_Tax_Returns", true) -> {
                 activityClickDocumentPhotoBinding.taxTextView.visibility = View.VISIBLE
 
                 startVideo(R.raw.taxreturns)
@@ -610,8 +664,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                      )*/
 
                     // Set the spannable string to the TextView
-                    activityClickDocumentPhotoBinding.taxTextView2.text = spannableString
-                    /*activityClickDocumentPhotoBinding.taxTextView.text =
+                    activityClickDocumentPhotoBinding.taxTextView2.text = spannableString/*activityClickDocumentPhotoBinding.taxTextView.text =
                         "Please upload ALL of your last 7 months of pay stubs.\nNote: These are Court docs you have to use the crop to remove background images, such as feet, tables etc."*/
                 }
             }
@@ -725,6 +778,9 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         activityClickDocumentPhotoBinding.videoImg.setOnClickListener {
             bottomsheetDilog()
         }
+        activityClickDocumentPhotoBinding.btnSeeHow.setOnClickListener {
+            guideDialog()
+        }
 
         if (documentsListItem!!.type.equals(Social_Security_Card) || documentsListItem!!.type.equals(
                 Co_Debtor_Social_Security_Card
@@ -755,8 +811,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
             startVideo(R.raw.misc)
 
         } else if (documentsListItem!!.type!!.contains(Vehicle_Registration)) {
-            startVideo(R.raw.vehicleregistration)
-            /*
+            startVideo(R.raw.vehicleregistration)/*
             val height = activityClickDocumentPhotoBinding.sampleDlImg.layoutParams.height
             activityClickDocumentPhotoBinding.sampleDlImg.layoutParams.height =
                 (height + (height * 0.3).toInt()).toInt()
@@ -904,7 +959,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(true)
         dialog.setContentView(R.layout.state_list_dialog)
-        val stateListView = dialog.findViewById(R.id.state_list_view) as ListView
+        val stateListView: ListView = dialog.findViewById(R.id.state_list_view)
         val myListAdapter = MyStateListAdapter(this, configurationStateList)
 
         stateListView.adapter = myListAdapter
@@ -928,8 +983,8 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                 "Other_Loan"
             )
         ) {
-            val autoLoanCompanyListView =
-                companyNameDialog.findViewById(R.id.state_list_view) as ListView
+            val autoLoanCompanyListView: ListView =
+                companyNameDialog.findViewById(R.id.state_list_view)
             val autoLoanCompanyListAdapter = AutoLoanCompanyAdapter(this, autoLoanCompanyList)
             autoLoanCompanyListView.adapter = autoLoanCompanyListAdapter
             autoLoanCompanyListView.setOnItemClickListener { adapterView, _, position, _ ->
@@ -945,8 +1000,8 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
             }
         }
         if (documentsListItem?.type!!.contains("Mortgage_Statement")) {
-            val mortgageLoanCompanyListView =
-                companyNameDialog.findViewById(R.id.state_list_view) as ListView
+            val mortgageLoanCompanyListView: ListView =
+                companyNameDialog.findViewById(R.id.state_list_view)
             val mortgageLoanCompanyListAdapter =
                 MortgageLoanCompanyAdapter(this, mortgageLoanCompanyList)
             mortgageLoanCompanyListView.adapter = mortgageLoanCompanyListAdapter
@@ -1057,8 +1112,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         empPayStubSelectedDate = ""
 
         if (payDatesList.isNullOrEmpty()) {
-            activityClickDocumentPhotoBinding.selectEmpTextView.visibility =
-                View.VISIBLE
+            activityClickDocumentPhotoBinding.selectEmpTextView.visibility = View.VISIBLE
             activityClickDocumentPhotoBinding.empDateScroll.visibility = View.GONE
         }
 
@@ -1124,8 +1178,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
     }
 
     private fun setDataForNotEmpForLastSevenMonth() {
-        documentType = documentsListItem!!.title!!
-        /* if (isCalledByAPi) {
+        documentType = documentsListItem!!.title!!/* if (isCalledByAPi) {
              isCalledByAPi = false
              return
          }*/
@@ -1142,8 +1195,9 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
             message = "Are you sure you don't have auto loans?"
         } else if (documentsListItem!!.type!!.contains(Vehicle_Registration)) {
             message = "Are you sure you don't have any vehicles?"
-        } else if (documentsListItem!!.type!!.contains(Debtor_Pay_Stubs) ||
-            documentsListItem!!.type!!.contains(Co_Debtor_Pay_Stubs)
+        } else if (documentsListItem!!.type!!.contains(Debtor_Pay_Stubs) || documentsListItem!!.type!!.contains(
+                Co_Debtor_Pay_Stubs
+            )
         ) {
             message = "Are you sure you don't receive any employment income?"
         } else if (documentsListItem!!.type!!.contains(W2_Last_Year)) {
@@ -1159,8 +1213,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         }
 
 
-        AlertDialog.Builder(this).setTitle("Confirmation").setMessage(message)
-            .setCancelable(false)
+        AlertDialog.Builder(this).setTitle("Confirmation").setMessage(message).setCancelable(false)
             .setPositiveButton("Confirm") { dialog, which ->
                 noLoanVehichle()
                 if (propertyInt == 0) {
@@ -1168,8 +1221,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                 }
             }.setNegativeButton("Cancel") { dialog, which ->
                 //isCalledByAPi = true
-                activityClickDocumentPhotoBinding.employeeSpinner.setSelection(0)
-                /* isCalledByAPi = true
+                activityClickDocumentPhotoBinding.employeeSpinner.setSelection(0)/* isCalledByAPi = true
                  activityClickDocumentPhotoBinding.checkbox.isChecked =
                      !activityClickDocumentPhotoBinding.checkbox.isChecked*/
             }.show()
@@ -1178,34 +1230,31 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
     private fun getDocumentsListWS() {
         showLoading()
         AndroidNetworking.get(DOCUMENTS_LIST).addHeaders(
-            "Authorization",
-            "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
-        )
-            .setTag("DOCUMENTS_LIST").setPriority(Priority.HIGH).build()
-            .getAsObject(
-                DocumentsMainResponse::class.java,
-                object : ParsedRequestListener<DocumentsMainResponse?> {
-                    override fun onResponse(response: DocumentsMainResponse?) {
-                        successDocumentsListAPI(response)
+            "Authorization", "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+        ).setTag("DOCUMENTS_LIST").setPriority(Priority.HIGH).build().getAsObject(
+            DocumentsMainResponse::class.java,
+            object : ParsedRequestListener<DocumentsMainResponse?> {
+                override fun onResponse(response: DocumentsMainResponse?) {
+                    successDocumentsListAPI(response)
 
-                        if (documentsListItem!!.type!!.contains(Debtor_Pay_Stubs) ||
-                            documentsListItem!!.type!!.contains(Co_Debtor_Pay_Stubs)
-                        ) {
-                            debtorPayCheckDataList = response?.data?.documents?.debtorPayCheckData!!
-                            activityClickDocumentPhotoBinding.spinnerLayout.visibility =
-                                View.VISIBLE
-                            showSelectEmployeeDropdown()
-                            println("documentListResponse ${debtorPayCheckDataList.size}")
-                        }
-
-
+                    if (documentsListItem!!.type!!.contains(Debtor_Pay_Stubs) || documentsListItem!!.type!!.contains(
+                            Co_Debtor_Pay_Stubs
+                        )
+                    ) {
+                        debtorPayCheckDataList = response?.data?.documents?.debtorPayCheckData!!
+                        activityClickDocumentPhotoBinding.spinnerLayout.visibility = View.VISIBLE
+                        showSelectEmployeeDropdown()
+                        println("documentListResponse ${debtorPayCheckDataList.size}")
                     }
 
-                    override fun onError(anError: ANError) {
-                        hideLoading()
-                        anError.message?.let { showToast(it) }
-                    }
-                })
+
+                }
+
+                override fun onError(anError: ANError) {
+                    hideLoading()
+                    anError.message?.let { showToast(it) }
+                }
+            })
     }
 
     private fun successDocumentsListAPI(response: DocumentsMainResponse?) {
@@ -1308,8 +1357,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         // startForResult.launch(Intent(this, AppScanActivity::class.java))
         val notGrantedPermissions = requiredPermissionsArray.filter {
             ContextCompat.checkSelfPermission(
-                applicationContext,
-                it
+                applicationContext, it
             ) != PackageManager.PERMISSION_GRANTED
         }
         if (notGrantedPermissions.isNotEmpty()) {
@@ -1318,19 +1366,14 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         } else {
             freeCropResult.launch(
                 NewCropActivity.getJumpIntent(
-                    this@AddDocumentPhotoActivity,
-                    false,
-                    photoFile,
-                    ConstantUtils.isLicenseSSN
+                    this@AddDocumentPhotoActivity, false, photoFile, ConstantUtils.isLicenseSSN
                 )
             )
         }
     }
 
     override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<out String>,
-        grantResults: IntArray
+        requestCode: Int, permissions: Array<out String>, grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
@@ -1353,11 +1396,12 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                         viewIntent.putExtra(
                             ViewerActivity.EXTRA_KEY_OPEN_FORM,
                             ViewerActivity.OTHER_MISC_DOCUMENT_SCAN
-                        );
+                        )
                     } else if (documentsListItem!!.type!!.contains(Miscellaneous_Doucments)) {
                         viewIntent.putExtra("isFromMiscellaneousDocument", true)
-                    } else if (documentsListItem!!.type!!.contains(Debtor_Pay_Stubs) ||
-                        documentsListItem!!.type!!.contains(Co_Debtor_Pay_Stubs)
+                    } else if (documentsListItem!!.type!!.contains(Debtor_Pay_Stubs) || documentsListItem!!.type!!.contains(
+                            Co_Debtor_Pay_Stubs
+                        )
                     ) {
                         viewIntent.putExtra("isFromPayStub", true)
                         viewIntent.putExtra("empSelectedDate", empSelectedDate)
@@ -1394,9 +1438,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                     startSubmitUploadTask(docName)
                     return@registerForActivityResult
                 }
-            } else if ((result.resultCode == Activity.RESULT_CANCELED) ||
-                (result.resultCode == Activity.RESULT_FIRST_USER)
-            ) {
+            } else if ((result.resultCode == Activity.RESULT_CANCELED) || (result.resultCode == Activity.RESULT_FIRST_USER)) {
 
             } else {
                 Toast.makeText(this, "Failed to load Image", Toast.LENGTH_SHORT).show()
@@ -1465,11 +1507,9 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
             } else {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     if (ActivityCompat.shouldShowRequestPermissionRationale(
-                            this,
-                            Manifest.permission.CAMERA
+                            this, Manifest.permission.CAMERA
                         ) || ActivityCompat.shouldShowRequestPermissionRationale(
-                            this,
-                            Manifest.permission.READ_MEDIA_IMAGES
+                            this, Manifest.permission.READ_MEDIA_IMAGES
                         )
                     ) {
                         showDialogCamera(resources.getString(R.string.some_req_permissions))
@@ -1478,14 +1518,11 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                     }
                 } else {
                     if (ActivityCompat.shouldShowRequestPermissionRationale(
-                            this,
-                            Manifest.permission.CAMERA
+                            this, Manifest.permission.CAMERA
                         ) || ActivityCompat.shouldShowRequestPermissionRationale(
-                            this,
-                            Manifest.permission.READ_EXTERNAL_STORAGE
+                            this, Manifest.permission.READ_EXTERNAL_STORAGE
                         ) || ActivityCompat.shouldShowRequestPermissionRationale(
-                            this,
-                            Manifest.permission.WRITE_EXTERNAL_STORAGE
+                            this, Manifest.permission.WRITE_EXTERNAL_STORAGE
                         )
                     ) {
                         showDialogCamera(resources.getString(R.string.some_req_permissions))
@@ -1548,7 +1585,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         activityClickDocumentPhotoBinding.videoView.stopPlayback()
         activityClickDocumentPhotoBinding.viewforVideo.visibility = View.INVISIBLE
         activityClickDocumentPhotoBinding.taxTextView.visibility = View.GONE
-        activityClickDocumentPhotoBinding.linearTutorialTextDoc.visibility = View.GONE
+
         activityClickDocumentPhotoBinding.documentPicker.visibility = View.GONE
         Log.e("checkFile", "AddDocument: ")
 
@@ -1766,13 +1803,13 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         ) {
             if (documentsListItem!!.payroll_login_link == "") {
                 activityClickDocumentPhotoBinding.documentPicker.visibility = View.VISIBLE
-                activityClickDocumentPhotoBinding.linearTutorialTextDoc.visibility = View.VISIBLE
+
 
                 activityClickDocumentPhotoBinding.imageViewAdd.visibility = View.VISIBLE
                 activityClickDocumentPhotoBinding.scanTextView.visibility = View.VISIBLE
             } else {
                 activityClickDocumentPhotoBinding.documentPicker.visibility = View.GONE
-                activityClickDocumentPhotoBinding.linearTutorialTextDoc.visibility = View.GONE
+
 
                 activityClickDocumentPhotoBinding.imageViewAdd.visibility = View.GONE
                 activityClickDocumentPhotoBinding.scanTextView.visibility = View.GONE
@@ -1796,23 +1833,20 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
     private fun getProfileSetupWS() {
         showLoading()
         AndroidNetworking.get(CONFIGURATION).addHeaders(
-            "Authorization",
-            "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
-        )
-            .setTag("CONFIGURATION").setPriority(Priority.MEDIUM).build()
-            .getAsObject(
-                ConfigurationMainResponse::class.java,
-                object : ParsedRequestListener<ConfigurationMainResponse?> {
-                    override fun onResponse(response: ConfigurationMainResponse?) {
-                        hideLoading()
-                        successConfigurationAPI(response)
-                    }
+            "Authorization", "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+        ).setTag("CONFIGURATION").setPriority(Priority.MEDIUM).build().getAsObject(
+            ConfigurationMainResponse::class.java,
+            object : ParsedRequestListener<ConfigurationMainResponse?> {
+                override fun onResponse(response: ConfigurationMainResponse?) {
+                    hideLoading()
+                    successConfigurationAPI(response)
+                }
 
-                    override fun onError(anError: ANError) {
-                        hideLoading()
-                        anError.message?.let { showToast(it) }
-                    }
-                })
+                override fun onError(anError: ANError) {
+                    hideLoading()
+                    anError.message?.let { showToast(it) }
+                }
+            })
     }
 
     private fun successConfigurationAPI(response: ConfigurationMainResponse?) {
@@ -1922,13 +1956,10 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         if (which == 1) {
             Log.i("dsfasdfadsfdsf", "request which 1 document_type  ${documentsListItem?.type}")
             AndroidNetworking.upload(UPDATE_DOCUMENT).addMultipartFile("image", File(path!!))
-                .addMultipartParameter("document_type", documentsListItem?.type ?: "")
-                .addHeaders(
-                    "Authorization",
-                    "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
-                ).setPriority(Priority.HIGH)
-                .setTag("UPDATE_DOCUMENT").build().setUploadProgressListener { _: Long, _: Long -> }
-                .getAsObject(
+                .addMultipartParameter("document_type", documentsListItem?.type ?: "").addHeaders(
+                    "Authorization", "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+                ).setPriority(Priority.HIGH).setTag("UPDATE_DOCUMENT").build()
+                .setUploadProgressListener { _: Long, _: Long -> }.getAsObject(
                     UpdateDocumentResponse::class.java,
                     object : ParsedRequestListener<UpdateDocumentResponse?> {
                         override fun onResponse(response: UpdateDocumentResponse?) {
@@ -1947,14 +1978,10 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                     })
         } else if (which == 2) {
             AndroidNetworking.upload(UPDATE_DOCUMENT).addMultipartFile("image", File(path))
-                .addMultipartParameter("document_type", documentsListItem?.type ?: "")
-                .addHeaders(
-                    "Authorization",
-                    "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
-                ).setPriority(Priority.HIGH)
-                .setTag("UPDATE_DOCUMENT").build()
-                .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
-                .getAsObject(
+                .addMultipartParameter("document_type", documentsListItem?.type ?: "").addHeaders(
+                    "Authorization", "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+                ).setPriority(Priority.HIGH).setTag("UPDATE_DOCUMENT").build()
+                .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }.getAsObject(
                     UpdateDocumentResponse::class.java,
                     object : ParsedRequestListener<UpdateDocumentResponse?> {
                         override fun onResponse(response: UpdateDocumentResponse?) {
@@ -1994,14 +2021,10 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                 builder.addMultipartParameter("document_paystub_date", docName)
                 builder.addMultipartParameter("document_name", docName)
             }
-            builder
-                .addHeaders(
-                    "Authorization",
-                    "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
-                ).setPriority(Priority.HIGH)
-                .setTag("UPDATE_DOCUMENT").build()
-                .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
-                .getAsObject(
+            builder.addHeaders(
+                "Authorization", "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+            ).setPriority(Priority.HIGH).setTag("UPDATE_DOCUMENT").build()
+                .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }.getAsObject(
                     UpdateDocumentResponse::class.java,
                     object : ParsedRequestListener<UpdateDocumentResponse?> {
                         override fun onResponse(response: UpdateDocumentResponse?) {
@@ -2171,14 +2194,10 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
     private fun noLoanVehichle() {
         val s = documentType.replace(" ", "_")
 
-        val anbuilder =
-            AndroidNetworking.post(UPDATE_SETTING).addBodyParameter("document_type", s)
-                .addBodyParameter("not_own", propertyInt.toString())
-                .addHeaders(
-                    "Authorization",
-                    "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
-                ).setPriority(Priority.HIGH)
-                .setTag("UPDATE_SETTING")
+        val anbuilder = AndroidNetworking.post(UPDATE_SETTING).addBodyParameter("document_type", s)
+            .addBodyParameter("not_own", propertyInt.toString()).addHeaders(
+                "Authorization", "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+            ).setPriority(Priority.HIGH).setTag("UPDATE_SETTING")
 
         anbuilder.build().setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
             .getAsObject(
@@ -2201,12 +2220,9 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
 
     private fun getVehicles() {
         AndroidNetworking.get(UPDATE_SETTING).addHeaders(
-            "Authorization",
-            "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
-        )
-            .setPriority(Priority.HIGH).setTag("UPDATE_SETTING").build()
-            .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }
-            .getAsObject(
+            "Authorization", "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+        ).setPriority(Priority.HIGH).setTag("UPDATE_SETTING").build()
+            .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }.getAsObject(
                 UpdateSettingsDocumentResponse::class.java,
                 object : ParsedRequestListener<UpdateSettingsDocumentResponse?> {
                     override fun onResponse(response: UpdateSettingsDocumentResponse?) {
@@ -2265,7 +2281,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         }
 
         activityClickDocumentPhotoBinding.videoView.setMediaController(MediaController(this))
-        activityClickDocumentPhotoBinding.videoView.setVideoURI(video);
+        activityClickDocumentPhotoBinding.videoView.setVideoURI(video)
         if (documentsListItem!!.type.equals(Debtor_Pay_Stubs) || documentsListItem!!.type.equals(
                 Co_Debtor_Pay_Stubs
             )
@@ -2278,25 +2294,98 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         activityClickDocumentPhotoBinding.viewforVideo.visibility = View.VISIBLE
         Handler(Looper.getMainLooper()).postDelayed(
             {
-                activityClickDocumentPhotoBinding.videoView.start();
+                activityClickDocumentPhotoBinding.videoView.start()
             }, 300
         )
     }
 
     private fun openUploadDocWebView() {
-        if (SharedData.getObject<ConfigurationMainResponse>(ConstantUtils.Configuration_Object)?.manual_doc_upload_link == null ||
-            SharedData.getObject<ConfigurationMainResponse>(ConstantUtils.Configuration_Object)?.manual_doc_upload_link == ""
+        if (SharedData.getObject<ConfigurationMainResponse>(ConstantUtils.Configuration_Object)?.manual_doc_upload_link == null || SharedData.getObject<ConfigurationMainResponse>(
+                ConstantUtils.Configuration_Object
+            )?.manual_doc_upload_link == ""
         ) {
             showToast("Please log-in to the application again to use this feature.")
             return
         }
-
+        val loadURL =
+            "${SharedData.getObject<ConfigurationMainResponse>(ConstantUtils.Configuration_Object)?.manual_doc_upload_link}?document_type=${documentsListItem?.type}"
+        println("URL==>$loadURL")
         val intent = Intent(this, WebviewActivity::class.java)
+        intent.putExtra("title", "Document Upload")
+        intent.putExtra("url", loadURL)
+        startActivity(intent)/*val intent = Intent(this, WebviewActivity::class.java)
         intent.putExtra("title", "Document Upload")
         intent.putExtra(
             "url",
             SharedData.getObject<ConfigurationMainResponse>(ConstantUtils.Configuration_Object)?.manual_doc_upload_link
         )
-        startActivity(intent)
+        startActivity(intent)*/
     }
+
+    private fun guideDialog() {
+        val dialog = Dialog(this)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+
+        // Use ViewBinding to inflate layout
+        val binding = OpenInformationBinding.inflate(LayoutInflater.from(this))
+        dialog.setContentView(binding.root)
+        dialog.setCancelable(false) // Prevent dismissing by clicking outside
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        binding.imgCertification.load(configurationImage) {
+            // Set up your image loader without using placeholder or error images
+            listener(
+                onStart = {
+                    // Show progress bar when loading starts
+                    binding.progressLayout.visibility = View.VISIBLE
+                },
+                onSuccess = { _, _ ->
+                    // Hide progress bar when image is successfully loaded
+                    binding. progressLayout.visibility = View.GONE
+                },
+                onError = { _, _ ->
+                    // Hide progress bar if loading fails
+                    binding.progressLayout.visibility = View.GONE
+                })
+        }
+        // Handle the button click inside the dialog
+        binding.imgCancel.setOnClickListener {
+            dialog.dismiss() // Close the dialog
+        }
+        // Show the dialog
+        dialog.show()
+    }
+    private fun taxDialog(){
+        // Inflate the custom dialog layout using ViewBinding
+        val dialog = Dialog(this)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+
+        // Use ViewBinding to inflate layout
+        val binding = TaxDialogBinding.inflate(LayoutInflater.from(this))
+        dialog.setContentView(binding.root)
+        dialog.setCancelable(false) // Prevent dismissing by clicking outside
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        // Close dialog when clicking the close button
+        binding.btnClose.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        val htmlText = """<font color='#2247b8'>Online Access:</font> Download from Your Tax Filing Software""".trimIndent()
+        val htmlText1 = """<font color='#2247b8'>Tax Preparer:</font> If a professional prepared your taxes, they generally keep a copy of them for up to 8 years. Contact them and ask for copies of the files tax returns. If you forgot who you filed them though. Look on the bottom of page two of your IRS tax return.""".trimIndent()
+        val htmlText2 = """<font color='#2247b8'>IRS Website:</font> The IRS can provide you with a tax transcript (a summary) or a full copy of your return. For a Transcript (Free)""".trimIndent()
+        val htmlText3 = """Visit the IRS Get Transcript Online tool. <font color='#2247b8'>https://www.irs.gov/individuals/get-transcript</font> """.trimIndent()
+        binding.onlineAccess.text = Html.fromHtml(htmlText, Html.FROM_HTML_MODE_LEGACY)
+        binding.taxPreparer.text = Html.fromHtml(htmlText1, Html.FROM_HTML_MODE_LEGACY)
+        binding.irsWebsite.text = Html.fromHtml(htmlText2, Html.FROM_HTML_MODE_LEGACY)
+        binding.irsOnlineDescription.text = Html.fromHtml(htmlText3, Html.FROM_HTML_MODE_LEGACY)
+        binding.irsOnlineDescription.setOnClickListener{
+            val intent = Intent(this, WebviewActivity::class.java)
+            intent.putExtra("title", "")
+            intent.putExtra(
+                "url", "https://www.irs.gov/individuals/get-transcript"
+            )
+            startActivity(intent)
+        }
+        dialog.show()
+    }
+
 }

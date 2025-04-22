@@ -30,12 +30,15 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/title_name"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
-                android:layout_marginStart="@dimen/margin_10"
-                android:layout_toEndOf="@+id/back"
-                android:text="@string/barcode_scanner"
+                android:layout_centerInParent="true"
+                android:layout_marginStart="@dimen/margin_30"
+                android:layout_marginEnd="@dimen/margin_30"
+                android:paddingStart="@dimen/margin_30"
+                android:paddingEnd="@dimen/margin_30"
+                android:gravity="center"
                 android:textColor="@color/black"
                 android:textSize="@dimen/text_size_16"
                 android:textStyle="bold" />

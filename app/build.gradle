@@ -193,6 +193,7 @@ dependencies {
 
 
     implementation 'pub.devrel:easypermissions:3.0.0'
+    implementation("io.coil-kt:coil:2.4.0") // Check for the latest version
 
 
     def camerax_version = "1.4.0-rc04"

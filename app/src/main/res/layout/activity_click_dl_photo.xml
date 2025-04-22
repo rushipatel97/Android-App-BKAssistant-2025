@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
     android:background="@color/white"
     android:orientation="vertical">
 
@@ -30,14 +31,18 @@
 
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/title_name"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
-                android:layout_marginStart="@dimen/margin_10"
-                android:layout_toEndOf="@+id/back"
+                android:layout_centerInParent="true"
+                android:layout_marginStart="@dimen/margin_30"
+                android:layout_marginEnd="@dimen/margin_30"
+                android:paddingStart="@dimen/margin_30"
+                android:paddingEnd="@dimen/margin_30"
+                android:gravity="center"
                 android:textColor="@color/black"
                 android:textSize="@dimen/text_size_16"
-                android:textStyle="bold" />
+                android:textStyle="bold"/>
 
         </RelativeLayout>
 
@@ -45,23 +50,52 @@
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:background="@color/zdc_gray" />
+        <RelativeLayout
+            android:id="@+id/instructionLayout"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_55sdp"
+            android:background="#FFF0B4"
+            android:paddingStart="@dimen/_16sdp"
+            android:paddingEnd="@dimen/_16sdp">
+
+            <ImageView
+                android:id="@+id/androidIV"
+                android:layout_width="@dimen/_28sdp"
+                android:layout_height="@dimen/_28sdp"
+                android:layout_centerVertical="true"
+                android:src="@drawable/iv_warrn" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:layout_toEndOf="@+id/androidIV"
+                android:text="@string/lbl_filed"
+                android:fontFamily="@font/redhatdisplay_semibold"
+                android:textSize="@dimen/_12ssp"
+                android:includeFontPadding="false"
+                android:gravity="start"
+                android:textColor="@color/black1"
+                android:layout_centerHorizontal="true" />
+        </RelativeLayout>
     </LinearLayout>
-
-    <LinearLayout
-        android:layout_height="match_parent"
-        android:layout_above="@+id/bottom_details"
-        android:layout_below="@+id/header_layout"
-        android:orientation="vertical"
-        android:layout_width="match_parent">
-
+<ScrollView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_above="@+id/btnSeeHow"
+    android:layout_below="@+id/header_layout">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
     <RelativeLayout
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:layout_width="match_parent"
-        android:layout_marginStart="@dimen/margin_5"
         android:layout_gravity="center"
-        android:gravity="center"
-        android:layout_marginEnd="@dimen/margin_5"
-        android:layout_marginBottom="80dp">
+
+        android:gravity="center">
 
         <com.github.chrisbanes.photoview.PhotoView
             android:id="@+id/profile_image"
@@ -71,6 +105,8 @@
             android:layout_gravity="center_horizontal"
             android:adjustViewBounds="true"
             android:cropToPadding="false"
+            android:layout_marginStart="@dimen/margin_5"
+            android:layout_marginEnd="@dimen/margin_5"
             android:visibility="gone" />
 
         <com.github.barteksc.pdfviewer.PDFView
@@ -78,6 +114,8 @@
             android:layout_width="match_parent"
             android:layout_centerHorizontal="true"
             android:visibility="gone"
+            android:layout_marginStart="@dimen/margin_5"
+            android:layout_marginEnd="@dimen/margin_5"
             android:layout_height="match_parent"/>
 
         <androidx.appcompat.widget.AppCompatImageView
@@ -92,7 +130,6 @@
             android:id="@+id/sample_dl_img2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="@dimen/margin_20"
             android:background="@color/receiver_layout_bg">
 
             <View
@@ -126,6 +163,8 @@
             android:layout_below="@+id/sample_dl_img"
             android:layout_centerInParent="true"
             android:gravity="center"
+            android:layout_marginStart="@dimen/margin_5"
+            android:layout_marginEnd="@dimen/margin_5"
             android:orientation="vertical"
             android:visibility="visible">
 
@@ -203,8 +242,6 @@
             </LinearLayout>-->
 
         </androidx.appcompat.widget.LinearLayoutCompat>
-
-
         <!--      <kr.co.prnd.YouTubePlayerView
                   android:visibility="gone"
                   android:id="@+id/you_tube_player_view"
@@ -214,39 +251,70 @@
                   app:layout_constraintTop_toTopOf="parent" />-->
 
     </RelativeLayout>
-    </LinearLayout>
-    <!--<ImageView
-        android:id="@+id/scan_img"
-        android:layout_width="60dp"
-        android:layout_height="60dp"
-        app:backgroundTint="@color/black"
-        android:tint="@color/white"
-        android:layout_above="@+id/scanTextView"
-        android:layout_marginEnd="15dp"
-        android:layout_alignEnd="@+id/scanTextView"
-        android:background="@drawable/ic_add_circle"
-        android:contentDescription="@string/app_name" />
-
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/scanTextView"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:id="@+id/documentPicker"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Click to Scan Document"
-        android:layout_alignParentEnd="true"
-        android:layout_alignParentBottom="true"
-        android:fontFamily="@font/bradley_hand"
-        android:textColor="@color/black"
-        android:layout_marginEnd="15dp"
-        android:layout_marginBottom="15dp"
-        android:textSize="@dimen/text_size_16"
-        android:textStyle="bold" />-->
+        android:layout_gravity="center"
+        android:layout_marginTop="@dimen/margin_15"
+        android:layout_marginBottom="@dimen/margin_15"
+        android:layout_marginHorizontal="20dp"
+        android:gravity="center"
+        android:orientation="vertical">
 
+        <ImageView
+            android:id="@+id/ivDocIcon"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_60sdp"
+            android:layout_gravity="center"
+            android:src="@drawable/foldericon" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/_6sdp"
+            android:fontFamily="@font/outfit_regular"
+            android:gravity="center"
+            android:src="@drawable/galery_img"
+            android:text="Click above icon to upload any document(s) on your device"
+            android:textColor="@color/black"
+            android:textSize="@dimen/_11ssp" />
+
+    </LinearLayout>
+
+</LinearLayout>
+
+</ScrollView>
+
+    <LinearLayout
+        android:id="@+id/btnSeeHow"
+        android:layout_above="@+id/scanDocLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="@dimen/_6sdp"
+        android:background="@drawable/btn_borderline"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:padding="11dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:fontFamily="@font/redhatdisplay_bold"
+            android:text="Click here to see what this document looks like"
+            android:textColor="@color/purple1"
+            android:textSize="13dp" />
+
+    </LinearLayout>
     <LinearLayout
         android:id="@+id/scanDocLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
-        android:layout_marginTop="15dp"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="20dp"
         android:layout_alignParentBottom="true"
@@ -261,7 +329,8 @@
             android:layout_width="25dp"
             android:layout_height="25dp"
             android:padding="1dp"
-            android:src="@drawable/scanner_img" />
+            android:adjustViewBounds="true"
+            android:src="@drawable/iv_scan"  />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/scanTextView"
@@ -269,7 +338,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
             android:fontFamily="@font/outfit_regular"
-            android:text="Click to Scan Document(s)"
+            android:text="Scan Document(s)"
             android:textColor="@color/white"
             android:textSize="15dp" />
 

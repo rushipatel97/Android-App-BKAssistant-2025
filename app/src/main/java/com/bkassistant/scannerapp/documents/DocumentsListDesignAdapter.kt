@@ -1,10 +1,13 @@
 package com.bkassistant.scannerapp.documents
 
 import android.content.Context
+import android.content.res.ColorStateList
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.callback.DocumentsListItemListener
@@ -13,10 +16,16 @@ import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
 import com.bkassistant.scannerapp.utils.ConstantUtils
 
 class DocumentsListDesignAdapter(
+    private val  notOwn: List<String>?,
     private val documentsLists: List<DocumentListDatum>,
     private val documentsListItemListener: DocumentsListItemListener,
-    private val context: Context
+    private val context: Context,
+    private val clickListener: OnItemClickListener
 ) : RecyclerView.Adapter<DocumentsListDesignAdapter.NewDocumentsListViewHolder>() {
+    // Define an interface to handle item clicks
+    interface OnItemClickListener {
+        fun onItemClick(strType: String)
+    }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NewDocumentsListViewHolder {
         val itemBinding =
@@ -54,8 +63,10 @@ class DocumentsListDesignAdapter(
             "checkDocumentType",
             "title: " + documentsLists[position].title + " type " + documentsLists[position].type
         )
-
-        holder.bind(documentsLists[position], documentsListItemListener, context)
+        holder.itemBinding.lblIDont.setOnClickListener {
+            clickListener.onItemClick(documentsLists[position].type.toString())
+        }
+        holder.bind(notOwn,documentsLists[position], documentsListItemListener, context)
     }
 
     override fun getItemCount(): Int {
@@ -66,15 +77,32 @@ class DocumentsListDesignAdapter(
         return position
     }
 
-    class NewDocumentsListViewHolder(private val itemBinding: ItemNewdocumentsListBinding) :
+    class NewDocumentsListViewHolder( val itemBinding: ItemNewdocumentsListBinding) :
         RecyclerView.ViewHolder(itemBinding.root) {
 
         fun bind(
+            notOwn: List<String>?,
             documentsListItem: DocumentListDatum,
             documentsListItemListener: DocumentsListItemListener,
-            context: Context
-        ) {
+            context: Context) {
             println("documentStatus => ${documentsListItem.documentStatus}")
+            // Ensure switch reflects the correct state
+            if (notOwn != null && documentsListItem != null) {
+                for (document in notOwn) {
+                    // Check if the document type exists in notOwnDocumentTypes
+                   if( notOwn.contains(documentsListItem.type)){
+                       println("notOwnDocumentTypes $notOwn  ${documentsListItem.title}")
+                       val color = ContextCompat.getColor(context, R.color.blue_dark)
+                       ViewCompat.setBackgroundTintList(itemBinding.lblIDont, ColorStateList.valueOf(color))
+                       itemBinding.lblIDont.setTextColor(ContextCompat.getColor(context, R.color.white))
+                   }else{
+                       val color = ContextCompat.getColor(context, R.color.gray2)
+                       ViewCompat.setBackgroundTintList(itemBinding.lblIDont, ColorStateList.valueOf(color))
+                       itemBinding.lblIDont.setTextColor(ContextCompat.getColor(context, R.color.black1))
+                   }
+                }
+            }
+
             itemBinding.lblDriverLicense.text = documentsListItem.title
             itemBinding.lblDriverLicense1.text = documentsListItem.title
             if (documentsListItem.isUploaded == true) {
@@ -123,7 +151,6 @@ class DocumentsListDesignAdapter(
                 itemBinding.rlDocument.visibility = View.GONE
                 itemBinding.rlWithSwitch.visibility = View.VISIBLE
             }
-
 
             itemBinding.root.setOnClickListener {
                 documentsListItemListener.onItemSelected(

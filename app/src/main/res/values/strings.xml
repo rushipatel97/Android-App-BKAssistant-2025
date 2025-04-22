@@ -170,15 +170,21 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="select_emp_text">Please select an employer from\nthe dropdown above!</string>
-    <string name="tax_text">Please upload <u>ALL</u> pages of your <u>Tax Returns.</u>\nThese have to be sent to the Court. ALL pages must be included, to show your filed each year.</string>
-    <string name="the_court_does_not_accept">The Court does not accept screenshots or photos of documents in most cases. To ensure your submissions are accepted: \n\n1. Do not upload screenshots or phone pictures of documents</string>
+    <string name="tax_text1">Please upload <u>ALL</u> pages of your <u>Tax Returns.</u>\nThese have to be sent to the Court. ALL pages must be included, to show your filed each year.</string>
+    <string name="tax_text">Please upload <u>ALL</u> pages of your <u>Tax Returns</u>\n in the correct order.\nThe Court <u>requires</u> copies of <u>both your</u> <font color="#FF0000">STATE and FEDERAL</font> filed Tax Returns.</string>
+    <string name="the_court_does_not_accept">The Court does not accept screenshots or photos of documents in most cases.</string>
+    <string name="to_ensure_your">To ensure your submissions are accepted:</string>
+    <string name="lbl_dot">●</string>
+    <string name="do_not_upload">Do not upload screenshots or phone pictures of documents</string>
     <string name="click_to_scan_document_s">Click to Scan Document(s)</string>
-    <string name="if_you_do_not_have_">2. If you do not have access to a scanner, use the app scanners for each document(s) by selecting Click to Scan Document(s) in each docs upload.</string>
+    <string name="if_you_do_not_have_1">If you do not have access to a scanner, use the app scanners for each document(s) by selecting Click to Scan Document(s) in each docs upload.</string>
+    <string name="if_you_do_not_have_">If you don\'t have a professional scanner. Use the document scanners in the APP to scan in all of your documents</string>
     <string name="photos_of_doc_s_with">Photos of doc(s) with visible items (e.g., TVs or other objects) or hands holding the doc(s) will be rejected. Because your attorney cannot submit photos of documents; they must provide properly scanned copies.</string>
     <string name="remember_these_doc">Remember, these doc(s) are being submitted to the Court and must meet their standards for acceptance.</string>
-    <string name="i_understand">I, Understand</string>
+    <string name="i_understand">I Understand</string>
     <string name="how_to_share">How to share or upload documents <b><u>See video</u></b></string>
     <string name="click_here_to_upload">Click here to upload</string>
+    <string name="lbl_filed">You must complete this before your case can be filed with the Court</string>
     <string name="if_you_already_have_in_this_device">If you already have in this device</string>
     <string name="my_documents">My Documents</string>
     <string name="tap_here_to_view">Tap here to view</string>
@@ -187,5 +193,21 @@
     <string name="lbl_additional_attorney">Additional Attorney Docs</string>
     <string name="lbl_tax_returns">Tax Returns</string>
     <string name="lbl_misc_doc">Misc.Doc(s)/Requested Documents</string>
+    <string name="lbl_request_doc">Requested Documents</string>
+    <string name="i_do_not_have_any_vehicles">I do not have any vehicles</string>
+    <string name="payroll_assistant">Payroll Assistant</string>
+    <string name="you_must_upload_copies">You must upload copies of <u>State</u> &amp; <u>Federal</u> taxes</string>
+    <string name="click_above_icon">Click above icon to upload a file from share button</string>
+    <string name="click_above_to_see">Click above to see the easiest quickest way to get your Taxes uploaded</string>
+    <string name="click_here_to_see_what_this_document_looks_like">Click here to see what this document looks like</string>
+    <string name="scan_document_s">Scan Document(s)</string>
+    <string name="year">Year:</string>
+    <string name="wages_salaries">Wages/Salaries:</string>
+    <string name="tax_excempt_interest">Tax-excempt interest:</string>
+    <string name="qualified_dividends">Qualified Dividends:</string>
+    <string name="pensions_and_annuities">Pensions and Annuities:</string>
+    <string name="social_security_benefits">Social Security Benefits:</string>
+    <string name="note_you_must_watch_video">Note: You must watch video first before selecting the log in link below. It\'s just a 1 minute video, but it will save you a lot of time.</string>
+    <string name="log_into_your_payroll_account">Log into your payroll account to upload employer payroll data and Pay stubs</string>
 
 </resources>

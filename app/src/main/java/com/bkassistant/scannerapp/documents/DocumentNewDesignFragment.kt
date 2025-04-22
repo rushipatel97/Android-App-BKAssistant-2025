@@ -2,6 +2,7 @@ package com.bkassistant.scannerapp.documents
 
 import android.Manifest
 import android.app.AlertDialog
+import android.app.Dialog
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -12,6 +13,10 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.Window
+import android.view.animation.AlphaAnimation
+import android.view.animation.Animation
+import android.widget.ImageView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -25,6 +30,7 @@ import com.bkassistant.scannerapp.callback.DocumentsListItemListener
 import com.bkassistant.scannerapp.databinding.FragmentDocumentNewDesignBinding
 import com.bkassistant.scannerapp.databinding.GuideDialogBinding
 import com.bkassistant.scannerapp.databinding.GuidenewdialogBinding
+import com.bkassistant.scannerapp.documents.adapter.DocumentListNameParentAdapter
 import com.bkassistant.scannerapp.documents.adddocument.AddDLPhotoActivity
 import com.bkassistant.scannerapp.documents.adddocument.AddDocumentPhotoActivity
 import com.bkassistant.scannerapp.documents.adddocument.AddVehicleInfoScanActivity
@@ -36,20 +42,27 @@ import com.bkassistant.scannerapp.model.configuration.ConfigurationMainResponse
 import com.bkassistant.scannerapp.model.documentslist.AutoLoanTypes
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
 import com.bkassistant.scannerapp.model.documentslist.DocumentsMainResponse
+import com.bkassistant.scannerapp.model.documentslist.MarkNorOwnResponse
 import com.bkassistant.scannerapp.model.updatedocument.UpdateSettingsDocumentResponse
 import com.bkassistant.scannerapp.pdf.DocListItem
 import com.bkassistant.scannerapp.utils.CONFIGURATION
 import com.bkassistant.scannerapp.utils.ConstantUtils
 import com.bkassistant.scannerapp.utils.DOCUMENTS_LIST
+import com.bkassistant.scannerapp.utils.MARK_NOT_OWNED
 import com.bkassistant.scannerapp.utils.SharedData
 import com.bkassistant.scannerapp.utils.UPDATE_SETTING
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.gson.Gson
-import com.google.gson.GsonBuilder
-import com.google.gson.JsonElement
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import okhttp3.internal.format
 
 
-class DocumentNewDesignFragment : BaseFragment(), DocumentsListItemListener {
+class DocumentNewDesignFragment : BaseFragment(), DocumentsListItemListener,
+    DocumentsListDesignAdapter.OnItemClickListener {
     lateinit var fragmentDocumentNewBinding: FragmentDocumentNewDesignBinding
     var documentsListItem: DocumentListDatum? = null
     var autoLonType: java.util.ArrayList<AutoLoanTypes>? = null
@@ -67,7 +80,16 @@ class DocumentNewDesignFragment : BaseFragment(), DocumentsListItemListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val userName =SharedData.getString(ConstantUtils.NAME)
+        val userName = SharedData.getString(ConstantUtils.NAME)
+        GlobalScope.launch {
+            delay(2000) // delay for 2 seconds
+            withContext(Dispatchers.Main) {
+                // Code to run after delay
+                guideDialog()
+            }
+        }
+       // blinkIcon(fragmentDocumentNewBinding.ivWarning)
+       // blinkIcon(fragmentDocumentNewBinding.ivWarning1)
         fragmentDocumentNewBinding.tvUserName.text = "Welcome, $userName"
         onClickListener()
 
@@ -76,7 +98,7 @@ class DocumentNewDesignFragment : BaseFragment(), DocumentsListItemListener {
         } else {
             showToast(resources.getString(R.string.internet_not_available))
         }
-    }
+       }
 
     private fun onClickListener() {
         fragmentDocumentNewBinding.uploadDocumentLayout.setOnClickListener {
@@ -99,7 +121,7 @@ class DocumentNewDesignFragment : BaseFragment(), DocumentsListItemListener {
             }
         }
         fragmentDocumentNewBinding.imgInfo.setOnClickListener {
-            guideDialog()
+            guideDialog1()
         }
 
     }
@@ -107,24 +129,27 @@ class DocumentNewDesignFragment : BaseFragment(), DocumentsListItemListener {
     private fun getProfileSetupWS() {
         showLoading()
         AndroidNetworking.get(CONFIGURATION).addHeaders(
-                "Authorization", "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
-            ).setTag("CONFIGURATION").setPriority(Priority.MEDIUM).build().getAsObject(
-                ConfigurationMainResponse::class.java,
-                object : ParsedRequestListener<ConfigurationMainResponse?> {
-                    override fun onResponse(response: ConfigurationMainResponse?) {
-                        hideLoading()
-                        Log.e(
-                            "checkResponse", "onResponse:tuto " + response?.android_tutorial_video
-                        )
-                        Log.e("checkResponse", "onResponse:share " + response?.android_share_video)
-                        successConfigurationAPI(response)
-                    }
+            "Authorization", "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+        ).setTag("CONFIGURATION").setPriority(Priority.MEDIUM).build().getAsObject(
+            ConfigurationMainResponse::class.java,
+            object : ParsedRequestListener<ConfigurationMainResponse?> {
+                override fun onResponse(response: ConfigurationMainResponse?) {
+                    hideLoading()
+                    Log.e(
+                        "checkResponse", "onResponse:scanner ${response?.scanner_guide_images}"
+                    )
+                    Log.e(
+                        "checkResponse", "onResponse:tuto " + response?.android_tutorial_video
+                    )
+                    Log.e("checkResponse", "onResponse:share " + response?.android_share_video)
+                    successConfigurationAPI(response)
+                }
 
-                    override fun onError(anError: ANError) {
-                        hideLoading()
-                        anError.message?.let { showToast(it) }
-                    }
-                })
+                override fun onError(anError: ANError) {
+                    hideLoading()
+                    anError.message?.let { showToast(it) }
+                }
+            })
     }
 
     private fun successConfigurationAPI(response: ConfigurationMainResponse?) {
@@ -161,8 +186,8 @@ class DocumentNewDesignFragment : BaseFragment(), DocumentsListItemListener {
 
     private fun getNotOwnedApi() {
         AndroidNetworking.get(UPDATE_SETTING).addHeaders(
-                "Authorization", "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
-            ).setPriority(Priority.HIGH).setTag("UPDATE_SETTING").build()
+            "Authorization", "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+        ).setPriority(Priority.HIGH).setTag("UPDATE_SETTING").build()
             .setUploadProgressListener { bytesUploaded: Long, totalBytes: Long -> }.getAsObject(
                 UpdateSettingsDocumentResponse::class.java,
                 object : ParsedRequestListener<UpdateSettingsDocumentResponse?> {
@@ -184,25 +209,27 @@ class DocumentNewDesignFragment : BaseFragment(), DocumentsListItemListener {
     private fun getDocumentsListWS() {
         showLoading()
         AndroidNetworking.get(DOCUMENTS_LIST).addHeaders(
-                "Authorization", "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
-            ).setTag("DOCUMENTS_LIST").setPriority(Priority.HIGH).build().getAsObject(
-                DocumentsMainResponse::class.java,
-                object : ParsedRequestListener<DocumentsMainResponse?> {
-                    override fun onResponse(response: DocumentsMainResponse?) {
-                        hideLoading()
-                        docList = response?.data?.documents?.signDocument?.docList
-                        if (response?.data?.documents?.signDocument?.enableUpload?.equals(1) == true) {
-                            //  fragmentDocumentNewBinding.tvDocument.visibility = View.VISIBLE
-                        }
-                        successDocumentsListAPI(response)
-                        getProfileSetupWS()
+            "Authorization", "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+        ).setTag("DOCUMENTS_LIST").setPriority(Priority.HIGH).build().getAsObject(
+            DocumentsMainResponse::class.java,
+            object : ParsedRequestListener<DocumentsMainResponse?> {
+                override fun onResponse(response: DocumentsMainResponse?) {
+                    hideLoading()
+                    println("response notOwnDocumentTypes=> ${Gson().toJson(response?.data?.documents?.notOwnDocumentTypes)}")
+                    println("response list=> ${Gson().toJson(response?.data?.documents?.list)}")
+                    docList = response?.data?.documents?.signDocument?.docList
+                    if (response?.data?.documents?.signDocument?.enableUpload?.equals(1) == true) {
+                        //  fragmentDocumentNewBinding.tvDocument.visibility = View.VISIBLE
                     }
+                    successDocumentsListAPI(response)
+                    getProfileSetupWS()
+                }
 
-                    override fun onError(anError: ANError) {
-                        hideLoading()
-                        anError.message?.let { showToast(it) }
-                    }
-                })
+                override fun onError(anError: ANError) {
+                    hideLoading()
+                    anError.message?.let { showToast(it) }
+                }
+            })
     }
 
     private fun successDocumentsListAPI(response: DocumentsMainResponse?) {
@@ -210,47 +237,94 @@ class DocumentNewDesignFragment : BaseFragment(), DocumentsListItemListener {
             if (response.status) {
                 fragmentDocumentNewBinding.lymain.visibility = View.VISIBLE
                 autoLonType = response.data?.documents?.autoLoanTypes
-                val documentList = moveRequestedDocumentsToFirst(response.data!!.documents!!.list!!)
+             //   val documentList = moveRequestedDocumentsToFirst(response.data!!.documents!!.list!!)
+                val documentList =  response.data!!.documents!!.list!!
                 autoLoan_documents_temp_list!!.addAll(documentList)
 
-                val myDocuments = documentList.filter { it.title!!.contains("Drivers Lic.") || it.title!!.contains("Social Security Card") }
+               /*  val myDocuments = mutableListOf<DocumentListDatum>()
+                val attorneyDocuments = mutableListOf<DocumentListDatum>()
+                val taxDocuments = mutableListOf<DocumentListDatum>()
+                val miscDocuments = mutableListOf<DocumentListDatum>()
+                for (document in documentList) {
+                    if (document.type != null && (document.type!!.contains("Drivers_License") || document.type!!.contains(
+                            "Social_Security_Card"
+                        ))
+                    ) {
+                        if (!myDocuments.contains(document)) {  // Check for duplicates
+                            myDocuments.add(document)
+                        }
+                    } else if (document.is_attorney_doc == 1) {
+                        if (!attorneyDocuments.contains(document)) {  // Check for duplicates
+                            attorneyDocuments.add(document)
+                        }
+                    } else if (document.type != null && (document.type!!.contains("Tax_Returns") || document.type!!.contains(
+                            "W2"
+                        ))
+                    ) {
+                        if (!taxDocuments.contains(document)) {  // Check for duplicates
+                            taxDocuments.add(document)
+                        }
+                    } else if (document.type != null &&
+                        !(document.type!!.contains("Drivers_License") || document.type!!.contains("Social_Security_Card")
+                                || document.type!!.contains(
+                            "Tax_Returns"
+                        ) || document.type!!.contains("W2"))
+                        && document.is_attorney_doc != 1
+                    ) {
+                        if (!miscDocuments.contains(document)) {  // Check for duplicates
+                            miscDocuments.add(document)
+                        }
+                    }
+                }
+
+                val myDocuments = documentList.filter {
+                    it.type!!.contains("Drivers_License") || it.type!!.contains("Social_Security_Card")
+                }
 
                 // 2. Attorney documents (is_attorney_doc == 1)
                 val attorneyDocuments = documentList.filter { it.is_attorney_doc == 1 }
 
                 // 3. Tax-related documents (e.g., Prior Year Tax Returns, W-2)
-                val taxDocuments = documentList.filter { it.type!!.contains("Tax_Returns") || it.type!!.contains("W2") }
+                val taxDocuments =
+                    documentList.filter { it.type!!.contains("Tax_Returns") || it.type!!.contains("W2") }
 
                 // 4. Miscellaneous documents (e.g., Misc. Documents)
-                val miscDocuments = documentList.filter {  it.type != "Drivers_License" &&
-                        it.type != "Social_Security_Card" &&
-                        !(it.type!!.contains("Tax_Returns") || it.type!!.contains("W2")) &&
-                        it.is_attorney_doc != 1 }
+                val miscDocuments = documentList.filter {
+                  !(it.type!!.contains("Drivers_License")) &&
+                          !(it.type!!.contains("Social_Security_Card")) &&
+                            !(it.type!!.contains("Tax_Returns") || it.type!!.contains("W2")) &&
+                            it.is_attorney_doc != 1
+                }*/
 
-                if (myDocuments.isNotEmpty()){
-                    val documentsListAdapter =   DocumentsListDesignAdapter(
-                        myDocuments, this, requireActivity()
+                val notOwn = response.data!!.documents!!.notOwnDocumentTypes
+                println("notOwnDocumentTypes $notOwn")
+            /*    if (myDocuments.isNotEmpty()) {
+                    val documentsListAdapter = DocumentsListDesignAdapter(notOwn,
+                        myDocuments, this, requireActivity(), this
                     )
                     fragmentDocumentNewBinding.rvDocumentsList.adapter = documentsListAdapter
                 }
-                if (attorneyDocuments.isNotEmpty()){
-                    val documentsListAdapter =   DocumentsListDesignAdapter(
-                        attorneyDocuments, this, requireActivity()
+                if (attorneyDocuments.isNotEmpty()) {
+                    val documentsListAdapter = DocumentsListDesignAdapter(
+                        notOwn, attorneyDocuments, this, requireActivity(), this
                     )
                     fragmentDocumentNewBinding.rvAdditionalList.adapter = documentsListAdapter
                 }
-                if (taxDocuments.isNotEmpty()){
-                    val documentsListAdapter =   DocumentsListDesignAdapter(
-                        taxDocuments, this, requireActivity()
+                if (taxDocuments.isNotEmpty()) {
+                    val documentsListAdapter = DocumentsListDesignAdapter(notOwn,
+                        taxDocuments, this, requireActivity(), this
                     )
                     fragmentDocumentNewBinding.rvTaxReturns.adapter = documentsListAdapter
                 }
-                if (miscDocuments.isNotEmpty()){
-                    val documentsListAdapter =   DocumentsListDesignAdapter(
-                        miscDocuments, this, requireActivity()
+                if (miscDocuments.isNotEmpty()) {
+                    val documentsListAdapter = DocumentsListDesignAdapter(notOwn,
+                        miscDocuments, this, requireActivity(), this
                     )
                     fragmentDocumentNewBinding.rvMiscDocs.adapter = documentsListAdapter
-                }
+                }*/
+                val categoryList = response.data!!.documents!!.categoryBasedList
+                fragmentDocumentNewBinding.rvDocumentListName.adapter = DocumentListNameParentAdapter(notOwn,categoryList!!,this, requireActivity(), this)
+
             } else {
                 showToast(response.message)
             }
@@ -481,34 +555,108 @@ class DocumentNewDesignFragment : BaseFragment(), DocumentsListItemListener {
             }.show()
     }
 
-    private fun guideDialog() {
+    private fun guideDialog1() {
         // Inflate the custom dialog layout using ViewBinding
-        val dialogBinding = GuidenewdialogBinding.inflate(LayoutInflater.from(requireActivity()))
+        val dialog = Dialog(requireActivity())
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
 
-        // Create the AlertDialog.Builder and set the view to the inflated custom dialog layout
-        val dialogBuilder = AlertDialog.Builder(requireActivity()).setView(dialogBinding.root)
+        // Use ViewBinding to inflate layout
+        val binding = GuidenewdialogBinding.inflate(LayoutInflater.from(requireActivity()))
+        dialog.setContentView(binding.root)
+        dialog.setCancelable(false) // Prevent dismissing by clicking outside
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        // Close dialog when clicking the close button
+        binding.btnClose.setOnClickListener {
+            dialog.dismiss()
+        }
+        val htmlText =
+            """<font color='#00008B'><b>•</b></font> The documents you haven't uploaded will start out as: <font color='#008DC0'><b>LIGHT BLUE</b></font>""".trimIndent()
+        val htmlText1 =
+            """<font color='#00008B'><b>•</b></font> When you upload a document it will turn <font color='#012CAE'><b>DARK BLUE</b></font>""".trimIndent()
+        val htmlText2 =
+            """<font color='#00008B'><b>•</b></font> When the document is accepted by the law firm it will turn <font color='#008069'><b>GREEN</b></font>""".trimIndent()
+        val htmlText3 =
+            """<font color='#00008B'><b>•</b></font> If it's rejected by the law firm it will turn <font color='#C9252D'><b>RED</b></font>.""".trimIndent()
 
-        // Create the dialog
-        val alertDialog = dialogBuilder.create()
-
-        val htmlText = """<font color='#00008B'><b>•</b></font> The documents you haven't uploaded will start out as: <font color='#00d1fe'><b>LIGHT BLUE</b></font><br> """.trimIndent()
-        val htmlText1 = """<font color='#00008B'><b>•</b></font> When you upload a document it will turn <font color='#00008B'><b>DARK BLUE</b></font><br>""".trimIndent()
-        val htmlText2 = """<font color='#00008B'><b>•</b></font> When the document is accepted by the law firm it will turn <font color='#008000'><b>GREEN</b></font><br>""".trimIndent()
-        val htmlText3 = """<font color='#00008B'><b>•</b></font> If it's rejected by the law firm it will turn <font color='#FF0000'><b>RED</b></font>.""".trimIndent()
-
-        dialogBinding.lblLightblue.text =  Html.fromHtml(htmlText, Html.FROM_HTML_MODE_LEGACY)
-        dialogBinding.lblDarkblue.text =  Html.fromHtml(htmlText1, Html.FROM_HTML_MODE_LEGACY)
-        dialogBinding.lblGreen.text =  Html.fromHtml(htmlText2, Html.FROM_HTML_MODE_LEGACY)
-        dialogBinding.lblRed.text =  Html.fromHtml(htmlText3, Html.FROM_HTML_MODE_LEGACY)
+        binding.lblLightblue.text = Html.fromHtml(htmlText, Html.FROM_HTML_MODE_LEGACY)
+        binding.lblDarkblue.text = Html.fromHtml(htmlText1, Html.FROM_HTML_MODE_LEGACY)
+        binding.lblGreen.text = Html.fromHtml(htmlText2, Html.FROM_HTML_MODE_LEGACY)
+        binding.lblRed.text = Html.fromHtml(htmlText3, Html.FROM_HTML_MODE_LEGACY)
         // Handle the button click inside the dialog
-        dialogBinding.btnOK.setOnClickListener {
-            alertDialog.dismiss() // Close the dialog
+        binding.btnOK.setOnClickListener {
+            dialog.dismiss() // Close the dialog
         }
-        dialogBinding.imgCancel.setOnClickListener {
-            alertDialog.dismiss() // Close the dialog
+        dialog.show()
+
+    }
+
+    private fun checkSwitchOnOffAPI(swtichName: String) {
+        showLoading()
+        AndroidNetworking.post(MARK_NOT_OWNED).addHeaders(
+            "Authorization", "Bearer " + SharedData.getString(ConstantUtils.ACCESS_TOKEN)
+        ).addQueryParameter("document_type", swtichName)  // Add document_type here
+            .setTag("MARK_NOT_OWNED").setPriority(Priority.HIGH).build().getAsObject(
+                MarkNorOwnResponse::class.java,
+                object : ParsedRequestListener<MarkNorOwnResponse?> {
+                    override fun onResponse(response: MarkNorOwnResponse?) {
+                        hideLoading()
+                        println("response => ${Gson().toJson(response)}")
+                        println("response message=> ${Gson().toJson(response?.message)}")
+                        println("response status=> ${Gson().toJson(response?.status)}")
+                        if (response?.status == true) {
+                            getDocumentsListWS()
+                        }
+                    }
+
+                    override fun onError(anError: ANError) {
+                        hideLoading()
+                        anError.message?.let { showToast(it) }
+                    }
+                })
+    }
+
+    override fun onItemClick(strType: String) {
+        checkSwitchOnOffAPI(strType)
+    }
+    private fun guideDialog(){
+        // Inflate the custom dialog layout using ViewBinding
+        val dialog = Dialog(requireActivity())
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+
+        // Use ViewBinding to inflate layout
+        val binding = GuideDialogBinding.inflate(LayoutInflater.from(requireActivity()))
+        dialog.setContentView(binding.root)
+        dialog.setCancelable(false) // Prevent dismissing by clicking outside
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        // Close dialog when clicking the close button
+        binding.btnClose.setOnClickListener {
+            dialog.dismiss()
         }
 
-        // Show the dialog
-        alertDialog.show()
+        // Handle the button click inside the dialog
+        binding.btnOK.setOnClickListener {
+            dialog.dismiss() // Close the dialog
+        }
+        dialog.show()
+    }
+    fun blinkIcon(imageView: ImageView) {
+        val blinkAnimation = AlphaAnimation(0.0f, 1.0f).apply {
+            duration = 500 // duration for one cycle (in ms)
+            startOffset = 20
+            repeatMode = Animation.REVERSE
+            repeatCount = Animation.INFINITE
+        }
+
+        imageView.startAnimation(blinkAnimation)
+    }
+    fun blinkIcon1(imageView: ImageView) {
+        val blinkAnimation = AlphaAnimation(0.0f, 1.0f).apply {
+            duration = 500 // duration for one cycle (in ms)
+            startOffset = 20
+            repeatMode = Animation.REVERSE
+            repeatCount = Animation.INFINITE
+        }
+
+        imageView.startAnimation(blinkAnimation)
     }
 }

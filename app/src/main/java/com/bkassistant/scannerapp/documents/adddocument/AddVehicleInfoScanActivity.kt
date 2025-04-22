@@ -3,6 +3,7 @@ package com.bkassistant.scannerapp.documents.adddocument
 import android.Manifest
 import android.app.Activity
 import android.app.AlertDialog
+import android.app.Dialog
 import android.content.DialogInterface
 import android.content.Intent
 import android.net.Uri
@@ -12,7 +13,9 @@ import android.provider.Settings
 import android.text.InputFilter
 import android.text.InputFilter.AllCaps
 import android.util.Log
+import android.view.LayoutInflater
 import android.view.View
+import android.view.Window
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.widget.AdapterView
@@ -21,6 +24,8 @@ import android.widget.ImageView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityCompat
+import androidx.core.net.toUri
+import coil.load
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
@@ -30,7 +35,9 @@ import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.ScannerApplication
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.databinding.ActivityVehicleInfoScanBinding
+import com.bkassistant.scannerapp.databinding.OpenInformationBinding
 import com.bkassistant.scannerapp.home.HomeActivity
+import com.bkassistant.scannerapp.model.configuration.ConfigurationMainResponse
 import com.bkassistant.scannerapp.model.documentslist.AutoLoanTypes
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
 import com.bkassistant.scannerapp.model.updatedocument.UpdateDocumentResponse
@@ -53,6 +60,7 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
     var spinnerPosition: Int? = null
     var isCalledByAPi: Boolean = false
     var propertyInt = 0
+    var configurationImage: String? = ""
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -66,6 +74,21 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
                 intent.getSerializableExtra("documentsListItem") as DocumentListDatum?
             documentsListItem.let {
                 activityVehicleInfoScanBinding.titleName.text = documentsListItem!!.title
+            }
+            if (documentsListItem!!.type!!.contains("pre-filling bankruptcy",true)){
+                activityVehicleInfoScanBinding.instructionLayout.visibility = View.VISIBLE
+            }
+            val config = SharedData.getObject<ConfigurationMainResponse>(ConstantUtils.Configuration_Object)
+            if (!config?.scanner_guide_images.isNullOrEmpty()) {
+                val matchingItem = config?.scanner_guide_images?.find { it.type == documentsListItem!!.type }
+                if (matchingItem != null) {
+                    // If a match is found, get the corresponding URL
+                    activityVehicleInfoScanBinding.btnSeeHow.visibility = View.VISIBLE
+                    configurationImage = matchingItem.image?.ifEmpty { "No available" }
+                    println("Found matching type '${documentsListItem!!.type}'. URL: $configurationImage")
+                } else {
+                    println("No match found for type '${documentsListItem!!.type}'.")
+                }
             }
         }
         if (intent.hasExtra("autoLoanType")) {
@@ -205,6 +228,10 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
         aa.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         // Set Adapter to Spinner
         activityVehicleInfoScanBinding.spinnerSelectVinType!!.adapter = aa
+
+        activityVehicleInfoScanBinding.btnSeeHow.setOnClickListener{
+            guideDialog()
+        }
     }
 
     override fun onBackPressed() {
@@ -536,5 +563,38 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
     }
 
     override fun onNothingSelected(parent: AdapterView<*>?) {
+    }
+
+    private fun guideDialog() {
+        val dialog = Dialog(this)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+
+        // Use ViewBinding to inflate layout
+        val binding = OpenInformationBinding.inflate(LayoutInflater.from(this))
+        dialog.setContentView(binding.root)
+        dialog.setCancelable(false) // Prevent dismissing by clicking outside
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        binding.imgCertification.load(configurationImage) {
+            listener(
+                onStart = {
+                    // Show progress bar when loading starts
+                    binding.progressLayout.visibility = View.VISIBLE
+                },
+                onSuccess = { _, _ ->
+                    // Hide progress bar when image is successfully loaded
+                    binding. progressLayout.visibility = View.GONE
+                },
+                onError = { _, _ ->
+                    // Hide progress bar if loading fails
+                    binding.progressLayout.visibility = View.GONE
+                })
+        }
+
+        // Handle the button click inside the dialog
+        binding.imgCancel.setOnClickListener {
+            dialog.dismiss() // Close the dialog
+        }
+        // Show the dialog
+        dialog.show()
     }
 }
