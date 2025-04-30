@@ -50,7 +50,9 @@ class SubDocumentsActivity : BaseActivity(), DocumentsListItemListener {
         setContentView(activitySubDocumentsBinding.root)
 
         activitySubDocumentsBinding.back.setOnClickListener {
-            finish()
+            val mainIntent = Intent(this, HomeActivity::class.java)
+            startActivity(mainIntent)
+            finishAffinity()
         }
 
         val intent = intent
@@ -71,8 +73,12 @@ class SubDocumentsActivity : BaseActivity(), DocumentsListItemListener {
     }
 
     override fun onBackPressed() {
-        finish()
+        super.onBackPressed()
+        val mainIntent = Intent(this, HomeActivity::class.java)
+        startActivity(mainIntent)
+        finishAffinity()
     }
+
 
     private fun captureImage() {
         if (!checkPermission(this)) {

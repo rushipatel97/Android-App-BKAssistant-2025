@@ -15,6 +15,7 @@
             android:visibility="gone"
             android:layout_width="@dimen/_20sdp"
             android:layout_height="@dimen/_20sdp"
+            android:layout_marginEnd="@dimen/_6sdp"
             android:adjustViewBounds="true"
             android:src="@drawable/warning"/>
         <TextView
@@ -23,14 +24,13 @@
             android:layout_height="wrap_content"
             android:textSize="@dimen/_16ssp"
             android:textColor="@color/black1"
-            android:layout_marginStart="@dimen/_6sdp"
-            android:layout_marginEnd="@dimen/_6sdp"
             tools:text="@string/my_documents"
             android:fontFamily="@font/redhatdisplay_bold"
             android:includeFontPadding="false"/>
         <ImageView
             android:id="@+id/ivWarning1"
             android:visibility="gone"
+            android:layout_marginStart="@dimen/_6sdp"
             android:layout_width="@dimen/_20sdp"
             android:layout_height="@dimen/_20sdp"
             android:adjustViewBounds="true"

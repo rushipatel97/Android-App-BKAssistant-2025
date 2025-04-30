@@ -19,6 +19,7 @@
             android:layout_height="match_parent"
             android:layout_marginStart="5dp"
             android:padding="3dp"
+            android:contentDescription="@string/app_name"
             android:src="@drawable/back_btn" />
 
         <TextView
@@ -57,6 +58,7 @@
             android:layout_width="@dimen/_28sdp"
             android:layout_height="@dimen/_28sdp"
             android:layout_centerVertical="true"
+            android:contentDescription="@string/app_name"
             android:src="@drawable/iv_warrn" />
 
         <TextView
@@ -77,8 +79,8 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_above="@+id/btnSeeHow"
         android:layout_below="@+id/instructionLayout"
+        android:layout_above="@+id/lyButton"
         android:layout_marginTop="@dimen/_6sdp"
         android:layout_marginBottom="@dimen/_6sdp"
         android:fillViewport="true"
@@ -94,9 +96,10 @@
                 android:layout_height="40dp"
                 android:layout_centerHorizontal="true"
                 android:layout_marginStart="20dp"
-                android:layout_marginTop="15dp"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:layout_marginEnd="20dp"
                 android:visibility="gone"
+                android:contentDescription="@string/app_name"
                 android:src="@drawable/logonew" />
 
             <CheckBox
@@ -105,15 +108,15 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/icon"
                 android:layout_marginStart="20dp"
-                android:layout_marginTop="5dp"
+                android:layout_marginTop="@dimen/_2sdp"
                 android:layout_marginEnd="20dp"
                 android:buttonTint="@color/main_color"
                 android:fontFamily="@font/outfit_regular"
                 android:minWidth="0dp"
                 android:minHeight="0dp"
-                android:text="I don’t have any auto loans"
+                android:text="@string/i_don_t_have_any_auto_loans"
                 android:textColor="@color/blacknew"
-                android:textSize="16dp"
+                android:textSize="@dimen/_12ssp"
                 android:visibility="visible" />
 
             <RelativeLayout
@@ -125,7 +128,7 @@
                 <com.github.chrisbanes.photoview.PhotoView
                     android:id="@+id/profile_image"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_height="@dimen/_350sdp"
                     android:layout_centerHorizontal="true"
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="10dp"
@@ -156,7 +159,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:layout_marginLeft="@dimen/margin_5"
+                    android:layout_marginStart="@dimen/margin_5"
                     android:layout_marginTop="@dimen/margin_5"
                     android:layout_weight="0.3"
                     android:text="@string/loan_company_name"
@@ -170,7 +173,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_marginTop="@dimen/margin_5"
-                    android:layout_marginRight="@dimen/margin_5"
+                    android:layout_marginEnd="@dimen/margin_5"
                     android:layout_weight="0.7"
                     android:gravity="center"
                     android:inputType="text"
@@ -194,7 +197,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:layout_marginLeft="@dimen/margin_5"
+                    android:layout_marginStart="@dimen/margin_5"
                     android:layout_marginTop="@dimen/margin_5"
                     android:layout_weight="0.3"
                     android:text="@string/loan_statement_date"
@@ -208,7 +211,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_marginTop="@dimen/margin_5"
-                    android:layout_marginRight="@dimen/margin_5"
+                    android:layout_marginEnd="@dimen/margin_5"
                     android:layout_weight="0.7"
                     android:gravity="center"
                     android:inputType="date"
@@ -232,7 +235,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:layout_marginLeft="@dimen/margin_5"
+                    android:layout_marginStart="@dimen/margin_5"
                     android:layout_marginTop="@dimen/margin_5"
                     android:layout_weight="0.3"
                     android:text="@string/loan_acc_no"
@@ -246,7 +249,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_marginTop="@dimen/margin_5"
-                    android:layout_marginRight="@dimen/margin_5"
+                    android:layout_marginEnd="@dimen/margin_5"
                     android:layout_weight="0.7"
                     android:gravity="center"
                     android:inputType="number"
@@ -270,7 +273,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:layout_marginLeft="@dimen/margin_5"
+                    android:layout_marginStart="@dimen/margin_5"
                     android:layout_marginTop="@dimen/margin_5"
                     android:layout_weight="0.26"
                     android:text="@string/loan_monthly_payment"
@@ -295,7 +298,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_marginTop="@dimen/margin_5"
-                    android:layout_marginRight="@dimen/margin_5"
+                    android:layout_marginEnd="@dimen/margin_5"
                     android:layout_weight="0.71"
                     android:gravity="center"
                     android:inputType="numberDecimal"
@@ -319,7 +322,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:layout_marginLeft="@dimen/margin_5"
+                    android:layout_marginStart="@dimen/margin_5"
                     android:layout_marginTop="@dimen/margin_5"
                     android:layout_weight="0.26"
                     android:text="@string/loan_past_due_amount"
@@ -344,7 +347,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_marginTop="@dimen/margin_5"
-                    android:layout_marginRight="@dimen/margin_5"
+                    android:layout_marginEnd="@dimen/margin_5"
                     android:layout_weight="0.71"
                     android:gravity="center"
                     android:inputType="numberDecimal"
@@ -368,7 +371,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:layout_marginLeft="@dimen/margin_5"
+                    android:layout_marginStart="@dimen/margin_5"
                     android:layout_marginTop="@dimen/margin_5"
                     android:layout_weight="0.26"
                     android:text="@string/loan_amount"
@@ -393,7 +396,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_marginTop="@dimen/margin_5"
-                    android:layout_marginRight="@dimen/margin_5"
+                    android:layout_marginEnd="@dimen/margin_5"
                     android:layout_weight="0.71"
                     android:gravity="center"
                     android:inputType="numberDecimal"
@@ -418,7 +421,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:layout_marginLeft="@dimen/margin_5"
+                    android:layout_marginStart="@dimen/margin_5"
                     android:layout_marginTop="@dimen/margin_5"
                     android:layout_weight="0.3"
                     android:text="@string/interest_rate"
@@ -446,7 +449,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_marginTop="@dimen/margin_5"
-                    android:layout_marginRight="@dimen/margin_5"
+                    android:layout_marginEnd="@dimen/margin_5"
                     android:layout_weight="0.04"
                     android:text="@string/percentage"
                     android:textColor="@color/gray"
@@ -467,7 +470,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:layout_marginLeft="@dimen/margin_5"
+                    android:layout_marginStart="@dimen/margin_5"
                     android:layout_marginTop="@dimen/margin_5"
                     android:layout_weight="0.3"
                     android:text="@string/loan_address"
@@ -481,7 +484,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_marginTop="@dimen/margin_5"
-                    android:layout_marginRight="@dimen/margin_5"
+                    android:layout_marginEnd="@dimen/margin_5"
                     android:layout_weight="0.7"
                     android:gravity="center"
                     android:inputType="text"
@@ -505,7 +508,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:layout_marginLeft="@dimen/margin_5"
+                    android:layout_marginStart="@dimen/margin_5"
                     android:layout_marginTop="@dimen/margin_5"
                     android:layout_weight="0.3"
                     android:text="@string/loan_city"
@@ -519,7 +522,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_marginTop="@dimen/margin_5"
-                    android:layout_marginRight="@dimen/margin_5"
+                    android:layout_marginEnd="@dimen/margin_5"
                     android:layout_weight="0.7"
                     android:gravity="center"
                     android:inputType="text"
@@ -543,7 +546,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:layout_marginLeft="@dimen/margin_5"
+                    android:layout_marginStart="@dimen/margin_5"
                     android:layout_marginTop="@dimen/margin_5"
                     android:layout_weight="0.3"
                     android:text="@string/loan_state"
@@ -557,9 +560,9 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:layout_marginLeft="@dimen/margin_5"
+                    android:layout_marginStart="@dimen/margin_5"
                     android:layout_marginTop="@dimen/margin_10"
-                    android:layout_marginRight="@dimen/margin_10"
+                    android:layout_marginEnd="@dimen/margin_10"
                     android:layout_marginBottom="@dimen/margin_5"
                     android:layout_weight="0.7"
                     android:background="@drawable/textlines"
@@ -587,7 +590,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:layout_marginLeft="@dimen/margin_5"
+                    android:layout_marginStart="@dimen/margin_5"
                     android:layout_marginTop="@dimen/margin_5"
                     android:layout_weight="0.3"
                     android:text="@string/loan_zip"
@@ -601,7 +604,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_marginTop="@dimen/margin_5"
-                    android:layout_marginRight="@dimen/margin_5"
+                    android:layout_marginEnd="@dimen/margin_5"
                     android:layout_weight="0.7"
                     android:gravity="center"
                     android:inputType="number"
@@ -626,7 +629,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:layout_marginLeft="@dimen/margin_5"
+                    android:layout_marginStart="@dimen/margin_5"
                     android:layout_marginTop="@dimen/margin_5"
                     android:layout_weight="0.3"
                     android:text="@string/loan_vin_number"
@@ -640,7 +643,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_marginTop="@dimen/margin_5"
-                    android:layout_marginRight="@dimen/margin_5"
+                    android:layout_marginEnd="@dimen/margin_5"
                     android:layout_weight="0.7"
                     android:gravity="center"
                     android:inputType="numberDecimal"
@@ -654,7 +657,7 @@
             <RelativeLayout
                 android:id="@+id/spinnerLayout"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="@dimen/_45sdp"
                 android:layout_below="@id/autoLoansCheckBox"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="@dimen/_10sdp"
@@ -662,11 +665,23 @@
                 android:layout_marginBottom="@dimen/_10sdp"
                 android:background="@drawable/gray_border_button"
                 android:visibility="visible">
-
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:id="@+id/spinnerTvHint"
+                    android:fontFamily="@font/outfit_regular"
+                    android:paddingTop="11dp"
+                    android:paddingBottom="11dp"
+                    android:paddingStart="16dp"
+                    android:text="Select Company"
+                    android:textColor="@color/blacknew"
+                    android:textSize="16dp"/>
                 <Spinner
                     android:id="@+id/companySpinner"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:background="@null"
                     android:padding="11dp" />
 
@@ -674,93 +689,17 @@
                     android:id="@+id/spinnerItemIcon"
                     android:layout_width="25dp"
                     android:layout_height="25dp"
-                    android:layout_alignParentRight="true"
+                    android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:layout_marginEnd="10dp"
+                    android:contentDescription="@string/app_name"
                     android:src="@drawable/bottom_arrow" />
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:visibility="gone"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_above="@+id/document_picker"
-                android:layout_below="@id/spinnerLayout"
-                android:layout_marginVertical="20dp"
-                android:background="@color/receiver_layout_bg2">
-
-                <!--  <androidx.appcompat.widget.AppCompatImageView
-                      android:id="@+id/sample_dl_img"
-                      android:layout_width="match_parent"
-                      android:layout_height="340dp"
-                      android:visibility="gone"
-                      android:layout_margin="@dimen/margin_10"
-                      android:layout_marginBottom="@dimen/margin_10" />
-
-                  <androidx.constraintlayout.widget.ConstraintLayout
-                      android:id="@+id/sample_dl_img2"
-                      android:layout_width="match_parent"
-                      android:layout_height="wrap_content"
-                      android:layout_margin="@dimen/margin_20"
-                      android:background="@color/receiver_layout_bg">
-
-                      <View
-                          android:id="@+id/viewforVideo"
-                          android:layout_width="0dp"
-                          android:layout_height="0dp"
-                          android:visibility="invisible"
-                          android:background="@color/black"
-                          app:layout_constraintDimensionRatio="W,1:1"
-                          app:layout_constraintBottom_toBottomOf="parent"
-                          app:layout_constraintEnd_toEndOf="parent"
-                          app:layout_constraintStart_toStartOf="parent"
-                          app:layout_constraintTop_toTopOf="parent" />
-
-                      <VideoView
-                          android:id="@+id/videoView"
-                          android:layout_width="wrap_content"
-                          android:layout_height="0dp"
-                          android:visibility="invisible"
-                          app:layout_constraintBottom_toBottomOf="parent"
-                          app:layout_constraintEnd_toEndOf="parent"
-                          app:layout_constraintStart_toStartOf="parent"
-                          app:layout_constraintTop_toTopOf="parent" />
-
-                  </androidx.constraintlayout.widget.ConstraintLayout>
--->
-                <RelativeLayout
-                    android:id="@+id/clicktoaddRelative"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentBottom="true"
-                    android:layout_centerHorizontal="true"
-                    android:layout_marginBottom="60dp"
-                    android:visibility="gone">
-
-                    <ImageView
-                        android:id="@+id/addIcon"
-                        android:layout_width="55dp"
-                        android:layout_height="55dp"
-                        android:layout_centerHorizontal="true"
-                        android:layout_marginBottom="10dp"
-                        android:src="@drawable/add_img" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/addIcon"
-                        android:layout_centerHorizontal="true"
-                        android:fontFamily="@font/outfit_regular"
-                        android:text="Click to upload document"
-                        android:textColor="@color/black"
-                        android:textSize="16dp" />
-                </RelativeLayout>
             </RelativeLayout>
 
             <androidx.appcompat.widget.AppCompatImageView
                 android:id="@+id/sample_dl_img"
                 android:layout_width="match_parent"
-                android:layout_height="340dp"
+                android:layout_height="wrap_content"
                 android:visibility="gone"
                 android:layout_below="@id/spinnerLayout"
                 android:layout_margin="@dimen/margin_10"
@@ -770,21 +709,8 @@
                 android:id="@+id/sample_dl_img2"
                 android:layout_below="@id/spinnerLayout"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/_15sdp"
-                android:background="@color/receiver_layout_bg">
-
-                <View
-                    android:id="@+id/viewforVideo"
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:visibility="invisible"
-                    android:background="@color/black"
-                    app:layout_constraintDimensionRatio="W,1:1"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                android:layout_height="@dimen/_250sdp"
+                android:background="@color/black">
 
                 <VideoView
                     android:id="@+id/videoView"
@@ -797,134 +723,132 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
-            <LinearLayout
-                android:id="@+id/document_picker"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/sample_dl_img2"
-                android:layout_gravity="center"
-                android:layout_marginHorizontal="20dp"
-                android:gravity="center"
-                android:orientation="vertical">
 
-                <ImageView
-                    android:id="@+id/ivDocIcon"
-                    android:layout_width="wrap_content"
-                    android:layout_height="@dimen/_60sdp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/foldericon" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="@dimen/_6sdp"
-                    android:fontFamily="@font/outfit_regular"
-                    android:gravity="center"
-                    android:src="@drawable/galery_img"
-                    android:text="Click above icon to upload any document(s) on your device"
-                    android:textColor="@color/black"
-                    android:textSize="@dimen/_11ssp" />
-
-            </LinearLayout>
 
         </RelativeLayout>
     </ScrollView>
-
     <LinearLayout
-        android:id="@+id/btnSeeHow"
+        android:id="@+id/lyButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_above="@+id/scanDocLayout"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="20dp"
-        android:layout_marginEnd="20dp"
-        android:layout_marginBottom="@dimen/_6sdp"
-        android:background="@drawable/btn_borderline"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:padding="11dp"
-        android:visibility="gone">
-
-
-        <TextView
-            android:layout_width="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:orientation="vertical">
+        <LinearLayout
+            android:id="@+id/document_picker"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
+            android:layout_gravity="center"
+            android:layout_marginHorizontal="20dp"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/ivDocIcon"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_60sdp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/foldericon" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_6sdp"
+                android:fontFamily="@font/outfit_semibold"
+                android:gravity="center"
+                android:src="@drawable/galery_img"
+                android:text="@string/click_above_icon_to_upload"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_11ssp" />
+
+        </LinearLayout>
+        <TextView
+            android:id="@+id/btnSeeHow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:fontFamily="@font/redhatdisplay_bold"
-            android:text="Click here to see what this document looks like"
+            android:text="@string/click_here_to_see_what_this_document_looks_like"
             android:textColor="@color/purple1"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginTop="@dimen/_25sdp"
+            android:layout_marginBottom="@dimen/_6sdp"
+            android:background="@drawable/btn_borderline"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="@dimen/_10sdp"
             android:textSize="@dimen/_12ssp" />
-
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/scanDocLayout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_marginStart="20dp"
-        android:layout_marginEnd="20dp"
-        android:layout_marginBottom="20dp"
-        android:background="@drawable/capsule_button_bg"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:padding="11dp"
-        android:visibility="visible">
-
-        <ImageView
-            android:layout_width="25dp"
-            android:layout_height="25dp"
-            android:adjustViewBounds="true"
-            android:padding="1dp"
-            android:src="@drawable/iv_scan" />
-
-        <TextView
-            android:layout_width="wrap_content"
+        <RelativeLayout
+            android:id="@+id/scanDocLayout"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
-            android:fontFamily="@font/outfit_regular"
-            android:text="Scan Document(s)"
-            android:textColor="@color/white"
-            android:textSize="15dp" />
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="@dimen/_15sdp"
+            android:background="@drawable/capsule_button_bg"
+            android:gravity="center"
+            android:padding="11dp">
 
+            <ImageView
+                android:id="@+id/imageViewAdd"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:layout_centerVertical="true"
+                android:adjustViewBounds="true"
+                android:padding="1dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/iv_scan" />
+
+            <TextView
+                android:id="@+id/scanTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="6dp"
+                android:layout_toEndOf="@+id/imageViewAdd"
+                android:fontFamily="@font/outfit_regular"
+                android:text="@string/scan_document_s"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_12ssp" />
+        </RelativeLayout>
+
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:id="@+id/bottom_details"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/margin_60"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            android:weightSum="2">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/cancel_details"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_alignParentBottom="true"
+                android:layout_weight="1"
+                android:background="@color/gray_scan_again"
+                android:gravity="center"
+                android:text="@string/scan_again"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_size_16"
+                android:textStyle="bold"
+                app:backgroundTint="@color/gray_scan_again" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/submit_details"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@color/main_color"
+                android:gravity="center"
+                android:text="@string/upload"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_size_16"
+                android:textStyle="bold" />
+
+        </androidx.appcompat.widget.LinearLayoutCompat>
     </LinearLayout>
-    <androidx.appcompat.widget.LinearLayoutCompat
-        android:id="@+id/bottom_details"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/margin_60"
-        android:layout_alignParentBottom="true"
-        android:orientation="horizontal"
-        android:visibility="gone"
-        android:weightSum="2">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/cancel_details"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_alignParentBottom="true"
-            android:layout_weight="1"
-            android:background="@color/gray_scan_again"
-            android:gravity="center"
-            android:text="@string/scan_again"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textSize="@dimen/text_size_16"
-            android:textStyle="bold"
-            app:backgroundTint="@color/gray_scan_again" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/submit_details"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@color/main_color"
-            android:gravity="center"
-            android:text="@string/upload"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textSize="@dimen/text_size_16"
-            android:textStyle="bold" />
-
-    </androidx.appcompat.widget.LinearLayoutCompat>
 </RelativeLayout>

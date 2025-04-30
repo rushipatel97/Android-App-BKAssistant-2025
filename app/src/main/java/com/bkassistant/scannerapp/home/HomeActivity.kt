@@ -1,6 +1,7 @@
 package com.bkassistant.scannerapp.home
 
 
+import android.app.Dialog
 import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
@@ -10,7 +11,9 @@ import android.net.Uri
 import android.os.Bundle
 import android.provider.OpenableColumns
 import android.util.Log
+import android.view.LayoutInflater
 import android.view.MenuItem
+import android.view.Window
 import androidx.core.view.isVisible
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
@@ -21,6 +24,7 @@ import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.base.Scope
 import com.bkassistant.scannerapp.databinding.ActivityHomeBinding
+import com.bkassistant.scannerapp.databinding.GuideDialogBinding
 import com.bkassistant.scannerapp.login.LoginActivity
 import com.bkassistant.scannerapp.providers.socketio.SocketIO
 import com.bkassistant.scannerapp.toJsonObject
@@ -34,8 +38,12 @@ import com.google.android.play.core.install.model.UpdateAvailability
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.tencent.paddleocrncnn.PaddleOCRNcnn
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import net.yslibrary.android.keyboardvisibilityevent.KeyboardVisibilityEvent
 import net.yslibrary.android.keyboardvisibilityevent.Unregistrar
 import org.json.JSONObject
@@ -389,6 +397,13 @@ class HomeActivity : BaseActivity(), NavController.OnDestinationChangedListener 
 
                 R.id.documentFragment -> {
                     navController.navigate(R.id.documentFragment)
+                    GlobalScope.launch {
+                        delay(2000) // delay for 2 seconds
+                        withContext(Dispatchers.Main) {
+                            // Code to run after delay
+                            guideDialog()
+                        }
+                    }
                     true
                 }
 
@@ -410,7 +425,27 @@ class HomeActivity : BaseActivity(), NavController.OnDestinationChangedListener 
             updateBottomNavigation(destination!!)
         }
     }
+    private fun guideDialog() {
+        // Inflate the custom dialog layout using ViewBinding
+        val dialog = Dialog(this)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
 
+        // Use ViewBinding to inflate layout
+        val binding = GuideDialogBinding.inflate(LayoutInflater.from(this))
+        dialog.setContentView(binding.root)
+        dialog.setCancelable(false) // Prevent dismissing by clicking outside
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        // Close dialog when clicking the close button
+        binding.btnClose.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        // Handle the button click inside the dialog
+        binding.btnOK.setOnClickListener {
+            dialog.dismiss() // Close the dialog
+        }
+        dialog.show()
+    }
     private fun updateBottomNavigation(destination: NavDestination) {
         when (destination.id) {
             R.id.tutorialFragment -> {

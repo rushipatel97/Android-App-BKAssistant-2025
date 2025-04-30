@@ -69,6 +69,7 @@ class GetVehicleInfoDocumentsActivity : BaseActivity(), FetchDocumentsItemListen
     }
 
     override fun onBackPressed() {
+        super.onBackPressed()
         val mainIntent = Intent(this, HomeActivity::class.java)
         startActivity(mainIntent)
         finishAffinity()

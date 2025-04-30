@@ -1,6 +1,5 @@
 package com.bkassistant.scannerapp.documents.viewdocument
 
-import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -25,17 +24,13 @@ import java.io.InputStream
 import java.net.URL
 
 
-/**
- * Created by Maroof Ahmed Siddique
- * maroofahmedsiddique@gmail.com
- */
 class ViewDocumentActivity : BaseActivity() {
 
-    lateinit var activityViewDocumentBinding: ActivityViewDocumentBinding
-    var documentID: String = ""
+    private lateinit var activityViewDocumentBinding: ActivityViewDocumentBinding
+    private var documentID: String = ""
     var documentsListItem: DocumentListDatum? = null
-    var getDocument: GetDocument? = null
-    var documentSize: Int = 0
+    private var getDocument: GetDocument? = null
+    private var documentSize: Int = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -62,7 +57,7 @@ class ViewDocumentActivity : BaseActivity() {
         }
 
         if (getDocument?.image!!.contains(".pdf")) {
-            runOnUiThread(Runnable {
+            runOnUiThread {
                 try {
                     val input: InputStream = URL(getDocument?.image).openStream()
                     activityViewDocumentBinding.pdfView.fromStream(input)
@@ -72,7 +67,7 @@ class ViewDocumentActivity : BaseActivity() {
                 } catch (e: Exception) {
                     e.printStackTrace()
                 }
-            })
+            }
         } else {
             Glide.with(this).load(getDocument?.image)
                 .thumbnail(Glide.with(this).load(R.drawable.image_loader))
@@ -91,20 +86,16 @@ class ViewDocumentActivity : BaseActivity() {
         }
     }
 
-    override fun onBackPressed() {
-        finish()
-    }
-
     private fun deleteDocumentPopup(string: String) {
         MaterialAlertDialogBuilder(this)
             .setTitle(resources.getString(R.string.delete_document))
             .setMessage(string)
             .setCancelable(false)
-            .setNeutralButton(resources.getString(R.string.cancel)) { dialog, which ->
+            .setNeutralButton(resources.getString(R.string.cancel)) { dialog, _ ->
                 // Respond to neutral button press
                 dialog.cancel()
             }
-            .setPositiveButton(resources.getString(R.string.okay)) { dialog, which ->
+            .setPositiveButton(resources.getString(R.string.okay)) { dialog, _ ->
                 // Respond to positive button press
                 dialog.cancel()
                 if (isNetworkConnected(this)) {

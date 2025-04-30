@@ -6,1571 +6,1566 @@
     android:layout_height="match_parent"
     android:background="@color/white"
     android:orientation="vertical">
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_above="@+id/lyButton"
         android:layout_alignParentTop="true"
-        android:layout_above="@+id/bottom_details"
         android:orientation="vertical">
-    <LinearLayout
-        android:id="@+id/lyHeader"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
 
-            <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/back"
+        <LinearLayout
+            android:id="@+id/lyHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/back"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/margin_20"
+                    android:layout_marginTop="@dimen/margin_20"
+                    android:layout_marginEnd="@dimen/margin_20"
+                    android:layout_marginBottom="@dimen/margin_20"
+                    android:background="@drawable/ic_arrow_back_black" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/title_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/margin_30"
+                    android:layout_marginEnd="@dimen/margin_30"
+                    android:gravity="center"
+                    android:paddingStart="@dimen/margin_30"
+                    android:paddingEnd="@dimen/margin_30"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/text_size_16"
+                    android:textStyle="bold" />
+
+            </RelativeLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/zdc_gray" />
+
+            <RelativeLayout
+                android:id="@+id/instructionLayout"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_55sdp"
+                android:background="#FFF0B4"
+                android:paddingStart="@dimen/_16sdp"
+                android:paddingEnd="@dimen/_16sdp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/androidIV"
+                    android:layout_width="@dimen/_28sdp"
+                    android:layout_height="@dimen/_28sdp"
+                    android:layout_centerVertical="true"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/iv_warrn" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/_6sdp"
+                    android:layout_toEndOf="@+id/androidIV"
+                    android:fontFamily="@font/redhatdisplay_semibold"
+                    android:gravity="start"
+                    android:includeFontPadding="false"
+                    android:text="@string/lbl_filed"
+                    android:textColor="@color/black1"
+                    android:textSize="@dimen/_12ssp" />
+            </RelativeLayout>
+
+            <CheckBox
+                android:id="@+id/checkbox"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_centerVertical="true"
-                android:layout_marginStart="@dimen/margin_20"
-                android:layout_marginTop="@dimen/margin_20"
-                android:layout_marginEnd="@dimen/margin_20"
-                android:layout_marginBottom="@dimen/margin_20"
-                android:background="@drawable/ic_arrow_back_black" />
-
-            <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/title_name"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_centerInParent="true"
-                android:layout_marginStart="@dimen/margin_30"
-                android:layout_marginEnd="@dimen/margin_30"
-                android:paddingStart="@dimen/margin_30"
-                android:paddingEnd="@dimen/margin_30"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginHorizontal="@dimen/margin_15"
+                android:layout_marginTop="10dp"
+                android:buttonTint="@color/main_color"
+                android:fontFamily="@font/outfit_regular"
                 android:gravity="center"
-                android:textColor="@color/black"
-                android:textSize="@dimen/text_size_16"
-                android:textStyle="bold" />
+                android:text="@string/i_do_not_have_any_vehicles"
+                android:textSize="@dimen/_14ssp"
+                android:visibility="gone" />
+        </LinearLayout>
 
-        </RelativeLayout>
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/zdc_gray" />
         <RelativeLayout
-            android:id="@+id/instructionLayout"
+            android:id="@+id/payStubsView"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_55sdp"
-            android:background="#FFF0B4"
-            android:paddingStart="@dimen/_16sdp"
-            android:paddingEnd="@dimen/_16sdp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="25dp"
             android:visibility="gone">
 
-            <ImageView
-                android:id="@+id/androidIV"
-                android:layout_width="@dimen/_28sdp"
-                android:layout_height="@dimen/_28sdp"
-                android:layout_centerVertical="true"
-                android:contentDescription="@string/app_name"
-                android:src="@drawable/iv_warrn" />
-
             <TextView
+                android:id="@+id/textViewPayroll"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_centerHorizontal="true"
-                android:layout_centerVertical="true"
-                android:layout_marginStart="@dimen/_6sdp"
-                android:layout_toEndOf="@+id/androidIV"
-                android:fontFamily="@font/redhatdisplay_semibold"
-                android:gravity="start"
-                android:includeFontPadding="false"
-                android:text="@string/lbl_filed"
-                android:textColor="@color/black1"
+                android:layout_marginTop="15dp"
+                android:gravity="center"
+                android:text="@string/payroll_assistant"
+                android:textColor="@color/main_text_color"
+                android:textSize="@dimen/_22ssp"
+                android:textStyle="bold" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/videoImageView"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:layout_below="@+id/textViewPayroll"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="45dp"
+                android:src="@drawable/videoicon" />
+
+            <TextView
+                android:id="@+id/textView2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/videoImageView"
+                android:layout_centerHorizontal="true"
+                android:text="@string/payroll_assistance"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_22sdp" />
+
+            <TextView
+                android:id="@+id/textView4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/videoImageView"
+                android:layout_centerHorizontal="true"
+                android:text="@string/bank_assistance"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_22ssp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/textView3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/textView2"
+                android:layout_marginTop="30dp"
+                android:gravity="center"
+                android:text="@string/note_you_must_watch_video"
+                android:textColor="@color/red"
                 android:textSize="@dimen/_12ssp" />
+
+            <TextView
+                android:id="@+id/textView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/textView3"
+                android:layout_marginTop="@dimen/_58sdp"
+                android:gravity="center"
+                android:text="@string/log_into_your_payroll_account"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_14ssp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/loginButton"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:layout_below="@id/textView"
+                android:layout_marginTop="@dimen/_42sdp"
+                android:background="@drawable/rounded_corners"
+                android:gravity="center"
+                android:text="@string/login"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_size_16"
+                android:textStyle="bold" />
         </RelativeLayout>
 
-        <CheckBox
-            android:id="@+id/checkbox"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginHorizontal="@dimen/margin_15"
-            android:layout_marginTop="10dp"
-            android:buttonTint="@color/main_color"
-            android:fontFamily="@font/outfit_regular"
-            android:gravity="center"
-            android:text="@string/i_do_not_have_any_vehicles"
-            android:textSize="@dimen/_14ssp"
-            android:visibility="gone" />
-    </LinearLayout>
-    <RelativeLayout
-        android:id="@+id/payStubsView"
-        android:layout_below="@+id/lyHeader"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="25dp"
-        android:visibility="gone">
-
-        <TextView
-            android:id="@+id/textViewPayroll"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
-            android:layout_marginTop="15dp"
-            android:gravity="center"
-            android:text="@string/payroll_assistant"
-            android:textColor="@color/main_text_color"
-            android:textSize="@dimen/_22ssp"
-            android:textStyle="bold" />
-
-        <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/videoImageView"
-            android:layout_width="70dp"
-            android:layout_height="70dp"
-            android:layout_below="@+id/textViewPayroll"
-            android:layout_centerHorizontal="true"
-            android:layout_marginTop="45dp"
-            android:src="@drawable/videoicon" />
-
-        <TextView
-            android:id="@+id/textView2"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/videoImageView"
-            android:layout_centerHorizontal="true"
-            android:text="@string/payroll_assistance"
-            android:textColor="@color/black"
-            android:textSize="@dimen/_22sdp" />
-
-        <TextView
-            android:id="@+id/textView4"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/videoImageView"
-            android:layout_centerHorizontal="true"
-            android:text="@string/bank_assistance"
-            android:textColor="@color/black"
-            android:textSize="@dimen/_22ssp"
-            android:visibility="gone" />
-
-        <TextView
-            android:id="@+id/textView3"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/textView2"
-            android:layout_marginTop="30dp"
-            android:gravity="center"
-            android:text="Note: You must watch video first before selecting the log in link below. It's just a 1 minute video, but it will save you a lot of time."
-            android:textColor="@color/red"
-            android:textSize="@dimen/_12ssp" />
-
-        <TextView
-            android:id="@+id/textView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/textView3"
-            android:layout_marginTop="@dimen/_58sdp"
-            android:gravity="center"
-            android:text="Log into your payroll account to upload employer payroll data and Pay stubs"
-            android:textColor="@color/black"
-            android:textSize="@dimen/_14ssp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/loginButton"
+        <ScrollView
+            android:id="@+id/scrollView"
             android:layout_width="match_parent"
-            android:layout_height="45dp"
-            android:layout_below="@id/textView"
-            android:layout_marginTop="@dimen/_42sdp"
-            android:background="@drawable/rounded_corners"
-            android:gravity="center"
-            android:text="@string/login"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textSize="@dimen/text_size_16"
-            android:textStyle="bold" />
-    </RelativeLayout>
-    <ScrollView
-        android:id="@+id/scrollView"
-        android:visibility="gone"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <com.github.chrisbanes.photoview.PhotoView
+                    android:id="@+id/profile_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_350sdp"
+                    android:layout_gravity="center_horizontal"
+                    android:adjustViewBounds="true"
+                    android:cropToPadding="false"
+                    android:visibility="gone" />
+
+                <com.github.barteksc.pdfviewer.PDFView
+                    android:id="@+id/pdfView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/margin_10"
+                    android:orientation="vertical">
+
+                    <!--auto loan company name-->
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/edit_auto_loan_company_name_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        android:weightSum="1">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/margin_5"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.3"
+                            android:text="@string/loan_company_name"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/edit_loan_company_name"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_marginEnd="@dimen/margin_5"
+                            android:layout_weight="0.7"
+                            android:gravity="center"
+                            android:inputType="text"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold"
+                            tools:ignore="RtlCompat" />
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+                    <!--auto loan statement date-->
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/edit_auto_loan_statement_date_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        android:weightSum="1">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/margin_5"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.3"
+                            android:text="@string/loan_statement_date"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/edit_statement_date"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_marginEnd="@dimen/margin_5"
+                            android:layout_weight="0.7"
+                            android:gravity="center"
+                            android:inputType="date"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold"
+                            tools:ignore="RtlCompat" />
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+                    <!--auto loan account no-->
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/edit_auto_loan_account_no_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        android:weightSum="1">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/margin_5"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.3"
+                            android:text="@string/loan_acc_no"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/edit_loan_acc_no"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_marginEnd="@dimen/margin_5"
+                            android:layout_weight="0.7"
+                            android:gravity="center"
+                            android:inputType="number"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold"
+                            tools:ignore="RtlCompat" />
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+                    <!--auto loan monthly payment-->
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/edit_auto_loan_monthly_payment_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        android:weightSum="1">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/margin_5"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.26"
+                            android:text="@string/loan_monthly_payment"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.03"
+                            android:text="@string/dollar"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/edit_loan_monthly_payment"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_marginEnd="@dimen/margin_5"
+                            android:layout_weight="0.71"
+                            android:gravity="center"
+                            android:inputType="numberDecimal"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold"
+                            tools:ignore="RtlCompat" />
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+                    <!--auto loan past due amount payment-->
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/edit_auto_loan_past_due_amount_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        android:weightSum="1">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/margin_5"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.26"
+                            android:text="@string/loan_past_due_amount"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.03"
+                            android:text="@string/dollar"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/edit_loan_past_due_amount"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_marginEnd="@dimen/margin_5"
+                            android:layout_weight="0.71"
+                            android:gravity="center"
+                            android:inputType="numberDecimal"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold"
+                            tools:ignore="RtlCompat" />
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+                    <!--auto loan amount-->
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/edit_auto_loan_amount_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        android:weightSum="1">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/margin_5"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.26"
+                            android:text="@string/loan_amount"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.03"
+                            android:text="@string/dollar"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/edit_loan_amount"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_marginEnd="@dimen/margin_5"
+                            android:layout_weight="0.71"
+                            android:gravity="center"
+                            android:inputType="numberDecimal"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold"
+                            tools:ignore="RtlCompat" />
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+                    <!--interest rate-->
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/edit_interest_rate_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        android:weightSum="1">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/margin_5"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.3"
+                            android:text="@string/interest_rate"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/edit_interest_rate"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.65"
+                            android:gravity="center"
+                            android:inputType="numberDecimal"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold"
+                            tools:ignore="RtlCompat" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_marginEnd="@dimen/margin_5"
+                            android:layout_weight="0.04"
+                            android:text="@string/percentage"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+                    <!--auto loan address-->
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/edit_auto_loan_address_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        android:weightSum="1">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/margin_5"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.3"
+                            android:text="@string/loan_address"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/edit_loan_address"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_marginEnd="@dimen/margin_5"
+                            android:layout_weight="0.7"
+                            android:gravity="center"
+                            android:inputType="text"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold"
+                            tools:ignore="RtlCompat" />
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+                    <!--auto loan city-->
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/edit_auto_loan_city_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        android:weightSum="1">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/margin_5"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.3"
+                            android:text="@string/loan_city"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/edit_loan_city"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_marginEnd="@dimen/margin_5"
+                            android:layout_weight="0.7"
+                            android:gravity="center"
+                            android:inputType="text"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold"
+                            tools:ignore="RtlCompat" />
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+                    <!--auto loan state/region-->
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/edit_auto_loan_state_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        android:weightSum="1">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/margin_5"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.3"
+                            android:text="@string/loan_state"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/edit_loan_state"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/margin_5"
+                            android:layout_marginTop="@dimen/margin_10"
+                            android:layout_marginEnd="@dimen/margin_10"
+                            android:layout_marginBottom="@dimen/margin_5"
+                            android:layout_weight="0.7"
+                            android:background="@drawable/textlines"
+                            android:gravity="center"
+                            android:paddingBottom="@dimen/margin_5"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold"
+                            tools:ignore="RtlCompat">
+
+                        </androidx.appcompat.widget.AppCompatTextView>
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+                    <!--auto loan zip-->
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/edit_auto_loan_zip_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        android:weightSum="1">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/margin_5"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.3"
+                            android:text="@string/loan_zip"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/edit_loan_zip"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_marginEnd="@dimen/margin_5"
+                            android:layout_weight="0.7"
+                            android:gravity="center"
+                            android:inputType="number"
+                            android:maxLength="5"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold"
+                            tools:ignore="RtlCompat" />
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+                    <!--           missing layout pedro -->
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/last_prior_tax_year_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        android:weightSum="1">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/margin_5"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.3"
+                            android:text="@string/year"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/last_prior_tax_year_text"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_marginEnd="@dimen/margin_5"
+                            android:layout_weight="0.7"
+                            android:gravity="center"
+                            android:inputType="text"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold"
+                            tools:ignore="RtlCompat" />
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+                    <!--auto loan statement date-->
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/last_prior_tax_wages_salary_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        android:weightSum="1">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/margin_5"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.3"
+                            android:text="@string/wages_salaries"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/last_prior_tax_wages_salary_text"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_marginEnd="@dimen/margin_5"
+                            android:layout_weight="0.7"
+                            android:gravity="center"
+                            android:inputType="date"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold"
+                            tools:ignore="RtlCompat" />
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+                    <!--auto loan account no-->
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/last_prior_tax_excempt_interest_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        android:weightSum="1">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/margin_5"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.3"
+                            android:text="@string/tax_excempt_interest"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/last_prior_tax_excempt_interest_text"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_marginEnd="@dimen/margin_5"
+                            android:layout_weight="0.7"
+                            android:gravity="center"
+                            android:inputType="number"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold"
+                            tools:ignore="RtlCompat" />
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+                    <!--auto loan monthly payment-->
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/last_prior_tax_qualified_dividends_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        android:weightSum="1">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/margin_5"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.26"
+                            android:text="@string/qualified_dividends"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.03"
+                            android:text=""
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/last_prior_tax_qualified_dividends_text"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_marginEnd="@dimen/margin_5"
+                            android:layout_weight="0.71"
+                            android:gravity="center"
+                            android:inputType="numberDecimal"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold"
+                            tools:ignore="RtlCompat" />
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+                    <!--auto loan past due amount payment-->
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/last_prior_tax_ira_distributions_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        android:weightSum="1">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/margin_5"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.26"
+                            android:text="@string/ira_distributions"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_15"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.03"
+                            android:text=""
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/last_prior_tax_ira_distributions_text"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_marginEnd="@dimen/margin_5"
+                            android:layout_weight="0.71"
+                            android:gravity="center"
+                            android:inputType="numberDecimal"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold"
+                            tools:ignore="RtlCompat" />
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+                    <!--auto loan amount-->
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/last_prior_tax_pensions_and_annuities_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        android:weightSum="1">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/margin_5"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.26"
+                            android:text="@string/pensions_and_annuities"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.03"
+                            android:text=""
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/last_prior_tax_pensions_and_annuities_text"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_marginEnd="@dimen/margin_5"
+                            android:layout_weight="0.71"
+                            android:gravity="center"
+                            android:inputType="numberDecimal"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold"
+                            tools:ignore="RtlCompat" />
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+                    <!--interest rate-->
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/last_prior_tax_social_security_benefits_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        android:weightSum="1">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/margin_5"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.3"
+                            android:text="@string/social_security_benefits"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/last_prior_tax_social_security_benefits_text"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.65"
+                            android:gravity="center"
+                            android:inputType="numberDecimal"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold"
+                            tools:ignore="RtlCompat" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_marginEnd="@dimen/margin_5"
+                            android:layout_weight="0.04"
+                            android:text=""
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+                    <!--auto loan address-->
+                    <!--auto loan vin payment-->
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/edit_auto_loan_vin_number_layout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:visibility="gone"
+                        android:weightSum="1">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginStart="@dimen/margin_5"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_weight="0.3"
+                            android:text="@string/loan_vin_number"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold" />
+
+                        <androidx.appcompat.widget.AppCompatEditText
+                            android:id="@+id/edit_loan_vin_number"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_marginTop="@dimen/margin_5"
+                            android:layout_marginEnd="@dimen/margin_5"
+                            android:layout_weight="0.7"
+                            android:gravity="center"
+                            android:inputType="numberDecimal"
+                            android:textAlignment="textStart"
+                            android:textColor="@color/gray"
+                            android:textSize="@dimen/text_size_16"
+                            android:textStyle="bold"
+                            tools:ignore="RtlCompat" />
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+                </LinearLayout>
+                <!--edit ssn-->
+                <LinearLayout
+                    android:id="@+id/edit_ssn_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/margin_10"
+                    android:orientation="horizontal"
+                    android:visibility="gone"
+                    android:weightSum="1">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/id_type_textview"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="@dimen/margin_5"
+                        android:layout_marginTop="@dimen/margin_5"
+                        android:layout_weight="0.3"
+                        android:textColor="@color/gray"
+                        android:textSize="@dimen/text_size_16"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.AppCompatEditText
+                        android:id="@+id/edit_ssn"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="@dimen/margin_5"
+                        android:layout_marginEnd="@dimen/margin_5"
+                        android:layout_weight="0.7"
+                        android:gravity="center"
+                        android:inputType="number"
+                        android:maxLength="9"
+                        android:textAlignment="textStart"
+                        android:textColor="@color/gray"
+                        android:textSize="@dimen/text_size_16"
+                        android:textStyle="bold"
+                        tools:ignore="RtlCompat" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <com.github.chrisbanes.photoview.PhotoView
-                android:id="@+id/profile_image"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:adjustViewBounds="true"
-                android:cropToPadding="false"
-                android:visibility="gone"
-                />
-
-            <com.github.barteksc.pdfviewer.PDFView
-                android:id="@+id/pdfView"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:visibility="gone"
-                />
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="@dimen/margin_10"
+                android:gravity="center"
                 android:orientation="vertical">
 
-                <!--auto loan company name-->
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:id="@+id/edit_auto_loan_company_name_layout"
+                <RelativeLayout
+                    android:id="@+id/spinnerLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_45sdp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/gray_border_button"
+                    android:visibility="gone">
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:id="@+id/spinnerTvHint"
+                        android:fontFamily="@font/outfit_regular"
+                        android:paddingTop="11dp"
+                        android:paddingBottom="11dp"
+                        android:paddingStart="16dp"
+                        android:text="Select employer from the dropdown"
+                        android:textColor="@color/blacknew"
+                        android:textSize="16dp"/>
+                    <Spinner
+                        android:id="@+id/employeeSpinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@null"
+                        android:padding="11dp" />
+
+                    <ImageView
+                        android:id="@+id/spinnerItemIcon"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="@string/app_name"
+                        android:src="@drawable/bottom_arrow" />
+                </RelativeLayout>
+
+                <ScrollView
+                    android:id="@+id/empDateScroll"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_150sdp"
+                    android:layout_marginStart="@dimen/margin_5"
+                    android:layout_marginEnd="@dimen/margin_5"
+                    android:layout_marginBottom="@dimen/margin_5"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never"
+                    android:visibility="gone">
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/chipGroup"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_150sdp"
+                        android:padding="8dp"
+                        app:chipSpacingHorizontal="8dp"
+                        app:chipSpacingVertical="8dp"
+                        app:singleSelection="true" />
+                </ScrollView>
+                <!--select company-->
+                <LinearLayout
+                    android:id="@+id/select_auto_loan_company_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:weightSum="1">
+                    android:layout_marginStart="@dimen/margin_5"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:layout_marginEnd="@dimen/margin_5"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:visibility="gone">
 
                     <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
+                        android:id="@+id/select_auto_loan_company"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/margin_50"
                         android:layout_gravity="center"
-                        android:layout_marginStart="@dimen/margin_5"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.3"
-                        android:text="@string/loan_company_name"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/edit_loan_company_name"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_marginEnd="@dimen/margin_5"
-                        android:layout_weight="0.7"
+                        android:layout_marginStart="25dp"
+                        android:layout_marginEnd="25dp"
+                        android:background="@drawable/gray_border_button"
+                        android:drawableEnd="@drawable/bottom_arrow"
                         android:gravity="center"
-                        android:inputType="text"
+                        android:padding="@dimen/margin_10"
+                        android:text="@string/select_company"
                         android:textAlignment="textStart"
-                        android:textColor="@color/gray"
                         android:textSize="@dimen/text_size_16"
                         android:textStyle="bold"
-                        tools:ignore="RtlCompat" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
-                <!--auto loan statement date-->
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:id="@+id/edit_auto_loan_statement_date_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:weightSum="1">
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="@dimen/margin_5"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.3"
-                        android:text="@string/loan_statement_date"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatEditText
-                        android:id="@+id/edit_statement_date"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_marginEnd="@dimen/margin_5"
-                        android:layout_weight="0.7"
-                        android:gravity="center"
-                        android:inputType="date"
-                        android:textAlignment="textStart"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold"
-                        tools:ignore="RtlCompat" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
-                <!--auto loan account no-->
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:id="@+id/edit_auto_loan_account_no_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:weightSum="1">
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="@dimen/margin_5"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.3"
-                        android:text="@string/loan_acc_no"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatEditText
-                        android:id="@+id/edit_loan_acc_no"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_marginEnd="@dimen/margin_5"
-                        android:layout_weight="0.7"
-                        android:gravity="center"
-                        android:inputType="number"
-                        android:textAlignment="textStart"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold"
-                        tools:ignore="RtlCompat" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
-                <!--auto loan monthly payment-->
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:id="@+id/edit_auto_loan_monthly_payment_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:weightSum="1">
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="@dimen/margin_5"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.26"
-                        android:text="@string/loan_monthly_payment"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.03"
-                        android:text="@string/dollar"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatEditText
-                        android:id="@+id/edit_loan_monthly_payment"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_marginEnd="@dimen/margin_5"
-                        android:layout_weight="0.71"
-                        android:gravity="center"
-                        android:inputType="numberDecimal"
-                        android:textAlignment="textStart"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold"
-                        tools:ignore="RtlCompat" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
-                <!--auto loan past due amount payment-->
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:id="@+id/edit_auto_loan_past_due_amount_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:weightSum="1">
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="@dimen/margin_5"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.26"
-                        android:text="@string/loan_past_due_amount"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.03"
-                        android:text="@string/dollar"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatEditText
-                        android:id="@+id/edit_loan_past_due_amount"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_marginEnd="@dimen/margin_5"
-                        android:layout_weight="0.71"
-                        android:gravity="center"
-                        android:inputType="numberDecimal"
-                        android:textAlignment="textStart"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold"
-                        tools:ignore="RtlCompat" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
-                <!--auto loan amount-->
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:id="@+id/edit_auto_loan_amount_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:weightSum="1">
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="@dimen/margin_5"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.26"
-                        android:text="@string/loan_amount"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.03"
-                        android:text="@string/dollar"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatEditText
-                        android:id="@+id/edit_loan_amount"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_marginEnd="@dimen/margin_5"
-                        android:layout_weight="0.71"
-                        android:gravity="center"
-                        android:inputType="numberDecimal"
-                        android:textAlignment="textStart"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold"
-                        tools:ignore="RtlCompat" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
-                <!--interest rate-->
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:id="@+id/edit_interest_rate_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:weightSum="1">
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="@dimen/margin_5"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.3"
-                        android:text="@string/interest_rate"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatEditText
-                        android:id="@+id/edit_interest_rate"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.65"
-                        android:gravity="center"
-                        android:inputType="numberDecimal"
-                        android:textAlignment="textStart"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold"
-                        tools:ignore="RtlCompat" />
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_marginEnd="@dimen/margin_5"
-                        android:layout_weight="0.04"
-                        android:text="@string/percentage"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
-                <!--auto loan address-->
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:id="@+id/edit_auto_loan_address_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:weightSum="1">
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="@dimen/margin_5"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.3"
-                        android:text="@string/loan_address"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatEditText
-                        android:id="@+id/edit_loan_address"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_marginEnd="@dimen/margin_5"
-                        android:layout_weight="0.7"
-                        android:gravity="center"
-                        android:inputType="text"
-                        android:textAlignment="textStart"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold"
-                        tools:ignore="RtlCompat" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
-                <!--auto loan city-->
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:id="@+id/edit_auto_loan_city_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:weightSum="1">
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="@dimen/margin_5"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.3"
-                        android:text="@string/loan_city"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatEditText
-                        android:id="@+id/edit_loan_city"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_marginEnd="@dimen/margin_5"
-                        android:layout_weight="0.7"
-                        android:gravity="center"
-                        android:inputType="text"
-                        android:textAlignment="textStart"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold"
-                        tools:ignore="RtlCompat" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
-                <!--auto loan state/region-->
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:id="@+id/edit_auto_loan_state_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:weightSum="1">
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="@dimen/margin_5"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.3"
-                        android:text="@string/loan_state"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:id="@+id/edit_loan_state"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="@dimen/margin_5"
-                        android:layout_marginTop="@dimen/margin_10"
-                        android:layout_marginEnd="@dimen/margin_10"
-                        android:layout_marginBottom="@dimen/margin_5"
-                        android:layout_weight="0.7"
-                        android:background="@drawable/textlines"
-                        android:gravity="center"
-                        android:paddingBottom="@dimen/margin_5"
-                        android:textAlignment="textStart"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold"
+                        app:startIconDrawable="@drawable/ic_arrow"
                         tools:ignore="RtlCompat">
 
                     </androidx.appcompat.widget.AppCompatTextView>
-                </androidx.appcompat.widget.LinearLayoutCompat>
-                <!--auto loan zip-->
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:id="@+id/edit_auto_loan_zip_layout"
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/selectEmpTextView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:weightSum="1">
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginHorizontal="12dp"
+                    android:layout_marginStart="@dimen/margin_5"
+                    android:layout_marginTop="50dp"
+                    android:layout_marginEnd="@dimen/margin_5"
+                    android:fontFamily="@font/outfit_bold"
+                    android:gravity="center"
+                    android:text="@string/select_emp_text"
+                    android:textColor="@color/dark_grey_text_color"
+                    android:textSize="@dimen/_11sdp"
+                    android:visibility="gone" />
 
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="@dimen/margin_5"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.3"
-                        android:text="@string/loan_zip"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatEditText
-                        android:id="@+id/edit_loan_zip"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_marginEnd="@dimen/margin_5"
-                        android:layout_weight="0.7"
-                        android:gravity="center"
-                        android:inputType="number"
-                        android:maxLength="5"
-                        android:textAlignment="textStart"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold"
-                        tools:ignore="RtlCompat" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
-                <!--           missing layout pedro -->
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:id="@+id/last_prior_tax_year_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:weightSum="1">
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="@dimen/margin_5"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.3"
-                        android:text="@string/year"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/last_prior_tax_year_text"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_marginEnd="@dimen/margin_5"
-                        android:layout_weight="0.7"
-                        android:gravity="center"
-                        android:inputType="text"
-                        android:textAlignment="textStart"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold"
-                        tools:ignore="RtlCompat" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
-                <!--auto loan statement date-->
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:id="@+id/last_prior_tax_wages_salary_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:weightSum="1">
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="@dimen/margin_5"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.3"
-                        android:text="@string/wages_salaries"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatEditText
-                        android:id="@+id/last_prior_tax_wages_salary_text"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_marginEnd="@dimen/margin_5"
-                        android:layout_weight="0.7"
-                        android:gravity="center"
-                        android:inputType="date"
-                        android:textAlignment="textStart"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold"
-                        tools:ignore="RtlCompat" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
-                <!--auto loan account no-->
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:id="@+id/last_prior_tax_excempt_interest_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:weightSum="1">
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="@dimen/margin_5"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.3"
-                        android:text="@string/tax_excempt_interest"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatEditText
-                        android:id="@+id/last_prior_tax_excempt_interest_text"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_marginEnd="@dimen/margin_5"
-                        android:layout_weight="0.7"
-                        android:gravity="center"
-                        android:inputType="number"
-                        android:textAlignment="textStart"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold"
-                        tools:ignore="RtlCompat" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
-                <!--auto loan monthly payment-->
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:id="@+id/last_prior_tax_qualified_dividends_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:weightSum="1">
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="@dimen/margin_5"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.26"
-                        android:text="@string/qualified_dividends"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.03"
-                        android:text=""
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatEditText
-                        android:id="@+id/last_prior_tax_qualified_dividends_text"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_marginEnd="@dimen/margin_5"
-                        android:layout_weight="0.71"
-                        android:gravity="center"
-                        android:inputType="numberDecimal"
-                        android:textAlignment="textStart"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold"
-                        tools:ignore="RtlCompat" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
-                <!--auto loan past due amount payment-->
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:id="@+id/last_prior_tax_ira_distributions_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:weightSum="1">
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="@dimen/margin_5"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.26"
-                        android:text="@string/ira_distributions"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_15"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.03"
-                        android:text=""
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatEditText
-                        android:id="@+id/last_prior_tax_ira_distributions_text"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_marginEnd="@dimen/margin_5"
-                        android:layout_weight="0.71"
-                        android:gravity="center"
-                        android:inputType="numberDecimal"
-                        android:textAlignment="textStart"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold"
-                        tools:ignore="RtlCompat" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
-                <!--auto loan amount-->
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:id="@+id/last_prior_tax_pensions_and_annuities_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:weightSum="1">
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="@dimen/margin_5"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.26"
-                        android:text="@string/pensions_and_annuities"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.03"
-                        android:text=""
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatEditText
-                        android:id="@+id/last_prior_tax_pensions_and_annuities_text"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_marginEnd="@dimen/margin_5"
-                        android:layout_weight="0.71"
-                        android:gravity="center"
-                        android:inputType="numberDecimal"
-                        android:textAlignment="textStart"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold"
-                        tools:ignore="RtlCompat" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
-                <!--interest rate-->
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:id="@+id/last_prior_tax_social_security_benefits_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:weightSum="1">
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="@dimen/margin_5"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.3"
-                        android:text="@string/social_security_benefits"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatEditText
-                        android:id="@+id/last_prior_tax_social_security_benefits_text"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.65"
-                        android:gravity="center"
-                        android:inputType="numberDecimal"
-                        android:textAlignment="textStart"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold"
-                        tools:ignore="RtlCompat" />
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_marginEnd="@dimen/margin_5"
-                        android:layout_weight="0.04"
-                        android:text=""
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
-                <!--auto loan address-->
-                <!--auto loan vin payment-->
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:id="@+id/edit_auto_loan_vin_number_layout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    android:weightSum="1">
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginStart="@dimen/margin_5"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_weight="0.3"
-                        android:text="@string/loan_vin_number"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatEditText
-                        android:id="@+id/edit_loan_vin_number"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="@dimen/margin_5"
-                        android:layout_marginEnd="@dimen/margin_5"
-                        android:layout_weight="0.7"
-                        android:gravity="center"
-                        android:inputType="numberDecimal"
-                        android:textAlignment="textStart"
-                        android:textColor="@color/gray"
-                        android:textSize="@dimen/text_size_16"
-                        android:textStyle="bold"
-                        tools:ignore="RtlCompat" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
             </LinearLayout>
-            <!--edit ssn-->
-            <LinearLayout
-                android:id="@+id/edit_ssn_layout"
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/sample_dl_img"
+                android:layout_width="match_parent"
+                android:layout_height="340dp"
+                android:layout_margin="@dimen/margin_10"
+                android:visibility="gone" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/sample_dl_img2"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_250sdp"
+                android:background="@color/black">
+
+                <VideoView
+                    android:id="@+id/videoView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:visibility="invisible"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/taxTextView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="@dimen/margin_10"
-                android:orientation="horizontal"
-                android:visibility="gone"
-                android:weightSum="1">
+                android:layout_marginHorizontal="12dp"
+                android:layout_marginStart="@dimen/margin_5"
+                android:layout_marginEnd="@dimen/margin_5"
+                android:fontFamily="@font/outfit_bold"
+                android:gravity="center"
+                android:text="@string/tax_text"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_11sdp"
+                android:visibility="gone" />
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/select_security_number_layout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin_5"
+                android:layout_marginTop="@dimen/margin_6"
+                android:layout_marginEnd="@dimen/margin_5"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <Spinner
+                    android:id="@+id/select_security_number"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/margin_60"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="32dp"
+                    android:layout_marginTop="@dimen/margin_6"
+                    android:layout_marginEnd="32dp"
+                    android:background="@drawable/boxlines"
+                    android:entries="@array/identification_type"
+                    android:gravity="center"
+                    android:padding="@dimen/margin_10"
+                    android:text="@string/select_identification_type"
+                    android:textAlignment="textStart"
+                    android:textSize="@dimen/text_size_16"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    app:startIconDrawable="@drawable/ic_arrow"
+                    tools:ignore="RtlCompat" />
+
+                <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
+                    android:id="@+id/segment_group_security_number"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_margin="7dp"
+                    android:background="@color/gray_2"
+                    app:position="0"
+                    app:radius="@dimen/margin_10"
+                    app:ripple="true"
+                    app:rippleColor="@color/gray"
+                    app:selectedBackground="@drawable/btn_bg_orange"
+                    app:selectionAnimationDuration="500">
+
+                    <com.addisonelliott.segmentedbutton.SegmentedButton
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:paddingLeft="@dimen/margin_22"
+                        android:paddingTop="@dimen/margin_10"
+                        android:paddingRight="@dimen/margin_22"
+                        android:paddingBottom="@dimen/margin_10"
+                        app:selectedTextColor="@color/black"
+                        app:text="SSN"
+                        app:textColor="@color/black" />
+
+                    <com.addisonelliott.segmentedbutton.SegmentedButton
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:paddingLeft="@dimen/margin_22"
+                        android:paddingTop="@dimen/margin_10"
+                        android:paddingRight="@dimen/margin_22"
+                        android:paddingBottom="@dimen/margin_10"
+                        app:selectedTextColor="@color/black"
+                        app:text="ITIN"
+                        app:textColor="@color/black" />
+
+                </com.addisonelliott.segmentedbutton.SegmentedButtonGroup>
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/select_auto_loan_company_exposed_dropdown"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="32dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="32dp"
+                android:hint="@string/select_company"
+                android:visibility="gone">
+
+                <AutoCompleteTextView
+                    android:id="@+id/autoCompleteTextView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout
+                android:id="@+id/add_image"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/margin_5"
+                android:layout_marginEnd="@dimen/margin_5"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:visibility="gone">
 
                 <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/id_type_textview"
-                    android:layout_width="0dp"
+                    android:id="@+id/please_upload"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginStart="@dimen/margin_5"
-                    android:layout_marginTop="@dimen/margin_5"
-                    android:layout_weight="0.3"
-                    android:textColor="@color/gray"
-                    android:textSize="@dimen/text_size_16"
-                    android:textStyle="bold" />
-
-                <androidx.appcompat.widget.AppCompatEditText
-                    android:id="@+id/edit_ssn"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_marginTop="@dimen/margin_5"
-                    android:layout_marginEnd="@dimen/margin_5"
-                    android:layout_weight="0.7"
+                    android:layout_marginStart="@dimen/margin_10"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="@dimen/margin_10"
+                    android:layout_marginBottom="@dimen/margin_50"
                     android:gravity="center"
-                    android:inputType="number"
-                    android:maxLength="9"
-                    android:textAlignment="textStart"
                     android:textColor="@color/gray"
                     android:textSize="@dimen/text_size_16"
                     android:textStyle="bold"
-                    tools:ignore="RtlCompat" />
+                    android:visibility="gone" />
 
+                <LinearLayout
+                    android:id="@+id/video_img"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_20"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:id="@+id/ivPlayIcon"
+                        android:layout_width="@dimen/margin_50"
+                        android:layout_height="@dimen/margin_50"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/app_name"
+                        android:src="@drawable/play_image"
+                        android:visibility="gone"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvTutorialText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginStart="@dimen/margin_10"
+                        android:layout_marginTop="@dimen/margin_10"
+                        android:layout_marginEnd="@dimen/margin_10"
+                        android:fontFamily="@font/bradley_hand"
+                        android:gravity="center"
+                        android:text="@string/see_tutorial"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/text_size_18"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/linearTutorialText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="@dimen/margin_10"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/bradley_hand"
+                            android:gravity="center"
+                            android:text="@string/click_for_document_tutorial"
+                            android:textColor="@color/black"
+                            android:textSize="@dimen/text_size_18"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
             </LinearLayout>
 
+
+            <TextView
+                android:id="@+id/taxTextView2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:fontFamily="@font/outfit_bold"
+                android:gravity="start"
+                android:text="@string/tax_text"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_11sdp"
+                android:visibility="gone" />
+
+
         </LinearLayout>
-    </ScrollView>
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:nestedScrollingEnabled="true">
-     <LinearLayout
-         android:layout_width="match_parent"
-         android:layout_height="match_parent"
-         android:orientation="vertical">
-         <LinearLayout
-             android:layout_width="match_parent"
-             android:layout_height="wrap_content"
-             android:gravity="center"
-             android:orientation="vertical">
-             <RelativeLayout
-                 android:id="@+id/spinnerLayout"
-                 android:layout_width="match_parent"
-                 android:layout_height="wrap_content"
-                 android:layout_marginStart="20dp"
-                 android:layout_marginTop="15dp"
-                 android:layout_marginEnd="20dp"
-                 android:background="@drawable/gray_border_button"
-                 android:visibility="gone">
-
-                 <Spinner
-                     android:id="@+id/employeeSpinner"
-                     android:layout_width="match_parent"
-                     android:layout_height="wrap_content"
-                     android:background="@null"
-                     android:padding="11dp" />
-
-                 <ImageView
-                     android:id="@+id/spinnerItemIcon"
-                     android:layout_width="25dp"
-                     android:layout_height="25dp"
-                     android:layout_alignParentEnd="true"
-                     android:layout_centerVertical="true"
-                     android:layout_marginEnd="10dp"
-                     android:contentDescription="@string/app_name"
-                     android:src="@drawable/bottom_arrow" />
-             </RelativeLayout>
-             <ScrollView
-                 android:id="@+id/empDateScroll"
-                 android:layout_width="match_parent"
-                 android:layout_height="@dimen/_200sdp"
-                 android:layout_marginStart="@dimen/margin_5"
-                 android:layout_marginEnd="@dimen/margin_5"
-                 android:layout_marginBottom="@dimen/margin_5"
-                 android:nestedScrollingEnabled="false"
-                 android:overScrollMode="never"
-                 android:visibility="gone">
-
-                 <com.google.android.material.chip.ChipGroup
-                     android:id="@+id/chipGroup"
-                     android:layout_width="match_parent"
-                     android:layout_height="@dimen/_200sdp"
-                     android:padding="8dp"
-                     app:chipSpacingHorizontal="8dp"
-                     app:chipSpacingVertical="8dp"
-                     app:singleSelection="true" />
-             </ScrollView>
-             <!--select company-->
-             <LinearLayout
-                 android:id="@+id/select_auto_loan_company_layout"
-                 android:layout_width="match_parent"
-                 android:layout_height="wrap_content"
-                 android:layout_marginStart="@dimen/margin_5"
-                 android:layout_marginTop="@dimen/margin_20"
-                 android:layout_marginEnd="@dimen/margin_5"
-                 android:gravity="center"
-                 android:orientation="vertical"
-                 android:visibility="gone">
-
-                 <androidx.appcompat.widget.AppCompatTextView
-                     android:id="@+id/select_auto_loan_company"
-                     android:layout_width="match_parent"
-                     android:layout_height="@dimen/margin_50"
-                     android:layout_gravity="center"
-                     android:layout_marginStart="25dp"
-                     android:layout_marginEnd="25dp"
-                     android:background="@drawable/gray_border_button"
-                     android:drawableRight="@drawable/bottom_arrow"
-                     android:gravity="center"
-                     android:padding="@dimen/margin_10"
-                     android:text="@string/select_company"
-                     android:textAlignment="textStart"
-                     android:textSize="@dimen/text_size_16"
-                     android:textStyle="bold"
-                     app:startIconDrawable="@drawable/ic_arrow"
-                     tools:ignore="RtlCompat">
-
-                 </androidx.appcompat.widget.AppCompatTextView>
-             </LinearLayout>
-             <TextView
-                 android:id="@+id/selectEmpTextView"
-                 android:layout_width="match_parent"
-                 android:layout_height="wrap_content"
-                 android:layout_gravity="center_vertical"
-                 android:layout_marginHorizontal="12dp"
-                 android:layout_marginStart="@dimen/margin_5"
-                 android:layout_marginTop="50dp"
-                 android:layout_marginEnd="@dimen/margin_5"
-                 android:fontFamily="@font/outfit_bold"
-                 android:gravity="center"
-                 android:text="@string/select_emp_text"
-                 android:textColor="@color/dark_grey_text_color"
-                 android:textSize="13dp"
-                 android:visibility="gone" />
-
-         </LinearLayout>
-         <androidx.appcompat.widget.AppCompatImageView
-             android:id="@+id/sample_dl_img"
-             android:layout_width="match_parent"
-             android:layout_height="340dp"
-             android:layout_below="@+id/select_auto_loan_company_layout"
-             android:layout_margin="@dimen/margin_10"
-             android:visibility="gone" />
-         <androidx.constraintlayout.widget.ConstraintLayout
-             android:id="@+id/sample_dl_img2"
-             android:layout_width="match_parent"
-             android:layout_height="wrap_content"
-             android:background="@color/receiver_layout_bg">
-
-             <View
-                 android:id="@+id/viewforVideo"
-                 android:layout_width="0dp"
-                 android:layout_height="0dp"
-                 android:background="@color/black"
-                 android:visibility="invisible"
-                 app:layout_constraintBottom_toBottomOf="parent"
-                 app:layout_constraintDimensionRatio="W,1:1"
-                 app:layout_constraintEnd_toEndOf="parent"
-                 app:layout_constraintStart_toStartOf="parent"
-                 app:layout_constraintTop_toTopOf="parent" />
-
-             <VideoView
-                 android:id="@+id/videoView"
-                 android:layout_width="wrap_content"
-                 android:layout_height="0dp"
-                 android:visibility="invisible"
-                 app:layout_constraintBottom_toBottomOf="parent"
-                 app:layout_constraintEnd_toEndOf="parent"
-                 app:layout_constraintStart_toStartOf="parent"
-                 app:layout_constraintTop_toTopOf="parent" />
-
-         </androidx.constraintlayout.widget.ConstraintLayout>
-         <TextView
-             android:id="@+id/taxTextView"
-             android:layout_width="match_parent"
-             android:layout_height="wrap_content"
-             android:layout_below="@+id/sample_dl_img2"
-             android:layout_marginHorizontal="12dp"
-             android:layout_marginStart="@dimen/margin_5"
-             android:layout_marginEnd="@dimen/margin_5"
-             android:fontFamily="@font/outfit_bold"
-             android:gravity="center"
-             android:text="@string/tax_text"
-             android:textColor="@color/black"
-             android:textSize="13dp"
-             android:visibility="gone" />
-         <androidx.appcompat.widget.LinearLayoutCompat
-             android:id="@+id/select_security_number_layout"
-             android:layout_width="match_parent"
-             android:layout_height="wrap_content"
-             android:layout_below="@+id/sample_dl_img"
-             android:layout_marginStart="@dimen/margin_5"
-             android:layout_marginTop="@dimen/margin_6"
-             android:layout_marginEnd="@dimen/margin_5"
-             android:gravity="center"
-             android:orientation="vertical"
-             android:visibility="gone">
-
-             <Spinner
-                 android:id="@+id/select_security_number"
-                 android:layout_width="match_parent"
-                 android:layout_height="@dimen/margin_60"
-                 android:layout_gravity="center"
-                 android:layout_marginStart="32dp"
-                 android:layout_marginTop="@dimen/margin_6"
-                 android:layout_marginEnd="32dp"
-                 android:background="@drawable/boxlines"
-                 android:entries="@array/identification_type"
-                 android:gravity="center"
-                 android:padding="@dimen/margin_10"
-                 android:text="@string/select_identification_type"
-                 android:textAlignment="textStart"
-                 android:textSize="@dimen/text_size_16"
-                 android:textStyle="bold"
-                 android:visibility="gone"
-                 app:startIconDrawable="@drawable/ic_arrow"
-                 tools:ignore="RtlCompat" />
-
-             <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
-                 android:id="@+id/segment_group_security_number"
-                 android:layout_width="wrap_content"
-                 android:layout_height="wrap_content"
-                 android:layout_gravity="center_horizontal"
-                 android:layout_margin="7dp"
-                 android:background="@color/gray_2"
-                 app:position="0"
-                 app:radius="@dimen/margin_10"
-                 app:ripple="true"
-                 app:rippleColor="@color/gray"
-                 app:selectedBackground="@drawable/btn_bg_orange"
-                 app:selectionAnimationDuration="500">
-
-                 <com.addisonelliott.segmentedbutton.SegmentedButton
-                     android:layout_width="wrap_content"
-                     android:layout_height="match_parent"
-                     android:paddingLeft="@dimen/margin_22"
-                     android:paddingTop="@dimen/margin_10"
-                     android:paddingRight="@dimen/margin_22"
-                     android:paddingBottom="@dimen/margin_10"
-                     app:selectedTextColor="@color/black"
-                     app:text="SSN"
-                     app:textColor="@color/black" />
-
-                 <com.addisonelliott.segmentedbutton.SegmentedButton
-                     android:layout_width="wrap_content"
-                     android:layout_height="match_parent"
-                     android:paddingLeft="@dimen/margin_22"
-                     android:paddingTop="@dimen/margin_10"
-                     android:paddingRight="@dimen/margin_22"
-                     android:paddingBottom="@dimen/margin_10"
-                     app:selectedTextColor="@color/black"
-                     app:text="ITIN"
-                     app:textColor="@color/black" />
-
-             </com.addisonelliott.segmentedbutton.SegmentedButtonGroup>
-
-         </androidx.appcompat.widget.LinearLayoutCompat>
-         <com.google.android.material.textfield.TextInputLayout
-             android:id="@+id/select_auto_loan_company_exposed_dropdown"
-             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-             android:layout_width="match_parent"
-             android:layout_height="wrap_content"
-             android:layout_marginStart="32dp"
-             android:layout_marginTop="20dp"
-             android:layout_marginEnd="32dp"
-             android:hint="@string/select_company"
-             android:visibility="gone">
-
-             <AutoCompleteTextView
-                 android:id="@+id/autoCompleteTextView"
-                 android:layout_width="match_parent"
-                 android:layout_height="wrap_content"
-                 android:inputType="none" />
-
-         </com.google.android.material.textfield.TextInputLayout>
-         <LinearLayout
-             android:id="@+id/add_image"
-             android:layout_width="match_parent"
-             android:layout_height="match_parent"
-             android:layout_below="@+id/sample_dl_img"
-             android:layout_marginStart="@dimen/margin_5"
-             android:layout_marginEnd="@dimen/margin_5"
-             android:gravity="center_vertical"
-             android:orientation="vertical"
-             android:visibility="gone">
-
-             <androidx.appcompat.widget.AppCompatTextView
-                 android:id="@+id/please_upload"
-                 android:layout_width="match_parent"
-                 android:layout_height="wrap_content"
-                 android:layout_below="@+id/sample_dl_img"
-                 android:layout_marginStart="@dimen/margin_10"
-                 android:layout_marginTop="0dp"
-                 android:layout_marginEnd="@dimen/margin_10"
-                 android:layout_marginBottom="@dimen/margin_50"
-                 android:gravity="center"
-                 android:text="fdsgdsgfdh"
-                 android:textColor="@color/gray"
-                 android:textSize="@dimen/text_size_16"
-                 android:textStyle="bold"
-                 android:visibility="gone" />
-
-             <LinearLayout
-                 android:id="@+id/video_img"
-                 android:layout_width="match_parent"
-                 android:layout_height="wrap_content"
-                 android:layout_marginTop="@dimen/margin_20"
-                 android:orientation="vertical">
-
-                 <ImageView
-                     android:id="@+id/ivPlayIcon"
-                     android:layout_width="@dimen/margin_50"
-                     android:layout_height="@dimen/margin_50"
-                     android:layout_gravity="center"
-                     android:src="@drawable/play_image"
-                     android:visibility="gone"
-                     app:layout_constraintEnd_toEndOf="parent"
-                     app:layout_constraintStart_toStartOf="parent"
-                     app:layout_constraintTop_toTopOf="parent" />
-
-                 <TextView
-                     android:id="@+id/tvTutorialText"
-                     android:layout_width="wrap_content"
-                     android:layout_height="wrap_content"
-                     android:layout_gravity="center_horizontal"
-                     android:layout_marginStart="@dimen/margin_10"
-                     android:layout_marginTop="@dimen/margin_10"
-                     android:layout_marginEnd="@dimen/margin_10"
-                     android:fontFamily="@font/bradley_hand"
-                     android:gravity="center"
-                     android:text="@string/see_tutorial"
-                     android:textColor="@color/black"
-                     android:textSize="@dimen/text_size_18"
-                     android:textStyle="bold"
-                     android:visibility="gone" />
-
-                 <LinearLayout
-                     android:id="@+id/linearTutorialText"
-                     android:layout_width="wrap_content"
-                     android:layout_height="wrap_content"
-                     android:layout_gravity="center"
-                     android:layout_marginTop="@dimen/margin_10"
-                     android:orientation="horizontal"
-                     android:visibility="gone">
-
-                     <TextView
-                         android:layout_width="wrap_content"
-                         android:layout_height="wrap_content"
-                         android:fontFamily="@font/bradley_hand"
-                         android:gravity="center"
-                         android:text="@string/click_for_document_tutorial"
-                         android:textColor="@color/black"
-                         android:textSize="@dimen/text_size_18"
-                         android:textStyle="bold" />
-                 </LinearLayout>
-             </LinearLayout>
-         </LinearLayout>
-         <RelativeLayout
-             android:layout_width="match_parent"
-             android:layout_height="match_parent">
-             <TextView
-                 android:id="@+id/taxTextView2"
-                 android:layout_width="match_parent"
-                 android:layout_height="wrap_content"
-                 android:layout_marginHorizontal="20dp"
-                 android:fontFamily="@font/outfit_bold"
-                 android:gravity="left"
-                 android:text="@string/tax_text"
-                 android:textColor="@color/black"
-                 android:textSize="13dp"
-                 android:visibility="gone" />
-             <LinearLayout
-                 android:layout_width="match_parent"
-                 android:layout_height="wrap_content"
-                 android:layout_below="@id/taxTextView2"
-                 android:layout_alignParentBottom="true"
-                 android:orientation="vertical">
-                 <LinearLayout
-                     android:id="@+id/taxes_picker"
-                     android:layout_width="match_parent"
-                     android:layout_height="wrap_content"
-                     android:orientation="vertical"
-                     android:visibility="gone">
-
-                     <ImageView
-                         android:layout_width="wrap_content"
-                         android:layout_height="@dimen/_60sdp"
-                         android:layout_gravity="center"
-                         android:layout_marginTop="10dp"
-                         android:adjustViewBounds="true"
-                         android:src="@drawable/icon_tax" />
-
-                     <TextView
-                         android:layout_width="match_parent"
-                         android:layout_height="wrap_content"
-                         android:layout_marginHorizontal="@dimen/_6sdp"
-                         android:fontFamily="@font/outfit_regular"
-                         android:gravity="center"
-                         android:text="Click above to see the easiest quickest way to get your Taxes uploaded"
-                         android:textColor="@color/black"
-                         android:textSize="@dimen/_11ssp" />
-
-                 </LinearLayout>
-                 <LinearLayout
-                     android:id="@+id/documentPicker"
-                     android:visibility="gone"
-                     android:layout_width="match_parent"
-                     android:layout_height="wrap_content"
-                     android:layout_gravity="center"
-                     android:layout_marginTop="@dimen/_10sdp"
-                     android:layout_marginHorizontal="20dp"
-                     android:gravity="center"
-                     android:orientation="vertical">
-
-                     <ImageView
-                         android:id="@+id/ivDocIcon"
-                         android:layout_width="wrap_content"
-                         android:layout_height="@dimen/_60sdp"
-                         android:layout_gravity="center"
-                         android:src="@drawable/foldericon" />
-
-                     <TextView
-                         android:layout_width="wrap_content"
-                         android:layout_height="wrap_content"
-                         android:layout_marginHorizontal="@dimen/_6sdp"
-                         android:fontFamily="@font/outfit_regular"
-                         android:gravity="center"
-                         android:text="Click above icon to upload any document(s) on your device"
-                         android:textColor="@color/black"
-                         android:textSize="@dimen/_11ssp" />
-
-                 </LinearLayout>
-             </LinearLayout>
-
-         </RelativeLayout>
-         <LinearLayout
-             android:id="@+id/lyButton"
-             android:layout_width="match_parent"
-             android:layout_height="wrap_content"
-             android:orientation="vertical"
-             android:layout_marginTop="@dimen/_30sdp"
-             android:layout_marginBottom="@dimen/_10sdp">
-             <LinearLayout
-                 android:id="@+id/btnSeeHow"
-                 android:layout_width="match_parent"
-                 android:layout_height="wrap_content"
-                 android:layout_marginStart="20dp"
-                 android:layout_marginEnd="20dp"
-                 android:layout_marginBottom="@dimen/_6sdp"
-                 android:background="@drawable/btn_borderline"
-                 android:gravity="center"
-                 android:orientation="horizontal"
-                 android:padding="11dp"
-                 android:visibility="gone">
-
-
-                 <TextView
-                     android:layout_width="wrap_content"
-                     android:layout_height="wrap_content"
-                     android:layout_marginStart="6dp"
-                     android:fontFamily="@font/redhatdisplay_bold"
-                     android:text="Click here to see what this document looks like"
-                     android:textColor="@color/purple1"
-                     android:textSize="@dimen/_12ssp" />
-
-             </LinearLayout>
-
-             <RelativeLayout
-                 android:id="@+id/scan_img"
-                 android:layout_width="match_parent"
-                 android:layout_height="wrap_content"
-                 android:layout_marginStart="20dp"
-                 android:layout_marginEnd="20dp"
-                 android:background="@drawable/capsule_button_bg"
-                 android:gravity="center"
-                 android:padding="11dp">
-                 <ImageView
-                     android:id="@+id/imageViewAdd"
-                     android:layout_width="25dp"
-                     android:layout_height="25dp"
-                     android:layout_centerVertical="true"
-                     android:adjustViewBounds="true"
-                     android:padding="1dp"
-                     android:src="@drawable/iv_scan" />
-                 <TextView
-                     android:id="@+id/scanTextView"
-                     android:layout_width="wrap_content"
-                     android:layout_height="wrap_content"
-                     android:layout_centerVertical="true"
-                     android:layout_marginStart="6dp"
-                     android:layout_toEndOf="@+id/imageViewAdd"
-                     android:fontFamily="@font/outfit_regular"
-                     android:text="Scan Document(s)"
-                     android:textColor="@color/white"
-                     android:textSize="15dp" />
-             </RelativeLayout>
-         </LinearLayout>
-     </LinearLayout>
-    </ScrollView>
     </LinearLayout>
-    <androidx.appcompat.widget.LinearLayoutCompat
-        android:id="@+id/bottom_details"
+
+    <LinearLayout
+        android:id="@+id/lyButton"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/margin_60"
+        android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:orientation="horizontal"
-        android:weightSum="2">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/cancel_details"
+        android:layout_marginTop="@dimen/_15sdp"
+        android:orientation="vertical">
+        <LinearLayout
+            android:id="@+id/taxes_picker"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_alignParentBottom="true"
-            android:layout_weight="1"
-            android:background="@color/gray_scan_again"
-            android:gravity="center"
-            android:text="@string/scan_again"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textSize="@dimen/text_size_16"
-            android:textStyle="bold"
-            app:backgroundTint="@color/gray_scan_again" />
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/submit_details"
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_60sdp"
+                android:layout_gravity="center"
+                android:layout_marginTop="10dp"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/icon_tax" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_6sdp"
+                android:fontFamily="@font/outfit_semibold"
+                android:gravity="center"
+                android:text="@string/click_above_to_see"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_11ssp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/documentPicker"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@color/main_color"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_25sdp"
             android:gravity="center"
-            android:text="@string/upload"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textSize="@dimen/text_size_16"
-            android:textStyle="bold" />
+            android:orientation="vertical"
+            android:visibility="gone">
 
-    </androidx.appcompat.widget.LinearLayoutCompat>
+            <ImageView
+                android:id="@+id/ivDocIcon"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/_60sdp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/foldericon" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_6sdp"
+                android:fontFamily="@font/outfit_semibold"
+                android:gravity="center"
+                android:text="@string/click_above_icon_to_upload"
+                android:textColor="@color/black"
+                android:textSize="@dimen/_11ssp" />
+
+        </LinearLayout>
+        <TextView
+            android:id="@+id/btnSeeHow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/redhatdisplay_bold"
+            android:text="@string/click_here_to_see_what_this_document_looks_like"
+            android:textColor="@color/purple1"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="@dimen/_6sdp"
+            android:background="@drawable/btn_borderline"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="@dimen/_10sdp"
+            android:textSize="@dimen/_12ssp" />
+        <RelativeLayout
+            android:id="@+id/scan_img"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="@dimen/_15sdp"
+            android:background="@drawable/capsule_button_bg"
+            android:gravity="center"
+            android:padding="11dp">
+
+            <ImageView
+                android:id="@+id/imageViewAdd"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:layout_centerVertical="true"
+                android:adjustViewBounds="true"
+                android:padding="1dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/iv_scan" />
+
+            <TextView
+                android:id="@+id/scanTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="6dp"
+                android:layout_toEndOf="@+id/imageViewAdd"
+                android:fontFamily="@font/outfit_regular"
+                android:text="@string/scan_document_s"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_12ssp" />
+        </RelativeLayout>
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:id="@+id/bottom_details"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/margin_60"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/cancel_details"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_alignParentBottom="true"
+                android:layout_weight="1"
+                android:background="@color/gray_scan_again"
+                android:gravity="center"
+                android:text="@string/scan_again"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_size_16"
+                android:textStyle="bold"
+                app:backgroundTint="@color/gray_scan_again" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/submit_details"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@color/main_color"
+                android:gravity="center"
+                android:text="@string/upload"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_size_16"
+                android:textStyle="bold" />
+
+        </androidx.appcompat.widget.LinearLayoutCompat>
+    </LinearLayout>
 
 </RelativeLayout>

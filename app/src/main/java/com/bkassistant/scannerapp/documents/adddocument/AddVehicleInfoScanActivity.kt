@@ -192,7 +192,9 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
         }
 
         activityVehicleInfoScanBinding.back.setOnClickListener {
-            finish()
+            val mainIntent = Intent(this, HomeActivity::class.java)
+            startActivity(mainIntent)
+            finishAffinity()
         }
 
         activityVehicleInfoScanBinding.submitDetails.setOnClickListener {
@@ -236,8 +238,11 @@ class AddVehicleInfoScanActivity : BaseActivity(), AdapterView.OnItemSelectedLis
 
     override fun onBackPressed() {
         super.onBackPressed()
-        finish()
+        val mainIntent = Intent(this, HomeActivity::class.java)
+        startActivity(mainIntent)
+        finishAffinity()
     }
+
 
     fun slecteSpinnerItem(post: Int) {
         activityVehicleInfoScanBinding.spinnerSelectVinType.setSelection(post)

@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
 import android.os.StrictMode
-import android.util.Log
 import android.view.View
 import com.androidnetworking.AndroidNetworking
 import com.androidnetworking.common.Priority
@@ -13,7 +12,6 @@ import com.androidnetworking.interfaces.ParsedRequestListener
 import com.bkassistant.scannerapp.R
 import com.bkassistant.scannerapp.base.BaseActivity
 import com.bkassistant.scannerapp.databinding.ActivityGetDlDocumentBinding
-import com.bkassistant.scannerapp.documents.adddocument.AddDLPhotoActivity
 import com.bkassistant.scannerapp.home.HomeActivity
 import com.bkassistant.scannerapp.model.deletedocument.DeleteDocumentResponse
 import com.bkassistant.scannerapp.model.documentslist.DocumentListDatum
@@ -35,15 +33,15 @@ import java.net.URL
  */
 class GetDLDocumentsActivity : BaseActivity() {
 
-    lateinit var activityGetDocumentBinding: ActivityGetDlDocumentBinding
-    var documentID: String = ""
+    private lateinit var activityGetDocumentBinding: ActivityGetDlDocumentBinding
+    private var documentID: String = ""
     var documentsListItem: DocumentListDatum? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         activityGetDocumentBinding = ActivityGetDlDocumentBinding.inflate(layoutInflater)
         setContentView(activityGetDocumentBinding.root)
-        activityGetDocumentBinding.addDocument.text = "Add Additional Documents"
+
         val intent = intent
         if (intent.hasExtra("documentsListItem")) {
             documentsListItem =
@@ -54,16 +52,10 @@ class GetDLDocumentsActivity : BaseActivity() {
         }
 
         activityGetDocumentBinding.back.setOnClickListener {
-            finish()
+            val mainIntent = Intent(this, HomeActivity::class.java)
+            startActivity(mainIntent)
+            finishAffinity()
         }
-        Log.d("=====","GetDLDocumentsActivity : type :: "+documentsListItem?.type)
-        activityGetDocumentBinding.addDocument.visibility = View.GONE
-        activityGetDocumentBinding.addDocument.setOnClickListener {
-            val intentAdd = Intent(this, AddDLPhotoActivity::class.java)
-            intentAdd.putExtra("documentsListItem", documentsListItem)
-            startActivity(intentAdd)
-        }
-
         activityGetDocumentBinding.deleteDetails.setOnClickListener {
             deleteDocumentPopup(
                 resources.getString(
@@ -77,9 +69,11 @@ class GetDLDocumentsActivity : BaseActivity() {
             showToast(resources.getString(R.string.internet_not_available))
         }
     }
-
     override fun onBackPressed() {
-        finish()
+        super.onBackPressed()
+        val mainIntent = Intent(this, HomeActivity::class.java)
+        startActivity(mainIntent)
+        finishAffinity()
     }
 
     private fun getDocumentDetailsWS() {
@@ -147,16 +141,6 @@ class GetDLDocumentsActivity : BaseActivity() {
             activityGetDocumentBinding.profileImage.visibility = View.VISIBLE
         }
 
-        activityGetDocumentBinding.driverName.text = getDLDocument.firstName + " " + getDLDocument.middleName + " " + getDLDocument.lastName
-        activityGetDocumentBinding.tvDateOfBirth.text = getDLDocument.dateOfBirth
-        //activityGetDocumentBinding.tvHeight.text = license.height.toString()
-        activityGetDocumentBinding.tvLicenseNumber.text = getDLDocument.licenseNumber
-        // activityGetDocumentBinding.tvEyeColor.text = license.eyeColor
-        activityGetDocumentBinding.tvAddress.text = getDLDocument.address
-        activityGetDocumentBinding.tvCity.text = getDLDocument.city
-        activityGetDocumentBinding.tvState.text = getDLDocument.state
-        activityGetDocumentBinding.tvZip.text = getDLDocument.zip
-        activityGetDocumentBinding.tvExpiryDate.text = getDLDocument.licenseExpiryDate
     }
 
     private fun deleteDocumentPopup(string: String) {
@@ -164,11 +148,11 @@ class GetDLDocumentsActivity : BaseActivity() {
             .setTitle(resources.getString(R.string.delete_document))
             .setMessage(string)
             .setCancelable(false)
-            .setNeutralButton(resources.getString(R.string.cancel)) { dialog, which ->
+            .setNeutralButton(resources.getString(R.string.cancel)) { dialog, _ ->
                 // Respond to neutral button press
                 dialog.cancel()
             }
-            .setPositiveButton(resources.getString(R.string.okay)) { dialog, which ->
+            .setPositiveButton(resources.getString(R.string.okay)) { dialog, _ ->
                 // Respond to positive button press
                 dialog.cancel()
                 if (isNetworkConnected(this)) {

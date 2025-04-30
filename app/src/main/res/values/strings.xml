@@ -209,5 +209,7 @@
     <string name="social_security_benefits">Social Security Benefits:</string>
     <string name="note_you_must_watch_video">Note: You must watch video first before selecting the log in link below. It\'s just a 1 minute video, but it will save you a lot of time.</string>
     <string name="log_into_your_payroll_account">Log into your payroll account to upload employer payroll data and Pay stubs</string>
+    <string name="click_above_icon_to_upload">Click above icon to upload any document(s) on your device</string>
+    <string name="i_don_t_have_any_auto_loans">I don’t have any auto loans</string>
 
 </resources>

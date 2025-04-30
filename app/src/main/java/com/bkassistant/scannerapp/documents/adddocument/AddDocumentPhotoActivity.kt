@@ -306,6 +306,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                 if (documentsListItem!!.payroll_login_link == "") {
                     activityClickDocumentPhotoBinding.scrollView.visibility = View.VISIBLE
                     activityClickDocumentPhotoBinding.scanImg.visibility = View.VISIBLE
+                    activityClickDocumentPhotoBinding.btnSeeHow.visibility = View.VISIBLE
                     activityClickDocumentPhotoBinding.bottomDetails.visibility = View.VISIBLE
                     activityClickDocumentPhotoBinding.payStubsView.visibility = View.GONE
                     activityClickDocumentPhotoBinding.imageViewAdd.visibility = View.VISIBLE
@@ -313,6 +314,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                 } else {
                     activityClickDocumentPhotoBinding.scrollView.visibility = View.GONE
                     activityClickDocumentPhotoBinding.scanImg.visibility = View.GONE
+                    activityClickDocumentPhotoBinding.btnSeeHow.visibility = View.GONE
                     activityClickDocumentPhotoBinding.bottomDetails.visibility = View.GONE
                     activityClickDocumentPhotoBinding.payStubsView.visibility = View.VISIBLE
                     activityClickDocumentPhotoBinding.imageViewAdd.visibility = View.GONE
@@ -631,6 +633,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                     //activityClickDocumentPhotoBinding.titleName.setTextColor(resources.getColor(R.color.red))
 
                     activityClickDocumentPhotoBinding.taxTextView2.visibility = View.VISIBLE
+                    activityClickDocumentPhotoBinding.spinnerLayout.visibility = View.VISIBLE
                     activityClickDocumentPhotoBinding.selectEmpTextView.visibility = View.VISIBLE
 
                     val fullText =
@@ -762,7 +765,9 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         }
 
         activityClickDocumentPhotoBinding.back.setOnClickListener {
-            finish()
+            val mainIntent = Intent(this, HomeActivity::class.java)
+            startActivity(mainIntent)
+            finishAffinity()
         }
 
         activityClickDocumentPhotoBinding.submitDetails.setOnClickListener {
@@ -1047,6 +1052,8 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
             val arrayAdapter =
                 CustomSpinnerForEmpAdapter(this, R.layout.custom_spinner_item, empList)
             activityClickDocumentPhotoBinding.employeeSpinner.adapter = arrayAdapter
+            activityClickDocumentPhotoBinding.spinnerTvHint.visibility = View.GONE
+
             activityClickDocumentPhotoBinding.employeeSpinner.onItemSelectedListener =
                 object : AdapterView.OnItemSelectedListener {
                     override fun onItemSelected(
@@ -1235,7 +1242,6 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
             DocumentsMainResponse::class.java,
             object : ParsedRequestListener<DocumentsMainResponse?> {
                 override fun onResponse(response: DocumentsMainResponse?) {
-                    successDocumentsListAPI(response)
 
                     if (documentsListItem!!.type!!.contains(Debtor_Pay_Stubs) || documentsListItem!!.type!!.contains(
                             Co_Debtor_Pay_Stubs
@@ -1246,6 +1252,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                         showSelectEmployeeDropdown()
                         println("documentListResponse ${debtorPayCheckDataList.size}")
                     }
+                    successDocumentsListAPI(response)
 
 
                 }
@@ -1316,11 +1323,13 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         }
         dialog.setCancelable(true)
     }
-
     override fun onBackPressed() {
         super.onBackPressed()
-        finish()
+        val mainIntent = Intent(this, HomeActivity::class.java)
+        startActivity(mainIntent)
+        finishAffinity()
     }
+
 
     private fun captureImage() {
         if (!checkPermission(this)) {
@@ -1569,9 +1578,11 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
                 ".jpeg"
             ) == true
         ) {
+            activityClickDocumentPhotoBinding.scrollView.visibility = View.VISIBLE
             activityClickDocumentPhotoBinding.profileImage.visibility = View.VISIBLE
             activityClickDocumentPhotoBinding.pdfView.visibility = View.GONE
         } else {
+            activityClickDocumentPhotoBinding.scrollView.visibility = View.VISIBLE
             activityClickDocumentPhotoBinding.profileImage.visibility = View.GONE
             activityClickDocumentPhotoBinding.pdfView.visibility = View.VISIBLE
         }
@@ -1583,10 +1594,12 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         //activityClickDocumentPhotoBinding.sampleDlImg.visibility = View.GONE
         activityClickDocumentPhotoBinding.sampleDlImg2.visibility = View.GONE
         activityClickDocumentPhotoBinding.videoView.stopPlayback()
-        activityClickDocumentPhotoBinding.viewforVideo.visibility = View.INVISIBLE
+       // activityClickDocumentPhotoBinding.viewforVideo.visibility = View.INVISIBLE
         activityClickDocumentPhotoBinding.taxTextView.visibility = View.GONE
 
         activityClickDocumentPhotoBinding.documentPicker.visibility = View.GONE
+        activityClickDocumentPhotoBinding.scanImg.visibility = View.GONE
+        activityClickDocumentPhotoBinding.btnSeeHow.visibility = View.GONE
         Log.e("checkFile", "AddDocument: ")
 
         when {
@@ -1794,6 +1807,7 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
         activityClickDocumentPhotoBinding.profileImage.visibility = View.GONE
         activityClickDocumentPhotoBinding.bottomDetails.visibility = View.GONE
         activityClickDocumentPhotoBinding.scanImg.visibility = View.VISIBLE
+        activityClickDocumentPhotoBinding.btnSeeHow.visibility = View.VISIBLE
         activityClickDocumentPhotoBinding.addImage.visibility = View.VISIBLE
         if ((documentsListItem!!.type!!.contains(Debtor_Pay_Stubs)) || (documentsListItem!!.type!!.contains(
                 Co_Debtor_Pay_Stubs
@@ -2280,7 +2294,8 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
             video = Uri.parse("android.resource://$packageName/$videoRaw")
         }
 
-        activityClickDocumentPhotoBinding.videoView.setMediaController(MediaController(this))
+        //activityClickDocumentPhotoBinding.videoView.setMediaController(MediaController(this))
+        activityClickDocumentPhotoBinding.videoView.setMediaController(null)
         activityClickDocumentPhotoBinding.videoView.setVideoURI(video)
         if (documentsListItem!!.type.equals(Debtor_Pay_Stubs) || documentsListItem!!.type.equals(
                 Co_Debtor_Pay_Stubs
@@ -2291,12 +2306,15 @@ class AddDocumentPhotoActivity : BaseActivity(), PdfReady {
             activityClickDocumentPhotoBinding.sampleDlImg2.visibility = View.VISIBLE
         }
         activityClickDocumentPhotoBinding.videoView.visibility = View.VISIBLE
-        activityClickDocumentPhotoBinding.viewforVideo.visibility = View.VISIBLE
+     //   activityClickDocumentPhotoBinding.viewforVideo.visibility = View.VISIBLE
         Handler(Looper.getMainLooper()).postDelayed(
             {
                 activityClickDocumentPhotoBinding.videoView.start()
             }, 300
         )
+        activityClickDocumentPhotoBinding.videoView.setOnPreparedListener { mp ->
+            mp.isLooping = true // Optionally enable internal looping
+        }
     }
 
     private fun openUploadDocWebView() {

@@ -94,8 +94,18 @@ class UploadDocumentActivity : BaseActivity(), ConversionUtil.PdfReady {
         super.onCreate(savedInstanceState)
         uploadDocumentBinding = ActivityUploadDocumentBinding.inflate(layoutInflater)
         setContentView(uploadDocumentBinding.root)
-        uploadDocumentBinding.backIv.setOnClickListener { v -> finish() }
+        uploadDocumentBinding.backIv.setOnClickListener {
+            val mainIntent = Intent(this, HomeActivity::class.java)
+            startActivity(mainIntent)
+            finishAffinity()
+        }
         setUpUi()
+    }
+    override fun onBackPressed() {
+        super.onBackPressed()
+        val mainIntent = Intent(this, HomeActivity::class.java)
+        startActivity(mainIntent)
+        finishAffinity()
     }
 
     private fun setUpUi() {
@@ -117,7 +127,6 @@ class UploadDocumentActivity : BaseActivity(), ConversionUtil.PdfReady {
                 val matchingItem = config?.scanner_guide_images?.find { it.type == documentsListItem!!.type }
                 if (matchingItem != null) {
                     // If a match is found, get the corresponding URL
-                    uploadDocumentBinding.btnSeeHow.visibility = View.VISIBLE
                     configurationImage = matchingItem.image?.ifEmpty { "No available" }
                     println("Found matching type '${documentsListItem!!.type}'. URL: $configurationImage")
                 } else {
@@ -149,6 +158,7 @@ class UploadDocumentActivity : BaseActivity(), ConversionUtil.PdfReady {
 
         uploadDocumentBinding.spinnerLayout.visibility = View.VISIBLE
         uploadDocumentBinding.scanDocLayout.visibility = View.VISIBLE
+        uploadDocumentBinding.btnSeeHow.visibility = View.VISIBLE
         //uploadDocumentBinding.clicktoaddRelative.visibility = View.VISIBLE
         //uploadDocumentBinding.icon.visibility = View.VISIBLE
         uploadDocumentBinding.autoLoansCheckBox.visibility = View.VISIBLE
@@ -316,6 +326,7 @@ class UploadDocumentActivity : BaseActivity(), ConversionUtil.PdfReady {
         uploadDocumentBinding.profileImage.visibility = View.GONE
         uploadDocumentBinding.bottomDetails.visibility = View.GONE
         uploadDocumentBinding.scanDocLayout.visibility = View.VISIBLE
+        uploadDocumentBinding.btnSeeHow.visibility = View.VISIBLE
         //uploadDocumentBinding.clicktoaddRelative.visibility = View.VISIBLE
         //uploadDocumentBinding.icon.visibility = View.VISIBLE
         //uploadDocumentBinding.sampleDlImg.visibility = View.VISIBLE
@@ -325,6 +336,7 @@ class UploadDocumentActivity : BaseActivity(), ConversionUtil.PdfReady {
         uploadDocumentBinding.profileImage.visibility = View.GONE
         uploadDocumentBinding.bottomDetails.visibility = View.GONE
         uploadDocumentBinding.scanDocLayout.visibility = View.VISIBLE
+        uploadDocumentBinding.btnSeeHow.visibility = View.VISIBLE
         //uploadDocumentBinding.clicktoaddRelative.visibility = View.VISIBLE
         //uploadDocumentBinding.icon.visibility = View.VISIBLE
         //uploadDocumentBinding.sampleDlImg.visibility = View.VISIBLE
@@ -795,6 +807,7 @@ class UploadDocumentActivity : BaseActivity(), ConversionUtil.PdfReady {
         }
         uploadDocumentBinding.spinnerLayout.visibility = View.GONE
         uploadDocumentBinding.scanDocLayout.visibility = View.GONE
+        uploadDocumentBinding.btnSeeHow.visibility = View.GONE
         //uploadDocumentBinding.clicktoaddRelative.visibility = View.GONE
         //uploadDocumentBinding.icon.visibility = View.GONE
         uploadDocumentBinding.autoLoansCheckBox.visibility = View.GONE
@@ -1083,7 +1096,7 @@ class UploadDocumentActivity : BaseActivity(), ConversionUtil.PdfReady {
         val arrayAdapter =
             CustomSpinnerAdapter(this, R.layout.custom_spinner_item, companyNameList)
         uploadDocumentBinding.companySpinner.adapter = arrayAdapter
-
+        uploadDocumentBinding.spinnerTvHint.visibility = View.GONE
         uploadDocumentBinding.companySpinner.onItemSelectedListener =
             object : AdapterView.OnItemSelectedListener {
                 override fun onItemSelected(
@@ -1350,12 +1363,14 @@ class UploadDocumentActivity : BaseActivity(), ConversionUtil.PdfReady {
         uploadDocumentBinding.videoView.setVideoURI(video);
         uploadDocumentBinding.sampleDlImg2.visibility = View.VISIBLE
         uploadDocumentBinding.videoView.visibility = View.VISIBLE
-        uploadDocumentBinding.viewforVideo.visibility = View.VISIBLE
         Handler(Looper.getMainLooper()).postDelayed(
             {
                 uploadDocumentBinding.videoView.start();
             }, 300
         )
+        uploadDocumentBinding.videoView.setOnPreparedListener { mp ->
+            mp.isLooping = true // Optionally enable internal looping
+        }
     }
 
     private fun guideDialog() {
